@@ -6,8 +6,8 @@
   	<div id="content-toc"></div>
 
   	{%- if pagename != "search" %}
-		<button class="icon search-toggle" type="button">
+		<a class="icon search-link" href="{{ pathto('search') }}">
 			{%- include "icons/search.html" %} Search
-		</button>
+		</a>
   	{%- endif %}
 </div>

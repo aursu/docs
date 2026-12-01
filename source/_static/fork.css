@@ -1,0 +1,38 @@
+/* aursu/minio: header brand, site links and Sphinx search box. */
+
+.header__brand {
+   font-weight: 700;
+   font-size: 1.35rem;
+   letter-spacing: -0.01em;
+   color: var(--headings-color);
+   text-decoration: none;
+}
+.header__brand span { color: var(--link-color, #c72c48); padding: 0 0.1em; }
+
+.header__links {
+   margin-left: auto;
+   display: flex;
+   gap: 1.25rem;
+   font-size: 0.9rem;
+}
+.header__links a { color: var(--text-muted-color, inherit); text-decoration: none; }
+.header__links a:hover { text-decoration: underline; }
+
+.header__search { margin: 0 0 1rem; }
+.header__search input {
+   width: 100%;
+   max-width: 32rem;
+   padding: 0.6rem 0.85rem;
+   border: 1px solid var(--border-color, #d0d5dd);
+   border-radius: 0.4rem;
+   font: inherit;
+   background: var(--input-bg-color, #fff);
+   color: inherit;
+}
+
+.content__toc .search-link {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.35rem;
+   text-decoration: none;
+}

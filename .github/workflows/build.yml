@@ -1,0 +1,44 @@
+name: Build
+
+# Builds the documentation the way https://aursu.github.io/minio/ is built
+# (build-pages.sh). Publishing is done by aursu/aursu.github.io.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11.14'
+          cache: pip
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.22.3'
+
+      - name: Python requirements
+        run: pip install -r requirements.txt
+
+      - name: Tools for the sync scripts
+        run: sudo apt-get install -y --no-install-recommends vim-nox jq
+
+      - name: Build
+        run: ./build-pages.sh "$RUNNER_TEMP/site"
+
+      - name: Warnings
+        if: always()
+        run: |
+          test -f build-pages.log || exit 0
+          echo "$(grep -c WARNING build-pages.log) warnings, $(grep -cE 'ERROR|CRITICAL' build-pages.log) errors"
+          grep -E 'ERROR|CRITICAL' build-pages.log || true

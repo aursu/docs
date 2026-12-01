@@ -101,7 +101,7 @@ sync-kes-version:
 	@$(SED_INPLACE) "s|KESLATEST|${KES}|g" source/conf.py
 
 sync-minio-server-docs:
-	@echo "Retrieving select docs from github.com/minio/minio/docs"
+	@echo "Retrieving select docs from github.com/aursu/minio/docs"
 	@(./sync-minio-server-docs.sh)
 
 sync-minio-version:

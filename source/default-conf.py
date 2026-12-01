@@ -160,27 +160,24 @@ html_theme_options = {
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
-html_css_files = ['css/main.min.css', 'custom.css']
+html_css_files = ['css/main.min.css', 'custom.css', 'fork.css']
 
+# Search is Sphinx's own (searchindex.js), served with the site.
 html_js_files = [
-    ('https://cdn.jsdelivr.net/npm/algoliasearch@4/dist/algoliasearch-lite.umd.js', {'defer': 'defer'}),
-    ('https://cdn.jsdelivr.net/npm/instantsearch.js@4', {'defer': 'defer'}),
     ('js/main.js', {'defer': 'defer'}),
-    ('js/instantSearch.js', {'defer': 'defer'}),
 ]
 
-# Add https://www.min.io/robots.txt to html_extra_path list once available.
 html_extra_path = [ 'extra']
 
-html_baseurl = 'https://docs.min.io/community/minio-object-store/'
+html_baseurl = 'https://aursu.github.io/minio/'
 
 # -- Project information -----------------------------------------------------
 
 
-project = 'Documentation for MinIO Object Storage' 
-copyright = '2020-Present, MinIO, Inc. '
-author = 'MinIO Documentation Team'
-html_title = 'MinIO Object Storage (AGPLv3)'
+project = 'Documentation for MinIO Object Storage (aursu/minio)'
+copyright = '2020-2025, MinIO, Inc.; changes 2026-Present, aursu'
+author = 'MinIO Documentation Team; aursu'
+html_title = 'MinIO Object Storage (aursu/minio, AGPLv3)'
 html_short_title = 'MinIO Object Storage'
 
 html_permalinks_icon = ''

@@ -1,10 +1,17 @@
-# MinIO Documentation
+# MinIO Documentation (aursu/minio)
 
-As of October 10, 2025, the MinIO object store documentation was pulled from web hosting.
+The documentation of the [`aursu/minio`](https://github.com/aursu/minio) fork, published at
+**https://aursu.github.io/minio/**. It is a fork of [`minio/docs`](https://github.com/minio/docs), whose
+documentation MinIO, Inc. took off web hosting on October 10, 2025; changes made here are described in
+[`fork/notes/`](fork/notes/).
 
-Moving forward, community users can build and host the documentation themselves using the instructions below.
+## Publishing
 
-No further development of the documentation is planned at this time. The project maintainers will make best efforts to review and merge PRs from the community.
+`./build-pages.sh OUTPUT_DIR` builds the site as published: it prepares `source/conf.py`, fetches the
+KES/Operator versions, the metrics lists (from `aursu/minio`) and the SDK API pages, builds the theme's
+CSS and JS, and runs `sphinx-build -b html`. The workflow of
+[`aursu/aursu.github.io`](https://github.com/aursu/aursu.github.io) runs it and deploys the result to
+`/minio/`; this repository's `Build` workflow runs it on every pull request.
 
 ## Build Instructions
 
