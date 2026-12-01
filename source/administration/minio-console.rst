@@ -11,7 +11,7 @@ MinIO Console
    :depth: 2
 
 
-The MinIO Console is a rich graphical user interface that supports browsing buckets and objects on your deployment.
+The MinIO Console is a rich graphical user interface that supports browsing buckets and objects on your deployment and administering it.
 
 This page provides an overview of the MinIO Console and describes configuration options and instructions for logging in.
 
@@ -20,8 +20,13 @@ Overview
 
 .. versionchanged:: RELEASE.2025-05-24T17-08-30Z
 
-   The Console now presents only object browser capabilities similar to those available through the :mc:`mc` tool.
-   For administrative interactions, such as user management, use the :mc:`mc admin` command.
+   Upstream MinIO reduced the embedded Console to object browser capabilities similar to those available through the :mc:`mc` tool.
+   Administrative interactions, such as user management, required the :mc:`mc admin` command.
+
+.. versionchanged:: RELEASE.2026-11-24T06-24-34Z.aursu.1
+
+   The aursu/minio fork embeds the full Console again, with the administration pages of Console v1.7.6 (users, groups, policies, access keys, buckets, monitoring and the other settings).
+   It is built from :aursu-git:`aursu/console <console>`.
 
 The MinIO Console is embedded as part of the MinIO Server. 
 You can also deploy a standalone MinIO Console using the instructions in the :aursu-git:`github repository <console>`.
