@@ -30,7 +30,7 @@ Refer to your operating system's documentation for how to define an environment 
 Key Encryption Service
 ----------------------
 
-Define the following variables to use the Key Encryption Service (KES) to connect to a :kes-docs:`supported 3rd party Key Management Service provider <#supported-kms-targets>`.
+Define the following variables to use the Key Encryption Service (KES) to connect to a :kes-docs:`supported 3rd party Key Management Service provider <_index.md#supported-kms-targets>`.
 
 .. envvar:: MINIO_KMS_KES_ENDPOINT
 
@@ -56,7 +56,7 @@ Define the following variables to use the Key Encryption Service (KES) to connec
 
 .. envvar:: MINIO_KMS_KES_API_KEY
 
-   Preferred method for authenticating with the encryption service using the KES API key obtained from the :kes-docs:`kes identity new <cli/kes-identity/new/>` command.
+   Preferred method for authenticating with the encryption service using the KES API key obtained from the :kes-docs:`kes identity new <cli/kes-identity/new.md>` command.
 
    This environment variable is mutually exclusive with the :envvar:`MINIO_KMS_KES_KEY_FILE` and :envvar:`MINIO_KMS_KES_CERT_FILE` environment variables.
 
@@ -65,7 +65,7 @@ Define the following variables to use the Key Encryption Service (KES) to connec
    The private key associated to the the :envvar:`MINIO_KMS_KES_CERT_FILE` x.509 certificate to use when authenticating to the KES server. 
    The KES server requires clients to present their certificate for performing mutual TLS (mTLS).
 
-   See the :minio-git:`KES wiki <kes/wiki/Configuration#policy-configuration>` for more complete documentation on KES access control.
+   See the :kes-docs:`KES wiki <tutorials/configuration.md#policy-configuration>` for more complete documentation on KES access control.
 
    You must also set the :envvar:`MINIO_KMS_KES_CERT_FILE`.
    This variable is mutually exclusive with :envvar:`MINIO_KMS_KES_API_KEY`.
@@ -75,10 +75,10 @@ Define the following variables to use the Key Encryption Service (KES) to connec
    The x.509 certificate to present to the KES server. 
    The KES server requires clients to present their certificate for performing mutual TLS (mTLS).
 
-   The KES server computes an :minio-git:`identity <kes/wiki/Configuration#policy-configuration>` from the certificate and compares it to its configured    policies. 
+   The KES server computes an :kes-docs:`identity <tutorials/configuration.md#policy-configuration>` from the certificate and compares it to its configured    policies. 
    The KES server grants the :mc:`minio` server access to only those operations explicitly granted by the policy.
 
-   See the :minio-git:`KES wiki <kes/wiki/Configuration#policy-configuration>` for more complete documentation on KES access control.
+   See the :kes-docs:`KES wiki <tutorials/configuration.md#policy-configuration>` for more complete documentation on KES access control.
 
    You must also set the :envvar:`MINIO_KMS_KES_KEY_FILE`.
    This variable is mutually exclusive with :envvar:`MINIO_KMS_KES_API_KEY`.
@@ -99,7 +99,7 @@ Define the following variables to use the Key Encryption Service (KES) to connec
 MinIO Key Management Server (KMS)
 ---------------------------------
 
-Define the following variables to use `MinIO KMS <https://min.io/product/enterprise/key-management-server?ref=docs>`__ to manage keys.
+Define the following variables to use MinIO KMS, MinIO Inc.'s commercial key management server, to manage keys.
 
 .. envvar:: MINIO_KMS_SERVER
 

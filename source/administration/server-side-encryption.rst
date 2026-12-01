@@ -18,10 +18,10 @@ Server-Side Encryption of Objects
 MinIO Server-Side Encryption (SSE) protects objects as part of write operations, allowing clients to take advantage of server processing power to secure objects at the storage layer (encryption-at-rest). 
 SSE also provides key functionality to regulatory and compliance requirements around secure locking and erasure.
 
-MinIO SSE uses the :kes-docs:`MinIO Key Encryption Service (KES) <>` and an external Key Management Service (KMS) for performing secured cryptographic operations at scale. 
+MinIO SSE uses the :kes-docs:`MinIO Key Encryption Service (KES) <_index.md>` and an external Key Management Service (KMS) for performing secured cryptographic operations at scale. 
 MinIO also supports client-managed key management, where the application takes full responsibility for creating and managing encryption keys for use with MinIO SSE. 
 
-MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryption <server-side-encryption.html>` and supports the following encryption strategies:
+MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryption <serv-side-encryption.html>` and supports the following encryption strategies:
 
 .. tab-set::
 
@@ -41,13 +41,13 @@ MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryptio
       For a tutorial on enabling SSE-KMS in a local (non-production) MinIO Deployment, see :ref:`minio-encryption-sse-kms-quickstart`. 
       For production MinIO deployments, use one of the following guides:
 
-      - :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager/>`
-      - :kes-docs:`Azure Key Vault <integrations/azure-keyvault/>`
-      - :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol/>`
-      - :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
-      - :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager/>`
-      - :kes-docs:`HashiCorp Vault Keystore <integrations/hashicorp-vault-keystore/>`
-      - :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust/>`
+      - :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager.md>`
+      - :kes-docs:`Azure Key Vault <integrations/azure-keyvault.md>`
+      - :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol.md>`
+      - :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
+      - :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager.md>`
+      - :kes-docs:`HashiCorp Vault Keystore <integrations/hashicorp-vault-keystore.md>`
+      - :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust.md>`
 
    .. tab-item:: SSE-S3
       :sync: sse-s3
@@ -66,13 +66,13 @@ MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryptio
       Deployment, see :ref:`minio-encryption-sse-s3-quickstart`. For
       production MinIO deployments, use one of the following guides:
 
-      - :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager/>`
-      - :kes-docs:`Azure Key Vault <integrations/azure-keyvault/>`
-      - :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol/>`
-      - :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
-      - :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager/>`
-      - :kes-docs:`HashiCorp Vault Keystore <integrations/hashicorp-vault-keystore/>`
-      - :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust/>`
+      - :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager.md>`
+      - :kes-docs:`Azure Key Vault <integrations/azure-keyvault.md>`
+      - :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol.md>`
+      - :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
+      - :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager.md>`
+      - :kes-docs:`HashiCorp Vault Keystore <integrations/hashicorp-vault-keystore.md>`
+      - :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust.md>`
 
    .. tab-item:: SSE-C
       :sync: sse-c

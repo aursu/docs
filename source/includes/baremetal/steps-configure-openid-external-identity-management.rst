@@ -102,7 +102,7 @@
    JSON Web Token (JWT) associated to the authentication session. Defer to the
    provider documentation for obtaining and parsing the JWT token after successful
    authentication. MinIO provides an example Go application 
-   :minio-git:`web-identity.go <minio/blob/master/docs/sts/web-identity.go>` with
+   :aursu-git:`web-identity.go <minio/blob/master/docs/sts/web-identity.go>` with
    an example of managing this workflow.
 
    Once the application retrieves the JWT token, use the 

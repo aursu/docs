@@ -130,7 +130,7 @@ Procedure
    - :ref:`.NET <dotnet-sdk>`
    - :ref:`Python <python-sdk>`
 
-   For examples of using the SDKs to assume a role, see :minio-git:`GitHub <operator/tree/master/examples/kustomization/sts-example/sample-clients>`.
+   For examples of using the SDKs to assume a role, see :aursu-git:`GitHub <operator/tree/master/examples/kustomization/sts-example/sample-clients>`.
 
 Example Resources
 -----------------
@@ -188,6 +188,6 @@ The policies granted in the yaml definition **must** already exist on the MinIO 
 Reference
 ---------
 
-- :minio-git:`STS Examples by SDK <operator/tree/master/examples/kustomization/sts-example/sample-clients>`
+- :aursu-git:`STS Examples by SDK <operator/tree/master/examples/kustomization/sts-example/sample-clients>`
 - :kube-docs:`Kubernetes documentation on Service Accounts <reference/access-authn-authz/service-accounts-admin/>`
-- :minio-git:`MinIO STS API <operator/blob/master/docs/policybinding_crd.adoc>`
+- :aursu-git:`MinIO STS API <operator/blob/master/docs/policybinding_crd.adoc>`

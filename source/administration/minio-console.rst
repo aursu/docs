@@ -24,7 +24,7 @@ Overview
    For administrative interactions, such as user management, use the :mc:`mc admin` command.
 
 The MinIO Console is embedded as part of the MinIO Server. 
-You can also deploy a standalone MinIO Console using the instructions in the :minio-git:`github repository <console>`.
+You can also deploy a standalone MinIO Console using the instructions in the :aursu-git:`github repository <console>`.
 
 Supported Browsers
 ~~~~~~~~~~~~~~~~~~

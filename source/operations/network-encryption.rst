@@ -16,7 +16,7 @@ Network Encryption (TLS)
    :class: note
 
    TLS is the successor to Secure Socket Layer (SSL) encryption.
-   SSL is fully `deprecated <https://tools.ietf.org/html/rfc7568>`__ as of June 30th, 2018.
+   SSL is fully `deprecated <https://www.rfc-editor.org/rfc/rfc7568.html>`__ as of June 30th, 2018.
 
 Overview
 --------

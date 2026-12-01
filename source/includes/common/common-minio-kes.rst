@@ -209,7 +209,7 @@ Specify the full path for both the private ``.key`` and public ``.cert`` to the 
 
 .. start-kes-conf-policy-desc
 
-Specify one or more :minio-git:`policies <kes/wiki/Configuration#policy-configuration>` to control access to the KES server.
+Specify one or more :kes-docs:`policies <tutorials/configuration.md#policy-configuration>` to control access to the KES server.
 
 MinIO |SSE| requires access to the following KES cryptographic APIs:
 

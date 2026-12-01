@@ -71,7 +71,7 @@ the remote storage tier. Specifically, MinIO requires the
 delete permissions for the remote bucket.
 
 Refer to the `GCS IAM permissions
-<https://cloud.google.com/storage/docs/access-control/iam-permissions>`__
+<https://docs.cloud.google.com/storage/docs/access-control/iam-permissions>`__
 documentation for more complete guidance on configuring the required
 permissions.
 
@@ -173,7 +173,7 @@ The example above uses the following arguments:
 
    * - :mc-cmd:`CREDENTIALS <mc ilm tier add --credentials-file>`
      - The `credential file
-       <https://cloud.google.com/docs/authentication/getting-started>`__ for a
+       <https://docs.cloud.google.com/docs/authentication/client-libraries>`__ for a
        user on the remote GCS tier. The specified user credentials *must*
        correspond to a GCS user with the required
        :ref:`permissions 

@@ -1,6 +1,6 @@
 [Unit]
 Description=KES
-Documentation=https://github.com/minio/kes/wiki
+Documentation=https://github.com/aursu/minio-kes-docs
 Wants=network-online.target
 After=network-online.target
 AssertFileIsExecutable=/usr/local/bin/kes

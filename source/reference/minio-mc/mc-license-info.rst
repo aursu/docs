@@ -16,7 +16,7 @@ Description
 .. start-mc-license-info-desc
 
 The :mc-cmd:`mc license info` command displays information about the MinIO deployment's license status.
-Specifically, whether the deployment uses the AGPLv3 Open Source license of the `MinIO Commercial License <https://min.io/product/subnet?ref=docs>`__.
+Specifically, whether the deployment uses the AGPLv3 Open Source license or the MinIO Commercial License.
 
 .. end-mc-license-info-desc
 
@@ -34,7 +34,6 @@ For example, the command returns the following information for an unregistered d
    Applications must otherwise comply with all the GNU AGPLv3 License & Trademark obligations.
 
 Use :mc-cmd:`mc license register` to associate your deployment with your SUBNET account.
-If you are not already signed up for SUBNET, see the `Registration <https://min.io/pricing?ref=docs>`__ page.
 
 Examples
 --------

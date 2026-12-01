@@ -88,7 +88,7 @@ This section provides similar functionality to :mc:`mc watch`.
 Encryption
 ~~~~~~~~~~
 
-The :guilabel:`Encryption` section allows you to view the status and metrics for configured :kes-docs:`Key Encryption Service <>` providers.
+The :guilabel:`Encryption` section allows you to view the status and metrics for configured :kes-docs:`Key Encryption Service <_index.md>` providers.
 
 .. _minio-console-notifications:
 

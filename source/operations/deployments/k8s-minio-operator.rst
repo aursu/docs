@@ -14,7 +14,7 @@ MinIO Kubernetes Operator
 MinIO is a Kubernetes-native high performance object store with an S3-compatible API. 
 The MinIO Kubernetes Operator supports deploying MinIO Tenants onto private and public cloud infrastructures ("Hybrid" Cloud).
 
-The MinIO Operator installs a :kube-docs:`Custom Resource Definition (CRD) <concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions>` to support describing MinIO tenants as a Kubernetes :kube-docs:`object <concepts/overview/working-with-objects/kubernetes-objects/>`. 
+The MinIO Operator installs a :kube-docs:`Custom Resource Definition (CRD) <concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions>` to support describing MinIO tenants as a Kubernetes :kube-docs:`object <concepts/overview/working-with-objects/>`. 
 
 The MinIO Operator exists in its own namespace.
 Within the Operator's namespace, the MinIO Operator utilizes two pods:
@@ -22,7 +22,7 @@ Within the Operator's namespace, the MinIO Operator utilizes two pods:
 - The Operator pod for the base Operator functions to deploy, manage, modify, and maintain tenants.
 - Console pod for the Operator's Graphical User Interface, the Operator Console.
 
-See the MinIO Operator :minio-git:`CRD Reference <operator/blob/master/docs/tenant_crd.adoc>` for complete documentation on the MinIO CRD.
+See the MinIO Operator :aursu-git:`CRD Reference <operator/blob/master/docs/tenant_crd.adoc>` for complete documentation on the MinIO CRD.
 
 .. _minio-operator-prerequisites:
 
@@ -44,7 +44,7 @@ Kustomize is included with the :kube-docs:`kubectl <reference/kubectl>` command 
 
 This procedure assumes that your local host machine has both the matching version of ``kubectl`` for your Kubernetes cluster *and* the necessary access to that cluster to create new resources.
 
-The `default MinIO Operator Kustomize template <https://github.com/minio/operator/blob/master/kustomization.yaml>`__ provides a starting point for customizing configurations for your local environment.
+The `default MinIO Operator Kustomize template <https://github.com/aursu/operator/blob/master/kustomization.yaml>`__ provides a starting point for customizing configurations for your local environment.
 You can modify the default Kustomization file or apply your own `patches <https://datatracker.ietf.org/doc/html/rfc6902>`__ to customize the Operator deployment for your Kubernetes cluster.
 
 .. _minio-k8s-deploy-operator-tls:

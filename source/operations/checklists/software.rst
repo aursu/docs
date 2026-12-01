@@ -53,7 +53,7 @@ MinIO Pre-requisites
        Kubernetes infrastructures should use the MinIO Operator for best results.
 
    * - :octicon:`circle`
-     - Load balancer to handle routing of requests (for example, `NGINX <https://www.nginx.com/>`__)
+     - Load balancer to handle routing of requests (for example, `NGINX <https://nginx.org/>`__)
 
    * - :octicon:`circle`
      - :ref:`Prometheus <minio-metrics-collect-using-prometheus>` or a Prometheus-compatible setup for monitoring and metrics

@@ -15,7 +15,7 @@ Syntax
 
 .. start-mc-pipe-desc
 
-The :mc:`mc pipe` command streams content from `STDIN <https://www.gnu.org/software/libc/manual/html_node/Standard-Streams.html>`__ to a target object.
+The :mc:`mc pipe` command streams content from `STDIN <https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html>`__ to a target object.
 
 .. end-mc-pipe-desc
 
@@ -99,7 +99,7 @@ Parameters
 
    Set the storage class for the new object at the :mc-cmd:`~mc pipe TARGET`. 
          
-   See :aws-docs:`Amazons documentation <AmazonS3/latest/dev/storage-class-intro.html>` for more information on S3 storage classes.
+   See :aws-docs:`Amazons documentation <AmazonS3/latest/userguide/storage-class-intro.html>` for more information on S3 storage classes.
 
 .. mc-cmd:: --tags
    :optional:

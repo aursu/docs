@@ -18,7 +18,7 @@ MinIO supports publishing :ref:`bucket notification <minio-bucket-notifications>
    :class: important
 
    NATS Streaming is deprecated.
-   Migrate to `JetStream <https://docs.nats.io/nats-concepts/jetstream>`__ instead. 
+   Migrate to `JetStream <https://docs.nats.io/concepts/jetstream>`__ instead. 
 
    The related MinIO configuration options and environment variables are deprecated. 
 

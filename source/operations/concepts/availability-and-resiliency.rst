@@ -19,10 +19,6 @@ This page provides an overview of MinIO's availability and resiliency design and
 .. note::
 
    The contents of this page are intended as a best-effort guide to understanding MinIO's intended design and philosophy behind availability and resiliency. 
-   It cannot replace the functionality of |subnet|, which allows for coordinating with MinIO Engineering when planning your MinIO deployments.
-
-   Community users can seek support on the `MinIO Community Slack <https://slack.min.io>`__. 
-   Community Support is best-effort only and has no SLAs around responsiveness.
 
 Distributed MinIO Deployments
 -----------------------------

@@ -89,7 +89,7 @@ You can also deploy MinIO as a container onto supported Operating Systems.
 
 .. important::
 
-   MinIO strongly recommends :minio-docs:`Linux (RHEL, Ubuntu) <minio/linux/index.html>` or :minio-docs:`Kubernetes (Upstream, OpenShift) <minio/kubernetes/upstream/index.html>` for long-term development and production environments.
+   MinIO strongly recommends :doc:`Linux (RHEL, Ubuntu) </operations/deployments/installation>` or :doc:`Kubernetes (Upstream, OpenShift) </operations/deployments/kubernetes>` for long-term development and production environments.
 
    MinIO provides no guarantee of support for :abbr:`SNMD (Single-Node Multi-Drive)` or :abbr:`MNMD (Multi-Node Multi-Drive)` topologies on MacOS, Windows, or Containerized deployments.
 

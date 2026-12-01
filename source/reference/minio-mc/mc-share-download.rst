@@ -30,7 +30,7 @@ temporary URL expires after a configurable time limit.
 
 For more information on shareable object URLs, see the Amazon S3 
 documentation on :aws-docs:`Pre-Signed URLs 
-<AmazonS3/latest/dev/ShareObjectPreSignedURL.html>`.
+<AmazonS3/latest/userguide/ShareObjectPreSignedURL.html>`.
 
 .. tab-set::
 

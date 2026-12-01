@@ -269,7 +269,7 @@ Internal
 
 Specify ``on`` to use the exchange only if it is bound to other exchanges. 
 See the RabbitMQ documentation on `Exchange to Exchange Bindings
-<https://www.rabbitmq.com/e2e.html>`__ for more information on AMQP exchange binding.
+<https://www.rabbitmq.com/docs/e2e>`__ for more information on AMQP exchange binding.
 
 Auto Deleted
 ~~~~~~~~~~~~

@@ -32,10 +32,10 @@ When creating a new issue, please consider the following:
 
 ## Not a Support Channel
 
-If you need support for your MinIO deployment, please check out our 
-[community Slack Channel](https://slack.min.io/). 
+This repository is the documentation of the [`aursu/minio`](https://github.com/aursu/minio) fork, which has no paid support.
+Report problems with a MinIO deployment in the [aursu/minio issue tracker](https://github.com/aursu/minio/issues).
 
-We provide help with documentation-related issues on a best effort basis. Users who require help on a strict time frame can join the [MinIO Subscription Network (SUBNET)](https://min.io/pricing).
+Documentation issues are handled on a best-effort basis.
 
 
 # Contributors License Agreement

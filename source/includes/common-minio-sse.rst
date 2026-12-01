@@ -1,7 +1,7 @@
 .. start-sse-dek
 
 MinIO generates a Data Encryption Key (DEK) using the |EK|. 
-Specifically, :minio-git:`MinIO Key Encryption Service (KES) <kes>` requests a new cryptographic key from the KMS using the |EK| as the "root" key. 
+Specifically, :aursu-git:`MinIO Key Encryption Service (KES) <minio-kes>` requests a new cryptographic key from the KMS using the |EK| as the "root" key. 
 
 KES returns both the plain-text *and* an |EK|-encrypted representation of the DEK. 
 MinIO stores the encrypted representation as part of the object metadata.

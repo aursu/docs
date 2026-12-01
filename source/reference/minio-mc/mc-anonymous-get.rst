@@ -26,7 +26,7 @@ Buckets with anonymous policies allow clients to access the bucket contents
 and perform actions consistent with the specified policy without 
 :ref:`authentication <minio-authentication-and-identity-management>`.
 
-To get the :s3-docs:`JSON policy <using-iam-policies>` assigned to the bucket,
+To get the :s3-docs:`JSON policy <security_iam_service-with-iam.html>` assigned to the bucket,
 use the :mc-cmd:`mc anonymous get-json` command.
 
 .. tab-set::

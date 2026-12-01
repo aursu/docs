@@ -126,7 +126,7 @@ For an object maintaining **read quorum**, MinIO can use any data or parity shar
       An object with ``EC:4`` lost four data shards out of 12 due to drive failures.
       Since the object has maintained **read quorum**, MinIO can heal those lost data shards using the available parity shards.
 
-Use the MinIO `Erasure Coding Calculator <https://min.io/product/erasure-code-calculator>`__ to explore the possible erasure set size and distributions for your planned topology.
+Use the MinIO `Erasure Coding Calculator <https://www.min.io/product/erasure-code-calculator>`__ to explore the possible erasure set size and distributions for your planned topology.
 Where possible, use an even number of nodes and drives per node to simplify topology planning and conceptualization of drive/erasure-set distribution.
 
 .. include:: /includes/common-admonitions.rst
@@ -140,7 +140,7 @@ Erasure Parity and Storage Efficiency
 
 Setting the parity for a deployment is a balance between availability and total usable storage. 
 Higher parity values increase resiliency to drive or node failure at the cost of usable storage, while lower parity provides maximum storage with reduced tolerance for drive/node failures. 
-Use the MinIO `Erasure Code Calculator <https://min.io/product/erasure-code-calculator?ref=docs>`__ to explore the effect of parity on your planned cluster deployment.
+Use the MinIO `Erasure Code Calculator <https://www.min.io/product/erasure-code-calculator>`__ to explore the effect of parity on your planned cluster deployment.
 
 The following table lists the outcome of varying erasure code parity levels on a MinIO deployment consisting of 1 node and 16 1TB drives:
 

@@ -28,7 +28,7 @@ and
 
 MinIO Object Locking provides key data retention compliance and meets
 SEC17a-4(f), FINRA 4511(C), and CFTC 1.31(c)-(d) requirements as per 
-`Cohasset Associates <https://min.io/cohasset?ref-docs>`__.
+`Cohasset Associates <https://www.min.io/cohasset>`__.
 
 .. card-carousel:: 1
 
@@ -84,7 +84,7 @@ MinIO. See the AWS S3 documentation on
 resources.
 
 You can only enable object locking during bucket creation as per 
-:s3-docs:`S3 behavior <object-lock-overview.html#object-lock-bucket-config>`. 
+:s3-docs:`S3 behavior <object-lock.html>`. 
 You cannot enable object locking on a bucket created without locking
 enabled. You can then configure object retention rules at any time.
 Object locking requires :ref:`versioning <minio-bucket-versioning>` and
@@ -263,7 +263,7 @@ Object Retention Modes
 ----------------------
 
 MinIO implements the following 
-:s3-docs:`S3 Object Locking Modes <object-lock-overview.html>`:
+:s3-docs:`S3 Object Locking Modes <object-lock.html#object-lock-overview>`:
 
 .. list-table::
    :header-rows: 1

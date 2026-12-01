@@ -16,10 +16,10 @@ MinIO supports publishing :ref:`bucket notification
 <minio-bucket-notifications>` events to a `Kafka <https://kafka.apache.org/>`__
 service endpoint. 
 
-MinIO relies on the :github:`Shopify/sarama` project for Kafka connectivity
+MinIO relies on the :github:`IBM/sarama` project for Kafka connectivity
 and shares that project's Kafka support. See the 
 ``sarama`` :github:`Compatibility and API stability 
-<Shopify/sarama/#compatibility-and-api-stability>` section for more details.
+<IBM/sarama#compatibility-and-api-stability>` section for more details.
 
 Add a Kafka Endpoint to a MinIO Deployment
 ------------------------------------------
@@ -34,10 +34,10 @@ Prerequisites
 Kafka Minimum Versions and Supported Versions
 +++++++++++++++++++++++++++++++++++++++++++++
 
-MinIO relies on the :github:`Shopify/sarama` project for Kafka connectivity
+MinIO relies on the :github:`IBM/sarama` project for Kafka connectivity
 and shares that project's Kafka support. See the 
 ``sarama`` :github:`Compatibility and API stability 
-<Shopify/sarama/#compatibility-and-api-stability>` section for more details.
+<IBM/sarama#compatibility-and-api-stability>` section for more details.
 
 MinIO ``mc`` Command Line Tool
 ++++++++++++++++++++++++++++++
@@ -268,10 +268,10 @@ Prerequisites
 Kafka Minimum Versions and Supported Versions
 +++++++++++++++++++++++++++++++++++++++++++++
 
-MinIO relies on the :github:`Shopify/sarama` project for Kafka connectivity
+MinIO relies on the :github:`IBM/sarama` project for Kafka connectivity
 and shares that project's Kafka support. See the 
 ``sarama`` :github:`Compatibility and API stability 
-<Shopify/sarama/#compatibility-and-api-stability>` section for more details.
+<IBM/sarama#compatibility-and-api-stability>` section for more details.
 
 MinIO ``mc`` Command Line Tool
 ++++++++++++++++++++++++++++++

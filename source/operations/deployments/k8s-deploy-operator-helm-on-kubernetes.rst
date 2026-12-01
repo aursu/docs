@@ -30,7 +30,7 @@ Helm installations have the following additional requirements:
 For more about Operator installation requirements, including supported Kubernetes versions and TLS certificates, see the :ref:`Operator deployment prerequisites <minio-operator-prerequisites>`.
 
 This procedure assumes familiarity with the referenced Kubernetes concepts and utilities.
-While this documentation may provide guidance for configuring or deploying Kubernetes-related resources on a best-effort basis, it is not a replacement for the official :kube-docs:`Kubernetes Documentation <>`.
+While this documentation may provide guidance for configuring or deploying Kubernetes-related resources on a best-effort basis, it is not a replacement for the official :kube-docs:`Kubernetes Documentation <home/>`.
 
 .. _minio-k8s-deploy-operator-helm-repo:
 
@@ -134,7 +134,7 @@ This method may support easier pre-configuration of the Operator compared to the
       :class: copyable
       :substitutions:
 
-      curl -O https://raw.githubusercontent.com/minio/operator/master/helm-releases/operator-|operator-version-stable|.tgz
+      curl -O https://raw.githubusercontent.com/aursu/operator/master/helm-releases/operator-|operator-version-stable|.tgz
 
 
 #. (Optional) Modify the ``values.yaml``

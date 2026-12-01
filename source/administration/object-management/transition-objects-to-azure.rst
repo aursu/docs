@@ -71,7 +71,7 @@ the remote storage tier. Specifically, MinIO requires the
 delete permissions for the remote storage account and container.
 
 Refer to the `Azure RBAC
-<https://docs.microsoft.com/en-us/azure/role-based-access-control/>`__
+<https://learn.microsoft.com/en-us/azure/role-based-access-control/>`__
 documentation for more complete guidance on configuring the required
 permissions.
 
@@ -103,9 +103,6 @@ Exclusive Access to Remote Data
    remote tier. Azure storage backends are tied to the account, such that
    changing the account would change the storage backend and prevent access
    to any objects transitioned to the original account/backend.
-
-   Please contact `MinIO Support <https://min.io/pricing?ref=docs>`__ if you need
-   situation-specific guidance around configuring Azure remote tiers.
 
 Availability of Remote Data
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -207,7 +204,7 @@ The example above uses the following arguments:
        - ``Hot``
        - ``Cool``
 
-       For more information, see :azure-docs:`Hot, cool, and archive access tiers for blob data <storage/blobs/access-tiers-overview.html>`.
+       For more information, see :azure-docs:`Hot, cool, and archive access tiers for blob data <storage/blobs/access-tiers-overview>`.
 
 3) Create and Apply the Transition Rule
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

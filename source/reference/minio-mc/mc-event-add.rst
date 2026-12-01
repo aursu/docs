@@ -77,7 +77,7 @@ Parameters
 .. mc-cmd:: ARN
    :required:
 
-   The :aws-docs:`Amazon Resource Name (ARN) <IAM/latest/UserGuide/reference-arns>` of the notification target.
+   The :aws-docs:`Amazon Resource Name (ARN) <IAM/latest/UserGuide/reference-arns.html>` of the notification target.
 
    The MinIO server outputs an ARN for each configured notification target at server startup. 
    See :ref:`Bucket Notifications <minio-bucket-notifications>` for more information.
@@ -223,7 +223,7 @@ corresponding :ref:`S3 events <minio-bucket-notifications-event-types>`:
      - | :data:`s3:Scanner:ManyVersions`
        | :data:`s3:Scanner:BigPrefix`
 
-For more complete documentation on the listed S3 events, see :s3-docs:`S3 Supported Event Types <NotificationHowTo.html#notification-how-to-event-types-and-destinations>`.
+For more complete documentation on the listed S3 events, see :s3-docs:`S3 Supported Event Types <EventNotifications.html#notification-how-to-event-types-and-destinations>`.
 
 S3 Compatibility
 ~~~~~~~~~~~~~~~~

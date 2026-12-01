@@ -13,7 +13,7 @@ Publish Events to MQTT
    :depth: 1
 
 MinIO supports publishing :ref:`bucket notification
-<minio-bucket-notifications>` events to `MQTT <https://www.mqtt.org/>`__ 
+<minio-bucket-notifications>` events to `MQTT <https://mqtt.org/>`__ 
 server/broker endpoint.
 
 Add an MQTT Endpoint to a MinIO Deployment

@@ -186,7 +186,7 @@ There is no limit to the number of policy documents that can be attached to a us
 - For the ``Statement.Action`` array, specify one or more :ref:`supported S3 API operations <minio-policy-actions>`. 
 
 - For the ``Statement.Resource`` key, specify the bucket or bucket prefix to which to restrict the policy.
-  You can use ``*`` and ``?`` wildcard characters as per the :s3-docs:`S3 Resource Spec <s3-arn-format.html>`.
+  You can use ``*`` and ``?`` wildcard characters as per the :s3-docs:`S3 Resource Spec <security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-resources>`.
 
   The ``*`` wildcard may result in unintended application of a policy to multiple buckets or prefixes based on the :ref:`pattern match <minio-wildcard-matching>`.
   For example, ``arn:aws:s3:::data*`` would match the buckets ``data``, ``data_private``, and ``data_internal``.
@@ -199,7 +199,7 @@ There is no limit to the number of policy documents that can be attached to a us
 Supported S3 Policy Actions
 ---------------------------
 
-MinIO policy documents support a subset of IAM :iam-docs:`S3 Action keys <list_amazons3.html#amazons3-actions-as-permissions>`.
+MinIO policy documents support a subset of IAM :aws-docs:`S3 Action keys <service-authorization/latest/reference/list_s3.html#amazons3-actions-as-permissions>`.
 This section also includes any :ref:`condition keys <minio-policy-conditions>` supported by a specific action beyond the common set of supported keys.
 
 The following actions control access to common S3 operations. 
@@ -394,7 +394,7 @@ Versioning and Retention
 
 .. policy-action:: s3:DeleteObjectVersion
    
-   Controls access to the :s3-api:`DeleteObjectVersion <API_DeleteObjectVersion.html>` S3 API operation.
+   Controls access to the :s3-api:`DeleteObject <API_DeleteObject.html>` S3 API operation for a specific object version (``versionId``).
 
    Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
 
@@ -406,7 +406,7 @@ Versioning and Retention
 
 .. policy-action:: s3:ListBucketVersions
 
-   Controls access to the :s3-api:`ListBucketVersions <API_ListBucketVersions.html>` S3 API operation.
+   Controls access to the :s3-api:`ListObjectVersions <API_ListObjectVersions.html>` S3 API operation.
 
    Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
 
@@ -418,7 +418,7 @@ Versioning and Retention
  
 .. policy-action:: s3:PutObjectVersionTagging
 
-   Controls access to the :s3-api:`PutObjectVersionTagging <API_PutObjectVersionTagging.html>` S3 API operation.
+   Controls access to the :s3-api:`PutObjectTagging <API_PutObjectTagging.html>` S3 API operation for a specific object version (``versionId``).
 
    Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
 
@@ -431,7 +431,7 @@ Versioning and Retention
 
 .. policy-action:: s3:GetObjectVersionTagging
 
-   Controls access to the :s3-api:`GetObjectVersionTagging <API_GetObjectVersionTagging.html>` S3 API operation.
+   Controls access to the :s3-api:`GetObjectTagging <API_GetObjectTagging.html>` S3 API operation for a specific object version (``versionId``).
 
    Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
 
@@ -442,7 +442,7 @@ Versioning and Retention
 
 .. policy-action:: s3:DeleteObjectVersionTagging
    
-   Controls access to the :s3-api:`DeleteObjectVersionTagging <API_DeleteObjectVersionTagging.html>`  S3 API operation.
+   Controls access to the :s3-api:`DeleteObjectTagging <API_DeleteObjectTagging.html>` S3 API operation for a specific object version (``versionId``).
 
    Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
 
@@ -454,7 +454,7 @@ Versioning and Retention
 
 .. policy-action:: s3:GetObjectVersion
    
-   Controls access to the :s3-api:`GetObjectVersion <API_GetObjectVersion.html>`  S3 API operation.
+   Controls access to the :s3-api:`GetObject <API_GetObject.html>` S3 API operation for a specific object version (``versionId``).
 
 
    Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
@@ -600,7 +600,7 @@ Bucket Replication
 
 .. policy-action:: s3:PutReplicationConfiguration
    
-   Controls access to the :s3-api:`PutBucketReplication <PutBucketReplication.html>` S3 API operation.
+   Controls access to the :s3-api:`PutBucketReplication <API_PutBucketReplication.html>` S3 API operation.
 
 .. policy-action:: s3:ReplicateObject
 

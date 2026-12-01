@@ -25,7 +25,7 @@ Applications can perform a ``PUT`` to upload an object using the URL.
 
 For more information on shareable object URLs, see the Amazon S3 
 documentation on :aws-docs:`Pre-Signed URLs 
-<AmazonS3/latest/dev/ShareObjectPreSignedURL.html>`.
+<AmazonS3/latest/userguide/ShareObjectPreSignedURL.html>`.
 
 .. tab-set::
 
@@ -95,7 +95,7 @@ Parameters
    If configured, clients using the generated URL must include a ``Content-Type`` header for the specified type.
    MinIO rejects requests that do not have the correct ``Content-Type`` header.
 
-   Content types are also known as `media types <https://www.iana.org/assignments/media-types/media-types.xhtml>`__.
+   Content types are also known as `media types <https://www.iana.org/assignments/media-types>`__.
 
 .. mc-cmd:: --expire, E
    

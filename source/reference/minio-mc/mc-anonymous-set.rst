@@ -28,7 +28,7 @@ and perform actions consistent with the specified policy without
 :ref:`authentication <minio-authentication-and-identity-management>`.
 
 To set anonymous bucket policies using an IAM 
-:s3-docs:`JSON policy <using-iam-policies>`, use the
+:s3-docs:`JSON policy <security_iam_service-with-iam.html>`, use the
 :mc-cmd:`mc anonymous set-json` command.
 
 .. tab-set::

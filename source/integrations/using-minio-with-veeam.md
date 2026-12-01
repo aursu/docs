@@ -5,10 +5,10 @@ When using Veeam Backup and Replication, you can use S3 compatible object storag
 ## Prerequisites
 
 - One or both of Veeam Backup and Replication with support for S3 compatible object store (e.g. 9.5.4) and Veeam Backup for Office365 (VBO)
-- MinIO object storage set up per <https://docs.min.io/community/minio-object-store/index.html#procedure>
-- Veeam requires TLS connections to the object storage.  This can be configured per <https://docs.min.io/community/minio-object-store/operations/network-encryption.html>
+- MinIO object storage set up per {doc}`/index`
+- Veeam requires TLS connections to the object storage.  This can be configured per {doc}`/operations/network-encryption`
 - The S3 bucket, Access Key and Secret Key have to be created before and outside of Veeam.
-- Configure the MinIO Client for the Veeam MinIO endpoint - <https://docs.min.io/community/minio-object-store/reference/minio-mc.html>
+- Configure the MinIO Client for the Veeam MinIO endpoint - {doc}`/reference/minio-mc`
 
 ## Setting up an S3 compatible object store for Veeam Backup and Replication
 
@@ -26,11 +26,11 @@ mc mb myminio/veeambackup
 mc mb -l myminio/veeambackup
 ```
 
-> Object locking requires erasure coding enabled on the minio server. For more information see <https://docs.min.io/community/minio-object-store/operations/concepts/erasure-coding.html>.
+> Object locking requires erasure coding enabled on the minio server. For more information see {doc}`/operations/concepts/erasure-coding`.
 
 ### Add MinIO as an object store for Veeam
 
-Follow the steps from the Veeam documentation for adding MinIO as an object store - <https://helpcenter.veeam.com/docs/backup/vsphere/adding_s3c_object_storage.html?ver=100>
+Follow the steps from the Veeam documentation for adding MinIO as an object store - <https://helpcenter.veeam.com/archive/backup/100/vsphere/adding_s3c_object_storage.html>
 
 For Veeam Backup with Immutability, choose the amount of days you want to make backups immutable for
 

@@ -13,7 +13,7 @@ Bucket Notifications
 
 MinIO bucket notifications allow administrators to send notifications to supported external services on certain object or bucket events. 
 MinIO supports bucket and object-level S3 events similar to the 
-:s3-docs:`Amazon S3 Event Notifications <NotificationHowTo.html>`.
+:s3-docs:`Amazon S3 Event Notifications <EventNotifications.html>`.
 
 MinIO supports publishing bucket or object events to the following supported 
 targets on certain supported events. 

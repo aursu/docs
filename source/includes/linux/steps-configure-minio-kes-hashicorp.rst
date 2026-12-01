@@ -1,13 +1,13 @@
 #. Generate a KES API Key for use by MinIO
 
-   Use the :kes-docs:`kes identity new <cli/kes-identity/new>` command to generate a new API key for use by the MinIO Server:
+   Use the :kes-docs:`kes identity new <cli/kes-identity/new.md>` command to generate a new API key for use by the MinIO Server:
 
    .. code-block:: shell
       :class: copyable
 
       kes identity new
 
-   The output includes both the API Key for use with MinIO and the Identity hash for use with the :kes-docs:`KES Policy configuration <tutorials/configuration/#policy-configuration>`.
+   The output includes both the API Key for use with MinIO and the Identity hash for use with the :kes-docs:`KES Policy configuration <tutorials/configuration.md#policy-configuration>`.
 
 #. Configure the MinIO Environment File
 
@@ -28,7 +28,7 @@
       Depending on your selected KMS solution, you may need to unseal the key instance to allow normal cryptographic operations, including key creation or retrieval.
       KES requires an unsealed key target to perform its operations.
       
-      Refer to the :kes-docs:`documentation for your chosen KMS solution <#supported-kms-targets>` for information regarding whether sealing and unsealing the instance is required for operations.
+      Refer to the :kes-docs:`documentation for your chosen KMS solution <_index.md#supported-kms-targets>` for information regarding whether sealing and unsealing the instance is required for operations.
 
       You must start KES *before* starting MinIO. 
       The MinIO deployment requires access to KES as part of its startup.

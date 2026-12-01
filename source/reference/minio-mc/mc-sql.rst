@@ -19,7 +19,7 @@ The :mc:`mc sql` command provides an S3 Select interface for performing sql quer
 
 .. end-mc-sql-desc
 
-See :s3-docs:`Selecting content from objects <selecting-content-from-objects>` for more information on S3 Select behavior and limitations.
+See :s3-docs:`Selecting content from objects <selecting-content-from-objects.html>` for more information on S3 Select behavior and limitations.
 
 .. tab-set::
 
@@ -97,7 +97,7 @@ Parameters
    Compression schemes supported by MinIO backend only:
 
    - ``ZSTD`` `Zstandard <https://facebook.github.io/zstd/>`__
-   - ``LZ4`` `LZ4 <https://lz4.github.io/lz4/>`__ stream
+   - ``LZ4`` `LZ4 <https://lz4.org/>`__ stream
    - ``S2`` `S2 <https://github.com/klauspost/compress/tree/master/s2#s2-compression>`__ framed stream
    - ``SNAPPY`` `Snappy <http://google.github.io/snappy/>`__ framed stream
 
@@ -132,7 +132,7 @@ Parameters
    The value can be either:
 
    - ``DOCUMENT`` - JSON `document <https://www.json.org/json-en.html>`__.
-   - ``LINES`` - JSON `lines <http://jsonlines.org/>`__.
+   - ``LINES`` - JSON `lines <https://jsonlines.org/>`__.
 
    See the S3 API :s3-api:`JSONInput <API_JSONInput.html>` for more information.
 

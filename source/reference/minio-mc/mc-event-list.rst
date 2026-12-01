@@ -72,7 +72,7 @@ Parameters
 .. mc-cmd:: ARN
    :required:
 
-   The :aws-docs:`Amazon Resource Name (ARN) <IAM/latest/UserGuide/reference-arns>` of the bucket resource.
+   The :aws-docs:`Amazon Resource Name (ARN) <IAM/latest/UserGuide/reference-arns.html>` of the bucket resource.
 
    The MinIO server outputs an ARN at startup for each configured notification target. 
    See :ref:`Bucket Notifications <minio-bucket-notifications>` for more information.

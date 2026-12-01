@@ -251,7 +251,7 @@ Parameters
 
    Set the storage class for the new object(s) on the :mc-cmd:`~mc cp TARGET`. 
          
-   See :aws-docs:`AmazonS3/latest/dev/storage-class-intro.html` for
+   See :aws-docs:`AmazonS3/latest/userguide/storage-class-intro.html` for
    more information on S3 storage classes.
 
 .. mc-cmd:: --tags
@@ -451,7 +451,7 @@ This command only applies to S3-to-S3 copy.
 
    mc cp --attr="content-type=CONTENT-TYPE" SRCALIAS/SRCPATH TGTALIAS/TGTPATH
 
-- Replace ``CONTENT-TYPE`` with the desired content type (also called a `media type <https://www.iana.org/assignments/media-types/media-types.xhtml>`__).
+- Replace ``CONTENT-TYPE`` with the desired content type (also called a `media type <https://www.iana.org/assignments/media-types>`__).
 
 - Replace :mc-cmd:`SRCALIAS <mc cp SOURCE>` with the :mc:`alias <mc alias>` of a source S3-compatible host.
 

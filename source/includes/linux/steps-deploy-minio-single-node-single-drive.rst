@@ -8,7 +8,7 @@
 2) Create the ``systemd`` Service File
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``.deb`` or ``.rpm`` packages install the following `systemd <https://www.freedesktop.org/wiki/Software/systemd/>`__ service file to ``/usr/lib/systemd/system/minio.service``. 
+The ``.deb`` or ``.rpm`` packages install the following `systemd <https://systemd.io/>`__ service file to ``/usr/lib/systemd/system/minio.service``. 
 For binary installations, create this file manually on all MinIO hosts.
 
 .. note::
@@ -120,7 +120,7 @@ Include any other environment variables as required for your deployment.
 
 MinIO automatically generates unique root credentials if all of the following conditions are true:
 
-- :kes-docs:`KES <tutorials/getting-started/>` Release 2024-03-01T18-06-46Z or later running
+- :kes-docs:`KES <tutorials/getting-started.md>` Release 2024-03-01T18-06-46Z or later running
   
 - **Have not** defined:
   
@@ -129,7 +129,7 @@ MinIO automatically generates unique root credentials if all of the following co
   
 - **Have**:
   
-  - set up KES with a :kes-docs:`supported KMS target <#supported-kms-targets>`
+  - set up KES with a :kes-docs:`supported KMS target <_index.md#supported-kms-targets>`
   - disabled root access with the :ref:`MinIO environment variable <minio-disable-root-access>`
 
 When those conditions are met at startup, MinIO uses the KMS to generate unique root credentials for the deployment using a `hash-based message authentication code (HMAC) <https://en.wikipedia.org/wiki/HMAC>`__.

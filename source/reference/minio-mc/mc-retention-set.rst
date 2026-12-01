@@ -93,7 +93,7 @@ Parameters
    - ``compliance``
 
    See the AWS S3 documentation on :s3-docs:`Object Lock Overview
-   <object-lock-overview.html>` for more information on the supported
+   <object-lock.html#object-lock-overview>` for more information on the supported
    modes.
 
    Requires specifying :mc-cmd:`~mc retention set VALIDITY`.

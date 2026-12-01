@@ -197,7 +197,7 @@ Parameters
    :mc-cmd:`~mc mv TARGET`. 
          
    See the Amazon documentation on
-   :aws-docs:`Storage Classes <AmazonS3/latest/dev/storage-class-intro.html>` 
+   :aws-docs:`Storage Classes <AmazonS3/latest/userguide/storage-class-intro.html>` 
    for more information on S3 storage classses.
 
 Global Flags

@@ -297,7 +297,7 @@ Parameters
 
    Set the storage class for the new object(s) on the :mc-cmd:`~mc mirror TARGET`. 
 
-   See the Amazon documentation on :aws-docs:`Storage Classes <AmazonS3/latest/dev/storage-class-intro.html>` for more information on S3 storage classses.
+   See the Amazon documentation on :aws-docs:`Storage Classes <AmazonS3/latest/userguide/storage-class-intro.html>` for more information on S3 storage classses.
 
 .. mc-cmd:: --skip-errors
    :optional:

@@ -254,7 +254,7 @@ Count of Objects in a Bucket
 
 To show the number of objects in a bucket, use :std:option:`--json <mc.--json>` and extract the value of ``objectsCount`` with a JSON parser:
 
-The following example uses the `jq <https://jqlang.github.io/jq/>`__ utility:
+The following example uses the `jq <https://jqlang.org/>`__ utility:
 
 .. code-block:: shell
    :class: copyable

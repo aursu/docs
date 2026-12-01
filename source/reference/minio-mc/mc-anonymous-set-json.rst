@@ -19,7 +19,7 @@ Syntax
 
 The :mc:`mc anonymous set-json` command sets anonymous (i.e. unauthenticated or
 public) access :ref:`policies <minio-policy>` for a bucket using using an IAM
-:s3-docs:`JSON policy document <using-iam-policies>`. 
+:s3-docs:`JSON policy document <security_iam_service-with-iam.html>`. 
 
 .. end-mc-anonymous-set-json-desc
 

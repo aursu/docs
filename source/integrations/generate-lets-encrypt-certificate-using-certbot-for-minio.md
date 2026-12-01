@@ -1,4 +1,4 @@
-# Generate Let's Encrypt certificate using Certbot for MinIO [![Slack](https://slack.min.io/slack?type=svg)](https://slack.min.io)
+# Generate Let's Encrypt certificate using Certbot for MinIO
 [Let’s Encrypt](https://letsencrypt.org/) is a new free, automated, and open source, Certificate Authority.
 
 [Certbot](https://certbot.eff.org/) is a console based certificate generation tool for Let's Encrypt.
@@ -6,7 +6,7 @@
 In this recipe, we will generate a Let's Encypt certificate using Certbot. This certificate will then be deployed for use in the MinIO server.
 
 ## 1. Prerequisites
-- Install MinIO Server from [here](https://docs.min.io/community/minio-object-store/index.html#procedure).
+- Install MinIO Server from {doc}`here </index>`.
 - Install Certbot from [here](https://certbot.eff.org/)
 
 ## 2. Dependencies
@@ -69,4 +69,3 @@ $ sudo docker run -p 443:443 -v /home/user/.minio:/root/.minio/ -v /home/user/da
 ```
 
 ### Step 7: Visit <https://myminio.com> in the browser.
-![Letsencrypt](https://github.com/minio/cookbook/blob/master/docs/screenshots/letsencrypt-certbot-minio.jpg?raw=true)

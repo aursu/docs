@@ -31,7 +31,7 @@ The :guilabel:`Form View` provides a user interface for configuring the new MinI
 - Ensure the :guilabel:`Console -> Console Secret -> Name` is set to the name of the MinIO Console Kubernetes Secret created as part of the prerequisites.
 
 You can also use the YAML view to perform more granular configuration of the MinIO Tenant. 
-Refer to the :minio-git:`MinIO Custom Resource Definition Documentation <operator/blob/master/docs/tenant_crd.adoc>` for guidance on setting specific fields. 
+Refer to the :aursu-git:`MinIO Custom Resource Definition Documentation <operator/blob/master/docs/tenant_crd.adoc>` for guidance on setting specific fields. 
 MinIO also publishes examples for additional guidance in creating custom Tenant YAML objects. 
 Note that the OperatorHub YAML view supports creating only the MinIO Tenant object. 
 Do not specify any other objects as part of the YAML input.
@@ -78,7 +78,7 @@ Use the ``oc get svc -n NAMESPACE`` command to review the deployed services:
 - The ``minio`` service corresponds to the MinIO Tenant service. 
   Applications should use this service for performing operations against the MinIO Tenant.
  
-- The ``*-console`` service corresponds to the :minio-git:`MinIO Console <console>`. 
+- The ``*-console`` service corresponds to the :aursu-git:`MinIO Console <console>`. 
   Administrators should use this service for accessing the MinIO Console and performing administrative operations on the MinIO Tenant.
 
 The remaining services support Tenant operations and are not intended for consumption by users or administrators.

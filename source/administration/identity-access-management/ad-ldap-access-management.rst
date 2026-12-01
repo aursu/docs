@@ -50,7 +50,7 @@ credentials is as follows:
    *or* a group DN.
 
 MinIO provides an example Go application
-:minio-git:`ldap.go <minio/blob/master/docs/sts/ldap.go>` that handles the
+:aursu-git:`ldap.go <minio/blob/master/docs/sts/ldap.go>` that handles the
 full login flow. 
 
 AD/LDAP users can alternatively create :ref:`access keys <minio-idp-service-account>` associated to their AD/LDAP user Distinguished Name. 

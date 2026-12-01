@@ -13,7 +13,7 @@ Deploy MinIO as a Container
 This page documents deploying MinIO as a Container onto any operating system that supports containerized processes.
 
 This documentation assumes installation of Docker, Podman, or a similar runtime which supports the standard container image format.
-MinIO images use `Red Hat Universal Base Image 9 Micro <https://catalog.redhat.com/software/container-stacks/detail/609560d9e2b160d361d24f98>`__.
+MinIO images use `Red Hat Universal Base Image 9 Micro <https://catalog.redhat.com/en/software/container-stacks/detail/609560d9e2b160d361d24f98>`__.
 
 Functionality and performance of the MinIO container may be constrained by the base OS.
 
@@ -40,7 +40,7 @@ MinIO automatically determines the default :ref:`erasure coding <minio-erasure-c
 You can configure the per-object :term:`parity` setting when you set up the cluster *or* let MinIO select the default (``EC:4`` for production-grade clusters).
 
 Parity controls the relationship between object availability and storage on disk. 
-Use the MinIO `Erasure Code Calculator <https://min.io/product/erasure-code-calculator>`__ for guidance in selecting the appropriate erasure code parity level for your cluster.
+Use the MinIO `Erasure Code Calculator <https://www.min.io/product/erasure-code-calculator>`__ for guidance in selecting the appropriate erasure code parity level for your cluster.
 
 While you can change erasure parity settings at any time, objects written with a given parity do **not** automatically update to the new parity settings.
 
