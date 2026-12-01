@@ -30,11 +30,13 @@
    color: inherit;
 }
 
-.content__toc .search-link {
-   display: inline-flex;
-   align-items: center;
-   gap: 0.35rem;
-   text-decoration: none;
+/* The TOC aside shows its icon buttons on narrow screens only (the theme
+   hides `.content__toc .icon` from 992px); the search link is one of them. */
+@media (max-width: 991px) {
+   .content__toc .search-link {
+      display: inline-grid;
+      place-items: center;
+   }
 }
 
 /* The search page (Sphinx's search.html, form without an action): the
