@@ -11,14 +11,9 @@ Troubleshooting
 Overview
 --------
 
-MinIO users have two options for support.
-
-#. Community support from the `public Slack channel <https://slack.min.io>`_.
-   
-   Community support is best-effort only and has no :abbr:`SLA (Service Level Agreement)` or :abbr:`SLO (Service Level Objective)`.
-#. Paid subscribers have access to the MinIO Subscription Network, |subnet-short|, which provides access to health checks, direct-to-engineering support, and license management.
-   
-   For current licensing levels and pricing, refer to the |SUBNET| page.
+This documentation belongs to the ``aursu/minio`` fork, which has no paid support.
+Report problems in the `aursu/minio issue tracker <https://github.com/aursu/minio/issues>`__.
+Issues are handled on a best-effort basis, with no :abbr:`SLA (Service Level Agreement)` or :abbr:`SLO (Service Level Objective)`.
 
 Tools
 -----

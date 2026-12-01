@@ -600,7 +600,7 @@ You can also define some of these options using :ref:`Environment Variables <min
 
 .. option:: --json
 
-   Enables `JSON lines <http://jsonlines.org/>`_ formatted output to the
+   Enables `JSON lines <https://jsonlines.org/>`_ formatted output to the
    console.
 
    For example, the following operation adds JSON Lines output to the 

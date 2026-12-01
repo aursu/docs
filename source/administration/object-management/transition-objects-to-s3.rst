@@ -80,7 +80,7 @@ for transitioning objects into and out of the remote tier:
 Modify the ``Resource`` for the bucket into which MinIO tiers objects.
 
 Refer to the :aws-docs:`Amazon S3 Permissions 
-<service-authorization/latest/reference/list_amazons3.html#amazons3-actions-as-permissions>` 
+<service-authorization/latest/reference/list_s3.html#amazons3-actions-as-permissions>` 
 documentation for more complete guidance on configuring the required
 permissions.
 

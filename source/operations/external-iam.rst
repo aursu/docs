@@ -54,7 +54,7 @@ You can set a custom policy claim using the
 
 See :ref:`minio-external-identity-management-openid-access-control` for more information on mapping MinIO policies to an OIDC-managed identity.
 
-You can use a `JWT Debugging tool <https://jwt.io/>`__ to decode the returned JWT token and validate that the user attributes include the specified claim. 
+You can use a `JWT Debugging tool <https://www.jwt.io/>`__ to decode the returned JWT token and validate that the user attributes include the specified claim. 
 See `RFC 7519: JWT Claim <https://datatracker.ietf.org/doc/html/rfc7519#section-4>`__ for more information on JWT claims. 
 Defer to the documentation for your preferred OIDC provider for instructions on configuring user claims.
 

@@ -23,9 +23,9 @@ You can also upload generated health reports for further analysis by MinIO engin
 
 .. important::
 
-   The ``mc support`` commands require an active |SUBNET| registration.
-   
-   :mc-cmd:`mc support proxy set` and :mc-cmd:`mc support proxy remove` are exceptions, as you may need to set up a proxy to complete the deployment registration.
+   Upstream ``mc`` runs the ``mc support`` commands only for a deployment registered with |SUBNET|, except :mc-cmd:`mc support proxy set` and :mc-cmd:`mc support proxy remove`, which you may need to complete the registration.
+
+   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` runs the diagnostics without registration; the commands that talk to SUBNET appear only when SUBNET credentials are configured.
 
 
 Subcommands

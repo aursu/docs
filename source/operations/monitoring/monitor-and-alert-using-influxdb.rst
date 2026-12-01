@@ -23,7 +23,7 @@ The procedure on this page documents the following:
 
    This procedure requires the following:
 
-   - An existing InfluxDB deployment configured with one or more :influxdb-docs:`notification endpoints <notification-endpoints/>`
+   - An existing InfluxDB deployment configured with one or more :influxdb-docs:`notification endpoints <monitor-alert/notification-endpoints/>`
    - An existing MinIO deployment with network access to the InfluxDB deployment
    - An :mc:`mc` installation on your local host configured to :ref:`access <alias>` the MinIO deployment
 
@@ -39,7 +39,7 @@ Configure InfluxDB to Collect and Alert using MinIO Metrics
 
    This procedure specifically uses the InfluxDB UI to create a scraping endpoint. 
    
-   The InfluxDB UI does not provide the same level of configuration as using `Telegraf <https://docs.influxdata.com/telegraf/v1.24/>`__ and the corresponding `Prometheus plugin <https://github.com/influxdata/telegraf/blob/release-1.24/plugins/inputs/prometheus/README.md>`__.
+   The InfluxDB UI does not provide the same level of configuration as using `Telegraf <https://docs.influxdata.com/telegraf/v1/>`__ and the corresponding `Prometheus plugin <https://github.com/influxdata/telegraf/blob/release-1.24/plugins/inputs/prometheus/README.md>`__.
    Specifically:
 
    - You cannot enable authenticated access to the MinIO metrics endpoint via the InfluxDB UI
@@ -97,7 +97,7 @@ Configure InfluxDB to Collect and Alert using MinIO Metrics
 
    #. Configure a Check
 
-      Create a :influxdb-docs:`new Check <https://docs.influxdata.com/influxdb/v2.4/monitor-alert/checks/create/>` on a MinIO metric.
+      Create a :influxdb-docs:`new Check <monitor-alert/checks/create/>` on a MinIO metric.
 
       The following example check rules provide a baseline of alerts for a MinIO deployment.
       You can modify or otherwise use these examples for guidance in building your own checks.

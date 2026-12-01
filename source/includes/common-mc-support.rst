@@ -1,10 +1,10 @@
 .. start-minio-only
 
-.. admonition:: SUBNET Registration Required
+.. admonition:: SUBNET registration
    :class: note
 
-   The ``mc support`` commands are designed for MinIO deployments registered with |subnet| to ensure optimal outcome of diagnostics and performance testing. 
-   Deployments not registered with SUBNET cannot use the ``mc support`` commands.
+   Upstream ``mc`` runs the ``mc support`` commands only for deployments registered with |subnet|.
+   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` runs the diagnostics without registration; the commands that talk to SUBNET appear only when SUBNET credentials are configured.
 
 .. end-minio-only
 

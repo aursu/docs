@@ -27,7 +27,7 @@ Deployments using an external IDP must use the same configuration across sites.
 For more information on site replication architecture and deployment concepts, see :ref:`Deployment Architecture: Replicated MinIO Deployments <minio-deployment-architecture-replicated>`.
 
 MinIO does not recommend using MacOS, Windows, or non-orchestrated Containerized deployments for site replication outside of early development, evaluation, or general experimentation.
-For production, use :minio-docs:`Linux <minio/linux/operations/install-deploy-manage/multi-site-replication.html>` or :minio-docs:`Kubernetes <minio/kubernetes/upstream/operations/install-deploy-manage/multi-site-replication.html>`
+For production, use :doc:`Linux </operations/deployments/installation>` or :doc:`Kubernetes </operations/deployments/kubernetes>`
 
 Overview
 --------

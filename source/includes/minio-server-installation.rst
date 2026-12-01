@@ -78,7 +78,7 @@
 
       Installation from source is intended for developers and advanced users
       and requires a working Golang environment. See 
-      `How to install Golang <https://golang.org/doc/install>`__.
+      `How to install Golang <https://go.dev/doc/install>`__.
 
       Run the following commands in a terminal environment to install ``minio``
       from source:

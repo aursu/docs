@@ -23,7 +23,7 @@ allowing clients to take advantage of server processing power to secure objects
 at the storage layer (encryption-at-rest). SSE also provides key functionality
 to regulatory and compliance requirements around secure locking and erasure.
 
-MinIO SSE uses the :kes-docs:`MinIO Key Encryption Service (KES) <>` and an
+MinIO SSE uses the :kes-docs:`MinIO Key Encryption Service (KES) <_index.md>` and an
 external Key Management Service (KMS) for performing secured cryptographic
 operations at scale. MinIO also supports client-managed key management, where
 the application takes full responsibility for creating and managing encryption
@@ -46,13 +46,13 @@ You can enable bucket-default SSE-S3 encryption using the :mc:`mc encrypt set` c
 
 MinIO SSE-S3 is functionally compatible with AWS S3 :s3-docs:`Server-Side Encryption with Amazon S3-Managed Keys <UsingServerSideEncryption.html>` while expanding support to include the following KMS providers:
 
-- :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager/>`
-- :kes-docs:`Azure KeyVault <integrations/azure-keyvault/>`
-- :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol/>`
-- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
-- :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager/>`
-- :kes-docs:`HashiCorp Vault <integrations/hashicorp-vault-keystore/>`
-- :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust/>`
+- :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager.md>`
+- :kes-docs:`Azure KeyVault <integrations/azure-keyvault.md>`
+- :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol.md>`
+- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
+- :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager.md>`
+- :kes-docs:`HashiCorp Vault <integrations/hashicorp-vault-keystore.md>`
+- :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust.md>`
 
 .. _minio-encryption-sse-s3-quickstart:
 
@@ -71,13 +71,13 @@ supporting |SSE| with SSE-S3 in evaluation and early development environments.
 For extended development or production environments, use one of the following
 supported external Key Management Services (KMS):
 
-- :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager/>`
-- :kes-docs:`Azure KeyVault <integrations/azure-keyvault/>`
-- :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol/>`
-- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
-- :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager/>`
-- :kes-docs:`HashiCorp Vault <integrations/hashicorp-vault-keystore/>`
-- :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust/>`
+- :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager.md>`
+- :kes-docs:`Azure KeyVault <integrations/azure-keyvault.md>`
+- :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol.md>`
+- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
+- :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager.md>`
+- :kes-docs:`HashiCorp Vault <integrations/hashicorp-vault-keystore.md>`
+- :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust.md>`
 
 .. include:: /includes/common/common-minio-kes.rst
    :start-after: start-kes-play-sandbox-warning
@@ -88,23 +88,23 @@ This procedure requires the following components:
 - Install :mc:`mc` on a machine with network access to the source deployment. 
   See the ``mc`` :ref:`Installation Quickstart <mc-install>` for instructions on downloading and installing ``mc``.
 
-- Install :kes-docs:`MinIO Key Encryption Service (KES) <>` on a machine with internet access. 
-  See the KES :kes-docs:`Getting Started <tutorials/getting-started/>` guide for instructions on downloading, installing, and configuring KES.
+- Install :kes-docs:`MinIO Key Encryption Service (KES) <_index.md>` on a machine with internet access. 
+  See the KES :kes-docs:`Getting Started <tutorials/getting-started.md>` guide for instructions on downloading, installing, and configuring KES.
 
 
 1) Create an Encryption Key for SSE-S3 Encryption
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use the :kes-docs:`kes <cli>` command line tool to create a new External Key (EK) for use with SSE-S3 Encryption.
+Use the :kes-docs:`kes <cli/_index.md>` command line tool to create a new External Key (EK) for use with SSE-S3 Encryption.
 
-The following command retrieves the root :minio-git:`identity <kes/wiki/Configuration#policy-configuration>` for the KES server connected to the KES ``play`` sandbox:
+The following command retrieves the root :kes-docs:`identity <tutorials/configuration.md#policy-configuration>` for the KES server connected to the KES ``play`` sandbox:
 
 .. code-block:: shell
    :class: copyable
 
    curl -sSL --tlsv1.2 \
-     -O 'https://raw.githubusercontent.com/minio/kes/master/root.key' \
-     -O 'https://raw.githubusercontent.com/minio/kes/master/root.cert'
+     -O 'https://raw.githubusercontent.com/aursu/minio-kes/master/root.key' \
+     -O 'https://raw.githubusercontent.com/aursu/minio-kes/master/root.cert'
 
 Set the following environment variables in the terminal or shell:
 
@@ -120,15 +120,15 @@ Set the following environment variables in the terminal or shell:
    :width: 100%
 
    * - ``KES_CLIENT_KEY``
-     - The private key for an :kes-docs:`identity <concepts/#authorization>` on the KES server.
-       The identity must grant access to at minimum the ``/v1/create``, ``/v1/generate``, and ``/v1/list`` :kes-docs:`API endpoints <concepts/server-api/>`. 
+     - The private key for an :kes-docs:`identity <concepts/_index.md#authorization>` on the KES server.
+       The identity must grant access to at minimum the ``/v1/create``, ``/v1/generate``, and ``/v1/list`` :kes-docs:`API endpoints <concepts/server-api.md>`. 
        This step uses the ``root`` identity for the MinIO ``play`` KES sandbox, which provides access to all operations on the KES server.
 
    * - ``KES_CLIENT_CERT``
-     - The corresponding certificate for the :kes-docs:`identity <concepts/#authorization>` on the KES server.
+     - The corresponding certificate for the :kes-docs:`identity <concepts/_index.md#authorization>` on the KES server.
        This step uses the ``root`` identity for the MinIO ``play`` KES sandbox, which provides access to all operations on the KES server.
 
-The following command creates a new |EK| through the :kes-docs:`KES CLI <cli/kes-key/create/>`:
+The following command creates a new |EK| through the :kes-docs:`KES CLI <cli/kes-key/create.md>`:
 
 .. code-block:: shell
    :class: copyable
@@ -171,7 +171,7 @@ MinIO server host in the deployment:
 
    * - :envvar:`MINIO_KMS_KES_KEY_FILE`
      - The private key file corresponding to an 
-       :minio-git:`identity <kes/wiki/Configuration#policy-configuration>`
+       :kes-docs:`identity <tutorials/configuration.md#policy-configuration>`
        on the KES service. The identity must grant permission to 
        create, generate, and decrypt keys. Specify the same
        identity key file as the ``KES_KEY_FILE`` environment variable
@@ -179,7 +179,7 @@ MinIO server host in the deployment:
 
    * - :envvar:`MINIO_KMS_KES_CERT_FILE`
      - The public certificate file corresponding to an 
-       :minio-git:`identity <kes/wiki/Configuration#policy-configuration>`
+       :kes-docs:`identity <tutorials/configuration.md#policy-configuration>`
        on the KES service. The identity must grant permission to 
        create, generate, and decrypt keys. Specify the same
        identity certificate as the ``KES_CERT_FILE`` environment

@@ -19,7 +19,7 @@ allowing clients to take advantage of server processing power to secure objects
 at the storage layer (encryption-at-rest). SSE also provides key functionality
 to regulatory and compliance requirements around secure locking and erasure.
 
-MinIO SSE uses the :minio-git:`MinIO Key Encryption Service (KES) <kes>` and an
+MinIO SSE uses the :aursu-git:`MinIO Key Encryption Service (KES) <minio-kes>` and an
 external Key Management Service (KMS) for performing secured cryptographic
 operations at scale. MinIO also supports client-managed key management, where
 the application takes full responsibility for creating and managing encryption
@@ -31,8 +31,8 @@ MinIO supports the following |KMS| as the central key store:
 - :ref:`AWS SecretsManager <minio-sse-aws>`
 - :ref:`Google Cloud SecretManager <minio-sse-gcp>`
 - :ref:`Azure Key Vault <minio-sse-azure>`
-- :minio-git:`Fortanix SDKMS <kes/wiki/Fortanix-SDKMS>`
-- :minio-git:`Thales Digital Identity and Security (formerly Gemalto) <kes/wiki/Gemalto-KeySecure>`
+- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
+- :kes-docs:`Thales Digital Identity and Security (formerly Gemalto) <integrations/thales-ciphertrust.md>`
 
 MinIO SSE requires enabling :ref:`minio-tls`. 
 
@@ -40,7 +40,7 @@ Supported Encryption Types
 --------------------------
 
 MinIO SSE is feature and API compatible with 
-:s3-docs:`AWS Server-Side Encryption <server-side-encryption.html>` and
+:s3-docs:`AWS Server-Side Encryption <serv-side-encryption.html>` and
 supports the following encryption strategies:
 
 .. tab-set::

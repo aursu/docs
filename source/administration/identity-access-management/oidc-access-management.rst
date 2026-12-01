@@ -78,7 +78,7 @@ The login flow for an application using :abbr:`OIDC (OpenID Connect)`
 credentials with a JSON Web Token Claim flow is as follows:
 
 1. Authenticate to the configured :abbr:`OIDC (OpenID Connect)`
-   provider and retrieve a `JSON Web Token (JWT) <https://jwt.io/introduction>`__. 
+   provider and retrieve a `JSON Web Token (JWT) <https://www.jwt.io/introduction>`__. 
    
    MinIO only supports the `OpenID Authorization Code Flow <https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth>`__. 
    Authentication using Implicit Flow is not supported.
@@ -100,14 +100,14 @@ credentials with a JSON Web Token Claim flow is as follows:
 4. Applications use the temporary credentials returned by the STS endpoint to
    perform authenticated S3 operations on MinIO.
 
-MinIO provides an example Go application :minio-git:`web-identity.go <minio/blob/master/docs/sts/web-identity.go>` that handles the full login flow.
+MinIO provides an example Go application :aursu-git:`web-identity.go <minio/blob/master/docs/sts/web-identity.go>` that handles the full login flow.
 
 Identifying the JWT Claim Value
 +++++++++++++++++++++++++++++++
 
 MinIO uses the JWT token returned as part of the OIDC authentication flow to identify the specific policies to assign to the authenticated user.
 
-You can use a `JWT Debugging tool <https://jwt.io/>`__ to decode the returned JWT token and validate that the user attributes include the required claims. 
+You can use a `JWT Debugging tool <https://www.jwt.io/>`__ to decode the returned JWT token and validate that the user attributes include the required claims. 
 
 .. todo - example JWT claim
 

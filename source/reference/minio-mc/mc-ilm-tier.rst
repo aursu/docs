@@ -111,9 +111,9 @@ Modify the ``Resource`` for the bucket into which MinIO tiers objects.
 
 Defer to the documentation for the supported tiering targets for more complete information on configuring users and permissions to support MinIO tiering:
 
-- :aws-docs:`Amazon S3 Permissions <service-authorization/latest/reference/list_amazons3.html#amazons3-actions-as-permissions>`
-- `Google Cloud Storage Access Control <https://cloud.google.com/storage/docs/access-control>`__
-- `Authorizing access to data in Azure storage <https://docs.microsoft.com/en-us/azure/storage/common/storage-auth?toc=/azure/storage/blobs/toc.json>`__
+- :aws-docs:`Amazon S3 Permissions <service-authorization/latest/reference/list_s3.html#amazons3-actions-as-permissions>`
+- `Google Cloud Storage Access Control <https://docs.cloud.google.com/storage/docs/access-control>`__
+- `Authorizing access to data in Azure storage <https://learn.microsoft.com/en-us/azure/storage/common/storage-auth?toc=/azure/storage/blobs/toc.json>`__
 
 
 .. toctree::

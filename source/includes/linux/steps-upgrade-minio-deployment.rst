@@ -20,7 +20,7 @@ You can use these snapshots to restore :ref:`bucket <minio-mc-admin-cluster-buck
 Check Release Notes
 ~~~~~~~~~~~~~~~~~~~
 
-MinIO publishes :minio-git:`Release Notes <minio/releases>` for your reference as part of identifying the changes applied in each release.
+MinIO publishes :aursu-git:`Release Notes <minio/releases>` for your reference as part of identifying the changes applied in each release.
 Review the associated release notes between your current MinIO version and the newer release so you have a complete view of any changes.
 
 Pay particular attention to any releases that are *not* backwards compatible.
@@ -35,7 +35,6 @@ However, no testing suite can account for unique combinations and permutations o
 You should always validate any MinIO upgrades in a lower environment (Dev/QA/Staging) *before* applying those upgrades to Production deployments, or any other environment containing critical data.
 Performing updates to production environments without first validating in lower environments is done at your own risk.
 
-For MinIO deployments that are significantly behind latest stable (6+ months), consider using |SUBNET| for additional support and guidance during the upgrade procedure.
 
 Considerations
 --------------
@@ -45,7 +44,7 @@ Upgrades Are Non-Disruptive
 
 MinIO's upgrade-then-restart procedure does *not* require taking downtime or scheduling a maintenance period.
 MinIO restarts are fast, such that restarting all server processes in parallel typically completes in a few seconds. 
-MinIO operations are atomic and strictly consistent, such that applications using MinIO or S3 SDKs can rely on the built-in :aws-docs:`transparent retry <general/latest/gr/api-retries.html>` without further client-side logic.
+MinIO operations are atomic and strictly consistent, such that applications using MinIO or S3 SDKs can rely on the built-in :aws-docs:`transparent retry <sdkref/latest/guide/feature-retry-behavior.html>` without further client-side logic.
 This ensures upgrades are non-disruptive to ongoing operations.
 
 .. _minio-upgrade-systemctl:

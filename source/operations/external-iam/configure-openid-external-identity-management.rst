@@ -84,13 +84,13 @@ Configure MinIO with OpenID External Identity Management
 
 3. Generate S3-Compatible Temporary Credentials using OIDC Credentials
 
-   MinIO requires clients authenticate using :s3-api:`AWS Signature Version 4 protocol <sig-v4-authenticating-requests.html>` with support for the deprecated Signature Version 2 protocol. 
+   MinIO requires clients authenticate using :aws-docs:`AWS Signature Version 4 protocol <IAM/latest/UserGuide/reference_sigv.html>` with support for the deprecated Signature Version 2 protocol. 
    Specifically, clients must present a valid access key and secret key to access any S3 or MinIO administrative API, such as ``PUT``, ``GET``, and ``DELETE`` operations.
 
    Applications can generate temporary access credentials as-needed using the :ref:`minio-sts-assumerolewithwebidentity` Security Token Service (STS) API endpoint and the JSON Web Token (JWT) returned by the :abbr:`OIDC (OpenID Connect)` provider.
 
    The application must provide a workflow for logging into the :abbr:`OIDC (OpenID Connect)` provider and retrieving the JSON Web Token (JWT) associated to the authentication session. 
-   Defer to the provider documentation for obtaining and parsing the JWT token after successful authentication. MinIO provides an example Go application :minio-git:`web-identity.go <minio/blob/master/docs/sts/web-identity.go>` with an example of managing this workflow.
+   Defer to the provider documentation for obtaining and parsing the JWT token after successful authentication. MinIO provides an example Go application :aursu-git:`web-identity.go <minio/blob/master/docs/sts/web-identity.go>` with an example of managing this workflow.
 
    Once the application retrieves the JWT token, use the ``AssumeRoleWithWebIdentity`` endpoint to generate the temporary credentials:
 

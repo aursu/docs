@@ -220,7 +220,7 @@ The command accepts the following arguments:
 .. mc-cmd:: --credentials-file
    :optional:
 
-   The `credential file <https://cloud.google.com/docs/authentication/getting-started>`__ for a user on the remote Google Cloud Storage tier. 
+   The `credential file <https://docs.cloud.google.com/docs/authentication/client-libraries>`__ for a user on the remote Google Cloud Storage tier. 
    The user must have permission to perform read/write/list/delete operations on the remote bucket or bucket prefix.
       
    Required if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``gcs``. 
@@ -281,7 +281,7 @@ The command accepts the following arguments:
          - ``Hot``
          - ``Cool``
 
-         For more information, see :azure-docs:`Hot, cool, and archive access tiers for blob data <storage/blobs/access-tiers-overview.html>`.
+         For more information, see :azure-docs:`Hot, cool, and archive access tiers for blob data <storage/blobs/access-tiers-overview>`.
 
    If omitted, objects use the default storage class defined for the remote bucket.
 

@@ -38,7 +38,7 @@ MinIO requires the client perform both authentication and authorization for each
 :ref:`Identity and access management (IAM) <minio-authentication-and-identity-management>` is therefore a critical component of a MinIO configuration.
 
 *Authentication* verifies the identity of a connecting client. 
-MinIO requires clients to authenticate using :s3-api:`AWS Signature Version 4 protocol <sig-v4-authenticating-requests.html>` with support for the deprecated Signature Version 2 protocol. 
+MinIO requires clients to authenticate using :aws-docs:`AWS Signature Version 4 protocol <IAM/latest/UserGuide/reference_sigv.html>` with support for the deprecated Signature Version 2 protocol. 
 Specifically, clients must present a valid access key and secret key to access any S3 or MinIO administrative API, such as ``PUT``, ``GET``, and ``DELETE`` operations. 
 
 MinIO then checks that authenticated users or clients have *authorization* to perform actions or use resources on the deployment. 
@@ -112,7 +112,6 @@ However, hardware and network conditions may show performance impacts with large
   Increase this target based on benchmarking and monitoring of real world workloads up to what the hardware can meaningfully handle. 
 - Deployments with high-performance or enterprise-grade :ref:`hardware <deploy-minio-distributed-recommendations>` can typically handle prefixes with millions of objects or more.
 
-|SUBNET| Enterprise accounts can utilize yearly architecture reviews as part of the deployment and maintenance strategy to ensure long-term performance and success of your MinIO-dependent projects.
 
 For a deeper discussion on the benefits of limiting prefix contents, see the article on :s3-docs:`optimizing S3 performance <optimizing-performance.html>`.
 

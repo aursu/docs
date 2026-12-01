@@ -96,7 +96,7 @@ Export and Transform an Alias
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The following example exports the alias for the `play.min.io <https://play.min.io>`__ sandbox.
-It then transforms the configuration using the `jq <https://jqlang.github.io/jq/>`__ utility and creates a new alias from the modified configuration:
+It then transforms the configuration using the `jq <https://jqlang.org/>`__ utility and creates a new alias from the modified configuration:
 
 .. code-block:: shell
    :class: copyable

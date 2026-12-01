@@ -54,6 +54,7 @@ extensions = [
 extlinks = {
     'kube-docs'       : ('https://kubernetes.io/docs/%s', None),
     'minio-git'       : ('https://github.com/minio/%s', None),
+    'aursu-git'       : ('https://github.com/aursu/%s', None),
     'github'          : ('https://github.com/%s', None),
     'kube-api'        : ('https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/%s', None),
     'aws-docs'        : ('https://docs.aws.amazon.com/%s', None),
@@ -67,18 +68,14 @@ extlinks = {
     'podman-git'      : ('https://github.com/containers/podman/%s', None),
     'docker-docs'     : ('https://docs.docker.com/%s', None),
     'openshift-docs'  : ('https://docs.openshift.com/container-platform/4.13/%s', None),
-    'influxdb-docs'   : ('https://docs.influxdata.com/influxdb/v2.4/%s', None),
+    'influxdb-docs'   : ('https://docs.influxdata.com/influxdb/v2/%s', None),
     'eks-docs'        : ('https://docs.aws.amazon.com/eks/latest/userguide/%s', None),
-    'minio-web'       : ('https://min.io/%s?ref=docs', None),
-    'minio-docs'      : ('https://docs.min.io/community/minio-object-store/%s?ref=docs-internal', None),
-    'minio-blog'      : ('https://blog.min.io/%s?ref=docs', None),
-    'gke-docs'        : ('https://cloud.google.com/kubernetes-engine/docs/%s', None),
-    'gcp-docs'        : ('https://cloud.google.com/compute/docs/%s', None),
-    'gcs-docs'        : ('https://cloud.google.com/storage/docs/%s', None),
+    'gke-docs'        : ('https://docs.cloud.google.com/kubernetes-engine/docs/%s', None),
+    'gcp-docs'        : ('https://docs.cloud.google.com/compute/docs/%s', None),
+    'gcs-docs'        : ('https://docs.cloud.google.com/storage/docs/%s', None),
     'aks-docs'        : ('https://learn.microsoft.com/en-us/azure/aks/%s', None),
     'azure-docs'      : ('https://learn.microsoft.com/en-us/azure/%s', None),
-    'kes-docs'        : ('https://docs.min.io/community/minio-kes/%s', None),
-    'directpv-docs'   : ('https://docs.min.io/community/minio-directpv/%s', None),
+    'kes-docs'        : ('https://github.com/aursu/minio-kes-docs/blob/main/content/%s', None),
 }
 
 suppress_warnings = [
@@ -221,8 +218,8 @@ rst_prolog = """
 .. |minio-rpms-390x| replace:: RPMS390XURL
 .. |minio-debs-390x| replace:: DEBS390XURL
 .. |minio-binarys-390x| replace:: MINIOS390XURL
-.. |subnet| replace:: `MinIO SUBNET <https://min.io/pricing?jmp=docs>`__
-.. |subnet-short| replace:: `SUBNET <https://min.io/pricing?jmp=docs>`__
+.. |subnet| replace:: MinIO SUBNET
+.. |subnet-short| replace:: SUBNET
 .. |SNSD| replace:: :abbr:`SNSD (Single-Node Single-Drive)`
 .. |SNMD| replace:: :abbr:`SNMD (Single-Node Multi-Drive)`
 .. |MNMD| replace:: :abbr:`MNMD (Multi-Node Multi-Drive)`

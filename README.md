@@ -27,7 +27,7 @@ MinIO uses [Sphinx](https://www.sphinx-doc.org/en/master/index.html) to generate
 1. Clone docs repository locally.
 
 ```
-git clone https://github.com/minio/docs && cd docs/
+git clone https://github.com/aursu/docs && cd docs/
 ```
 
 2. Create a new Python virtual environment.
@@ -86,6 +86,6 @@ It should make it somewhat easier to periodically sync these docs instead of pul
 
 # License
 
-This project is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/legalcode). See [CONTRIBUTING.md](https://github.com/minio/docs/tree/master/CONTRIBUTING.md) guide for more information on contributing to the MinIO Documentation project.
+This project is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/legalcode). See [CONTRIBUTING.md](https://github.com/aursu/docs/blob/main/CONTRIBUTING.md) guide for more information on contributing to the MinIO Documentation project.
 
-> NOTE: This work was previously licensed under AGPL3.0. You can find all AGPL3.0 licensed code at commit:[73772c7f8485809446cc890188a89ece1afb93f6](https://github.com/minio/docs/tree/73772c7f8485809446cc890188a89ece1afb93f6)
+> NOTE: This work was previously licensed under AGPL3.0. You can find all AGPL3.0 licensed code at commit:[73772c7f8485809446cc890188a89ece1afb93f6](https://github.com/aursu/docs/tree/73772c7f8485809446cc890188a89ece1afb93f6)

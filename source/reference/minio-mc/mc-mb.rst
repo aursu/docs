@@ -186,7 +186,7 @@ Enable Object Locking at Bucket Creation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 MinIO follows 
-:s3-docs:`AWS S3 behavior <object-lock-overview.html#object-lock-bucket-config>` 
+:s3-docs:`AWS S3 behavior <object-lock.html>` 
 where you *must* enable :ref:`object locking <minio-object-locking>` at
 bucket creation. Buckets created without object locking can *never* enable object
 retention or locking.

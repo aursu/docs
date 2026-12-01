@@ -17,7 +17,7 @@ For Windows hosts, substitute the paths with Windows-style paths, e.g. ``C:\mini
 Prerequisite
 ~~~~~~~~~~~~
 
-Depending on your chosen :kes-docs:`supported KMS target <#supported-kms-targets>` configuration, you may need to pass the ``kes-server.cert`` as a trusted Certificate Authority (CA).
+Depending on your chosen :kes-docs:`supported KMS target <_index.md#supported-kms-targets>` configuration, you may need to pass the ``kes-server.cert`` as a trusted Certificate Authority (CA).
 Defer to the client documentation for instructions on trusting a third-party CA.
 
 1) Create the KES and MinIO Configurations
@@ -49,7 +49,7 @@ a. Create the KES Configuration File
             -v |kescertpath|/certs:/certs                                \
             kes:|kes-stable| tool identity of /certs/minio-kes.cert
 
-   - Refer to the instructions for setting up KES for your :kes-docs:`supported KMS solution <#kes-supported-targets>` for additional variables to define specific to your chosen KMS target.
+   - Refer to the instructions for setting up KES for your :kes-docs:`supported KMS solution <_index.md#supported-kms-targets>` for additional variables to define specific to your chosen KMS target.
 
 b. Create the MinIO Environment File
 

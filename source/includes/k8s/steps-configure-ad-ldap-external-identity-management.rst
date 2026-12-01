@@ -76,7 +76,7 @@
 #. Generate S3-Compatible Temporary Credentials using AD/LDAP Credentials
 
    Applications can use an AD/LDAP user credential to generate temporary S3-compatible credentials as-needed using the :ref:`minio-sts-assumerolewithldapidentity` Security Token Service (STS) API endpoint. 
-   MinIO provides an example Go application :minio-git:`ldap.go <minio/blob/master/docs/sts/ldap.go>` with an example of managing this workflow.
+   MinIO provides an example Go application :aursu-git:`ldap.go <minio/blob/master/docs/sts/ldap.go>` with an example of managing this workflow.
 
    .. code-block:: shell
 

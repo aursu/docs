@@ -1,6 +1,6 @@
 .. start-kes-prereq-hashicorp-vault-desc
 
-This procedure assumes an existing :kes-docs:`supported KMS installation <#supported-kms-targets>` accessible from the Kubernetes cluster.
+This procedure assumes an existing :kes-docs:`supported KMS installation <_index.md#supported-kms-targets>` accessible from the Kubernetes cluster.
 
 - For deployments within the same Kubernetes cluster as the MinIO Tenant, you can use Kubernetes service names to allow the MinIO Tenant to establish connectivity to the target KMS service.
 

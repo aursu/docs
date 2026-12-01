@@ -27,16 +27,16 @@ You can alternatively use a simple Kubernetes YAML object to describe a Single-N
 MinIO does not recommend nor support single-node deployment topologies for production environments.
 
 This documentation assumes familiarity with all referenced Kubernetes concepts, utilities, and procedures. 
-While this documentation *may* provide guidance for configuring or deploying Kubernetes-related resources on a best-effort basis, it is not a replacement for the official :kube-docs:`Kubernetes Documentation <>`.
+While this documentation *may* provide guidance for configuring or deploying Kubernetes-related resources on a best-effort basis, it is not a replacement for the official :kube-docs:`Kubernetes Documentation <home/>`.
 
 .. _minio-k8s-deploy-minio-tenant-security:
 
 Deploy a MinIO Tenant using Kustomize
 -------------------------------------
 
-The following procedure uses ``kubectl -k`` to deploy a MinIO Tenant using the ``base`` Kustomization template in the :minio-git:`MinIO Operator Github repository <operator/tree/master/examples/kustomization/base>`.
+The following procedure uses ``kubectl -k`` to deploy a MinIO Tenant using the ``base`` Kustomization template in the :aursu-git:`MinIO Operator Github repository <operator/tree/master/examples/kustomization/base>`.
 
-You can select a different base or pre-built template from the :minio-git:`repository <operator/tree/master/examples/kustomization/>` as your starting point, or build your own Kustomization resources using the :ref:`MinIO Custom Resource Documentation <minio-operator-crd>`.
+You can select a different base or pre-built template from the :aursu-git:`repository <operator/tree/master/examples/kustomization/>` as your starting point, or build your own Kustomization resources using the :ref:`MinIO Custom Resource Documentation <minio-operator-crd>`.
 
 .. important::
 
@@ -55,7 +55,7 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
       .. code-block:: shell
          :class: copyable
 
-         kubectl kustomize https://github.com/minio/operator/examples/kustomization/base/ > tenant-base.yaml
+         kubectl kustomize https://github.com/aursu/operator/examples/kustomization/base/ > tenant-base.yaml
 
       The command creates a single YAML file with multiple objects separated by the ``---`` line.
       Open the file in your preferred editor.
@@ -232,7 +232,7 @@ For Kubernetes services which use a custom ``kubectl`` analog, you can substitut
 - The ``minio`` service corresponds to the MinIO Tenant service. 
   Applications should use this service for performing operations against the MinIO Tenant.
  
-- The ``*-console`` service corresponds to the :minio-git:`MinIO Console <console>`. 
+- The ``*-console`` service corresponds to the :aursu-git:`MinIO Console <console>`. 
   Administrators should use this service for accessing the MinIO Console and performing administrative operations on the MinIO Tenant.
 
 The remaining services support Tenant operations and are not intended for consumption by users or administrators.

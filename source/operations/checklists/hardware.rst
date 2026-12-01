@@ -29,19 +29,14 @@ When selecting hardware for your MinIO implementation, take into account the fol
 Production Hardware Recommendations
 -----------------------------------
 
-The following checklist follows MinIO's `Recommended Configuration <https://min.io/product/reference-hardware?ref-docs>`__ for production deployments.
-The provided guidance is intended as a baseline and cannot replace |subnet| Performance Diagnostics, Architecture Reviews, and direct-to-engineering support.
+The following checklist follows MinIO's recommended configuration for production deployments.
+The provided guidance is intended as a baseline.
 
 MinIO, like any distributed system, benefits from selecting identical configurations for all nodes in a given :term:`server pool`. 
 Ensure a consistent selection of hardware (CPU, memory, motherboard, storage adapters) and software (operating system, kernel settings, system services) across pool nodes. 
 
 Deployments may exhibit unpredictable performance if nodes have varying hardware or software configurations. 
 Workloads that benefit from storing aged data on lower-cost hardware should instead deploy a dedicated "warm" or "cold" MinIO deployment and :ref:`transition <minio-lifecycle-management-tiering>` data to that tier.
-
-.. admonition:: MinIO does not provide hosted services or hardware sales
-   :class: important
-
-   See our `Reference Hardware <https://min.io/product/reference-hardware#hardware?ref-docs>`__ page for a curated selection of servers and storage components from our hardware partners.
 
 .. tab-set::
    :class: parent
@@ -248,7 +243,7 @@ Prefer Direct-Attached "Local" Storage (DAS)
 
       While MinIO Tenants can make use of remote Persistent Volume (PV) resources, the cost of performing I/O over the network typically constrains overall performance.
 
-      MinIO strongly recommends using CSIs which can provision storage attached to the worker node on which Kubernetes schedules your MinIO pods, such as :minio-docs:`MinIO DirectPV <directpv>`.
+      MinIO strongly recommends using CSIs which can provision storage attached to the worker node on which Kubernetes schedules your MinIO pods, such as `MinIO DirectPV <https://github.com/minio/directpv>`__.
 
       For all other cases, make every effort possible to select a CSI which presents the storage to MinIO as if it were a locally-attached filesystem.
       CSIs which add layers of software or translations between MinIO and the OS-level storage access APIs necessarily increase the complexity of the syste and can contribute to unexpected or undesired behavior.
@@ -493,7 +488,7 @@ Third Party Diagnostic Tools
 
 IO Controller test
    
-Use `IOzone <http://iozone.org/>`__ to test the input/output controller and all drives in combination.
+Use `IOzone <https://iozone.org/>`__ to test the input/output controller and all drives in combination.
 Document the performance numbers for each server in your deployment.
 
 .. code-block:: shell
@@ -518,19 +513,18 @@ Document the performance numbers for each server in your deployment.
    * - ``-F <>``  
      - list of files (the above command tests with 16 files per drive)  
 
-Recommended tools for MinIO subscriptions
------------------------------------------
+Recommended diagnostic tools
+----------------------------
 
 .. important::
 
-   The tools noted in this section **require** a MinIO subscription.
-   MinIO strongly recommends all production deployments use `AIStor Object Store <https://docs.min.io/community/minio-object-store/index.html>`__  with their SUBNET license.
-   For more information, see the `MinIO AIStor pricing page <https://min.io/pricing?jmp=docs>`__.
+   Upstream ``mc`` runs these commands only for a deployment registered with |SUBNET|.
+   ``aursu/mc`` runs them without registration from ``RELEASE.2026-11-30T20-44-49Z.aursu.2``.
 
 #. Health diagnostic tool
 
    Generate a summary of the health status of your deployment.
-   If you have access to :ref:`SUBNET <minio-docs-subnet>`, you can upload the results there.
+   If the deployment is registered with |SUBNET|, you can upload the results there.
 
    .. code-block:: shell
       :class: copyable

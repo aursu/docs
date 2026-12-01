@@ -1,4 +1,4 @@
-# AWS CLI with MinIO Server [![Slack](https://slack.min.io/slack?type=svg)](https://slack.min.io)
+# AWS CLI with MinIO Server
 
 AWS CLI is a unified tool to manage AWS services. It is frequently the tool used to transfer data in and out of AWS S3. It works with any S3 compatible cloud storage service.
 
@@ -6,7 +6,7 @@ In this recipe we will learn how to configure and use AWS CLI to manage data wit
 
 ## 1. Prerequisites
 
-Install MinIO Server from [here](https://docs.min.io/community/minio-object-store/operations/deployments/installation.html).
+Install MinIO Server from {doc}`here </operations/deployments/installation>`.
 
 ## 2. Installation
 

@@ -278,7 +278,7 @@ The following table lists the supported values and their mappings
    * - 4
      - ``RequireAndVerifyClientCert``
 
-See `ClientAuthType <https://golang.org/pkg/crypto/tls/#ClientAuthType>`__ for more information on each client auth type.
+See `ClientAuthType <https://pkg.go.dev/crypto/tls#ClientAuthType>`__ for more information on each client auth type.
 
 TLS
 ~~~
@@ -382,7 +382,7 @@ Version
          :delimiter: " "
 
 Specify the version of the Kafka cluster to assume when performing operations against that cluster. 
-See the `sarama reference documentation <https://github.com/shopify/sarama/blob/v1.20.1/config.go#L327>`__ for more information on this field's behavior.
+See the `sarama reference documentation <https://github.com/IBM/sarama/blob/v1.20.1/config.go#L327>`__ for more information on this field's behavior.
 
 Batch Size
 ~~~~~~~~~~

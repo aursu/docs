@@ -114,7 +114,7 @@ Client applications can use any S3-compatible SDK or library to interact with th
 
       Clients using a variety of S3-compatible SDKs can perform operations against the same MinIO deployment.
 
-   MinIO uses a strict implementation of the S3 API, including requiring clients to sign all operations using AWS :s3-api:`Signature V4 <sig-v4-authenticating-requests.html>` or the legacy Signature V2.
+   MinIO uses a strict implementation of the S3 API, including requiring clients to sign all operations using AWS :aws-docs:`Signature V4 <IAM/latest/UserGuide/reference_sigv.html>` or the legacy Signature V2.
    AWS signature calculation uses the client-provided headers, such that any modification to those headers by load balancers, proxies, security programs, or other components will result in signature mismatch errors and request failure.
    Ensure any such intermediate components support pass-through of unaltered headers from client to server.
 

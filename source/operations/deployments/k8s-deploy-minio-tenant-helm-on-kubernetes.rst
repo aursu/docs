@@ -22,7 +22,7 @@ You cannot use the MinIO Operator Tenant chart to deploy a Tenant independent of
 
 .. important::
 
-   The MinIO Operator Tenant Chart is *distinct* from the community-managed :minio-git:`MinIO Chart <minio/tree/master/helm/minio>`.
+   The MinIO Operator Tenant Chart is *distinct* from the community-managed :aursu-git:`MinIO Chart <minio/tree/master/helm/minio>`.
 
    The Community Helm Chart is built, maintained, and supported by the community.
    MinIO does not guarantee support for any given bug, feature request, or update referencing that chart.
@@ -46,7 +46,7 @@ This procedure assumes your Kubernetes cluster access grants you broad administr
 For more about Tenant installation requirements, including supported Kubernetes versions and TLS certificates, see the :ref:`Tenant deployment prerequisites <minio-hardware-checklist-storage>`.
 
 This procedure assumes familiarity the with referenced Kubernetes concepts and utilities.
-While this documentation may provide guidance for configuring or deploying Kubernetes-related resources on a best-effort basis, it is not a replacement for the official :kube-docs:`Kubernetes Documentation <>`.
+While this documentation may provide guidance for configuring or deploying Kubernetes-related resources on a best-effort basis, it is not a replacement for the official :kube-docs:`Kubernetes Documentation <home/>`.
 
 Namespace
 ~~~~~~~~~
@@ -108,7 +108,7 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
       .. code-block:: shell
          :class: copyable
 
-         curl -sLo values.yaml https://raw.githubusercontent.com/minio/operator/master/helm/tenant/values.yaml
+         curl -sLo values.yaml https://raw.githubusercontent.com/aursu/operator/master/helm/tenant/values.yaml
 
       Open the ``values.yaml`` object in your preferred text editor.
 
@@ -264,7 +264,7 @@ This method may support easier pre-configuration of the Tenant compared to the :
       :class: copyable
       :substitutions:
 
-      curl -O https://raw.githubusercontent.com/minio/operator/master/helm-releases/tenant-|operator-version-stable|.tgz
+      curl -O https://raw.githubusercontent.com/aursu/operator/master/helm-releases/tenant-|operator-version-stable|.tgz
 
    Each chart contains a ``values.yaml`` file you can customize to suit your needs.
    For details on the options available in the MinIO Tenant ``values.yaml``, see :ref:`minio-tenant-chart-values`.

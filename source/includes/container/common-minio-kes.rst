@@ -136,9 +136,9 @@ KES automatically creates this key if it does not already exist on the root KMS.
    Refer to the documentation for your chosen KMS solution for more information.
 
 MinIO requires that the |EK| exist on the root KMS *before* performing |SSE| operations using that key. 
-Use :kes-docs:`kes key create <cli/kes-key/create/>` *or* :mc-cmd:`mc admin kms key create` to create a new |EK| for use with |SSE|.
+Use :kes-docs:`kes key create <cli/kes-key/create.md>` *or* :mc-cmd:`mc admin kms key create` to create a new |EK| for use with |SSE|.
 
-The following command uses the :kes-docs:`kes key create <cli/kes-key/create/>` command to add a new External Key (EK) stored on the root KMS server for use with encrypting the MinIO backend.
+The following command uses the :kes-docs:`kes key create <cli/kes-key/create.md>` command to add a new External Key (EK) stored on the root KMS server for use with encrypting the MinIO backend.
 
 .. code-block:: shell
    :class: copyable

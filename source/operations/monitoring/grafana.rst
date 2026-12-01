@@ -26,7 +26,7 @@ Prerequisites
    For more about metrics API versions, see :ref:`Metrics and alerts. <minio-metrics-and-alerts>`
 
    Version 3 metrics require creating your own dashboard.
-   For more information about dashboards, see `the Grafana documentation. <https://grafana.com/docs/grafana/latest/dashboards/>`__
+   For more information about dashboards, see `the Grafana documentation. <https://grafana.com/docs/grafana/latest/visualizations/dashboards/>`__
 
 MinIO Grafana Dashboard
 -----------------------
@@ -37,17 +37,17 @@ MinIO provides several official Grafana Dashboards you can download from the Gra
 2. :ref:`MinIO Bucket metrics <minio-buckets-grafana-metrics>`
 3. :ref:`MinIO Replication metrics <minio-replication-grafana-metrics>`
 
-To track changes to the Grafana dashboard, introspect the JSON files for the `server <https://github.com/minio/minio/blob/master/docs/metrics/prometheus/grafana/minio-dashboard.json>`__ or `bucket <https://github.com/minio/minio/blob/master/docs/metrics/prometheus/grafana/minio-bucket.json>`__ dashboards in the MinIO Server GitHub repository.
+To track changes to the Grafana dashboard, introspect the JSON files for the `server <https://github.com/aursu/minio/blob/master/docs/metrics/prometheus/grafana/minio-dashboard.json>`__ or `bucket <https://github.com/aursu/minio/blob/master/docs/metrics/prometheus/grafana/bucket/minio-bucket.json>`__ dashboards in the MinIO Server GitHub repository.
 
 .. _minio-server-grafana-metrics:
 
 MinIO Server Metrics Dashboard
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Visualize MinIO metrics with the official MinIO Grafana dashboard for the MinIO Server available on the `Grafana dashboard portal <https://grafana.com/grafana/dashboards/13502-minio-dashboard/>`__.
+Visualize MinIO metrics with the MinIO Grafana dashboard for the MinIO Server.
 
 MinIO provides a Grafana Dashboard for MinIO Server metrics.
-For specifics on the dashboard's configuration, see the `JSON file on GitHub <https://raw.githubusercontent.com/minio/minio/master/docs/metrics/prometheus/grafana/minio-dashboard.json>`__.
+For specifics on the dashboard's configuration, see the `JSON file on GitHub <https://raw.githubusercontent.com/aursu/minio/master/docs/metrics/prometheus/grafana/minio-dashboard.json>`__.
 
 For MinIO Deployments running with :ref:`Server-Side Encryption <minio-sse-data-encryption>` (SSE-KMS or SSE-S3), the dashboard includes metrics for the KMS.
 These metrics include status, request error rates, and request success rates.
@@ -62,9 +62,9 @@ These metrics include status, request error rates, and request success rates.
 MinIO Bucket Metrics Dashboard
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Visualize MinIO bucket metrics with the official MinIO Grafana dashboard for buckets available on the `Grafana dashboard portal <https://grafana.com/grafana/dashboards/19237-minio-bucket-dashboard/>`__.
+Visualize MinIO bucket metrics with the MinIO Grafana dashboard for buckets.
 
-Bucket metrics can be viewed in the Grafana dashboard using the `bucket JSON file on GitHub <https://raw.githubusercontent.com/minio/minio/master/docs/metrics/prometheus/grafana/bucket/minio-bucket.json>`__.
+Bucket metrics can be viewed in the Grafana dashboard using the `bucket JSON file on GitHub <https://raw.githubusercontent.com/aursu/minio/master/docs/metrics/prometheus/grafana/bucket/minio-bucket.json>`__.
 
 .. image:: /images/grafana-bucket.png
    :width: 600px
@@ -76,7 +76,7 @@ Bucket metrics can be viewed in the Grafana dashboard using the `bucket JSON fil
 MinIO Node Metrics Dashboard
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Node metrics can be viewed in the Grafana dashboard using the `node JSON file on GitHub <https://raw.githubusercontent.com/minio/minio/master/docs/metrics/prometheus/grafana/node/minio-node.json>`__.
+Node metrics can be viewed in the Grafana dashboard using the `node JSON file on GitHub <https://raw.githubusercontent.com/aursu/minio/master/docs/metrics/prometheus/grafana/node/minio-node.json>`__.
 
 .. image:: /images/grafana-node.png
    :width: 600px
@@ -89,9 +89,9 @@ Node metrics can be viewed in the Grafana dashboard using the `node JSON file on
 MinIO Replication Metrics Dashboard
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Visualize MinIO bucket metrics with the official MinIO Grafana dashboard for replication available on the `Grafana dashboard portal <https://grafana.com/grafana/dashboards/15305-minio-replication-dashboard/>`__.
+Visualize MinIO replication metrics with the MinIO Grafana dashboard for replication.
 
-Cluster replication metrics can be viewed in the Grafana dashboard using the `cluster replication JSON file on GitHub <https://raw.githubusercontent.com/minio/minio/master/docs/metrics/prometheus/grafana/replication/minio-replication-cluster.json>`__.
+Cluster replication metrics can be viewed in the Grafana dashboard using the `cluster replication JSON file on GitHub <https://raw.githubusercontent.com/aursu/minio/master/docs/metrics/prometheus/grafana/replication/minio-replication-cluster.json>`__.
 
 .. image:: /images/grafana-replication.png
    :width: 600px

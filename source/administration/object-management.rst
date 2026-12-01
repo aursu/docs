@@ -108,7 +108,6 @@ Consider the following points as general guidance for client applications worklo
   Increase this target based on benchmarking and monitoring of real world workloads up to what the hardware can meaningfully handle. 
 - Deployments with high-performance or enterprise-grade :ref:`hardware <deploy-minio-distributed-recommendations>` can typically handle prefixes with millions of objects or more.
 
-|SUBNET| Enterprise accounts can utilize yearly architecture reviews as part of the deployment and maintenance strategy to ensure long-term performance and success of your MinIO-dependent projects.
 
 For a deeper discussion on the benefits of limiting prefix contents, see the article on :s3-docs:`optimizing S3 performance <optimizing-performance.html>`.
 
@@ -195,7 +194,7 @@ Delete operations against a WORM-locked object depend on the specific operation:
 You can only enable object locking when first creating a bucket.
 Enabling bucket locking also enables :ref:`versioning <minio-bucket-versioning>`.
 
-MinIO Object Locking provides key data retention compliance and meets SEC17a-4(f), FINRA 4511(C), and CFTC 1.31(c)-(d) requirements as per `Cohasset Associates <https://min.io/cohasset?ref=docs>`__.
+MinIO Object Locking provides key data retention compliance and meets SEC17a-4(f), FINRA 4511(C), and CFTC 1.31(c)-(d) requirements as per `Cohasset Associates <https://www.min.io/cohasset>`__.
 
 See :ref:`minio-object-locking` and :ref:`minio-object-delete` for more complete documentation.
 

@@ -129,7 +129,7 @@ Procedure
                        dnsNames:
                          - '*.minio-tenant.domain.tld'
 
-               See the :minio-git:`Kustomize Tenant base YAML <operator/blob/master/examples/kustomization/base/tenant.yaml>` for a baseline template for guidance in creating or modifying your Tenant resource.
+               See the :aursu-git:`Kustomize Tenant base YAML <operator/blob/master/examples/kustomization/base/tenant.yaml>` for a baseline template for guidance in creating or modifying your Tenant resource.
 
             3. Apply the new Kustomization template
 

@@ -12,7 +12,7 @@ Bucket notifications
 
 MinIO bucket notifications allow administrators to send notifications to supported external services on certain object or bucket events. 
 MinIO supports bucket and object-level S3 events similar to the 
-:s3-docs:`Amazon S3 Event Notifications <NotificationHowTo.html>`.
+:s3-docs:`Amazon S3 Event Notifications <EventNotifications.html>`.
 
 Supported notification targets
 ------------------------------
@@ -34,7 +34,7 @@ MinIO supports publishing event notifications to the following targets:
        See :ref:`minio-bucket-notifications-publish-amqp` for a tutorial.
 
    * - :guilabel:`MQTT`
-     - Publish notifications to an `MQTT <https://www.mqtt.org/>`__ service.
+     - Publish notifications to an `MQTT <https://mqtt.org/>`__ service.
 
        See :ref:`minio-bucket-notifications-publish-mqtt` for a tutorial.
 
@@ -115,7 +115,7 @@ To enable synchronous bucket notifications for *all configured remote targets*, 
 Supported S3 event types
 ------------------------
 
-MinIO bucket notifications are compatible with :s3-docs:`Amazon S3 Event Notifications <NotificationHowTo.html>`. 
+MinIO bucket notifications are compatible with :s3-docs:`Amazon S3 Event Notifications <EventNotifications.html>`. 
 This section lists all supported events.
 
 Object events
@@ -204,7 +204,7 @@ Global events
 ~~~~~~~~~~~~~
 
 MinIO supports triggering notifications on the following global events. 
-You can only listen to these events through the `ListenNotification <https://docs.min.io/community/minio-object-store/developers/go/API.html#listennotification-context-context-context-prefix-suffix-string-events-string-chan-notification-info>`__ API:
+You can only listen to these events through the `ListenNotification <https://github.com/minio/minio-go/blob/master/docs/API.md#ListenNotification>`__ API:
 
 .. data:: s3:BucketCreated
 .. data:: s3:BucketRemoved

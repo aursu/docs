@@ -247,7 +247,7 @@ The command accepts the following arguments:
 
       * - ``mac-algos``
         - Comma-separated list in preference order of MAC algorithms to support. 
-          Based on `RFC 4253 section 6.4 <https://www.rfc-editor.org/rfc/rfc4253>`__ with the exception of ``hmac-md5`` variants, which are end of life.
+          Based on `RFC 4253 section 6.4 <https://www.rfc-editor.org/rfc/rfc4253.html>`__ with the exception of ``hmac-md5`` variants, which are end of life.
         - 
           .. code-block:: text
 

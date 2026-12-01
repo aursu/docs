@@ -14,7 +14,7 @@ MinIO requires the client perform both authentication and authorization for each
 
 Authentication
   The process of verifying the identity of a connecting client. 
-  MinIO requires clients authenticate using :s3-api:`AWS Signature Version 4 protocol <sig-v4-authenticating-requests.html>` with support for the deprecated Signature Version 2 protocol. 
+  MinIO requires clients authenticate using :aws-docs:`AWS Signature Version 4 protocol <IAM/latest/UserGuide/reference_sigv.html>` with support for the deprecated Signature Version 2 protocol. 
   Specifically, clients must present a valid access key and secret key to access any S3 or MinIO administrative API, such as ``PUT``, ``GET``, and ``DELETE`` operations. 
 
 Authorization

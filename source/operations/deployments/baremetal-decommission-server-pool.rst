@@ -34,12 +34,6 @@ The procedures on this page decommission and remove one or more server pools fro
 
    Decommissioning is a major administrative operation that requires care in planning and execution, and is not a trivial or 'daily' task. 
 
-   `MinIO SUBNET <https://min.io/pricing?jmp=docs>`__ users can `log in <https://subnet.min.io/>`__ and create a new issue related to decommissioning. 
-   Coordination with MinIO Engineering via SUBNET can ensure successful decommissioning, including performance testing and health diagnostics.
-
-   Community users can seek support on the `MinIO Community Slack <https://slack.min.io>`__. 
-   Community Support is best-effort only and has no SLAs around responsiveness.
-
 
 .. _minio-decommissioning-prereqs:
 
@@ -79,7 +73,7 @@ can receive, route, or process client requests.
 
 The following load balancers are known to work well with MinIO:
 
-- `NGINX <https://www.nginx.com/products/nginx/load-balancing/>`__
+- `NGINX <https://nginx.org/en/docs/http/load_balancing.html>`__
 - `HAProxy <https://cbonte.github.io/haproxy-dconv/2.3/intro.html#3.3.5>`__
 
 Configuring firewalls or load balancers to support MinIO is out of scope for
@@ -91,7 +85,7 @@ Deployment Must Have Sufficient Storage
 The decommissioning process migrates objects from the target pool to other pools in the deployment. 
 The total available storage on the deployment *must* exceed the total storage of the decommissioned pool.
 
-Use the `Erasure Code Calculator <https://min.io/product/erasure-code-calculator>`__ to determine the usable storage capacity.
+Use the `Erasure Code Calculator <https://www.min.io/product/erasure-code-calculator>`__ to determine the usable storage capacity.
 Then reduce that by the size of the objects already on the deployment.
 
 For example, consider a deployment with the following distribution of used and free storage:
@@ -178,9 +172,7 @@ At the end of the decommission process, MinIO checks for a list of items on the 
 If the list returns empty, MinIO marks the decommission as successfully completed.
 If any objects return, MinIO returns an error that the decommission process failed.
 
-If the decommission fails, customers should open a |SUBNET| issue for further assistance before retrying the decommission. 
-Community users without a SUBNET subscription can retry the decommission process or seek additional support through the `MinIO Community Slack <https://slack.min.io/>`__.
-MinIO provides Community Support at best-effort only and provides no :abbr:`SLA (Service Level Agreement)` around responsiveness.
+If the decommission fails, find the cause in the server logs and retry the decommission.
 
 Decommissioning a Server with Tiering Enabled
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -322,7 +314,7 @@ deployment configuration. Modify the startup command for each remaining MinIO
 server in the deployment and remove the decommissioned pool.
 
 The ``.deb`` or ``.rpm`` packages install a 
-`systemd <https://www.freedesktop.org/wiki/Software/systemd/>`__ service file to 
+`systemd <https://systemd.io/>`__ service file to 
 ``/lib/systemd/system/minio.service``. For binary installations, this
 procedure assumes the file was created manually as per the 
 :ref:`deploy-minio-distributed` procedure.
@@ -513,7 +505,7 @@ For persistent failures, use :mc:`mc admin logs` or review the ``systemd`` logs 
 Once decommissioning completes, you can safely remove the pools from the deployment configuration. 
 Modify the startup command for each remaining MinIO server in the deployment and remove the decommissioned pool.
 
-The ``.deb`` or ``.rpm`` packages install a `systemd <https://www.freedesktop.org/wiki/Software/systemd/>`__ service file to ``/lib/systemd/system/minio.service``. 
+The ``.deb`` or ``.rpm`` packages install a `systemd <https://systemd.io/>`__ service file to ``/lib/systemd/system/minio.service``. 
 For binary installations, this procedure assumes the file was created manually as per the :ref:`deploy-minio-distributed` procedure.
 
 The ``minio.service`` file uses an environment file located at ``/etc/default/minio`` for sourcing configuration settings, including the startup. 

@@ -206,7 +206,7 @@ operating systems using RPM, DEB, or binary:
 
 .. start-install-minio-systemd-desc
 
-The ``.deb`` or ``.rpm`` packages install the following `systemd <https://www.freedesktop.org/wiki/Software/systemd/>`__ service file to ``/usr/lib/systemd/system/minio.service``. 
+The ``.deb`` or ``.rpm`` packages install the following `systemd <https://systemd.io/>`__ service file to ``/usr/lib/systemd/system/minio.service``. 
 For binary installations, create this file manually on all MinIO hosts.
 
 .. note::

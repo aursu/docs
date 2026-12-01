@@ -9,7 +9,7 @@ This command supports any of the :ref:`global flags <minio-mc-global-options>`.
 .. mc-cmd:: --json
    :optional:
 
-   Enables `JSON lines <http://jsonlines.org/>`_ formatted output to the
+   Enables `JSON lines <https://jsonlines.org/>`_ formatted output to the
    console.
 
    For example:
