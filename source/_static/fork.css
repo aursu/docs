@@ -36,3 +36,38 @@
    gap: 0.35rem;
    text-decoration: none;
 }
+
+/* The search page (Sphinx's search.html, form without an action): the
+   theme's reset strips its input and button, so style them like the header
+   search box, side by side. */
+.content__body form[action=""] {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 0.5rem;
+   max-width: 32rem;
+   margin: 0 0 1.5rem;
+}
+.content__body form[action=""] input[type="text"] {
+   flex: 1 1 14rem;
+   padding: 0.6rem 0.85rem;
+   border: 1px solid var(--border-color, #d0d5dd);
+   border-radius: 0.4rem;
+   font: inherit;
+   background: var(--input-bg-color, #fff);
+   color: inherit;
+}
+.content__body form[action=""] input[type="submit"] {
+   padding: 0.6rem 1.1rem;
+   border: 1px solid var(--link-color, #006da0);
+   border-radius: 0.4rem;
+   font: inherit;
+   font-weight: 600;
+   background: transparent;
+   color: var(--link-color, #006da0);
+   cursor: pointer;
+}
+.content__body form[action=""] input[type="submit"]:hover {
+   background: var(--link-color, #006da0);
+   color: #fff;
+}
