@@ -46,31 +46,10 @@
 
          minio --help
 
-   .. tab-item:: macOS
-
-      The fork publishes no macOS binaries of ``minio``.
-      Build it from source (the **Source** tab), or run the container image
-      ``ghcr.io/aursu/minio`` with Docker Desktop:
-
-      .. code-block:: shell
-         :class: copyable
-
-         docker run -p 9000:9000 -p 9001:9001 ghcr.io/aursu/minio server /data --console-address :9001
-
-   .. tab-item:: Windows
-
-      The fork publishes no Windows binaries of ``minio``.
-      Build it from source (the **Source** tab), or run the container image
-      ``ghcr.io/aursu/minio`` with Docker Desktop:
-
-      .. code-block:: powershell
-
-         docker run -p 9000:9000 -p 9001:9001 ghcr.io/aursu/minio server /data --console-address :9001
-
    .. tab-item:: Source
 
-      Building from source is intended for developers and advanced users and
-      requires Go 1.26 or later and ``make``. See
+      Building from source, for example for another architecture, is intended for
+      developers and advanced users and requires Go 1.26 or later and ``make``. See
       `How to install Golang <https://go.dev/doc/install>`__.
 
       Run the following commands in a terminal to build ``minio`` from the

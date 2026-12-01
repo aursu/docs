@@ -37,7 +37,7 @@ The above example assumes that all components (KMS, MinIO, and KES) deploy on th
 You can specify additional IP or Hostnames based on the network configuration of your local host.
 
 Depending on your KMS configuration, you may need to pass the ``kes-server.cert`` as a trusted Certificate Authority.
-Defer to the client documentation for your chosen :kes-docs:`supported KMS target <_index.md#supported-kms-targets>` for instructions on trusting a third-party CA.
+Defer to the client documentation for your chosen :kes-docs:`supported KMS target <#supported-kms-targets>` for instructions on trusting a third-party CA.
 
 .. end-kes-generate-kes-certs-desc
 

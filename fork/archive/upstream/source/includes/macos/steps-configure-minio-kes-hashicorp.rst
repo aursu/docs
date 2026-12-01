@@ -14,7 +14,7 @@ Prior to starting these steps, create the following folders:
 Prerequisite
 ~~~~~~~~~~~~
 
-Depending on your chosen :kes-docs:`supported KMS target <_index.md#supported-kms-targets>` configuration, you may need to pass the ``kes-server.cert`` as a trusted Certificate Authority (CA).
+Depending on your chosen :kes-docs:`supported KMS target <#supported-kms-targets>` configuration, you may need to pass the ``kes-server.cert`` as a trusted Certificate Authority (CA).
 Defer to the client documentation for instructions on trusting a third-party CA.
 
 1) Create the MinIO Configurations

@@ -58,31 +58,10 @@
          All documentation assumes the ``mc`` binary from the release page,
          with no changes to binary naming.
 
-   .. tab-item:: macOS
-
-      The fork publishes no macOS binaries of ``mc``.
-      Build it from source (the **Source** tab), or run the container image
-      ``ghcr.io/aursu/mc`` with Docker Desktop:
-
-      .. code-block:: shell
-         :class: copyable
-
-         docker run --rm -it ghcr.io/aursu/mc --help
-
-   .. tab-item:: Windows
-
-      The fork publishes no Windows binaries of ``mc``.
-      Build it from source (the **Source** tab), or run the container image
-      ``ghcr.io/aursu/mc`` with Docker Desktop:
-
-      .. code-block:: powershell
-
-         docker run --rm -it ghcr.io/aursu/mc --help
-
    .. tab-item:: Source
 
-      Building from source is intended for developers and advanced users and
-      requires Go 1.26 or later and ``make``. See
+      Building from source, for example for another architecture, is intended for
+      developers and advanced users and requires Go 1.26 or later and ``make``. See
       `How to install Golang <https://go.dev/doc/install>`__.
 
       Run the following commands in a terminal to build ``mc`` from the

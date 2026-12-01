@@ -78,20 +78,18 @@ If your provider is not listed, use the Kubernetes Upstream documentation as a b
 Baremetal
 ---------
 
-MinIO supports deploying onto baremetal infrastructure - physical machines or virtualized hosts - running Linux, MacOS, and Windows.
+MinIO supports deploying onto baremetal infrastructure - physical machines or virtualized hosts - running Linux.
 You can also deploy MinIO as a container onto supported Operating Systems.
 
 - :ref:`Deploy MinIO onto RedHat Linux <deploy-minio-rhel>`
 - :ref:`Deploy MinIO onto Ubuntu Linux <deploy-minio-ubuntu>`
 - :ref:`Deploy MinIO as a Container <deploy-minio-container>`
-- :ref:`Deploy MinIO onto MacOS <deploy-minio-macos>`
-- :ref:`Deploy MinIO onto Windows <deploy-minio-windows>`
 
 .. important::
 
    MinIO strongly recommends :doc:`Linux (RHEL, Ubuntu) </operations/deployments/installation>` or :doc:`Kubernetes (Upstream, OpenShift) </operations/deployments/kubernetes>` for long-term development and production environments.
 
-   MinIO provides no guarantee of support for :abbr:`SNMD (Single-Node Multi-Drive)` or :abbr:`MNMD (Multi-Node Multi-Drive)` topologies on MacOS, Windows, or Containerized deployments.
+   MinIO provides no guarantee of support for :abbr:`SNMD (Single-Node Multi-Drive)` or :abbr:`MNMD (Multi-Node Multi-Drive)` topologies on Containerized deployments.
 
 .. toctree::
    :titlesonly:

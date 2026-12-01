@@ -1,10 +1,14 @@
-.. _deploy-minio-macos:
+.. _deploy-minio-ubuntu:
 
-=====================
-Deploy MinIO on MacOS
-=====================
+============================
+Deploy MinIO on Ubuntu Linux
+============================
 
 .. default-domain:: minio
+
+.. contents:: Table of Contents
+   :local:
+   :depth: 1
 
 .. container:: extlinks-video
 
@@ -12,23 +16,25 @@ Deploy MinIO on MacOS
    
    - `How to Connect to MinIO with JavaScript <https://www.youtube.com/watch?v=yUR4Fvx0D3E&list=PLFOIsHSSYIK3Dd3Y_x7itJT1NUKT5SxDh&index=5>`__
 
-This page documents deploying MinIO onto Apple MacOS hosts.
+This page documents deploying MinIO on Ubuntu Linux operating systems.
 
-MinIO officially supports MacOS operating systems in service status, which is typically 3 years from initial release.
+MinIO officially supports Ubuntu Long Term Support (LTS) releases in the **Standard** or **Ubuntu Pro** support phases of the Ubuntu life cycle.
+MinIO strongly recommends only those releases that include the Linux 5.X kernel and above for best performance.
 At the time of writing, that includes:
 
-- macOS 14 (Sonoma) (**Recommended**)
-- macOS 13 (Ventura)
-- macOS 12 (Monterey) 
+- Ubuntu 24.04+ LTS (Noble Numbat) (**Recommended**)
+- Ubuntu 22.04+ LTS (Jammy Jellyfish)
+- Ubuntu 20.04+ LTS (Focal Fossa)
+- Ubuntu 18.04.5 LTS (Bionic Beaver) (**Ubuntu Pro Only**)
 
-MinIO *may* run on older or out-of-support macOS releases, with limited support or troubleshooting from either MinIO or RedHat.
+The above list assumes your organization has the necessary service contracts with Ubuntu to ensure end-to-end supportability throughout the release's lifespan.
 
-MinIO supports both Intel and ARM-based macOS hardware and provides distinct binaries for each architecture.
-Ensure you download the correct binary as per the documentation for your host system.
+MinIO *may* run on versions of Ubuntu that use older kernels, are out of support, or are in legacy support phases, with limited support or troubleshooting from either MinIO or RedHat.
+
+The procedure focuses on production-grade Multi-Node Multi-Drive (MNMD) "Distributed" configurations.
+|MNMD| deployments provide enterprise-grade performance, availability, and scalability and are the recommended topology for all production workloads.
 
 The procedure includes guidance for deploying Single-Node Multi-Drive (SNMD) and Single-Node Single-Drive (SNSD) topologies in support of early development and evaluation environments.
-
-MinIO does not officially support Multi-Node Multi-Drive (MNMD) "Distributed" configurations on MacOS hosts.
 
 Considerations
 --------------
@@ -38,6 +44,7 @@ Review Checklists
 
 Ensure you have reviewed our published Hardware, Software, and Security checklists before attempting this procedure.
 
+
 Erasure Coding Parity
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -45,31 +52,112 @@ MinIO automatically determines the default :ref:`erasure coding <minio-erasure-c
 You can configure the per-object :term:`parity` setting when you set up the cluster *or* let MinIO select the default (``EC:4`` for production-grade clusters).
 
 Parity controls the relationship between object availability and storage on disk. 
-Use the MinIO `Erasure Code Calculator <https://www.min.io/product/erasure-code-calculator>`__ for guidance in selecting the appropriate erasure code parity level for your cluster.
+Use the MinIO `Erasure Code Calculator <https://min.io/product/erasure-code-calculator>`__ for guidance in selecting the appropriate erasure code parity level for your cluster.
 
 While you can change erasure parity settings at any time, objects written with a given parity do **not** automatically update to the new parity settings.
+
+Capacity-Based Planning
+~~~~~~~~~~~~~~~~~~~~~~~
+
+MinIO recommends planning storage capacity sufficient to store **at least** 2 years of data before reaching 70% usage.
+Performing :ref:`server pool expansion <expand-minio-distributed>` more frequently or on a "just-in-time" basis generally indicates an architecture or planning issue.
+
+For example, consider an application suite expected to produce at least 100 TiB of data per year and a 3 year target before expansion.
+By ensuring the deployment has ~500TiB of usable storage up front, the cluster can safely meet the 70% threshold with additional buffer for growth in data storage output per year.
+
+Consider using the MinIO `Erasure Code Calculator <https://min.io/product/erasure-code-calculator>`__ for guidance in planning capacity around specific erasure code settings.
 
 Procedure
 ---------
 
-1. Download the MinIO Binary
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Download the MinIO RPM
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The fork publishes no macOS binaries of ``minio``.
-Build it from the ``aursu/minio`` source; this needs Go 1.26 or later and ``make``
-(`How to install Golang <https://go.dev/doc/install>`__):
+Use the following commands to download the latest stable MinIO DEB and install it.
+
+.. code-block:: shell
+   :class: copyable
+   :substitutions:
+
+   wget |minio-deb| -O minio.deb
+   sudo dpkg -i minio.deb
+
+2. Review the ``systemd`` Service File
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``.deb`` package install the following `systemd <https://www.freedesktop.org/wiki/Software/systemd/>`__ service file to ``/usr/lib/systemd/system/minio.service``:
+    
+.. code-block:: shell
+   :class: copyable
+
+   [Unit]
+   Description=MinIO
+   Documentation=https://docs.min.io/community/minio-object-store/index.html
+   Wants=network-online.target
+   After=network-online.target
+   AssertFileIsExecutable=/usr/local/bin/minio
+
+   [Service]
+   WorkingDirectory=/usr/local
+
+   User=minio-user
+   Group=minio-user
+   ProtectProc=invisible
+
+   EnvironmentFile=-/etc/default/minio
+   ExecStartPre=/bin/bash -c "if [ -z \"${MINIO_VOLUMES}\" ]; then echo \"Variable MINIO_VOLUMES not set in /etc/default/minio\"; exit 1; fi"
+   ExecStart=/usr/local/bin/minio server $MINIO_OPTS $MINIO_VOLUMES
+
+   # MinIO RELEASE.2023-05-04T21-44-30Z adds support for Type=notify (https://www.freedesktop.org/software/systemd/man/systemd.service.html#Type=)
+   # This may improve systemctl setups where other services use `After=minio.server`
+   # Uncomment the line to enable the functionality
+   # Type=notify
+
+   # Let systemd restart this service always
+   Restart=always
+
+   # Specifies the maximum file descriptor number that can be opened by this process
+   LimitNOFILE=65536
+
+   # Specifies the maximum number of threads this process can create
+   TasksMax=infinity
+
+   # Disable timeout logic and wait until process is stopped
+   TimeoutStopSec=infinity
+   SendSIGKILL=no
+
+   [Install]
+   WantedBy=multi-user.target
+
+   # Built for ${project.name}-${project.version} (${project.name})
+
+3. Create a User and Group for MinIO
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``minio.service`` file runs as the ``minio-user`` User and Group by default.
+You can create the user and group using the ``groupadd`` and ``useradd`` commands. 
+The following example creates the user, group, and sets permissions to access the folder paths intended for use by MinIO. 
+These commands typically require root (``sudo``) permissions.
 
 .. code-block:: shell
    :class: copyable
 
-   git clone https://github.com/aursu/minio.git
-   cd minio
-   make build
-   sudo mv ./minio /usr/local/bin/minio
+   groupadd -r minio-user
+   useradd -M -r -g minio-user minio-user
 
-Alternatively, run the container image ``ghcr.io/aursu/minio`` with Docker Desktop, as :ref:`deploy-minio-container` describes.
+The command above creates the user **without** a home directory, as is typical for system service accounts.
 
-2. Enable TLS Connectivity
+You **must** ``chown`` the drive paths you intend to use with MinIO.
+If the ``minio-user`` user or group cannot read, write, or list contents of any drive, the MinIO process returns errors on startup.
+
+For example, the following command sets ``minio-user:minio-user`` as the user-group owner of all drives at ``/mnt/drives-n`` where ``n`` is between 1 and 16 inclusive:
+
+.. code-block:: shell
+   :class: copyable
+
+   chown -R minio-user:minio-user /mnt/drives-{1...16}
+
+4. Enable TLS Connectivity
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You can skip this step to deploy without TLS enabled. 
@@ -78,12 +166,13 @@ MinIO strongly recommends *against* non-TLS deployments outside of early develop
 Create or provide :ref:`Transport Layer Security (TLS) <minio-tls>` certificates to MinIO to automatically enable HTTPS-secured connections between the server and clients.
 
 MinIO expects the default certificate names of ``private.key`` and ``public.crt`` for the private and public keys respectively.
-Place the certificates in a dedicated directory:
+Place the certificates in a directory accessible by the ``minio-user`` user/group:
 
 .. code-block:: shell
    :class: copyable
 
    mkdir -p /opt/minio/certs
+   chown -R minio-user:minio-user /opt/minio/certs
 
    cp private.key /opt/minio/certs
    cp public.crt /opt/minio/certs
@@ -107,7 +196,7 @@ For more specific guidance on configuring MinIO for TLS, including multi-domain 
    Place the generated ``public.crt`` and ``private.key`` into the ``/path/to/certs`` directory to enable TLS for the MinIO deployment.
    Applications can use the ``public.crt`` as a trusted Certificate Authority to allow connections to the MinIO deployment without disabling certificate validation.
 
-3. Create the MinIO Environment File
+5. Create the MinIO Environment File
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Create an environment file at ``/etc/default/minio``. 
@@ -116,6 +205,49 @@ The MinIO service uses this file as the source of all :ref:`environment variable
 Modify the example to reflect your deployment topology. 
 
 .. tab-set::
+
+   .. tab-item:: Multi-Node Multi-Drive
+
+      Use Multi-Node Multi-Drive ("Distributed") deployment topologies in production environments.
+
+      .. code-block:: shell
+         :class: copyable
+
+         # Set the hosts and volumes MinIO uses at startup
+         # The command uses MinIO expansion notation {x...y} to denote a
+         # sequential series. 
+         # 
+         # The following example covers four MinIO hosts
+         # with 4 drives each at the specified hostname and drive locations.
+         #
+         # The command includes the port that each MinIO server listens on
+         # (default 9000).
+         # If you run without TLS, change https -> http
+
+         MINIO_VOLUMES="https://minio{1...4}.example.net:9000/mnt/disk{1...4}/minio"
+
+         # Set all MinIO server command-line options
+         #
+         # The following explicitly sets the MinIO Console listen address to
+         # port 9001 on all network interfaces. 
+         # The default behavior is dynamic port selection.
+
+         MINIO_OPTS="--console-address :9001 --certs-dir /opt/minio/certs"
+
+         # Set the root username. 
+         # This user has unrestricted permissions to perform S3 and 
+         # administrative API operations on any resource in the deployment.
+         #
+         # Defer to your organizations requirements for superadmin user name.
+
+         MINIO_ROOT_USER=minioadmin
+
+         # Set the root password
+         #
+         # Use a long, random, unique string that meets your organizations
+         # requirements for passwords.
+
+         MINIO_ROOT_PASSWORD=minio-secret-key-CHANGE-ME
 
    .. tab-item:: Single-Node Multi-Drive
 
@@ -165,6 +297,10 @@ Modify the example to reflect your deployment topology.
       Use Single-Node Single-Drive ("Standalone") deployments in early development and evaluation environments.
       MinIO does not recommend Standalone deployments in production, as the loss of the node or its storage medium results in data loss.
 
+      .. important::
+
+         SNSD deployments do not support storage expansion through adding new server pools.
+
       .. code-block:: shell
          :class: copyable
 
@@ -199,20 +335,17 @@ Modify the example to reflect your deployment topology.
 
 Specify any other :ref:`environment variables <minio-server-environment-variables>` or server command-line options as required by your deployment. 
 
-4. Start the MinIO Server
-~~~~~~~~~~~~~~~~~~~~~~~~~
+For distributed deployments, all nodes **must** have matching ``/etc/default/minio`` environment files.
+Use a utility such as ``shasum -a 256 /etc/default/minio`` on each node to verify an exact match across all nodes.
 
-The following command starts the MinIO Server attached to the current terminal/shell window:
+6. Start the MinIO Deployment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. code-block:: shell
-   :class: copyable
+Use ``systemctl start minio`` to start each node in the deployment.
 
-   export MINIO_CONFIG_ENV_FILE=/etc/default/minio
-   minio server --console-address :9001
+You can track the status of the startup using ``journalctl -u minio`` on each node.
 
-The command output resembles the following:
-
-.. code-block:: shell
+On successful startup, the MinIO process emits a summary of the deployment that resembles the following output:
 
 .. code-block:: shell
 
@@ -233,14 +366,20 @@ The command output resembles the following:
       $ mc alias set 'myminio' 'https://minio-1.example.net:9000' 'minioadmin' 'minioadmin'
 
    Docs: https://docs.min.io/community/minio-object-store/index.html
-   Status:         1 Online, 0 Offline. 
+   Status:         16 Online, 0 Offline. 
 
-The ``API`` block lists the network interfaces and port on which clients can access the MinIO S3 API.
-The ``Console`` block lists the network interfaces and port on which clients can access the MinIO Web Console.
+You may see increased log churn as the cluster starts up and synchronizes. 
 
-To run the MinIO server process in the background or as a daemon, defer to your MacOS OS documentation for best practices and procedures.
+Common reasons for startup failure include:
 
-5. Connect to the Deployment
+- The MinIO process does not have read-write-list access to the specified drives
+- The drives are not empty or contain non-MinIO data
+- The drives are not formatted or mounted properly
+- One or more hosts are not reachable over the network
+
+Following our checklists typically mitigates the risk of encountering those or similar issues.
+
+7. Connect to the Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. tab-set::
@@ -280,7 +419,7 @@ To run the MinIO server process in the background or as a daemon, defer to your 
       The hostname can be any MinIO node in the deployment.
       You can also specify the hostname load balancer, reverse proxy, or similar network control plane that handles connections to the deployment.
 
-6. Next Steps
+8. Next Steps
 ~~~~~~~~~~~~~
 
 TODO

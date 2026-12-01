@@ -51,7 +51,7 @@ MinIO automatically determines the default :ref:`erasure coding <minio-erasure-c
 You can configure the per-object :term:`parity` setting when you set up the cluster *or* let MinIO select the default (``EC:4`` for production-grade clusters).
 
 Parity controls the relationship between object availability and storage on disk. 
-Use the MinIO `Erasure Code Calculator <https://www.min.io/product/erasure-code-calculator>`__ for guidance in selecting the appropriate erasure code parity level for your cluster.
+Use the MinIO `Erasure Code Calculator <https://min.io/product/erasure-code-calculator>`__ for guidance in selecting the appropriate erasure code parity level for your cluster.
 
 While you can change erasure parity settings at any time, objects written with a given parity do **not** automatically update to the new parity settings.
 
@@ -61,19 +61,12 @@ Procedure
 1. Download the MinIO Binary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The fork publishes no Windows binaries of ``minio``.
-Build ``minio.exe`` from the ``aursu/minio`` source with Go 1.26 or later
-(`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
+Download the MinIO executable from the following URL:
 
-.. code-block:: powershell
+.. code-block:: shell
    :class: copyable
 
-   git clone https://github.com/aursu/minio.git
-   cd minio
-   go build -tags kqueue -o minio.exe .
-
-A binary built this way reports a development version. Alternatively, run the
-container image ``ghcr.io/aursu/minio`` with Docker Desktop.
+   https://dl.min.io/server/minio/release/windows-amd64/minio.exe
    
 The next step includes instructions for running the executable. 
 You cannot run the executable from the Explorer or by double clicking the file.
@@ -182,21 +175,12 @@ For more information, see the :ref:`minio-console` documentation.
 
 The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO deployment from Powershell.
 
-The fork publishes no Windows binaries of ``mc``.
-Build ``mc.exe`` from the ``aursu/mc`` source with Go 1.26 or later
-(`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
+Download the standalone MinIO client for Windows from the following link:
 
-.. code-block:: powershell
-   :class: copyable
+https://dl.min.io/client/mc/release/windows-amd64/mc.exe
 
-   git clone https://github.com/aursu/mc.git
-   cd mc
-   go build -tags kqueue -o mc.exe .
-
-A binary built this way reports a development version. Alternatively, run the
-container image ``ghcr.io/aursu/mc`` with Docker Desktop.
-
-Then run it from the Command Prompt or PowerShell:
+Double click on the file to run it.
+Or, run the following in the Command Prompt or PowerShell.
 
 .. code-block::
    :class: copyable

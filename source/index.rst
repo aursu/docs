@@ -70,13 +70,13 @@ Quickstart
 
    .. tab-item:: Baremetal
 
-      1. Download the MinIO Server Process for your Operating System
+      1. Download the MinIO Server Process
 
-         Follow the instructions on the `MinIO Download Page <https://min.io/downloads?ref=docs>`__ for your operating system to download and install the :mc:`minio server` process.
+         Follow the instructions on the `Downloads page <https://aursu.github.io/downloads/minio/>`__ to install the :mc:`minio server` binary for Linux (amd64 or arm64).
 
       2. Create a folder for use with MinIO
 
-         For example, create a folder ``~/minio`` in Linux/MacOS or ``C:\minio`` in Windows.
+         For example, create a folder ``~/minio``.
 
       3. Start the MinIO Server
 
@@ -86,7 +86,6 @@ Quickstart
             :class: copyable
 
             minio server ~/minio --console-address :9001
-            # For windows, use minio.exe server ~/minio --console-address :9001`
 
          The output includes connection instructions for both :mc:`mc` and connecting to the Console using your browser.
 

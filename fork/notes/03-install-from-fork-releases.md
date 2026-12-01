@@ -17,12 +17,20 @@ Date: 2026-12-01.
   fork publishes none. The RHEL and Ubuntu deployment pages download the
   binary and ask to *create* the `systemd` service file the packages used to
   install; other pages that assumed the packages say the same.
-- **macOS and Windows** pages and tabs stay, without binaries: they build
-  `minio` / `mc` from the `aursu` source (`make build`; on Windows
-  `go build -tags kqueue -o <binary>.exe .`) or run the container image with
-  Docker Desktop. Homebrew (`minio/stable/…`) is removed.
+- **macOS and Windows** pages, tabs and dropdowns, and **Homebrew**
+  (`minio/stable/…`), are removed: the fork publishes no binaries for them.
+  Unsigned binaries were rejected (macOS quarantines browser downloads and
+  notarisation needs a paid Apple account; Windows SmartScreen warns). The
+  container pages keep their notes on Docker hosts running macOS or
+  Windows: those are about running the image.
+- **Archive**: everything removed is kept in `fork/archive/` as upstream had
+  it (`minio/docs` `0f20cb5c6`), with what came from where and how to bring
+  each part back (`fork/archive/README.md`).
 - **Other architectures** (ppc64le, s390x): built from source with
   `make build GOARCH=<arch>`.
+- **Unused download machinery**: the `|minio-rpm|`, `|minio-deb|`,
+  `|minio-binary|` … substitutions, `sync-minio-version.sh` (it read
+  `min.io/assets/downloads-minio.json`) and its Makefile target.
 - **Upgrades**: `mc admin update` and `mc update` download from
   `dl.min.io`, which no longer serves binaries, and the fork's release
   files are not in its layout. The upgrade page says so and keeps the
@@ -59,8 +67,12 @@ Date: 2026-12-01.
 
 ## Not changed
 
-- The substitutions `|minio-rpm|`, `|minio-deb|` … in `default-conf.py`:
-  no page uses them any more.
+- Notes on Docker hosts running macOS or Windows (paths, `--security-opt`)
+  in the container pages, `mc`'s configuration paths on Windows in the
+  reference, and the Operator's `kubectl` plugin for macOS/Windows (upstream
+  binaries).
+- Hidden `cond:: windows` blocks (`minio-logging`, `publish-events-*`):
+  the build never renders them.
 - `minio-linux-*` assets exist from the release that carries aursu/minio
   note 76; until then the server binary links answer 404, the `mc` ones
   work.

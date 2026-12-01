@@ -219,8 +219,6 @@ Procedure
 
    The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
 
-   Select your operating system for instructions.
-
    .. dropdown:: GNU/Linux
 
       The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO server from the commandline.
@@ -244,83 +242,6 @@ Procedure
          mc alias set local http://127.0.0.1:9000 {MINIO_ROOT_USER} {MINIO_ROOT_PASSWORD}
          mc admin info local
 
-      Replace ``{MINIO_ROOT_USER}`` and ``{MINIO_ROOT_PASSWORD}`` with the credentials you defined for the container with the ``-e`` flags.
-      
-      The :mc:`mc alias set` takes four arguments:
-   
-      - The name of the alias
-      - The hostname or IP address and port of the MinIO server
-      - The Access Key for a MinIO :ref:`user <minio-users>`
-      - The Secret Key for a MinIO :ref:`user <minio-users>`
-
-      For additional details about this command, see :ref:`alias`.
-
-   .. dropdown:: MacOS
-
-      The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
-      
-      The fork publishes no macOS binaries of ``mc``.
-      Build it from the ``aursu/mc`` source; this needs Go 1.26 or later and ``make``
-      (`How to install Golang <https://go.dev/doc/install>`__):
-
-      .. code-block:: shell
-         :class: copyable
-
-         git clone https://github.com/aursu/mc.git
-         cd mc
-         make build
-         sudo mv ./mc /usr/local/bin/mc
-
-      Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.
-      
-      .. code-block:: shell
-         :class: copyable
-      
-         mc alias set local http://127.0.0.1:9000 {MINIO_ROOT_USER} {MINIO_ROOT_PASSWORD}
-         mc admin info local
-      
-      Replace ``{MINIO_ROOT_USER}`` and ``{MINIO_ROOT_PASSWORD}`` with the credentials you defined for the container with the ``-e`` flags.
-
-      The :mc:`mc alias set` takes four arguments:
-   
-      - The name of the alias
-      - The hostname or IP address and port of the MinIO server
-      - The Access Key for a MinIO :ref:`user <minio-users>`
-      - The Secret Key for a MinIO :ref:`user <minio-users>`
-
-      For additional details about this command, see :ref:`alias`.
-      
-   .. dropdown:: Windows
-   
-      The fork publishes no Windows binaries of ``mc``.
-      Build ``mc.exe`` from the ``aursu/mc`` source with Go 1.26 or later
-      (`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
-
-      .. code-block:: powershell
-         :class: copyable
-
-         git clone https://github.com/aursu/mc.git
-         cd mc
-         go build -tags kqueue -o mc.exe .
-
-      A binary built this way reports a development version. Alternatively, run the
-      container image ``ghcr.io/aursu/mc`` with Docker Desktop.
-
-      Then run it from the Command Prompt or PowerShell:
-
-      .. code-block::
-         :class: copyable
-
-         \path\to\mc.exe --help
-         
-      Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.
-   
-      .. code-block:: shell
-         :class: copyable
-   
-         mc.exe alias set local http://127.0.0.1:9000 {MINIO_ROOT_USER} {MINIO_ROOT_PASSWORD}
-         mc.exe admin info local
-   
       Replace ``{MINIO_ROOT_USER}`` and ``{MINIO_ROOT_PASSWORD}`` with the credentials you defined for the container with the ``-e`` flags.
       
       The :mc:`mc alias set` takes four arguments:

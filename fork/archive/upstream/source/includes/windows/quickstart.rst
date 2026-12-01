@@ -9,7 +9,7 @@ This procedure deploys a :ref:`Single-Node Single-Drive <minio-installation-comp
    This documentation only covers Single-Node Single-Drive deployments.
    Due to NTFS behaviors and limitations, MinIO does not recommend multi-node multi-drive deployments on Windows hosts.
 
-   Use :doc:`Linux hosts </operations/deployments/installation>` or :doc:`Kubernetes </operations/deployments/kubernetes>` for deploying production-ready distributed MinIO deployments.
+   Use :minio-docs:`Linux hosts <minio/linux/operations/installation.html>` or :minio-docs:`Kubernetes <minio/kubernetes/upstream/index.html>` for deploying production-ready distributed MinIO deployments.
 
 Use Windows-based MinIO deployments for early development and evaluation.
 MinIO strongly recommends Linux (RHEL, Ubuntu) systems for long-term development and production environments.
@@ -27,19 +27,12 @@ Procedure
 
 #. Install the MinIO Server
 
-   The fork publishes no Windows binaries of ``minio``.
-   Build ``minio.exe`` from the ``aursu/minio`` source with Go 1.26 or later
-   (`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
+   Download the MinIO executable from the following URL:
 
-   .. code-block:: powershell
+   .. code-block:: shell
       :class: copyable
 
-      git clone https://github.com/aursu/minio.git
-      cd minio
-      go build -tags kqueue -o minio.exe .
-
-   A binary built this way reports a development version. Alternatively, run the
-   container image ``ghcr.io/aursu/minio`` with Docker Desktop.
+      https://dl.min.io/server/minio/release/windows-amd64/minio.exe
       
    The next step includes instructions for running the executable. 
    You cannot run the executable from the Explorer or by double clicking the file.
@@ -93,21 +86,12 @@ Procedure
 
    The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
 
-   The fork publishes no Windows binaries of ``mc``.
-   Build ``mc.exe`` from the ``aursu/mc`` source with Go 1.26 or later
-   (`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
+   Download the standalone MinIO server for Windows from the following link:
 
-   .. code-block:: powershell
-      :class: copyable
+   https://dl.min.io/client/mc/release/windows-amd64/mc.exe
 
-      git clone https://github.com/aursu/mc.git
-      cd mc
-      go build -tags kqueue -o mc.exe .
-
-   A binary built this way reports a development version. Alternatively, run the
-   container image ``ghcr.io/aursu/mc`` with Docker Desktop.
-
-   Then run it from the Command Prompt or PowerShell:
+   Double click on the file to run it.
+   Or, run the following in the Command Prompt or PowerShell.
    
    .. code-block::
       :class: copyable
