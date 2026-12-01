@@ -12,10 +12,11 @@ MinIO Console Settings
 
 .. versionchanged:: RELEASE.2025-05-24T17-08-30Z
 
-   The Console now presents only object browser capabilities similar to those available through the :mc:`mc` tool.
-   For administrative interactions, such as user management, use the :mc:`mc admin` command.
+   Upstream MinIO reduced the embedded Console to object browser capabilities similar to those available through the :mc:`mc` tool, and some of the settings on this page lost their purpose there.
 
-   Some of the settings on this page may no longer be relevant for newer deployments.
+.. versionchanged:: RELEASE.2026-11-24T06-24-34Z.aursu.1
+
+   The aursu/minio fork embeds the full Console again (see :ref:`minio-console`), and the settings on this page apply to it.
 
 This page covers settings that manage access and behavior for the MinIO Console. 
 
