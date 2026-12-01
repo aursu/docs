@@ -219,8 +219,6 @@ Procedure
 
    The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
 
-   Select your operating system for instructions.
-
    .. dropdown:: GNU/Linux
 
       The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO server from the commandline.
@@ -231,7 +229,7 @@ Procedure
       .. code-block:: shell
          :class: copyable
          
-         wget https://dl.min.io/client/mc/release/linux-amd64/mc
+         wget -O mc https://github.com/aursu/mc/releases/latest/download/mc-linux-amd64
          chmod +x mc
          sudo mv mc /usr/local/bin/mc
    
@@ -244,95 +242,6 @@ Procedure
          mc alias set local http://127.0.0.1:9000 {MINIO_ROOT_USER} {MINIO_ROOT_PASSWORD}
          mc admin info local
 
-      Replace ``{MINIO_ROOT_USER}`` and ``{MINIO_ROOT_PASSWORD}`` with the credentials you defined for the container with the ``-e`` flags.
-      
-      The :mc:`mc alias set` takes four arguments:
-   
-      - The name of the alias
-      - The hostname or IP address and port of the MinIO server
-      - The Access Key for a MinIO :ref:`user <minio-users>`
-      - The Secret Key for a MinIO :ref:`user <minio-users>`
-
-      For additional details about this command, see :ref:`alias`.
-
-   .. dropdown:: MacOS
-
-      The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
-      
-      .. tab-set::
-      
-         .. tab-item:: Homebrew
-      
-            Run the following command to install the latest stable MinIO Client package using `Homebrew <https://brew.sh>`_.
-      
-            .. code-block:: shell
-               :class: copyable
-      
-               brew install minio/stable/mc
-
-         .. tab-item:: Binary (arm64)
-      
-            Run the following commands to install the latest stable MinIO Client package using a binary package for Apple chips.
-
-            .. code-block:: shell
-               :class: copyable
-
-               curl -O https://dl.min.io/client/mc/release/darwin-arm64/mc
-               chmod +x mc
-               sudo mv mc /usr/local/bin/mc
-
-         .. tab-item:: Binary (amd64)
-                       
-            Run the following commands to install the latest stable MinIO Client package using a binary package for Intel chips.
-
-            .. code-block:: shell
-               :class: copyable
-
-               curl -O https://dl.min.io/client/mc/release/darwin-amd64/mc
-               chmod +x mc
-               sudo mv mc /usr/local/bin/mc
-      
-      Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.
-      
-      .. code-block:: shell
-         :class: copyable
-      
-         mc alias set local http://127.0.0.1:9000 {MINIO_ROOT_USER} {MINIO_ROOT_PASSWORD}
-         mc admin info local
-      
-      Replace ``{MINIO_ROOT_USER}`` and ``{MINIO_ROOT_PASSWORD}`` with the credentials you defined for the container with the ``-e`` flags.
-
-      The :mc:`mc alias set` takes four arguments:
-   
-      - The name of the alias
-      - The hostname or IP address and port of the MinIO server
-      - The Access Key for a MinIO :ref:`user <minio-users>`
-      - The Secret Key for a MinIO :ref:`user <minio-users>`
-
-      For additional details about this command, see :ref:`alias`.
-      
-   .. dropdown:: Windows
-   
-      Download the standalone MinIO server for Windows from the following link:
-   
-      https://dl.min.io/client/mc/release/windows-amd64/mc.exe
-   
-      Double click on the file to run it.
-      Or, run the following in the Command Prompt or PowerShell.
-      
-      .. code-block::
-         :class: copyable
-   
-         \path\to\mc.exe --help
-         
-      Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.
-   
-      .. code-block:: shell
-         :class: copyable
-   
-         mc.exe alias set local http://127.0.0.1:9000 {MINIO_ROOT_USER} {MINIO_ROOT_PASSWORD}
-         mc.exe admin info local
-   
       Replace ``{MINIO_ROOT_USER}`` and ``{MINIO_ROOT_PASSWORD}`` with the credentials you defined for the container with the ``-e`` flags.
       
       The :mc:`mc alias set` takes four arguments:

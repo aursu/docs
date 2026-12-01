@@ -67,7 +67,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc sql [FLAGS] play/mybucket
+      mc sql [FLAGS] myminio/mybucket
 
 .. mc-cmd:: --query, e
    :required:

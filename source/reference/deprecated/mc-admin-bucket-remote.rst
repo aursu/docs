@@ -133,7 +133,7 @@ Syntax
       .. code-block:: shell
          :class: copyable
 
-         mc admin bucket remote add play/mybucket
+         mc admin bucket remote add myminio/mybucket
 
    .. mc-cmd:: DESTINATION
 
@@ -236,7 +236,7 @@ Syntax
       .. code-block:: shell
          :class: copyable
 
-         mc admin bucket remote rm play/mybucket
+         mc admin bucket remote rm myminio/mybucket
 
    .. mc-cmd:: ARN
      

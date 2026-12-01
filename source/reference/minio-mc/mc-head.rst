@@ -76,7 +76,7 @@ Parameters
 
    .. code-block:: none
 
-      mc head play/mybucket/object.txt
+      mc head myminio/mybucket/object.txt
 
    You can specify multiple objects on the same or different MinIO
    deployments. For example:

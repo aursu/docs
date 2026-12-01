@@ -84,7 +84,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc retention info play/mybucket/object.txt
+      mc retention info myminio/mybucket/object.txt
 
    - If the ``ALIAS`` specifies a bucket or bucket prefix, include 
       :mc-cmd:`~mc retention info --recursive` to return the object

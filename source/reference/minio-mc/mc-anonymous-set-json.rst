@@ -72,7 +72,7 @@ Parameters
 
    .. code-block:: shell
             
-      mc anonymous set-json public play/mybucket
+      mc anonymous set-json public myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

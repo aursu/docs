@@ -59,7 +59,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc encrypt clear play/mybucket
+      mc encrypt clear myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

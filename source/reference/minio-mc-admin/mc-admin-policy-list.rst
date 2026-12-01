@@ -26,12 +26,12 @@ The :mc:`mc admin policy list` command has equivalent functionality to :mc:`mc a
 
    .. tab-item:: EXAMPLE
 
-      The following command displays a list of the policies currently current on the :term:`alias` ``play``.
+      The following command displays a list of the policies currently current on the :term:`alias` ``myminio``.
 
       .. code-block:: shell
          :class: copyable
 
-         mc admin policy ls play
+         mc admin policy ls myminio
 
    .. tab-item:: SYNTAX
 

@@ -104,10 +104,6 @@ sync-minio-server-docs:
 	@echo "Retrieving select docs from github.com/aursu/minio/docs"
 	@(./sync-minio-server-docs.sh)
 
-sync-minio-version:
-	@echo "Retrieving MinIO latest version and download URLs"
-	@(./sync-minio-version.sh)
-
 sync-sdks:
 	@(./sync-docs.sh)
 
@@ -118,7 +114,6 @@ sync-operator-crd:
 sync-deps:
 # C++ and Rust repos do not have any releases yet.
 	@echo "Synchronizing all external dependencies"
-#	@make sync-minio-version
 	@make sync-kes-version
 	@make sync-minio-server-docs
 

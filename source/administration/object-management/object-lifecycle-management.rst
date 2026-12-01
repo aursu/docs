@@ -52,7 +52,7 @@ The output includes the storage tier of each object:
 
 .. code-block:: shell
 
-   $ mc ls play/mybucket
+   $ mc ls myminio/mybucket
    [2022-11-08 11:30:24 PST]    52MB  STANDARD log-data.csv
    [2022-11-09 12:20:18 PST]    120MB WARM event-2022-11-09.mp4
 

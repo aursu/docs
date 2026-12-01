@@ -154,7 +154,7 @@ Syntax
    .. code-block:: shell
       :class: copyable
 
-      mc admin bucket quota play/mybucket
+      mc admin bucket quota myminio/mybucket
 
    Omit all other arguments to return the current quota settings for the
    specified bucket.

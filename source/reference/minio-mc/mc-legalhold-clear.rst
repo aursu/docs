@@ -73,7 +73,7 @@ Parameters
 
    .. code-block:: shell
       
-      mc legalhold clear play/mybucket/myobjects/objects.txt
+      mc legalhold clear myminio/mybucket/myobjects/objects.txt
 
 .. mc-cmd:: --recursive, r
    :optional:

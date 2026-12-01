@@ -248,13 +248,8 @@ KES does not accept any client requests until it completes validation of all spe
 
 .. important::
 
-   The MinIO KES ``Play`` sandbox is public and grants root access to all created External Keys (EK). 
-   Any |EK| stored on the ``Play`` sandbox may be accessed or destroyed at any time, rendering protected data vulnerable or permanently unreadable. 
-   
-   - **Never** use the ``Play`` sandbox to protect data you cannot afford to lose or reveal.
-
-   - **Never** generate |EK| using names that reveal private, confidential, or internal naming conventions for your organization.
-
-   - **Never** use the ``Play`` sandbox for production environments.
+   A KES server for evaluation, such as one started in development mode, holds keys that are
+   lost with it. **Never** use it to protect data you cannot afford to lose, and **never** use it
+   for production environments.
 
 .. end-kes-play-sandbox-warning

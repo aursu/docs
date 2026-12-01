@@ -66,14 +66,14 @@ Parameters
 
    .. code-block:: shell
 
-      mc share upload play/mybucket/object.txt
+      mc share upload myminio/mybucket/object.txt
 
    You can specify multiple objects on the same or different MinIO deployments.
    For example:
 
    .. code-block:: shell
 
-      mc share upload play/mybucket/object.txt play/mybucket/otherobject.txt
+      mc share upload myminio/mybucket/object.txt myminio/mybucket/otherobject.txt
 
    If specifying the path to a bucket or bucket prefix, you **must** also
    specify the :mc-cmd:`~mc share upload --recursive` argument. For
@@ -81,9 +81,9 @@ Parameters
 
    .. code-block:: shell
 
-      mc share upload --recursive play/mybucket/
+      mc share upload --recursive myminio/mybucket/
 
-      mc share upload --recursive play/mybucket/myprefix/
+      mc share upload --recursive myminio/mybucket/myprefix/
 
 .. mc-cmd:: --content-type, T
 
@@ -202,7 +202,7 @@ Generate a URL to Upload Object(s)
 
          for file in ~/Documents/photos/
          do
-            curl https://play.min.io/mybucket/ \
+            curl http://localhost:9000/mybucket/ \
             -F policy=AAAAA -F x-amz-algorithm=AWS4-HMAC-SHA256 \
             -F x-amz-credential=AAAA/us-east-1/s3/aws4_request \
             -F x-amz-date=20200812T202556Z \

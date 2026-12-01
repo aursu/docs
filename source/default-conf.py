@@ -203,18 +203,6 @@ rst_prolog = """
 .. |kes-stable| replace:: KESLATEST
 .. |minio-tag| replace:: `MINIOLATEST <https://github.com/minio/minio/releases/tag/MINIOLATEST>`__
 .. |minio-latest| replace:: MINIOLATEST
-.. |minio-rpm| replace:: RPMURL
-.. |minio-deb| replace:: DEBURL
-.. |minio-binary| replace:: MINIOURL
-.. |minio-rpm-arm64| replace:: RPMARM64URL
-.. |minio-deb-arm64| replace:: DEBARM64URL
-.. |minio-binary-arm64| replace:: MINIOARM64URL
-.. |minio-rpm-ppc64le| replace:: RPMPPC64LEURL
-.. |minio-deb-ppc64le| replace:: DEBPPC64LEURL
-.. |minio-binary-ppc64le| replace:: MINIOPPC64LEURL
-.. |minio-rpms-390x| replace:: RPMS390XURL
-.. |minio-debs-390x| replace:: DEBS390XURL
-.. |minio-binarys-390x| replace:: MINIOS390XURL
 .. |subnet| replace:: MinIO SUBNET
 .. |subnet-short| replace:: SUBNET
 .. |SNSD| replace:: :abbr:`SNSD (Single-Node Single-Drive)`

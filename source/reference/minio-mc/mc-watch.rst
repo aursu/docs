@@ -82,9 +82,9 @@ Parameters
    The bucket prefix in which to watch for the specified 
    :mc-cmd:`~mc watch --event`.
 
-   For example, given a :mc-cmd:`~mc watch ALIAS` of ``play/mybucket`` and a 
+   For example, given a :mc-cmd:`~mc watch ALIAS` of ``myminio/mybucket`` and a 
    :mc-cmd:`~mc watch --prefix` of ``photos``, only events in 
-   ``play/mybucket/photos`` trigger bucket notifications.
+   ``myminio/mybucket/photos`` trigger bucket notifications.
 
 .. mc-cmd:: --recursive, r
    
@@ -98,9 +98,9 @@ Parameters
    The bucket suffix in which to watch for the specified 
    :mc-cmd:`~mc watch --event`.
 
-   For example, given a :mc-cmd:`~mc watch ALIAS` of ``play/mybucket`` and a 
+   For example, given a :mc-cmd:`~mc watch ALIAS` of ``myminio/mybucket`` and a 
    :mc-cmd:`~mc watch --suffix` of ``.jpg``, only events in 
-   ``play/mybucket/*.jpg`` trigger bucket notifications.
+   ``myminio/mybucket/*.jpg`` trigger bucket notifications.
 
 Global Flags
 ~~~~~~~~~~~~

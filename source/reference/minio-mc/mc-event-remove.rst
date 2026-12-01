@@ -72,7 +72,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc event rm play/mybucket
+      mc event rm myminio/mybucket
 
 .. mc-cmd:: ARN
    :required:
@@ -142,9 +142,9 @@ Parameters
    The bucket prefix in which the command removes bucket notifications.
 
    For example, given a :mc-cmd:`~mc event rm ALIAS` of
-   ``play/mybucket`` and a :mc-cmd:`~mc event rm --prefix` of
+   ``myminio/mybucket`` and a :mc-cmd:`~mc event rm --prefix` of
    ``photos``, the command only removes bucket notifications in
-   ``play/mybucket/photos``.
+   ``myminio/mybucket/photos``.
 
 .. mc-cmd:: --suffix
    :optional:
@@ -152,9 +152,9 @@ Parameters
    The bucket suffix in which the command removes bucket notifications.
 
    For example, given a :mc-cmd:`~mc event rm ALIAS` of
-   ``play/mybucket`` and a :mc-cmd:`~mc event rm --suffix` of
+   ``myminio/mybucket`` and a :mc-cmd:`~mc event rm --suffix` of
    ``.jpg``, the command only removes bucket notifications in
-   ``play/mybucket/*.jpg``.
+   ``myminio/mybucket/*.jpg``.
 
 Global Flags
 ~~~~~~~~~~~~

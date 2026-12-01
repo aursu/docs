@@ -1,8 +1,8 @@
 .. start-install-minio-binary-desc
 
-The following tabs provide examples of installing MinIO onto 64-bit Linux operating systems using RPM, DEB, or binary.
-The RPM and DEB packages automatically install MinIO to the necessary system paths and create a ``minio`` service for ``systemctl``.
-MinIO strongly recommends using the RPM or DEB installation routes.
+The following examples install the ``minio`` binary of the latest `aursu/minio release <https://github.com/aursu/minio/releases>`__ onto 64-bit Linux.
+The fork publishes binaries for amd64 (``minio-linux-amd64``) and arm64 (``minio-linux-arm64``), and no RPM or DEB packages:
+create the ``minio`` service for ``systemctl`` yourself, as the deployment procedure describes.
 To update deployments managed using ``systemctl``, see :ref:`minio-upgrade-systemctl`.
 
 .. dropdown:: amd64 (Intel or AMD 64-bit processors)
@@ -12,32 +12,6 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade-syste
 
    .. tab-set::
    
-      .. tab-item:: RPM (RHEL)
-         :sync: rpm
-   
-         Use the following commands to download the latest stable MinIO RPM and
-         install it.
-   
-         .. code-block:: shell
-            :class: copyable
-            :substitutions:
-   
-            wget |minio-rpm| -O minio.rpm
-            sudo dnf install minio.rpm
-   
-      .. tab-item:: DEB (Debian/Ubuntu)
-         :sync: deb
-   
-         Use the following commands to download the latest stable MinIO DEB and
-         install it:
-   
-         .. code-block:: shell
-            :class: copyable
-            :substitutions:
-   
-            wget |minio-deb| -O minio.deb
-            sudo dpkg -i minio.deb
-   
       .. tab-item:: Binary
          :sync: binary
    
@@ -47,7 +21,7 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade-syste
          .. code-block:: shell
             :class: copyable
    
-            wget https://dl.min.io/server/minio/release/linux-amd64/minio
+            wget -O minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
             chmod +x minio
             sudo mv minio /usr/local/bin/
 
@@ -57,32 +31,6 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade-syste
 
    .. tab-set::
    
-      .. tab-item:: RPM (RHEL)
-         :sync: rpm
-   
-         Use the following commands to download the latest stable MinIO RPM and
-         install it.
-   
-         .. code-block:: shell
-            :class: copyable
-            :substitutions:
-   
-            wget |minio-rpmarm64| -O minio.rpm
-            sudo dnf install minio.rpm
-   
-      .. tab-item:: DEB (Debian/Ubuntu)
-         :sync: deb
-   
-         Use the following commands to download the latest stable MinIO DEB and
-         install it:
-   
-         .. code-block:: shell
-            :class: copyable
-            :substitutions:
-   
-            wget |minio-debarm64| -O minio.deb
-            sudo dpkg -i minio.deb
-   
       .. tab-item:: Binary
          :sync: binary
    
@@ -92,18 +40,16 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade-syste
          .. code-block:: shell
             :class: copyable
    
-            wget https://dl.min.io/server/minio/release/linux-arm64/minio
+            wget -O minio https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64
             chmod +x minio
             MINIO_ROOT_USER=admin MINIO_ROOT_PASSWORD=password ./minio server /mnt/data --console-address ":9001"
 
 .. dropdown:: Other Architectures
 
-   MinIO also supports additional architectures:
-
-   - ppc64le
-   - s390x
-
-   For instructions to download the binary, RPM, or DEB files for those architectures, see the `MinIO download page <https://min.io/download#/linux?ref=docs-install>`__.
+   The fork publishes binaries for Linux on amd64 and arm64 only, and no RPM or DEB packages.
+   For another architecture, build ``minio`` from the
+   `aursu/minio <https://github.com/aursu/minio>`__ source with Go 1.26 or later:
+   ``make build GOARCH=<arch>`` (for example ``ppc64le`` or ``s390x``).
 
 .. end-install-minio-binary-desc
 
@@ -155,36 +101,11 @@ MinIO deployment.
 
 .. start-upgrade-minio-binary-desc
 
-The following tabs provide examples of updating MinIO onto 64-bit Linux
-operating systems using RPM, DEB, or binary:
+The following example replaces the ``minio`` binary with the latest
+`aursu/minio release <https://github.com/aursu/minio/releases>`__ on 64-bit
+Linux; on arm64, download ``minio-linux-arm64``:
 
 .. tab-set::
-
-   .. tab-item:: RPM (RHEL)
-      :sync: rpm
-
-      Use the following commands to download the latest stable MinIO RPM and
-      update the existing installation.
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         wget |minio-rpm| -O minio.rpm
-         sudo dnf update minio.rpm
-
-   .. tab-item:: DEB (Debian/Ubuntu)
-      :sync: deb
-
-      Use the following commands to download the latest stable MinIO DEB and
-      upgrade the existing installation:
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         wget |minio-deb| -O minio.deb
-         sudo dpkg -i minio.deb
 
    .. tab-item:: Binary
       :sync: binary
@@ -195,7 +116,7 @@ operating systems using RPM, DEB, or binary:
       .. code-block:: shell
          :class: copyable
 
-         wget https://dl.min.io/server/minio/release/linux-amd64/minio
+         wget -O minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
          chmod +x minio
          sudo mv -f ./minio /usr/local/bin/minio
 
@@ -206,8 +127,7 @@ operating systems using RPM, DEB, or binary:
 
 .. start-install-minio-systemd-desc
 
-The ``.deb`` or ``.rpm`` packages install the following `systemd <https://systemd.io/>`__ service file to ``/usr/lib/systemd/system/minio.service``. 
-For binary installations, create this file manually on all MinIO hosts.
+Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/lib/systemd/system/minio.service`` on all MinIO hosts.
 
 .. note::
    

@@ -313,10 +313,8 @@ As each pool completes decommissioning, you can safely remove it from the
 deployment configuration. Modify the startup command for each remaining MinIO
 server in the deployment and remove the decommissioned pool.
 
-The ``.deb`` or ``.rpm`` packages install a 
-`systemd <https://systemd.io/>`__ service file to 
-``/lib/systemd/system/minio.service``. For binary installations, this
-procedure assumes the file was created manually as per the 
+This procedure assumes the `systemd <https://systemd.io/>`__ service file
+``/usr/lib/systemd/system/minio.service`` created as per the
 :ref:`deploy-minio-distributed` procedure.
 
 The ``minio.service`` file uses an environment file located at 
@@ -505,8 +503,7 @@ For persistent failures, use :mc:`mc admin logs` or review the ``systemd`` logs 
 Once decommissioning completes, you can safely remove the pools from the deployment configuration. 
 Modify the startup command for each remaining MinIO server in the deployment and remove the decommissioned pool.
 
-The ``.deb`` or ``.rpm`` packages install a `systemd <https://systemd.io/>`__ service file to ``/lib/systemd/system/minio.service``. 
-For binary installations, this procedure assumes the file was created manually as per the :ref:`deploy-minio-distributed` procedure.
+This procedure assumes the `systemd <https://systemd.io/>`__ service file ``/usr/lib/systemd/system/minio.service`` created as per the :ref:`deploy-minio-distributed` procedure.
 
 The ``minio.service`` file uses an environment file located at ``/etc/default/minio`` for sourcing configuration settings, including the startup. 
 Specifically, the ``MINIO_VOLUMES`` variable sets the startup command:

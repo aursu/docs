@@ -10,7 +10,7 @@ Install the MinIO Server
    :local:
    :depth: 1
 
-MinIO supports deploying onto baremetal infrastructure - physical machines or virtualized hosts - running Linux, MacOS, and Windows.
+MinIO supports deploying onto baremetal infrastructure - physical machines or virtualized hosts - running Linux.
 
 .. toctree::
    :titlesonly:
@@ -19,5 +19,3 @@ MinIO supports deploying onto baremetal infrastructure - physical machines or vi
    /operations/deployments/baremetal-deploy-minio-on-redhat-linux
    /operations/deployments/baremetal-deploy-minio-on-ubuntu-linux
    /operations/deployments/baremetal-deploy-minio-as-a-container
-   /operations/deployments/baremetal-deploy-minio-on-macos
-   /operations/deployments/baremetal-deploy-minio-on-windows

@@ -87,7 +87,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc encrypt set ENCRYPTION [KMSKEY] play/mybucket
+      mc encrypt set ENCRYPTION [KMSKEY] myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

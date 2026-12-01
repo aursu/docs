@@ -91,14 +91,14 @@ Parameters
 
    .. code-block:: shell
 
-      mc rm play/mybucket/object.txt
+      mc rm myminio/mybucket/object.txt
 
    You can specify multiple objects on the same or different MinIO deployments.
    For example:
 
    .. code-block:: shell
 
-      mc rm play/mybucket/object.txt play/mybucket/otherobject.txt
+      mc rm myminio/mybucket/object.txt myminio/mybucket/otherobject.txt
 
    If specifying the path to a bucket or bucket prefix, you **must** also
    specify the :mc-cmd:`~mc rm --recursive` and 
@@ -106,9 +106,9 @@ Parameters
 
    .. code-block:: shell
 
-      mc rm --recursive --force play/mybucket/
+      mc rm --recursive --force myminio/mybucket/
 
-      mc rm --recursive --force play/mybucket/myprefix/
+      mc rm --recursive --force myminio/mybucket/myprefix/
 
    Consider first running the command with the
    :mc-cmd:`~mc rm --dry-run` flag to validate the scope of the

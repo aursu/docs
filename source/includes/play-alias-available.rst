@@ -1,8 +1,9 @@
 play-alias-only
 
-The following example assumes that the ``play`` alias exists in the
-:mc-cmd:`mc` :ref:`configuration file <mc-configuration>`. You can
-replace ``play`` with the alias for your preferred S3-compatible deployment.
+The following example assumes that the ``myminio`` alias exists in the
+:mc-cmd:`mc` :ref:`configuration file <mc-configuration>`, for example for
+the local sandbox of the :doc:`Quickstart </index>`. You can replace
+``myminio`` with the alias for your preferred S3-compatible deployment.
 
 See :mc:`mc alias` for more information on aliases.
 
@@ -11,9 +12,9 @@ end-play-alias-only
 
 play-s3-alias
 
-The following example assumes that the ``play`` and ``s3`` aliases exist in the
+The following example assumes that the ``myminio`` and ``s3`` aliases exist in the
 :mc-cmd:`mc` :ref:`configuration file <mc-configuration>`. You can replace
-``play`` and ``s3`` with the aliases for your preferred S3-compatible
+``myminio`` and ``s3`` with the aliases for your preferred S3-compatible
 deployments.
 
 See :mc:`mc alias` for more information on aliases.

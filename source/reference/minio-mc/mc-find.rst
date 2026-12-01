@@ -75,7 +75,7 @@ Parameters
 
    .. code-block:: none
 
-      mc find play/mydata/
+      mc find myminio/mydata/
 
    For objects on a filesystem, specify the full path to search.
    For example:

@@ -1,37 +1,11 @@
 .. start-install-minio-binary-desc
 
-The following tabs provide examples of installing MinIO onto 64-bit Linux operating systems using RPM, DEB, or binary.
-The RPM and DEB packages automatically install MinIO to the necessary system paths and create a ``minio`` service for ``systemctl``.
-MinIO strongly recommends using the RPM or DEB installation routes.
+The following examples install the ``minio`` binary of the latest `aursu/minio release <https://github.com/aursu/minio/releases>`__ onto 64-bit Linux.
+The fork publishes binaries for amd64 (``minio-linux-amd64``) and arm64 (``minio-linux-arm64``), and no RPM or DEB packages:
+create the ``minio`` service for ``systemctl`` yourself, as the deployment procedure describes.
 To update deployments managed using ``systemctl``, see :ref:`minio-upgrade`.
 
 .. tab-set::
-
-   .. tab-item:: RPM (RHEL)
-      :sync: rpm
-
-      Use the following commands to download the latest stable MinIO RPM and
-      install it.
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         wget |minio-rpm| -O minio.rpm
-         sudo dnf install minio.rpm
-
-   .. tab-item:: DEB (Debian/Ubuntu)
-      :sync: deb
-
-      Use the following commands to download the latest stable MinIO DEB and
-      install it:
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         wget |minio-deb| -O minio.deb
-         sudo dpkg -i minio.deb
 
    .. tab-item:: Binary
       :sync: binary
@@ -42,7 +16,7 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade`.
       .. code-block:: shell
          :class: copyable
 
-         wget https://dl.min.io/server/minio/release/linux-amd64/minio
+         wget -O minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
          chmod +x minio
          sudo mv minio /usr/local/bin/
 
@@ -50,37 +24,11 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade`.
 
 .. start-upgrade-minio-binary-desc
 
-The following tabs provide examples of updating MinIO onto 64-bit Linux operating systems using RPM, DEB, or binary executable.
+The following example replaces the ``minio`` binary with the latest `aursu/minio release <https://github.com/aursu/minio/releases>`__ on 64-bit Linux; on arm64, download ``minio-linux-arm64``.
 
 For infrastructure managed by tools such as Ansible or Terraform, defer to your internal procedures for updating packages or binaries across multiple managed hosts.
 
 .. tab-set::
-
-   .. tab-item:: RPM (RHEL)
-      :sync: rpm
-
-      Use the following commands to download the latest stable MinIO RPM and
-      update the existing installation.
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         curl |minio-rpm| -O minio.rpm
-         sudo dnf update minio.rpm
-
-   .. tab-item:: DEB (Debian/Ubuntu)
-      :sync: deb
-
-      Use the following commands to download the latest stable MinIO DEB and
-      upgrade the existing installation:
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         curl |minio-deb| -O minio.deb
-         sudo dpkg -i minio.deb
 
    .. tab-item:: Binary
       :sync: binary
@@ -91,7 +39,7 @@ For infrastructure managed by tools such as Ansible or Terraform, defer to your 
       .. code-block:: shell
          :class: copyable
 
-         curl https://dl.min.io/server/minio/release/linux-amd64/minio
+         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
          chmod +x minio
          sudo mv minio /usr/local/bin/
 

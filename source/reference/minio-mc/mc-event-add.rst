@@ -72,7 +72,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc event add play/mybucket
+      mc event add myminio/mybucket
 
 .. mc-cmd:: ARN
    :required:
@@ -110,7 +110,7 @@ Parameters
 
    The bucket prefix in which the specified :mc-cmd:`~mc event add --event` can trigger a bucket notification.
 
-   For example, given a :mc-cmd:`~mc event add ALIAS` of ``play/mybucket`` and a :mc-cmd:`~mc event add --prefix` of ``photos``, only events in ``play/mybucket/photos`` trigger bucket notifications.
+   For example, given a :mc-cmd:`~mc event add ALIAS` of ``myminio/mybucket`` and a :mc-cmd:`~mc event add --prefix` of ``photos``, only events in ``myminio/mybucket/photos`` trigger bucket notifications.
 
    Omit to trigger the event for all prefixes and objects in the bucket.
 
@@ -119,7 +119,7 @@ Parameters
 
    The bucket suffix in which the specified :mc-cmd:`~mc event add --event` can trigger a bucket notification.
 
-   For example, given a :mc-cmd:`~mc event add ALIAS` of ``play/mybucket`` and a :mc-cmd:`~mc event add --suffix` of ``.jpg``, only events in ``play/mybucket/*.jpg`` trigger bucket notifications.
+   For example, given a :mc-cmd:`~mc event add ALIAS` of ``myminio/mybucket`` and a :mc-cmd:`~mc event add --suffix` of ``.jpg``, only events in ``myminio/mybucket/*.jpg`` trigger bucket notifications.
 
    Omit to trigger the event for all objects regardless of suffix.
 
