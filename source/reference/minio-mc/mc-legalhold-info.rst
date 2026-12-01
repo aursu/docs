@@ -72,7 +72,7 @@ Parameters
 
    .. code-block:: shell
       
-      mc legalhold info play/mybucket/myobjects/objects.txt
+      mc legalhold info myminio/mybucket/myobjects/objects.txt
 
 .. mc-cmd:: --recursive, r
    :optional:

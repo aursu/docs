@@ -94,7 +94,7 @@ Parameters
 
    .. code-block:: none
 
-      mc cp play/mybucket/object.txt ~/mydata/object.txt
+      mc cp myminio/mybucket/object.txt ~/mydata/object.txt
 
    Specify multiple ``SOURCE`` paths to copy multiple objects to the specified :mc-cmd:`~mc cp TARGET`. 
    :mc:`mc cp` treats the *last* specified alias or filesystem path as the ``TARGET``. 
@@ -102,14 +102,14 @@ Parameters
 
    .. code-block:: none
 
-      mc cp ~/data/object.txt myminio/mydata/object.txt play/mydata/
+      mc cp ~/data/object.txt myminio/mydata/object.txt otherminio/mydata/
 
    For copying an object from a local filesystem, specify the full path to that object. 
    For example:
 
    .. code-block:: none
 
-      mc cp ~/mydata/object.txt play/mybucket/object.txt
+      mc cp ~/mydata/object.txt myminio/mybucket/object.txt
    
    If you specify a directory or bucket to :mc-cmd:`~mc cp SOURCE`, you must also specify :mc-cmd:`~mc cp --recursive` to recursively copy the contents of that directory or bucket. 
    If you omit the ``--recursive`` argument, :mc:`~mc cp` only copies objects in the top level of the specified directory or bucket.
@@ -125,7 +125,7 @@ Parameters
 
    .. code-block:: none
 
-      mc cp ~/mydata/object.txt play/mybucket/object.txt
+      mc cp ~/mydata/object.txt myminio/mybucket/object.txt
 
 
    For copying an object from a local filesystem, specify the full
@@ -133,7 +133,7 @@ Parameters
 
    .. code-block:: none
 
-      mc cp play/mybucket/object.txt ~/mydata/object.txt
+      mc cp myminio/mybucket/object.txt ~/mydata/object.txt
 
 .. mc-cmd:: --attr
    :optional:

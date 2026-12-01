@@ -2,35 +2,44 @@
 
    .. tab-item:: Linux
 
-      The following commands add a *temporary* extension to your system
-      PATH for running the ``minio`` utility. Defer to your operating system
-      instructions for making permanent modifications to your system PATH.
+      The fork publishes ``minio`` for Linux on amd64 and arm64 with every
+      `release <https://github.com/aursu/minio/releases>`__.
+      The following commands download the latest release, check its checksum
+      and add a *temporary* extension to your system PATH for running the
+      ``minio`` utility. Defer to your operating system instructions for
+      making permanent modifications to your system PATH.
 
       Alternatively, execute ``minio`` by navigating to the download folder and
       running ``./minio --help``
 
-      **64-bit Intel**
+      **64-bit Intel/AMD (amd64)**
 
       .. code-block:: shell
          :class: copyable
 
-         curl https://dl.min.io/server/minio/release/linux-amd64/minio \
+         curl -fL https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64 \
            --create-dirs \
            -o $HOME/minio-binaries/minio
+         curl -fL https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64.sha256sum \
+           -o $HOME/minio-binaries/minio.sha256sum
+         (cd $HOME/minio-binaries && sha256sum -c minio.sha256sum)
 
          chmod +x $HOME/minio-binaries/minio
          export PATH=$PATH:$HOME/minio-binaries/
 
          minio --help
 
-      **64-bit PPC**
+      **64-bit ARM (arm64)**
 
       .. code-block:: shell
          :class: copyable
 
-         curl https://dl.min.io/server/minio/release/linux-ppc64le/minio \
+         curl -fL https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64 \
            --create-dirs \
            -o $HOME/minio-binaries/minio
+         curl -fL https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64.sha256sum \
+           -o $HOME/minio-binaries/minio.sha256sum
+         (cd $HOME/minio-binaries && sha256sum -c minio.sha256sum)
 
          chmod +x $HOME/minio-binaries/minio
          export PATH=$PATH:$HOME/minio-binaries/
@@ -39,55 +48,40 @@
 
    .. tab-item:: macOS
 
-
-      **Homebrew**
-
-      .. code-block:: shell
-         :class: copyable
-
-         brew install minio/stable/minio
-         minio --help
-
-      **Binary Download**
+      The fork publishes no macOS binaries of ``minio``.
+      Build it from source (the **Source** tab), or run the container image
+      ``ghcr.io/aursu/minio`` with Docker Desktop:
 
       .. code-block:: shell
          :class: copyable
 
-         curl https://dl.min.io/server/minio/release/darwin-amd64/minio \
-           --create-dirs \
-           -o $HOME/minio-binaries/minio
-
-         chmod +x $HOME/minio-binaries/minio
-         export PATH=$PATH:$HOME/minio-binaries/
-
+         docker run -p 9000:9000 -p 9001:9001 ghcr.io/aursu/minio server /data --console-address :9001
 
    .. tab-item:: Windows
 
-      Open the following file in a browser:
-      
-      https://dl.min.io/server/minio/release/windows-amd64/minio.exe
-
-      Execute the file by double clicking on it, *or* by running the
-      following in the command prompt or powershell:
+      The fork publishes no Windows binaries of ``minio``.
+      Build it from source (the **Source** tab), or run the container image
+      ``ghcr.io/aursu/minio`` with Docker Desktop:
 
       .. code-block:: powershell
 
-         \path\to\mc.exe --help
+         docker run -p 9000:9000 -p 9001:9001 ghcr.io/aursu/minio server /data --console-address :9001
 
    .. tab-item:: Source
 
-      Installation from source is intended for developers and advanced users
-      and requires a working Golang environment. See 
+      Building from source is intended for developers and advanced users and
+      requires Go 1.26 or later and ``make``. See
       `How to install Golang <https://go.dev/doc/install>`__.
 
-      Run the following commands in a terminal environment to install ``minio``
-      from source:
+      Run the following commands in a terminal to build ``minio`` from the
+      ``aursu/minio`` repository:
 
       .. code-block:: shell
          :class: copyable
 
-         go install github.com/minio/minio@latest
+         git clone https://github.com/aursu/minio.git
+         cd minio
+         make build
+         ./minio --help
 
       :mc-cmd:`mc admin update` does not support source-based installations.
-
-

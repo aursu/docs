@@ -61,12 +61,19 @@ Procedure
 1. Download the MinIO Binary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Download the MinIO executable from the following URL:
+The fork publishes no Windows binaries of ``minio``.
+Build ``minio.exe`` from the ``aursu/minio`` source with Go 1.26 or later
+(`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
 
-.. code-block:: shell
+.. code-block:: powershell
    :class: copyable
 
-   https://dl.min.io/server/minio/release/windows-amd64/minio.exe
+   git clone https://github.com/aursu/minio.git
+   cd minio
+   go build -tags kqueue -o minio.exe .
+
+A binary built this way reports a development version. Alternatively, run the
+container image ``ghcr.io/aursu/minio`` with Docker Desktop.
    
 The next step includes instructions for running the executable. 
 You cannot run the executable from the Explorer or by double clicking the file.
@@ -175,12 +182,21 @@ For more information, see the :ref:`minio-console` documentation.
 
 The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO deployment from Powershell.
 
-Download the standalone MinIO client for Windows from the following link:
+The fork publishes no Windows binaries of ``mc``.
+Build ``mc.exe`` from the ``aursu/mc`` source with Go 1.26 or later
+(`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
 
-https://dl.min.io/client/mc/release/windows-amd64/mc.exe
+.. code-block:: powershell
+   :class: copyable
 
-Double click on the file to run it.
-Or, run the following in the Command Prompt or PowerShell.
+   git clone https://github.com/aursu/mc.git
+   cd mc
+   go build -tags kqueue -o mc.exe .
+
+A binary built this way reports a development version. Alternatively, run the
+container image ``ghcr.io/aursu/mc`` with Docker Desktop.
+
+Then run it from the Command Prompt or PowerShell:
 
 .. code-block::
    :class: copyable

@@ -41,7 +41,7 @@ display the contents of the specified file or object to ``STDOUT``.
       .. code-block:: shell
          :class: copyable
 
-         mc cat play/mybucket/myobject.txt
+         mc cat myminio/mybucket/myobject.txt
 
    .. tab-item:: SYNTAX
 

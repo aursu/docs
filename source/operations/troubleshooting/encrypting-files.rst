@@ -26,7 +26,7 @@ The output resembles the following:
 
 .. code-block:: shell
 
-   $ mc support inspect --encrypt play/test123/test*/*/part.*
+   $ mc support inspect --encrypt myminio/test123/test*/*/part.*
    mc: Encrypted file data successfully downloaded as inspect.ad2b43d8.enc
    mc: Decryption key: ad2b43d847fdb14e54c5836200177f7158b3f745433525f5d23c0e0208e50c9948540b54
 

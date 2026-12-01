@@ -106,4 +106,4 @@ The following command retrieves an encrypted file and places it at a local folde
 .. code-block:: shell
    :class: copyable
 
-   mc get --enc-c "play/mybucket/object=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDA" play/mybucket/object path-to/object 
+   mc get --enc-c "myminio/mybucket/object=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDA" myminio/mybucket/object path-to/object 

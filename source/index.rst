@@ -32,28 +32,41 @@ Quickstart
 
    .. tab-item:: Sandbox
 
-      MinIO maintains a sandbox instance of the community server at https://play.min.io. 
-      You can use this instance for experimenting or evaluating the MinIO product on your local system.
-
-      Follow the :mc:`mc` CLI :ref:`installation guide <mc-install>` to install the utility on your local host.
-
-      :mc:`mc` includes a pre-configured ``play`` alias for connecting to the sandbox.
-      For example, you can use the following commands to create a bucket and copy objects to ``play``:
+      Start a throwaway MinIO server on your local host with the
+      ``ghcr.io/aursu/minio`` container image, for experimenting or evaluating
+      MinIO:
 
       .. code-block:: shell
          :class: copyable
 
-         mc mb play/mynewbucket
+         docker run -d --name minio-sandbox -p 9000:9000 -p 9001:9001 \
+           ghcr.io/aursu/minio server /data --console-address :9001
 
-         mc cp /path/to/file play/mynewbucket/prefix/filename.extension
+      Follow the :mc:`mc` CLI :ref:`installation guide <mc-install>` to install the utility on your local host,
+      and create the ``myminio`` alias for the sandbox, which the examples in this documentation use:
 
-         mc stat play/mynewbucket/prefix/filename.extension
+      .. code-block:: shell
+         :class: copyable
+
+         mc alias set myminio http://localhost:9000 minioadmin minioadmin
+
+      For example, you can use the following commands to create a bucket and copy objects to ``myminio``:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc mb myminio/mynewbucket
+
+         mc cp /path/to/file myminio/mynewbucket/prefix/filename.extension
+
+         mc stat myminio/mynewbucket/prefix/filename.extension
+
+      The Console is at http://localhost:9001, with the same credentials.
 
       .. important::
 
-         MinIO's Play sandbox is an ephemeral public-facing deployment with well-known access credentials.
-         Any private, confidential, internal, secured, or other important data uploaded to Play is effectively made public.
-         Exercise caution and discretion in any data you upload to Play.
+         The sandbox uses the default credentials ``minioadmin`` / ``minioadmin`` and keeps its data
+         inside the container. Use it for evaluation only; ``docker rm -f minio-sandbox`` removes it.
 
    .. tab-item:: Baremetal
 

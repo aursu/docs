@@ -63,7 +63,7 @@ Parameters
 
    .. code-block:: none
 
-      mc diff play/mybucket/object.txt ~/mydata/object.txt
+      mc diff myminio/mybucket/object.txt ~/mydata/object.txt
 
 
    For an object from a local filesystem, specify the full
@@ -71,7 +71,7 @@ Parameters
 
    .. code-block:: none
 
-      mc diff ~/mydata/object.txt play/mybucket/object.txt
+      mc diff ~/mydata/object.txt myminio/mybucket/object.txt
 
 .. mc-cmd:: TARGET
 
@@ -83,7 +83,7 @@ Parameters
 
    .. code-block:: none
 
-      mc diff play/mybucket/object.txt ~/mydata/object.txt
+      mc diff myminio/mybucket/object.txt ~/mydata/object.txt
 
 
    For an object from a local filesystem, specify the full
@@ -91,7 +91,7 @@ Parameters
 
    .. code-block:: none
 
-      mc diff ~/mydata/object.txt play/mybucket/object.txt
+      mc diff ~/mydata/object.txt myminio/mybucket/object.txt
 
 Global Flags
 ~~~~~~~~~~~~
@@ -110,7 +110,7 @@ Examples
 .. code-block:: shell
    :class: copyable
 
-   mc diff play/bucket1 play/bucket2
+   mc diff myminio/bucket1 myminio/bucket2
 
 Behavior
 --------

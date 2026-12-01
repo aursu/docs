@@ -39,57 +39,24 @@ Procedure
 
    The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
 
-   .. tab-set::
+   The fork publishes no macOS binaries of ``mc``.
+   Build it from the ``aursu/mc`` source; this needs Go 1.26 or later and ``make``
+   (`How to install Golang <https://go.dev/doc/install>`__):
 
-      .. tab-item:: Homebrew
+   .. code-block:: shell
+      :class: copyable
 
-         Run the following commands to install the latest stable MinIO Client package using `Homebrew <https://brew.sh>`_.
+      git clone https://github.com/aursu/mc.git
+      cd mc
+      make build
+      sudo mv ./mc /usr/local/bin/mc
 
-         .. code-block:: shell
-            :class: copyable
+   To use the command, run
 
-            brew install minio/stable/mc
+   .. code-block:: shell
 
-         To use the command, run 
-         
-         .. code-block::
-            
-            mc {command} {flag}
+      mc {command} {flag}
 
-      .. tab-item:: Binary (arm64)
-
-         Download the standalone MinIO server for MacOS and make it executable.
-           
-         .. code-block:: shell
-            :class: copyable
-
-            curl -O https://dl.min.io/client/mc/release/darwin-arm64/mc
-            chmod +x mc
-            sudo mv mc /usr/local/bin/mc
-   
-         To use the command, run 
-         
-         .. code-block:: shell
-            
-            mc {command} {flag}
-
-      .. tab-item:: Binary (amd64)
-
-         Download the standalone MinIO server for MacOS and make it executable.     
-
-         .. code-block:: shell
-            :class: copyable
-
-            curl -O https://dl.min.io/client/mc/release/darwin-amd64/mc
-            chmod +x mc
-            sudo mv mc /usr/local/bin/mc
-
-         To use the command, run 
-         
-         .. code-block:: shell
-            
-            mc {command} {flag}
-            
    Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.
 
    .. code-block:: shell

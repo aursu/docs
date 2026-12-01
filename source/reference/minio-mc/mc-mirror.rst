@@ -99,7 +99,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc mirror [FLAGS] play/mybucket/ myminio/mybucket
+      mc mirror [FLAGS] otherminio/mybucket/ myminio/mybucket
 
    For files on a filesystem, specify the full filesystem path to the file or directory :
 
@@ -120,7 +120,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc mirror SOURCE play/mybucket
+      mc mirror SOURCE myminio/mybucket
 
    :mc:`mc mirror` uses the object or file names from the :mc-cmd:`~mc mirror SOURCE` when synchronizing to the ``TARGET`` bucket.
 

@@ -30,7 +30,7 @@ The output of the command resembles the following:
 
 .. code-block::
 
-   ●  play.min.io
+   ●  localhost:9000
       Uptime: 2 hours 
       Version: 2024-05-10T08:24:14Z
       Network: 1/1 OK 
@@ -54,7 +54,7 @@ Examples
 .. code-block:: shell
    :class: copyable
 
-   mc admin info play
+   mc admin info myminio
 
 Syntax
 ------

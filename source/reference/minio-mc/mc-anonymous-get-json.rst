@@ -65,7 +65,7 @@ Parameters
 
    .. code-block:: shell
             
-      mc anonymous get-json public play/mybucket
+      mc anonymous get-json public myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

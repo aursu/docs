@@ -120,7 +120,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc retention set play/mybucket/object.txt MODE VALIDITY
+      mc retention set myminio/mybucket/object.txt MODE VALIDITY
 
    - If the ``ALIAS`` specifies a bucket or bucket prefix, include
      :mc-cmd:`~mc retention set --recursive` to apply the object lock

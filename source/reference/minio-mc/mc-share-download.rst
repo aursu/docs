@@ -73,14 +73,14 @@ Parameters
 
    .. code-block:: shell
 
-      mc share download play/mybucket/object.txt
+      mc share download myminio/mybucket/object.txt
 
    You can specify multiple objects on the same or different MinIO deployments.
    For example:
 
    .. code-block:: shell
 
-      mc share download play/mybucket/object.txt play/mybucket/otherobject.txt
+      mc share download myminio/mybucket/object.txt myminio/mybucket/otherobject.txt
 
    If specifying the path to a bucket or bucket prefix, you **must** also
    specify the :mc-cmd:`~mc share download --recursive` argument. For
@@ -88,9 +88,9 @@ Parameters
 
    .. code-block:: shell
 
-      mc share download --recursive play/mybucket/
+      mc share download --recursive myminio/mybucket/
 
-      mc share download --recursive play/mybucket/myprefix/
+      mc share download --recursive myminio/mybucket/myprefix/
 
 .. mc-cmd:: --expire, E
    :optional:

@@ -77,14 +77,14 @@ Parameters
 
    .. code-block:: shell
 
-      mc mv play/mybucket/object.txt play/myotherbucket/object.txt
+      mc mv myminio/mybucket/object.txt myminio/myotherbucket/object.txt
 
    For moving an object from a local filesystem, specify the full path to that
    object. For example:
 
    .. code-block:: shell
 
-      mc mv ~/mydata/object.txt play/mybucket/object.txt
+      mc mv ~/mydata/object.txt myminio/mybucket/object.txt
    
    Specify multiple ``SOURCE`` paths to move multiple objects to the
    specified :mc-cmd:`~mc mv TARGET`. :mc:`mc rm` treats the
@@ -92,7 +92,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc mv ~/mydata/object.txt play/mydata/otherobject.txt myminio/mydata
+      mc mv ~/mydata/object.txt myminio/mydata/otherobject.txt myminio/mydata
 
    If you specify a directory or bucket to :mc-cmd:`~mc mv SOURCE`, you must
    also specify :mc-cmd:`~mc mv --recursive` to recursively move the
@@ -114,14 +114,14 @@ Parameters
 
    .. code-block:: shell
 
-      mc mv play/mybucket/object.txt play/myotherbucket/object.txt
+      mc mv myminio/mybucket/object.txt myminio/myotherbucket/object.txt
 
    For moving an object from a local filesystem, specify the full path to that
    object. For example:
 
    .. code-block:: shell
 
-      mc mv ~/mydata/object.txt play/mybucket/object.txt
+      mc mv ~/mydata/object.txt myminio/mybucket/object.txt
 
    The ``TARGET`` object name can differ from the ``SOURCE`` to 
    "rename" the object as part of the move operation. 
@@ -305,7 +305,7 @@ the storage class on the destination S3-compatible host.
   key-value pairs ``KEY=VALUE``. Each pair represents one attribute key and
   value.
 
-   mc mv --storage-class REDUCED_REDUNDANCY myobject.txt play/mybucket
+   mc mv --storage-class REDUCED_REDUNDANCY myobject.txt myminio/mybucket
 
 
 Behavior
@@ -324,7 +324,7 @@ an object. For example:
 
 .. code-block:: shell
 
-   mc mv play/mybucket/object.txt play/mybucket/myobject.txt
+   mc mv myminio/mybucket/object.txt myminio/mybucket/myobject.txt
 
 For recursive move operations (:mc-cmd:`mc mv --recursive`), MinIO
 treats the ``TARGET`` path as a prefix for objects on the ``SOURCE``. 

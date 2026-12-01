@@ -151,7 +151,7 @@ The command outputs the list of policies associated with the group ``auditors`` 
 .. code-block:: shell
    :class: copyable
 
-   mc admin policy entities play/ --group auditors --group accounting
+   mc admin policy entities myminio/ --group auditors --group accounting
 
 List policies associated with a policy, a group, and a user
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -163,7 +163,7 @@ The command outputs the list of groups and users associated with the policy ``fi
 .. code-block:: shell
    :class: copyable
 
-   mc admin policy entities play/ \                                                                        
+   mc admin policy entities myminio/ \                                                                        
               --policy finteam-policy --user bobfisher --group consulting 
 
 Output

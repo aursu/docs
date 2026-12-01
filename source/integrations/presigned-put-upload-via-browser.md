@@ -14,16 +14,16 @@ The server consists of an [Express](https://expressjs.com) Node.js server that e
 ```js
 // In order to use the MinIO JavaScript API to generate the pre-signed URL, begin by instantiating
 // a `Minio.Client` object and pass in the values for your server.
-// The example below uses values for play.min.io:9000
+// The example below uses values for a local server at localhost:9000
 
 const Minio = require('minio')
 
 var client = new Minio.Client({
-    endPoint: 'play.min.io',
+    endPoint: 'localhost',
     port: 9000,
     useSSL: true,
-    accessKey: 'Q3AM3UQ867SPQQA43P2F',
-    secretKey: 'zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG'
+    accessKey: 'minioadmin',
+    secretKey: 'minioadmin'
 })
 
 // Instantiate an `express` server and expose an endpoint called `/presignedUrl` as a `GET` request that
@@ -85,7 +85,7 @@ The client-side web application's user interface contains a selector field that 
     }
 
     // ``uploadFile` accepts the current filename and the pre-signed URL. It then uses `Fetch API`
-    // to upload this file to S3 at `play.min.io:9000` using the URL:
+    // to upload this file to S3 at `localhost:9000` using the URL:
     function uploadFile(file, url) {
         if (document.querySelector('#status').innerText === 'No uploads') {
             document.querySelector('#status').innerHTML = '';

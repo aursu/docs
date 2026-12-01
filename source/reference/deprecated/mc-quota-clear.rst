@@ -67,7 +67,7 @@ Syntax
    .. code-block:: shell
       :class: copyable
 
-      mc quota clear play/mybucket
+      mc quota clear myminio/mybucket
 
 
 Global Flags

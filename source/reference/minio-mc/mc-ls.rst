@@ -86,7 +86,7 @@ Parameters
 
    .. code-block:: none
 
-      mc ls play/mybucket/object.txt
+      mc ls myminio/mybucket/object.txt
 
 
    For listing objects on a local filesystem, specify the full

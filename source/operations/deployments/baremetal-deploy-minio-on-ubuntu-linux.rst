@@ -70,22 +70,43 @@ Consider using the MinIO `Erasure Code Calculator <https://www.min.io/product/er
 Procedure
 ---------
 
-1. Download the MinIO RPM
-~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Download the MinIO Binary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use the following commands to download the latest stable MinIO DEB and install it.
+The fork publishes ``minio`` for Linux on amd64 and arm64 with every
+`release <https://github.com/aursu/minio/releases>`__, and no RPM or DEB
+packages. Download the binary for your host architecture, check it and install
+it to ``/usr/local/bin``:
 
-.. code-block:: shell
-   :class: copyable
-   :substitutions:
+.. tab-set::
 
-   wget |minio-deb| -O minio.deb
-   sudo dpkg -i minio.deb
+   .. tab-item:: AMD64
 
-2. Review the ``systemd`` Service File
+      .. code-block:: shell
+         :class: copyable
+
+         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
+         curl -fL -o minio.sha256sum https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64.sha256sum
+         sha256sum -c minio.sha256sum
+         chmod +x minio
+         sudo mv minio /usr/local/bin/
+
+   .. tab-item:: ARM64
+
+      .. code-block:: shell
+         :class: copyable
+
+         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64
+         curl -fL -o minio.sha256sum https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64.sha256sum
+         sha256sum -c minio.sha256sum
+         chmod +x minio
+         sudo mv minio /usr/local/bin/
+
+
+2. Create the ``systemd`` Service File
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``.deb`` package install the following `systemd <https://systemd.io/>`__ service file to ``/usr/lib/systemd/system/minio.service``:
+Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/lib/systemd/system/minio.service``:
     
 .. code-block:: shell
    :class: copyable

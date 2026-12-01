@@ -68,7 +68,7 @@ Parameters
 
    .. code-block:: none
 
-      mc mb play/mybucket
+      mc mb myminio/mybucket
 
    For creating a directory on a local filesystem, specify the full
    path to that directory. For example:

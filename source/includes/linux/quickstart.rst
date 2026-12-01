@@ -78,7 +78,7 @@ Procedure
    .. code-block:: shell
       :class: copyable
 
-      wget https://dl.min.io/client/mc/release/linux-amd64/mc
+      wget -O mc https://github.com/aursu/mc/releases/latest/download/mc-linux-amd64
       chmod +x mc
       sudo mv mc /usr/local/bin/mc
 

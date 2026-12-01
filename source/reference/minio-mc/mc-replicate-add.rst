@@ -98,7 +98,7 @@ Parameters
 
    .. code-block:: none
 
-      mc replicate add --remote-bucket https://user:secret@myminio.cloudprovider.tld:9001/bucket play/mybucket
+      mc replicate add --remote-bucket https://user:secret@myminio.cloudprovider.tld:9001/bucket myminio/mybucket
 
 .. mc-cmd:: --remote-bucket
    :required:

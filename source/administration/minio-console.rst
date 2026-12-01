@@ -124,17 +124,13 @@ Logging In
 The MinIO Console displays a login screen for unauthenticated users.
 The Console defaults to providing a username and password prompt for a :ref:`MinIO-managed user <minio-internal-idp>`.
 
-.. admonition:: Try out the Console using MinIO's Play testing environment
+.. admonition:: Try out the Console with a local sandbox
    :class: note
 
-   You can explore the Console using https://play.min.io:9443. 
-   Log in with the following credentials:
-
-   - Username: ``Q3AM3UQ867SPQQA43P2F``
-   - Password: ``zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG``
-
-   The Play Console connects to the MinIO Play deployment at https://play.min.io.
-   You can also access this deployment using :mc:`mc` and using the ``play`` alias.
+   Start the local sandbox of the :doc:`Quickstart </index>` and open
+   http://localhost:9001. Log in with the username ``minioadmin`` and the
+   password ``minioadmin``. You can also access this deployment using
+   :mc:`mc` and the ``myminio`` alias.
 
 Documentation
 -------------

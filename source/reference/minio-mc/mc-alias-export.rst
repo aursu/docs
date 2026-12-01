@@ -36,7 +36,7 @@ Use the :mc:`mc alias import` command to import the resulting JSON configuration
       .. code-block:: shell
          :class: copyable
 
-         mc alias export play > play.json
+         mc alias export myminio > myminio.json
 
       The command outputs the file to Standard Out (``STDOUT``).
       You can alternatively pipe the output to a utility of your choice for further operations.
@@ -95,13 +95,13 @@ Examples
 Export and Transform an Alias
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following example exports the alias for the `play.min.io <https://play.min.io>`__ sandbox.
+The following example exports the alias for the local sandbox of the :doc:`Quickstart </index>`.
 It then transforms the configuration using the `jq <https://jqlang.org/>`__ utility and creates a new alias from the modified configuration:
 
 .. code-block:: shell
    :class: copyable
 
-   mc alias export play | jq '.accessKey = "minioadmin" | .secretKey = "minioadmin"' | mc alias import play-custom
+   mc alias export myminio | jq '.accessKey = "minioadmin" | .secretKey = "minioadmin"' | mc alias import myminio-custom
 
 Back Up An Alias Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -112,7 +112,7 @@ You can then back up that file using your preferred process.
 .. code-block:: shell
    :class: copyable
 
-   mc alias export play > play-backup.json
+   mc alias export myminio > myminio-backup.json
 
 S3 Compatibility
 ~~~~~~~~~~~~~~~~

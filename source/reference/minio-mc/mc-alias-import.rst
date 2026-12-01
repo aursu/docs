@@ -104,7 +104,7 @@ Examples
 Import an Alias Using Standard Input
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following example imports a custom alias for the `play.min.io <https://play.min.io>`__ sandbox.
+The following example imports a custom alias for the local sandbox of the :doc:`Quickstart </index>`.
 You can modify this example to use user credentials you have already created or validated as existing on the sandbox:
 
 .. code-block:: shell
@@ -112,12 +112,12 @@ You can modify this example to use user credentials you have already created or 
 
    echo '
    {
-    "url": "https://play.min.io",
+    "url": "http://localhost:9000",
     "accessKey": "minioadmin",
     "secretKey": "minioadmin",
     "api": "s3v4",
     "path": "auto"
-   }' | mc alias import play-minioadmin
+   }' | mc alias import myminio-minioadmin
 
 S3 Compatibility
 ~~~~~~~~~~~~~~~~

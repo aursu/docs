@@ -62,17 +62,13 @@ Consider using the MinIO `Erasure Code Calculator <https://www.min.io/product/er
 Procedure
 ---------
 
-1. Download the MinIO RPM
-~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Download the MinIO Binary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MinIO provides builds for the following architectures:
-
-- AMD64
-- ARM64
-- PowerPC 64 LE
-- S390X
-
-Use the following commands to download the latest stable MinIO RPM for your host architecture and install it.
+The fork publishes ``minio`` for Linux on amd64 and arm64 with every
+`release <https://github.com/aursu/minio/releases>`__, and no RPM or DEB
+packages. Download the binary for your host architecture, check it and install
+it to ``/usr/local/bin``:
 
 .. tab-set::
 
@@ -80,35 +76,29 @@ Use the following commands to download the latest stable MinIO RPM for your host
 
       .. code-block:: shell
          :class: copyable
-         :substitutions:
 
-         wget |minio-rpm| -O minio.rpm
-         sudo dnf install minio.rpm
+         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
+         curl -fL -o minio.sha256sum https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64.sha256sum
+         sha256sum -c minio.sha256sum
+         chmod +x minio
+         sudo mv minio /usr/local/bin/
 
    .. tab-item:: ARM64
 
       .. code-block:: shell
          :class: copyable
-         :substitutions:
 
-         wget |minio-rpm-arm64| -O minio.rpm
-         sudo dnf install minio.rpm
-
-   .. tab-item:: PPC64LE
-
-      .. code-block:: shell
-         :class: copyable
-         :substitutions:
-
-         wget |minio-rpm-ppc64le| -O minio.rpm
-         sudo dnf install minio.rpm
+         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64
+         curl -fL -o minio.sha256sum https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64.sha256sum
+         sha256sum -c minio.sha256sum
+         chmod +x minio
+         sudo mv minio /usr/local/bin/
 
 
-
-2. Review the ``systemd`` Service File
+2. Create the ``systemd`` Service File
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``.rpm`` package install the following `systemd <https://systemd.io/>`__ service file to ``/usr/lib/systemd/system/minio.service``:
+Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/lib/systemd/system/minio.service``:
     
 .. code-block:: shell
    :class: copyable

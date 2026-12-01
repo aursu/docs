@@ -108,7 +108,7 @@ Syntax
    .. code-block:: shell
       :class: copyable
 
-      mc quota set play/mybucket --size 10Gi
+      mc quota set myminio/mybucket --size 10Gi
 
 .. mc-cmd:: --size
    :required:

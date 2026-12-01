@@ -231,7 +231,7 @@ Procedure
       .. code-block:: shell
          :class: copyable
          
-         wget https://dl.min.io/client/mc/release/linux-amd64/mc
+         wget -O mc https://github.com/aursu/mc/releases/latest/download/mc-linux-amd64
          chmod +x mc
          sudo mv mc /usr/local/bin/mc
    
@@ -259,39 +259,18 @@ Procedure
 
       The :ref:`MinIO Client <minio-client>` allows you to work with your MinIO volume from the commandline.
       
-      .. tab-set::
-      
-         .. tab-item:: Homebrew
-      
-            Run the following command to install the latest stable MinIO Client package using `Homebrew <https://brew.sh>`_.
-      
-            .. code-block:: shell
-               :class: copyable
-      
-               brew install minio/stable/mc
+      The fork publishes no macOS binaries of ``mc``.
+      Build it from the ``aursu/mc`` source; this needs Go 1.26 or later and ``make``
+      (`How to install Golang <https://go.dev/doc/install>`__):
 
-         .. tab-item:: Binary (arm64)
-      
-            Run the following commands to install the latest stable MinIO Client package using a binary package for Apple chips.
+      .. code-block:: shell
+         :class: copyable
 
-            .. code-block:: shell
-               :class: copyable
+         git clone https://github.com/aursu/mc.git
+         cd mc
+         make build
+         sudo mv ./mc /usr/local/bin/mc
 
-               curl -O https://dl.min.io/client/mc/release/darwin-arm64/mc
-               chmod +x mc
-               sudo mv mc /usr/local/bin/mc
-
-         .. tab-item:: Binary (amd64)
-                       
-            Run the following commands to install the latest stable MinIO Client package using a binary package for Intel chips.
-
-            .. code-block:: shell
-               :class: copyable
-
-               curl -O https://dl.min.io/client/mc/release/darwin-amd64/mc
-               chmod +x mc
-               sudo mv mc /usr/local/bin/mc
-      
       Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.
       
       .. code-block:: shell
@@ -313,16 +292,25 @@ Procedure
       
    .. dropdown:: Windows
    
-      Download the standalone MinIO server for Windows from the following link:
-   
-      https://dl.min.io/client/mc/release/windows-amd64/mc.exe
-   
-      Double click on the file to run it.
-      Or, run the following in the Command Prompt or PowerShell.
-      
+      The fork publishes no Windows binaries of ``mc``.
+      Build ``mc.exe`` from the ``aursu/mc`` source with Go 1.26 or later
+      (`How to install Golang <https://go.dev/doc/install>`__), in PowerShell:
+
+      .. code-block:: powershell
+         :class: copyable
+
+         git clone https://github.com/aursu/mc.git
+         cd mc
+         go build -tags kqueue -o mc.exe .
+
+      A binary built this way reports a development version. Alternatively, run the
+      container image ``ghcr.io/aursu/mc`` with Docker Desktop.
+
+      Then run it from the Command Prompt or PowerShell:
+
       .. code-block::
          :class: copyable
-   
+
          \path\to\mc.exe --help
          
       Use :mc:`mc alias set` to quickly authenticate and connect to the MinIO deployment.

@@ -55,48 +55,19 @@ Procedure
 1. Download the MinIO Binary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. tab-set::
-   
-      .. tab-item:: Homebrew
+The fork publishes no macOS binaries of ``minio``.
+Build it from the ``aursu/minio`` source; this needs Go 1.26 or later and ``make``
+(`How to install Golang <https://go.dev/doc/install>`__):
 
-         Open a Terminal and run the following command to install the latest stable MinIO package using `Homebrew <https://brew.sh>`_.
+.. code-block:: shell
+   :class: copyable
 
-         .. code-block:: shell
-            :class: copyable
+   git clone https://github.com/aursu/minio.git
+   cd minio
+   make build
+   sudo mv ./minio /usr/local/bin/minio
 
-            brew install minio/stable/minio
-
-         .. important::
-
-            If you previously installed the MinIO server using ``brew install minio``, then we recommend that you reinstall from ``minio/stable/minio`` instead.
-
-            .. code-block:: shell
-               :class: copyable
-
-               brew uninstall minio
-               brew install minio/stable/minio
-
-      .. tab-item:: Binary - arm64
-         
-         Open a Terminal, then use the following commands to download the latest stable MinIO binary, set it to executable, and install it to the system ``$PATH``:
-
-            .. code-block:: shell
-               :class: copyable
-
-               curl -O https://dl.min.io/server/minio/release/darwin-arm64/minio
-               chmod +x ./minio
-               sudo mv ./minio /usr/local/bin/
-
-      .. tab-item:: Binary - amd64
-         
-         Open a Terminal, then use the following commands to download the latest stable MinIO binary, set it to executable, and install it to the system ``$PATH``:
-
-            .. code-block:: shell
-               :class: copyable
-
-               curl -O https://dl.min.io/server/minio/release/darwin-amd64/minio
-               chmod +x ./minio
-               sudo mv ./minio /usr/local/bin/
+Alternatively, run the container image ``ghcr.io/aursu/minio`` with Docker Desktop, as :ref:`deploy-minio-container` describes.
 
 2. Enable TLS Connectivity
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

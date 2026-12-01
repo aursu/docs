@@ -88,7 +88,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc anonymous set public play/mybucket
+      mc anonymous set public myminio/mybucket
 
    Specify a bucket prefix to set the policy on only that prefix. For example,
    this command sets distinct anonymous bucket policies on the 
@@ -96,8 +96,8 @@ Parameters
 
    .. code-block:: shell
 
-      mc anonymous set download play/mybucket/downloads
-      mc anonymous set upload play/mybucket/uploads
+      mc anonymous set download myminio/mybucket/downloads
+      mc anonymous set upload myminio/mybucket/uploads
 
 Global Flags
 ~~~~~~~~~~~~

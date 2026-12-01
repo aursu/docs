@@ -60,7 +60,7 @@ MinIO provides the following built-in policies for assigning to
    - :policy-action:`s3:GetObject`
 
    For example, this policy specifically supports GET operations on objects at a
-   specific path (e.g. ``GET play/mybucket/object.file``), such as:
+   specific path (e.g. ``GET myminio/mybucket/object.file``), such as:
 
    - :mc:`mc cp`
    - :mc:`mc stat`

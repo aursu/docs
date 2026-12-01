@@ -38,7 +38,7 @@ You can also use :mc:`~mc du` against the local filesystem to produce similar re
       .. code-block:: shell
          :class: copyable
 
-         mc du play/mybucket
+         mc du myminio/mybucket
 
       The output resembles the following:
       

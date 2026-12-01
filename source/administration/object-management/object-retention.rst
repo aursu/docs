@@ -113,7 +113,7 @@ For example, consider the following bucket with
 
 .. code-block:: shell
 
-   $ mc ls --versions play/locking-guide
+   $ mc ls --versions myminio/locking-guide
 
      [DATETIME]    29B 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 v3 PUT data.csv
      [DATETIME]    32B 78b3105a-02a1-4763-8054-e66add087710 v2 PUT data.csv
@@ -124,10 +124,10 @@ due to the object locking settings:
 
 .. code-block:: shell
 
-   $ mc rm --version-id 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 play/data.csv
+   $ mc rm --version-id 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 myminio/data.csv
 
-     Removing `play/locking-guide/data.csv` (versionId=62429eb1-9cb7-4dc5-b507-9cc23d0cc691).
-     mc: <ERROR> Failed to remove `play/locking-guide/data.csv`. 
+     Removing `myminio/locking-guide/data.csv` (versionId=62429eb1-9cb7-4dc5-b507-9cc23d0cc691).
+     mc: <ERROR> Failed to remove `myminio/locking-guide/data.csv`. 
          Object, 'data.csv (Version ID=62429eb1-9cb7-4dc5-b507-9cc23d0cc691)' is 
          WORM protected and cannot be overwritten
 
@@ -136,7 +136,7 @@ a new ``DeleteMarker`` for the object:
 
 .. code-block:: shell
 
-   $ mc rm play/locking-guide/data.csv
+   $ mc rm myminio/locking-guide/data.csv
 
      [DATETIME]     0B acce329f-ad32-46d9-8649-5fe8bf4ec6e0 v4 DEL data.csv
      [DATETIME]    29B 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 v3 PUT data.csv
@@ -162,7 +162,7 @@ For example, consider the following bucket with
 
 .. code-block:: shell
 
-   $ mc ls --versions play/locking-guide
+   $ mc ls --versions myminio/locking-guide
 
      [7D]    29B 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 v3 PUT data.csv
      [30D]    32B 78b3105a-02a1-4763-8054-e66add087710 v2 PUT data.csv
@@ -173,7 +173,7 @@ a Delete Marker for the object:
 
 .. code-block:: shell
 
-   $ mc ls --versions play/locking-guide
+   $ mc ls --versions myminio/locking-guide
 
      [0D]     0B acce329f-ad32-46d9-8649-5fe8bf4ec6e0 v4 DEL data.csv
      [7D]    29B 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 v3 PUT data.csv

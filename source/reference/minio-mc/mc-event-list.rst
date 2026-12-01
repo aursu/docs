@@ -67,7 +67,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc event ls play/mybucket ARN...
+      mc event ls myminio/mybucket ARN...
 
 .. mc-cmd:: ARN
    :required:

@@ -61,7 +61,7 @@ Syntax
    .. code-block:: shell
       :class: copyable
 
-      mc admin heal play/mybucket/myprefix
+      mc admin heal myminio/mybucket/myprefix
 
    If the ``TARGET`` bucket or bucket prefix has an active healing scan, the command returns the status of that scan.
 

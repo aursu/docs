@@ -52,7 +52,7 @@ This ensures upgrades are non-disruptive to ongoing operations.
 Update ``systemctl``-Managed MinIO Deployments
 ----------------------------------------------
 
-Use these steps to upgrade a MinIO deployment where the MinIO server process is managed by ``systemctl``, such as those created using the MinIO :ref:`DEB/RPM packages <deploy-minio-distributed-baremetal>`.
+Use these steps to upgrade a MinIO deployment where the MinIO server process is managed by ``systemctl``, such as those created by the :ref:`deployment procedure <deploy-minio-distributed-baremetal>`.
 
 This procedure assumes you have the :envvar:`MINIO_CONFIG_ENV_FILE` variable set on all MinIO nodes.
 
@@ -104,33 +104,14 @@ For deployments managed using ``systemctl``, see :ref:`minio-upgrade-systemctl`.
 Update using ``mc admin update``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The :mc:`mc admin update` command updates all MinIO server binaries in the target MinIO deployment before restarting all nodes simultaneously.
-The restart process typically completes within a few seconds and is *non-disruptive* to ongoing operations.
+.. important::
 
-The following command updates a MinIO deployment with the specified :ref:`alias <alias>` to the latest stable release:
-
-.. code-block:: shell
-   :class: copyable
-
-   mc admin update ALIAS
-
-The user running the ``mc admin update`` command **must** have ``write`` permissions to the location where the binary installs.
-
-You can specify a URL resolving to a specific MinIO server binary version.
-Airgapped or internet-isolated deployments may utilize this feature for updating from an internally-accessible server:
-
-.. code-block:: shell
-   :class: copyable
-
-   mc admin update ALIAS https://minio-mirror.example.com/minio.sha256sum
-
-You should upgrade your :mc:`mc` binary to match or closely follow the MinIO server release. 
-You can use the :mc:`mc update` command to update the binary to the latest stable release:
-
-.. code-block:: shell
-   :class: copyable
-
-   mc update
+   :mc:`mc admin update` makes every server download the new binary from
+   ``dl.min.io``, and :mc:`mc update` downloads ``mc`` from there too.
+   ``dl.min.io`` no longer serves binaries, and the ``aursu/minio`` release
+   files are not in its layout, so neither command can update a deployment of
+   this fork. Replace the binary as described below, then restart the
+   deployment with :mc-cmd:`mc admin service restart`.
 
 Update by manually replacing the binary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -144,7 +125,7 @@ The command overwrites the existing ``minio`` binary at that path.
 .. code-block:: shell
    :class: copyable
 
-   wget https://dl.min.io/server/minio/release/linux-amd64/minio
+   wget -O minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
    chmod +x ./minio
    sudo mv -f ./minio /usr/local/bin/minio
 

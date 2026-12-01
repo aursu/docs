@@ -28,18 +28,18 @@ The :mc:`mc ping` command performs a liveness check on a specified target.
       .. code-block:: shell
          :class: copyable
 
-         mc ping play --count 5
+         mc ping myminio --count 5
 
-      The command pings the deployment at the :mc:`~mc alias` ``play`` for five cycles.
+      The command pings the deployment at the :mc:`~mc alias` ``myminio`` for five cycles.
       The output resembles the following:
 
       .. code-block:: shell
 
-         1: https://play.min.io   min=213.00ms   max=213.00ms   average=213.00ms   errors=0   roundtrip=213.00ms
-         2: https://play.min.io   min=67.15ms    max=213.00ms   average=140.07ms   errors=0   roundtrip=67.15ms 
-         3: https://play.min.io   min=67.15ms    max=213.00ms   average=115.85ms   errors=0   roundtrip=67.41ms 
-         4: https://play.min.io   min=61.26ms    max=213.00ms   average=102.20ms   errors=0   roundtrip=61.26ms 
-         5: https://play.min.io   min=61.26ms    max=213.00ms   average=95.03ms    errors=0   roundtrip=66.36ms 
+         1: http://localhost:9000 min=213.00ms   max=213.00ms   average=213.00ms   errors=0   roundtrip=213.00ms
+         2: http://localhost:9000 min=67.15ms    max=213.00ms   average=140.07ms   errors=0   roundtrip=67.15ms 
+         3: http://localhost:9000 min=67.15ms    max=213.00ms   average=115.85ms   errors=0   roundtrip=67.41ms 
+         4: http://localhost:9000 min=61.26ms    max=213.00ms   average=102.20ms   errors=0   roundtrip=61.26ms 
+         5: http://localhost:9000 min=61.26ms    max=213.00ms   average=95.03ms    errors=0   roundtrip=66.36ms 
 
    .. tab-item:: SYNTAX
 

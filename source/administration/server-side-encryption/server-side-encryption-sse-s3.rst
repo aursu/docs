@@ -39,9 +39,9 @@ You can enable bucket-default SSE-S3 encryption using the :mc:`mc encrypt set` c
 .. code-block:: shell
    :class: copyable
 
-   mc encrypt set sse-s3 play/mybucket
+   mc encrypt set sse-s3 myminio/mybucket
 
-- Replace ``play/mybucket`` with the :mc:`alias <mc alias>` and bucket 
+- Replace ``myminio/mybucket`` with the :mc:`alias <mc alias>` and bucket 
   on which you want to enable automatic SSE-KMS encryption.
 
 MinIO SSE-S3 is functionally compatible with AWS S3 :s3-docs:`Server-Side Encryption with Amazon S3-Managed Keys <UsingServerSideEncryption.html>` while expanding support to include the following KMS providers:
@@ -65,8 +65,9 @@ Quickstart
       :start-after: start-kes-encrypted-backend-desc
       :end-before: end-kes-encrypted-backend-desc
 
-The following procedure uses the ``play`` MinIO |KES| sandbox for 
-supporting |SSE| with SSE-S3 in evaluation and early development environments.
+The following procedure uses a |KES| server at ``https://kes.example.net:7373``.
+MinIO's public KES sandbox no longer exists; for evaluation, start a KES server
+as the :kes-docs:`KES getting started guide <tutorials/getting-started.md>` describes.
 
 For extended development or production environments, use one of the following
 supported external Key Management Services (KMS):
@@ -97,14 +98,8 @@ This procedure requires the following components:
 
 Use the :kes-docs:`kes <cli/_index.md>` command line tool to create a new External Key (EK) for use with SSE-S3 Encryption.
 
-The following command retrieves the root :kes-docs:`identity <tutorials/configuration.md#policy-configuration>` for the KES server connected to the KES ``play`` sandbox:
-
-.. code-block:: shell
-   :class: copyable
-
-   curl -sSL --tlsv1.2 \
-     -O 'https://raw.githubusercontent.com/aursu/minio-kes/master/root.key' \
-     -O 'https://raw.githubusercontent.com/aursu/minio-kes/master/root.cert'
+Use the private key and certificate of a KES :kes-docs:`identity <tutorials/configuration.md#policy-configuration>`
+that the KES server's policy allows to create and list keys, for example ``root.key`` and ``root.cert``.
 
 Set the following environment variables in the terminal or shell:
 
@@ -122,11 +117,11 @@ Set the following environment variables in the terminal or shell:
    * - ``KES_CLIENT_KEY``
      - The private key for an :kes-docs:`identity <concepts/_index.md#authorization>` on the KES server.
        The identity must grant access to at minimum the ``/v1/create``, ``/v1/generate``, and ``/v1/list`` :kes-docs:`API endpoints <concepts/server-api.md>`. 
-       This step uses the ``root`` identity for the MinIO ``play`` KES sandbox, which provides access to all operations on the KES server.
+       The ``root`` identity of a KES server has access to all operations on it.
 
    * - ``KES_CLIENT_CERT``
      - The corresponding certificate for the :kes-docs:`identity <concepts/_index.md#authorization>` on the KES server.
-       This step uses the ``root`` identity for the MinIO ``play`` KES sandbox, which provides access to all operations on the KES server.
+       The ``root`` identity of a KES server has access to all operations on it.
 
 The following command creates a new |EK| through the :kes-docs:`KES CLI <cli/kes-key/create.md>`:
 
@@ -147,7 +142,7 @@ MinIO server host in the deployment:
 .. code-block:: shell
    :class: copyable
 
-   export MINIO_KMS_KES_ENDPOINT=https://play.min.io:7373
+   export MINIO_KMS_KES_ENDPOINT=https://kes.example.net:7373
    export MINIO_KMS_KES_API_KEY=<API-key-identity-string-from-KES> # Replace with the key string for your credentials
    export MINIO_KMS_KES_KEY_NAME=my-minio-sse-s3-key
 
@@ -167,7 +162,7 @@ MinIO server host in the deployment:
    :widths: 30 80
 
    * - :envvar:`MINIO_KMS_KES_ENDPOINT`
-     - The endpoint for the MinIO ``Play`` KES service.
+     - The endpoint of the KES server.
 
    * - :envvar:`MINIO_KMS_KES_KEY_FILE`
      - The private key file corresponding to an 

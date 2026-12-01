@@ -8,8 +8,7 @@
 2) Create the ``systemd`` Service File
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``.deb`` or ``.rpm`` packages install the following `systemd <https://systemd.io/>`__ service file to ``/usr/lib/systemd/system/minio.service``. 
-For binary installations, create this file manually on all MinIO hosts.
+Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/lib/systemd/system/minio.service`` on all MinIO hosts.
 
 .. note::
    

@@ -58,7 +58,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc encrypt info play/mybucket
+      mc encrypt info myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

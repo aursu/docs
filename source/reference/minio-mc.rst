@@ -579,7 +579,7 @@ You can also define some of these options using :ref:`Environment Variables <min
    .. code-block:: shell
       :class: copyable
 
-      mc --debug ls play
+      mc --debug ls myminio
 
    Alternatively, set the environment variable :envvar:`MC_DEBUG`.
 
@@ -609,7 +609,7 @@ You can also define some of these options using :ref:`Environment Variables <min
    .. code-block:: shell
       :class: copyable
 
-      mc --json ls play 
+      mc --json ls myminio 
 
    Alternatively, set the environment variable :envvar:`MC_JSON`.
 
