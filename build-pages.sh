@@ -5,7 +5,7 @@
 #
 # Usage: ./build-pages.sh OUTPUT_DIR
 #
-# Needs: python3 with requirements.txt installed, node and npm, curl, jq,
+# Needs: python3 with requirements.txt installed, node and npm, curl, git, jq,
 # csplit and ex (vim). Runs from the repository root. The steps follow the
 # Makefile's "mindocs" target:
 #   1. source/conf.py from source/default-conf.py;
@@ -23,13 +23,21 @@ latest_tag() {
    curl --retry 10 -Ls -o /dev/null -w '%{url_effective}' "https://github.com/$1/releases/latest" | sed 's#.*/releases/tag/##'
 }
 
+# Latest aursu/operator release tag: the fork tags its releases
+# v<upstream version>-aursu.<N> without GitHub Release objects, so
+# releases/latest does not see them.
+latest_operator_tag() {
+   git ls-remote --tags --refs https://github.com/aursu/operator 'v*-aursu.*' \
+      | sed 's#.*refs/tags/##' | sort -V | tail -n 1
+}
+
 configure() {
    local kes operator k8s_floor
    cp source/default-conf.py source/conf.py
 
    kes=$(latest_tag minio/kes)
-   operator=$(latest_tag minio/operator); operator=${operator#v}
-   k8s_floor=$(curl --retry 10 -Ls https://raw.githubusercontent.com/minio/operator/master/testing/kind-config-floor.yaml \
+   operator=$(latest_operator_tag); operator=${operator#v}
+   k8s_floor=$(curl --retry 10 -Ls "https://raw.githubusercontent.com/aursu/operator/v${operator}/testing/kind-config-floor.yaml" \
       | grep -F -m 1 'node:v' | awk -F: '{print $3}')
    log "KES ${kes}, Operator ${operator}, Kubernetes floor ${k8s_floor}"
 

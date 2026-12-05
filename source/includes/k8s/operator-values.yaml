@@ -17,7 +17,7 @@ operator:
   #    - name: MINIO_OPERATOR_RUNTIME
   #      value: "OpenShift"
   #
-  # See `Operator environment variables <https://github.com/minio/operator/blob/master/docs/env-variables.md>`__ for a list of all supported values.
+  # See `Operator environment variables <https://github.com/aursu/operator/blob/master/docs/env-variables.md>`__ for a list of all supported values.
   env:
     - name: OPERATOR_STS_ENABLED
       value: "on"
@@ -28,14 +28,14 @@ operator:
   ###
   # Specify the Operator container image to use for the deployment.
   # ``image.tag``
-  # For example, the following sets the image to the ``quay.io/minio/operator`` repo and the v7.0.0 tag.
+  # The default is the release this chart belongs to (its ``appVersion``).
   # The container pulls the image if not already present:
   #
   # .. code-block:: yaml
   #
   #    image:
-  #      repository: quay.io/minio/operator
-  #      tag: v7.0.0
+  #      repository: ghcr.io/aursu/minio/operator
+  #      tag: v7.1.1-aursu.5
   #      pullPolicy: IfNotPresent
   #
   # The chart also supports specifying an image based on digest value:
@@ -43,26 +43,28 @@ operator:
   # .. code-block:: yaml
   #
   #    image:
-  #      repository: quay.io/minio/operator@sha256
-  #      digest: 28c80b379c75242c6fe793dfbf212f43c602140a0de5ebe3d9c2a3a7b9f9f983
+  #      repository: ghcr.io/aursu/minio/operator@sha256
+  #      digest: <digest of the release, without "sha256:">
   #      pullPolicy: IfNotPresent
   #
   image:
-    repository: quay.io/minio/operator
-    tag: v7.0.0
+    repository: ghcr.io/aursu/minio/operator
+    tag: v7.1.1-aursu.5
     pullPolicy: IfNotPresent
   ###
   # Specify the sidecar container image to deploy on tenant pods for init container and sidecar.
-  # Only need to change this if want to use a different version that the default, or want to set a custom registry.
+  # Empty (the default): a release of the operator uses the sidecar of the same release,
+  # ``ghcr.io/aursu/minio/operator-sidecar:<operator release tag>``. Set it to pin the
+  # sidecar by digest, or for a development build of the operator, which has no sidecar
+  # of its own and does not start without one.
   # ``sidecarImage.tag``
-  # For example, the following sets the image to the ``quay.io/minio/operator-sidecar`` repo and the v7.0.0 tag.
   # The container pulls the image if not already present:
   #
   # .. code-block:: yaml
   #
   #    sidecarImage:
-  #      repository: quay.io/minio/operator-sidecar
-  #      tag: v7.0.0
+  #      repository: ghcr.io/aursu/minio/operator-sidecar
+  #      tag: v7.1.1-aursu.5
   #      pullPolicy: IfNotPresent
   #
   # The chart also supports specifying an image based on digest value:
@@ -70,11 +72,13 @@ operator:
   # .. code-block:: yaml
   #
   #    sidecarImage:
-  #      repository: quay.io/minio/operator-sidecar@sha256
-  #      digest: a11947a230b80fb1b0bffa97173147a505d4f1207958f722e348d11ab9e972c1
+  #      repository: ghcr.io/aursu/minio/operator-sidecar@sha256
+  #      digest: <digest of the release, without "sha256:">
   #      pullPolicy: IfNotPresent
   #
   sidecarImage: {}
+  # Install custom resource definitions
+  installCRDs: true
   ###
   #
   # An array of Kubernetes secrets to use for pulling images from a private ``image.repository``.
@@ -157,10 +161,10 @@ operator:
       requiredDuringSchedulingIgnoredDuringExecution:
         - labelSelector:
             matchExpressions:
-              - key: name
+              - key: app.kubernetes.io/name
                 operator: In
                 values:
-                  - minio-operator
+                  - operator
           topologyKey: kubernetes.io/hostname
   ###
   #

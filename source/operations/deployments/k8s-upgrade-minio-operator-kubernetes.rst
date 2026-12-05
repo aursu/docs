@@ -10,13 +10,19 @@ Upgrade MinIO Operator
    :local:
    :depth: 1
 
-You can upgrade the MinIO Operator at any time without impacting your managed MinIO Tenants.
+This page describes how to upgrade the MinIO Operator to the release of the ``aursu/operator`` fork, ``v``\ |operator-version-stable|.
 
-As part of the upgrade process, the Operator may update and restart Tenants to support changes to the MinIO Custom Resource Definition (CRD). 
-These changes require no action on the part of any operator or administrator, and do not impact Tenant operations.
+.. important::
 
-This page describes how to upgrade from Operator 5.0.15 to |operator-version-stable|.
-See :ref:`minio-k8s-upgrade-minio-operator-to-5.0.15` for instructions on upgrading to Operator 5.0.15 before starting this procedure.
+   The Operator puts its own sidecar into every Tenant pod, so an upgrade to a new Operator release replaces every Tenant pod once.
+   When the Tenant's configuration changes as well, as it does when the fork's Operator replaces an upstream one, the restarted MinIO servers wait for each other and the Tenant does not accept writes for a while.
+   Plan a maintenance window for each Tenant.
+
+   To replace an upstream MinIO Operator (v6.0.x, v7.0.x, v7.1.x), or to upgrade from an earlier release of the fork, follow the fork's |operator-upgrade-guide|: the audit before the upgrade, the order of the steps that replaces each pod only once, the checks after it, and what to do when it goes wrong.
+   The steps below are the upgrade commands for each installation method.
+
+The fork's guide does not cover upstream Operators older than v6.0.x.
+:ref:`minio-k8s-upgrade-minio-operator-to-5.0.15` and the pages it links describe upstream's own upgrade path to Operator 5.0.15.
 
 
 .. admonition:: Operator 6.0.0 Deprecates the Operator Console
@@ -27,8 +33,8 @@ See :ref:`minio-k8s-upgrade-minio-operator-to-5.0.15` for instructions on upgrad
 
 .. _minio-k8s-upgrade-minio-operator-procedure:
 
-Upgrade MinIO Operator 5.0.15 to |operator-version-stable|
-----------------------------------------------------------
+Upgrade MinIO Operator to |operator-version-stable|
+---------------------------------------------------
 
 .. important::
 
@@ -42,7 +48,6 @@ Upgrade MinIO Operator 5.0.15 to |operator-version-stable|
    .. tab-item:: Upgrade using Kustomize
 
       The following procedure upgrades the MinIO Operator using Kustomize.
-      For deployments using Operator 5.0.0 through 5.0.14, follow the :ref:`minio-k8s-upgrade-minio-operator-to-5.0.15` procedure before performing this upgrade.
 
       If you installed the Operator using :ref:`Helm <minio-k8s-deploy-operator-helm>`, use the :guilabel:`Upgrade using Helm` instructions instead.
 
@@ -80,7 +85,7 @@ Upgrade MinIO Operator 5.0.15 to |operator-version-stable|
                         "value": "cluster.local"
                      }
                   ],
-                  "image": "minio/operator:v5.0.15",
+                  "image": "minio/operator:v7.1.1",
                   "imagePullPolicy": "IfNotPresent",
                   "name": "minio-operator"
                }
@@ -93,32 +98,34 @@ Upgrade MinIO Operator 5.0.15 to |operator-version-stable|
 
             .. code-block:: shell
                :class: copyable
+               :substitutions:
 
-               kubectl apply -k github.com/minio/operator
+               kubectl apply --server-side -k 'github.com/aursu/operator/resources?ref=v|operator-version-stable|'
 
-            In the sample output below, ``configured`` indicates where a new change was applied from the updated CRD:
-
-            .. code-block:: shell
-
-               namespace/minio-operator unchanged
-               customresourcedefinition.apiextensions.k8s.io/miniojobs.job.min.io configured
-               customresourcedefinition.apiextensions.k8s.io/policybindings.sts.min.io configured
-               customresourcedefinition.apiextensions.k8s.io/tenants.minio.min.io configured
-               serviceaccount/minio-operator unchanged
-               clusterrole.rbac.authorization.k8s.io/minio-operator-role configured
-               clusterrolebinding.rbac.authorization.k8s.io/minio-operator-binding unchanged
-               service/operator unchanged
-               service/sts unchanged
-               deployment.apps/minio-operator configured
+            The fork's ``resources/`` keeps upstream's names (namespace ``minio-operator``, Deployment ``minio-operator``).
+            Server-side apply is recommended for the CRDs: the ``Tenant`` CRD is close to the size limit of the ``last-applied-configuration`` annotation that client-side apply writes.
+            Apply the CRDs over the existing ones; never delete them first, as deleting a CRD deletes every Tenant.
 
          #. Validate the Operator upgrade
 
-            You can check the new Operator version with the same ``kubectl`` command used previously:
+            The ``kubectl`` command used previously shows the new image, ``ghcr.io/aursu/minio/operator:v``\ |operator-version-stable|:
 
             .. code-block:: shell
                :class: copyable
 
                kubectl get pod -l 'name=minio-operator' -n minio-operator -o json | jq '.items[0].spec.containers'
+
+            The Operator logs the sidecar image it puts into every Tenant pod; it must be the fork's sidecar of the same release:
+
+            .. code-block:: shell
+               :class: copyable
+
+               kubectl -n minio-operator logs deployment/minio-operator | grep 'Sidecar image'
+
+            .. code-block:: text
+               :substitutions:
+
+               Sidecar image for tenant pods: ghcr.io/aursu/minio/operator-sidecar:v|operator-version-stable| (from operator release v|operator-version-stable|)
 
    .. tab-item:: Upgrade using Helm
 
@@ -155,41 +162,29 @@ Upgrade MinIO Operator 5.0.15 to |operator-version-stable|
                NAME            NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
                operator        minio-operator  1               2023-11-01 15:49:54.539724775 -0400 EDT deployed        operator-5.0.x v5.0.x   
 
-         #. Update the Operator Repository
+         #. Download the Helm charts
 
-            Use ``helm repo update minio-operator`` to update the MinIO Operator repo.
-            If you set a different alias for the MinIO Operator repository, specify that in the command instead of ``minio-operator``.
-            You can use ``helm repo list`` to review your installed repositories.
-
-            Use ``helm search`` to check the latest available chart version after updating the Operator Repo:
-
-            .. code-block:: shell
-               :class: copyable
-
-               helm search repo minio-operator
-
-            The response should resemble the following:
+            The fork does not publish its charts to a Helm repository.
+            Clone the ``aursu/operator`` repository at the release tag:
 
             .. code-block:: shell
                :class: copyable
                :substitutions:
 
-               NAME                            CHART VERSION   APP VERSION     DESCRIPTION
-               minio-operator/minio-operator   4.3.7           v4.3.7          A Helm chart for MinIO Operator
-               minio-operator/operator         |operator-version-stable|          v|operator-version-stable|         A Helm chart for MinIO Operator
-               minio-operator/tenant           |operator-version-stable|          v|operator-version-stable|         A Helm chart for MinIO Operator
-
-            The ``minio-operator/minio-operator`` is a legacy chart and should **not** be installed under normal circumstances.
+               git clone --depth 1 --branch v|operator-version-stable| https://github.com/aursu/operator
 
          #. Run ``helm upgrade``
 
-            Helm uses the latest chart to upgrade the MinIO Operator:
+            Upgrade the installation with the fork's chart and your own values:
 
             .. code-block:: shell
                :class: copyable
 
                helm upgrade -n minio-operator \
-               operator minio-operator/operator
+               operator ./operator/helm/operator -f values.yaml
+
+            Pass your own values rather than ``--reuse-values``, and check that they set neither ``operator.image`` nor ``operator.sidecarImage`` to an upstream image.
+            ``helm upgrade`` also updates the CRDs, which the chart renders.
 
             If you installed the MinIO Operator to a different namespace, specify that in the ``-n`` argument.
 
@@ -199,9 +194,14 @@ Upgrade MinIO Operator 5.0.15 to |operator-version-stable|
 
          #. Validate the Operator upgrade
 
-            You can check the new Operator version with the same ``kubectl`` command used previously:
+            The Operator logs the sidecar image it puts into every Tenant pod; it must be the fork's sidecar of the same release:
 
             .. code-block:: shell
                :class: copyable
 
-               kubectl get pod -l 'name=minio-operator' -n minio-operator -o json | jq '.items[0].spec.containers'
+               kubectl -n minio-operator logs deployment/minio-operator | grep 'Sidecar image'
+
+            .. code-block:: text
+               :substitutions:
+
+               Sidecar image for tenant pods: ghcr.io/aursu/minio/operator-sidecar:v|operator-version-stable| (from operator release v|operator-version-stable|)

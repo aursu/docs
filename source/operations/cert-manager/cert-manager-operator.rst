@@ -205,13 +205,14 @@ The following steps define the variable with kustomize.
 
    .. code-block:: yaml
       :class: copyable
+      :substitutions:
    
       # minio-operator/kustomization.yaml
       apiVersion: kustomize.config.k8s.io/v1beta1
       kind: Kustomization
       
       resources:
-      - github.com/minio/operator/resources
+      - github.com/aursu/operator/resources?ref=v|operator-version-stable|
       
       patches:
       - patch: |-

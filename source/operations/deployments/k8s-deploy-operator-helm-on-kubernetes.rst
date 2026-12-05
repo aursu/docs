@@ -26,6 +26,7 @@ Helm installations have the following additional requirements:
 
 * `Helm <https://helm.sh/docs/intro/install/>`__ (Use the Version appropriate for your Kubernetes API version)
 * `yq <https://github.com/mikefarah/yq/#install>`__ 
+* ``git``, to download the fork's charts
 
 For more about Operator installation requirements, including supported Kubernetes versions and TLS certificates, see the :ref:`Operator deployment prerequisites <minio-operator-prerequisites>`.
 
@@ -34,46 +35,45 @@ While this documentation may provide guidance for configuring or deploying Kuber
 
 .. _minio-k8s-deploy-operator-helm-repo:
 
+.. _minio-k8s-deploy-operator-helm-local:
+
 Install the MinIO Operator using Helm Charts
 --------------------------------------------
 
-The following procedure installs the Operator using the MinIO Operator Chart Repository.
-This method supports a simplified installation path compared to the :ref:`local chart installation <minio-k8s-deploy-operator-helm-local>`.
-You can modify the Operator deployment after installation.
+The following procedure installs the Operator of the ``aursu/operator`` fork, release ``v``\ |operator-version-stable|, from its Helm chart.
+The fork does not publish its charts to a Helm repository: the chart is the ``helm/operator`` directory of the `aursu/operator <https://github.com/aursu/operator>`__ git repository at the release tag.
+The repository at https://operator.min.io serves upstream's charts, which install upstream's images.
+
+The fork's |operator-install-guide| also covers installing with Argo CD, the requirements (Kubernetes version, nodes for a rolling update) and how Tenants behave when their servers restart.
+To replace an upstream MinIO Operator, follow the fork's |operator-upgrade-guide| instead.
 
 .. important::
 
    If you use Helm charts to install the Operator, you must use Helm to manage that installation.
    Do not use ``kubectl krew``, Kustomize, or similar methods to update or manage the MinIO Operator installation.
 
-#. Add the MinIO Operator Repo to Helm
+#. Download the Helm charts
 
-   MinIO maintains a Helm-compatible repository at https://operator.min.io.
-   Add this repository to Helm:
-
-   .. code-block:: shell
-      :class: copyable
-
-      helm repo add minio-operator https://operator.min.io
-
-   You can validate the repo contents using ``helm search``:
+   Clone the ``aursu/operator`` repository at the release tag:
 
    .. code-block:: shell
       :class: copyable
+      :substitutions:
 
-      helm search repo minio-operator
+      git clone --depth 1 --branch v|operator-version-stable| https://github.com/aursu/operator
 
-   The response should resemble the following:
+   The Operator chart is in ``./operator/helm/operator``, the Tenant chart in ``./operator/helm/tenant``.
 
-   .. code-block:: shell
-      :class: copyable
+#. (Optional) Modify the ``values.yaml``
 
-      NAME                            CHART VERSION   APP VERSION     DESCRIPTION                    
-      minio-operator/minio-operator   4.3.7           v4.3.7          A Helm chart for MinIO Operator
-      minio-operator/operator         6.0.1           v6.0.1          A Helm chart for MinIO Operator
-      minio-operator/tenant           6.0.1           v6.0.1          A Helm chart for MinIO Operator
+   The chart contains a ``values.yaml`` file you can customize to suit your needs.
+   For details on the options available in the MinIO Operator ``values.yaml``, see :ref:`minio-operator-chart-values`.
 
-   The ``minio-operator/minio-operator`` is a legacy chart and should **not** be installed under normal circumstances.
+   For example, you can change the number of replicas for ``operator.replicaCount`` to increase or decrease pod availability in the deployment.
+   The chart runs 2 Operator pods that must run on different nodes; a rolling update of the Operator needs one more schedulable node than replicas.
+   On a small cluster, set ``operator.replicaCount`` to ``1``.
+
+   For more about customizations, see `Helm Charts <https://helm.sh/docs/topics/charts/>`__.
 
 #. Install the Operator
 
@@ -87,8 +87,10 @@ You can modify the Operator deployment after installation.
       helm install \
         --namespace minio-operator \
         --create-namespace \
-        operator minio-operator/operator
-      
+        operator ./operator/helm/operator
+
+   The release name, ``operator`` here, becomes part of the Operator Deployment's selector, which cannot be changed later: upgrade the installation under the same name.
+
 #. Verify the Operator installation
 
    Check the contents of the specified namespace (``minio-operator``) to ensure all pods and services have started successfully.
@@ -116,75 +118,16 @@ You can modify the Operator deployment after installation.
       NAME                                        DESIRED   CURRENT   READY   AGE
       replicaset.apps/minio-operator-79f7bfc48    2         2         2       123m
 
-You can now :ref:`deploy a tenant using Helm Charts <deploy-tenant-helm>`.
-
-.. _minio-k8s-deploy-operator-helm-local:
-
-Install the MinIO Operator using Local Helm Charts
---------------------------------------------------
-
-The following procedure installs the Operator using a local copy of the Helm Charts.
-This method may support easier pre-configuration of the Operator compared to the :ref:`repo-based installation <minio-k8s-deploy-operator-helm-repo>`
-
-#. Download the Helm charts
-
-   On your local host, download the Operator Helm charts to a convenient directory:
+   The Operator logs the sidecar image it puts into every Tenant pod; it must be the fork's sidecar of the same release:
 
    .. code-block:: shell
       :class: copyable
+
+      kubectl -n minio-operator logs deployment/minio-operator | grep 'Sidecar image'
+
+   .. code-block:: text
       :substitutions:
 
-      curl -O https://raw.githubusercontent.com/aursu/operator/master/helm-releases/operator-|operator-version-stable|.tgz
-
-
-#. (Optional) Modify the ``values.yaml``
-
-   The chart contains a ``values.yaml`` file you can customize to suit your needs.
-   For details on the options available in the MinIO Operator ``values.yaml``, see :ref:`minio-operator-chart-values`.
-
-   For example, you can change the number of replicas for ``operators.replicaCount`` to increase or decrease pod availability in the deployment.
-   See :ref:`minio-operator-chart-values` for more complete documentation on the Operator Helm Chart and Values.
-
-   For more about customizations, see `Helm Charts <https://helm.sh/docs/topics/charts/>`__.
-
-#. Install the Helm Chart
-
-   Use the ``helm install`` command to install the chart.
-   The following command assumes the Operator chart is saved to ``./operator`` relative to the working directory.
-
-   .. code-block:: shell
-      :class: copyable
-
-      helm install \
-      --namespace minio-operator \
-      --create-namespace \
-      minio-operator ./operator
-
-#. To verify the installation, run the following command:
-
-   .. code-block:: shell
-      :class: copyable
-
-      kubectl get all --namespace minio-operator
-
-   If you initialized the Operator with a custom namespace, replace
-   ``minio-operator`` with that namespace.
-
-   The output resembles the following:
-
-   .. code-block:: shell
-
-      NAME                                  READY   STATUS    RESTARTS   AGE
-      pod/minio-operator-7976b4df5b-rsskl   1/1     Running   0          81m
-      pod/minio-operator-7976b4df5b-x622g   1/1     Running   0          81m
-
-      NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)             AGE
-      service/operator   ClusterIP   10.110.113.146   <none>        4222/TCP,4233/TCP   81m
-
-      NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
-      deployment.apps/minio-operator   2/2     2            2           81m
-
-      NAME                                        DESIRED   CURRENT   READY   AGE
-      replicaset.apps/minio-operator-7976b4df5b   1         1         1       81m
+      Sidecar image for tenant pods: ghcr.io/aursu/minio/operator-sidecar:v|operator-version-stable| (from operator release v|operator-version-stable|)
 
 You can now :ref:`deploy a tenant using Helm Charts <deploy-tenant-helm>`.
