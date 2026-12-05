@@ -20,6 +20,24 @@ The command also supports using a private mirror server for environments where t
 
 .. end-mc-admin-update-desc
 
+.. versionchanged:: RELEASE.2026-12-03T07-45-06Z.aursu.8
+
+   The servers update from the releases of this fork, not from
+   ``dl.min.io``. Without a mirror URL each server reads
+   ``https://aursu.github.io/server/minio/release/linux-<arch>/minio.sha256sum``
+   (``<sha256> minio.<release tag>``), downloads ``minio-linux-<arch>`` from
+   that tag's GitHub Release of ``aursu/minio``, and checks its SHA-256 and
+   its minisign signature (the binary's URL with ``.minisig`` appended)
+   with the release key
+   ``RWTvgOld+/06Lrk1N2l2Xl/dlFuXqfNFB94zvnrREww9vLNQix3OIt16``.
+   ``MINIO_UPDATE_MINISIGN_PUBKEY`` on the servers names another key.
+   A binary whose checksum or signature does not match is refused and the
+   servers keep their version.
+
+   Servers on ``RELEASE.2026-12-01T11-12-05Z.aursu.7`` or older still look
+   for ``dl.min.io``, which no longer serves binaries. Replace their binary
+   once by hand with a newer release.
+
 After running the command, a prompt displays to confirm the update.
 Type ``y`` and ``[ENTER]`` to confirm and proceed with the update.
 
@@ -89,6 +107,13 @@ Syntax
 .. mc-cmd:: MIRROR_URL
    
    The mirror URL of the ``minio`` server binary to use for updating MinIO servers in the :mc-cmd:`~mc admin update ALIAS` deployment.
+
+   A mirror keeps the ``dl.min.io`` layout: it serves
+   ``<dir>/minio.sha256sum``, ``<dir>/minio.<release tag>`` and
+   ``<dir>/minio.<release tag>.minisig``, the release assets
+   ``minio-linux-<arch>`` and ``minio-linux-<arch>.minisig`` renamed. Pass
+   the URL of ``minio.sha256sum``. The signature is checked as without a
+   mirror, so a mirror without ``.minisig`` files is refused.
 
 .. mc-cmd:: --yes, -y
    :optional:
