@@ -19,10 +19,10 @@
 
          curl -fL https://github.com/aursu/mc/releases/latest/download/mc-linux-amd64 \
            --create-dirs \
-           -o $HOME/minio-binaries/mc
+           -o $HOME/minio-binaries/mc-linux-amd64
          curl -fL https://github.com/aursu/mc/releases/latest/download/mc-linux-amd64.sha256sum \
-           -o $HOME/minio-binaries/mc.sha256sum
-         (cd $HOME/minio-binaries && sha256sum -c mc.sha256sum)
+           -o $HOME/minio-binaries/mc-linux-amd64.sha256sum
+         (cd $HOME/minio-binaries && sha256sum -c mc-linux-amd64.sha256sum && mv mc-linux-amd64 mc)
 
          chmod +x $HOME/minio-binaries/mc
          export PATH=$PATH:$HOME/minio-binaries/
@@ -36,10 +36,10 @@
 
          curl -fL https://github.com/aursu/mc/releases/latest/download/mc-linux-arm64 \
            --create-dirs \
-           -o $HOME/minio-binaries/mc
+           -o $HOME/minio-binaries/mc-linux-arm64
          curl -fL https://github.com/aursu/mc/releases/latest/download/mc-linux-arm64.sha256sum \
-           -o $HOME/minio-binaries/mc.sha256sum
-         (cd $HOME/minio-binaries && sha256sum -c mc.sha256sum)
+           -o $HOME/minio-binaries/mc-linux-arm64.sha256sum
+         (cd $HOME/minio-binaries && sha256sum -c mc-linux-arm64.sha256sum && mv mc-linux-arm64 mc)
 
          chmod +x $HOME/minio-binaries/mc
          export PATH=$PATH:$HOME/minio-binaries/
