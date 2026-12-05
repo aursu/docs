@@ -69,6 +69,10 @@ function main() {
                 ;;
 	esac
     done
+
+    # Links to upstream's documentation (min.io/docs, docs.min.io) point at
+    # this site's pages; pages using play.min.io get a note.
+    python3 rewrite-upstream-doc-links.py source/developers/*/API.md source/developers/*/quickstart.md
 }
 
 main "$@"
