@@ -129,6 +129,15 @@ Run the command with the :mc-cmd:`alias <mc alias>` of the deployment:
 Binaries exist for Linux on ``amd64`` and ``arm64``. The user running each
 server needs write permission on the path of its binary.
 
+.. note::
+
+   Upgrade a MinIO container by pulling the image of the new release,
+   ``ghcr.io/aursu/minio:<release tag>``, and re-creating the container. A
+   binary that :mc:`mc admin update` replaces inside a container is lost when
+   the container is re-created, and the image's ``/usr/bin`` is not writable
+   by non-root users. For MinIO Tenants on Kubernetes, see
+   :ref:`minio-k8s-upgrade-minio-tenant`.
+
 Update by manually replacing the binary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

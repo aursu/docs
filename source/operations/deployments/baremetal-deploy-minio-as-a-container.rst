@@ -80,7 +80,7 @@ For all other container runtimes, follow the documentation for that runtime and 
             -v ~/minio/data:/data \
             -e "MINIO_ROOT_USER=ROOTNAME" \
             -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-            quay.io/minio/minio server /data --console-address ":9001"
+            ghcr.io/aursu/minio server /data --console-address ":9001"
 
       The command binds ports ``9000`` and ``9001`` to the MinIO S3 API and Web Console respectively.
 
@@ -105,7 +105,7 @@ For all other container runtimes, follow the documentation for that runtime and 
             -v /mnt/drive-4:/mnt/drive-4 \
             -e "MINIO_ROOT_USER=ROOTNAME" \
             -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-            quay.io/minio/minio server http://localhost:9000/mnt/drive-{1...4} --console-address ":9001"
+            ghcr.io/aursu/minio server http://localhost:9000/mnt/drive-{1...4} --console-address ":9001"
 
       For Windows hosts, specify the local folder path using Windows filesystem semantics ``C:\minio\:/data``.
 
@@ -125,7 +125,7 @@ For all other container runtimes, follow the documentation for that runtime and 
             -v ~/minio/data:/data \
             -e "MINIO_ROOT_USER=ROOTNAME" \
             -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-            quay.io/minio/minio server /data --console-address ":9001"
+            ghcr.io/aursu/minio server /data --console-address ":9001"
 
       The command binds ports ``9000`` and ``9001`` to the MinIO S3 API and Web Console respectively.
 
@@ -150,7 +150,7 @@ For all other container runtimes, follow the documentation for that runtime and 
             -v /mnt/drive-4:/mnt/drive-4 \
             -e "MINIO_ROOT_USER=ROOTNAME" \
             -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-            quay.io/minio/minio server http://localhost:9000/mnt/drive-{1...4} --console-address ":9001"
+            ghcr.io/aursu/minio server http://localhost:9000/mnt/drive-{1...4} --console-address ":9001"
 
       For Windows hosts, specify the local folder path using Windows filesystem semantics ``C:\minio\:/data``.
 

@@ -32,7 +32,7 @@ The commands in this section create the following resources:
      --name minio-server  \
      --pod "|namespace|"  \
      -e "MINIO_CONFIG_ENV_FILE=/etc/default/minio"  \
-     quay.io/minio/minio:|minio-latest| server  \
+     ghcr.io/aursu/minio:|minio-latest| server  \
        --console-address ":9001"
 
 You can verify the status of the containers using the following commands:
