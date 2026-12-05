@@ -14,6 +14,9 @@ Upgrade a MinIO Tenant
 The following procedures upgrade a single MinIO Tenant, using either Kustomize or Helm.
 MinIO recommends you test upgrades in a lower environment such as a Dev or QA Tenant, before upgrading production Tenants.
 
+A new MinIO image restarts every server of the Tenant, and the Tenant can refuse writes until about half of its servers run the new image.
+The fork's |operator-install-guide| ("Servers that restart") describes what to expect and how to shorten that window.
+
 .. important::
 
    For Tenants using a MinIO Image older than :minio-release:`RELEASE.2024-03-30T09-41-56Z` running with :ref:`AD/LDAP <minio-ldap-config-settings>` enabled, you **must** read through the release notes for :minio-release:`RELEASE.2024-04-18T19-09-19Z` before starting this procedure.
@@ -160,41 +163,29 @@ If you deployed the Tenant using Kustomize, use the :ref:`minio-upgrade-tenant-k
       NAME            NAMESPACE         REVISION        UPDATED                                 STATUS          CHART           APP VERSION
       CHART_NAME      TENANT_NAMESPACE  1               2023-11-01 15:49:58.810412732 -0400 EDT deployed        tenant-5.0.x   v5.0.x
 
-#. Update the Operator Repository 
+#. Download the Helm charts
 
-   Use ``helm repo update minio-operator`` to update the MinIO Operator repo.
-   If you set a different alias for the MinIO Operator repository, specify that to the command.
-   You can use ``helm repo list`` to review your installed repositories.
-
-   Use ``helm search`` to check the latest available chart version after updating the Operator Repo:
-
-   .. code-block:: shell
-      :class: copyable
-
-      helm search repo minio-operator
-
-   The response should resemble the following:
+   The fork does not publish its charts to a Helm repository.
+   Clone the ``aursu/operator`` repository at the release tag of the installed Operator:
 
    .. code-block:: shell
       :class: copyable
       :substitutions:
 
-      NAME                            CHART VERSION   APP VERSION     DESCRIPTION                    
-      minio-operator/minio-operator   4.3.7           v4.3.7          A Helm chart for MinIO Operator
-      minio-operator/operator         |operator-version-stable|          v|operator-version-stable|         A Helm chart for MinIO Operator
-      minio-operator/tenant           |operator-version-stable|          v|operator-version-stable|         A Helm chart for MinIO Operator
+      git clone --depth 1 --branch v|operator-version-stable| https://github.com/aursu/operator
 
-   The ``minio-operator/minio-operator`` is a legacy chart and should **not** be installed under normal circumstances.
+   The chart's ``tenant.image`` sets the Tenant's MinIO image, ``ghcr.io/aursu/minio``.
+   To upgrade MinIO, set ``tenant.image.tag`` in your ``values.yaml`` to the tag of an `aursu/minio release <https://github.com/aursu/minio/releases>`__.
 
 #. Run ``helm upgrade``
 
-   Helm uses the latest chart to upgrade the Tenant:
+   Upgrade the Tenant with the fork's chart and your ``values.yaml``:
 
    .. code-block:: shell
       :class: copyable
 
       helm upgrade -n minio-tenant \
-        CHART_NAME minio-operator/tenant
+        CHART_NAME ./operator/helm/tenant -f values.yaml
 
    The command results should return success with a bump in the ``REVISION`` value.
 

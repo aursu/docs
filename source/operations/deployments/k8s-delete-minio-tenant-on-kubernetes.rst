@@ -63,10 +63,9 @@ Procedure
 
       .. code-block:: shell
 
-         helm uninstall --namespace MINIO-TENANT TENANT-NAME minio-operator/tenant
+         helm uninstall --namespace MINIO-TENANT TENANT-NAME
 
-      The command above assumes use of the MinIO Operator Chart repository.
-      If you installed the Chart manually or by using a different repository name, specify that chart or name in the command.
+      Replace ``TENANT-NAME`` with the Helm release name of the Tenant (``helm list --namespace MINIO-TENANT``).
 
       Replace ``TENANT-NAME`` and ``TENANT-NAMESPACE`` with the name and namespace of the Tenant respectively.
       You can use ``helm list -n TENANT-NAMESPACE`` to validate the Tenant name.

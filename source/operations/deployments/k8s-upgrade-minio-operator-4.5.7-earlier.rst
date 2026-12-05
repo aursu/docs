@@ -11,6 +11,12 @@ Upgrade Legacy MinIO Operators
    :depth: 1
 
 
+.. note::
+
+   This page describes upstream MinIO Operator's own upgrade paths up to Operator 5.0.15, with upstream's images and the ``kubectl minio`` plugin, which upstream removed in Operator 6.0.0.
+   It is kept as history.
+   The ``aursu/operator`` fork's |operator-upgrade-guide| covers replacing an upstream Operator v6.0.x, v7.0.x or v7.1.x.
+
 MinIO supports the following upgrade paths for older versions of the MinIO Operator:
 
 .. list-table::
@@ -22,7 +28,7 @@ MinIO supports the following upgrade paths for older versions of the MinIO Opera
      - Supported Upgrade Target
 
    * - 5.0.15 or later
-     - |operator-version-stable|
+     - 7.1.1 (upstream), then the fork's |operator-upgrade-guide|
 
    * - 5.0.0 to 5.0.14
      - 5.0.15
@@ -36,7 +42,7 @@ MinIO supports the following upgrade paths for older versions of the MinIO Opera
    * - 3.X.X
      - 4.2.2
 
-To upgrade from Operator to |operator-version-stable| from version 4.5.7 or earlier, you must first upgrade to version 4.5.8, then upgrade to 5.0.15.
+To upgrade the Operator from version 4.5.7 or earlier, you must first upgrade to version 4.5.8, then upgrade to 5.0.15.
 Depending on your current version, you may need to do one or more intermediate upgrades to reach v4.5.8.
 
 After upgrading to 5.0.15, see :ref:`minio-k8s-upgrade-minio-operator` to upgrade to the latest version.
@@ -311,8 +317,8 @@ Procedure
 
             NAME                            CHART VERSION   APP VERSION     DESCRIPTION
             minio-operator/minio-operator   4.3.7           v4.3.7          A Helm chart for MinIO Operator
-            minio-operator/operator         |operator-version-stable|          v|operator-version-stable|         A Helm chart for MinIO Operator
-            minio-operator/tenant           |operator-version-stable|          v|operator-version-stable|         A Helm chart for MinIO Operator
+            minio-operator/operator         7.1.1          v7.1.1         A Helm chart for MinIO Operator
+            minio-operator/tenant           7.1.1          v7.1.1         A Helm chart for MinIO Operator
 
          The ``minio-operator/minio-operator`` is a legacy chart and should **not** be installed under normal circumstances.
 
@@ -436,9 +442,9 @@ Procedure
 ~~~~~~~~~
 
 This procedure covers the necessary steps to upgrade a MinIO Operator deployment running any release from 4.0.0 through 4.2.2 to 4.2.3.
-You can then perform :ref:`minio-k8s-upgrade-minio-operator-procedure` to complete the upgrade to |operator-version-stable|.
+You can then perform :ref:`minio-k8s-upgrade-minio-operator-procedure` to complete the upgrade to 7.1.1.
 
-There is no direct upgrade path for 4.0.0 - 4.2.2 installations to |operator-version-stable|.
+There is no direct upgrade path for 4.0.0 - 4.2.2 installations to 7.1.1.
 
 1. *(Optional)* Update each MinIO Tenant to the latest stable MinIO Version.
 
@@ -506,7 +512,7 @@ There is no direct upgrade path for 4.0.0 - 4.2.2 installations to |operator-ver
       kubectl get all -n minio-operator
       kubectl get pods -l "v1.min.io/tenant" --all-namespaces
 
-#. Upgrade to |operator-version-stable|
+#. Upgrade to 7.1.1
 
    Follow the :ref:`minio-k8s-upgrade-minio-operator-procedure` procedure to upgrade to the latest stable Operator version.
 
@@ -528,7 +534,7 @@ Procedure
 This procedure covers the necessary steps to upgrade a MinIO Operator deployment running any release from 3.0.0 through 3.2.9 to 4.2.2.
 You can then perform :ref:`minio-k8s-upgrade-minio-operator-4.2.2-procedure`, followed by :ref:`minio-k8s-upgrade-minio-operator-procedure`.
 
-There is no direct upgrade path from a 3.X.X series installation to |operator-version-stable|.
+There is no direct upgrade path from a 3.X.X series installation to 7.1.1.
 
 1. (Optional) Update each MinIO Tenant to the latest stable MinIO Version.
 
@@ -630,4 +636,4 @@ There is no direct upgrade path from a 3.X.X series installation to |operator-ve
 #. Upgrade to 4.2.3
 
    Follow the :ref:`minio-k8s-upgrade-minio-operator-4.2.2-procedure` procedure to upgrade to Operator 4.2.3.
-   You can then upgrade to |operator-version-stable|.
+   You can then upgrade to 7.1.1.

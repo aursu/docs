@@ -10,7 +10,7 @@ Operator Helm Charts
    :local:
    :depth: 1
 
-MinIO publishes |helm-charts| for the |helm-operator-chart| and |helm-tenant-chart|.
+The ``aursu/operator`` fork publishes |helm-charts| for the |helm-operator-chart| and |helm-tenant-chart| in its git repository, at each release tag; they are not published to a Helm repository.
 You can use these charts to deploy the MinIO Operator and managed Tenants through Helm.
 
 The following page documents the ``values.yaml`` chart for the MinIO Operator.

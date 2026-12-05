@@ -39,6 +39,7 @@ You must meet the following requirements to install a MinIO Tenant with Helm:
 - The ``kubectl`` CLI tool on your local host with version matching the cluster.
 - `Helm <https://helm.sh/docs/intro/install/>`__ version 3.8 or greater.
 - `yq <https://github.com/mikefarah/yq/#install>`__ version 4.18.1 or greater.
+- ``git``, to download the fork's charts.
 - An existing :ref:`MinIO Operator installation <deploy-operator-kubernetes>`.
 
 This procedure assumes your Kubernetes cluster access grants you broad administrative permissions.
@@ -59,11 +60,9 @@ In addition, MinIO strongly recommends using a dedicated namespace for the tenan
 Deploy a MinIO Tenant using Helm Charts
 ---------------------------------------
 
-The following procedure deploys a MinIO Tenant using the MinIO Operator Chart Repository.
-This method supports a simplified installation path compared to the :ref:`local chart installation <deploy-tenant-helm-local>`.
-
-
-The following procedure uses Helm to deploy a MinIO Tenant using the official MinIO Tenant Chart.
+The following procedure uses Helm to deploy a MinIO Tenant using the Tenant chart of the ``aursu/operator`` fork, release ``v``\ |operator-version-stable|.
+The fork does not publish its charts to a Helm repository: the chart is the ``helm/tenant`` directory of the `aursu/operator <https://github.com/aursu/operator>`__ git repository at the release tag.
+The repository at https://operator.min.io serves upstream's charts, which use upstream's images.
 
 .. important::
 
@@ -75,40 +74,24 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
 
 .. container:: procedure
 
-   #. Verify your MinIO Operator Repo Configuration
+   #. Download the Helm charts
 
-      MinIO maintains a Helm-compatible repository at https://operator.min.io.
-      If the repository does not already exist in your local Helm configuration, add it before continuing:
-
-      .. code-block:: shell
-         :class: copyable
-
-         helm repo add minio-operator https://operator.min.io
-
-      You can validate the repo contents using ``helm search``:
-
-      .. code-block:: shell
-         :class: copyable
-
-         helm search repo minio-operator
-
-      The response should resemble the following:
+      Clone the ``aursu/operator`` repository at the release tag of the installed Operator:
 
       .. code-block:: shell
          :class: copyable
          :substitutions:
 
-         NAME                            CHART VERSION   APP VERSION     DESCRIPTION                    
-         minio-operator/minio-operator   4.3.7           v4.3.7          A Helm chart for MinIO Operator
-         minio-operator/operator         |operator-version-stable|           v|operator-version-stable|          A Helm chart for MinIO Operator
-         minio-operator/tenant           |operator-version-stable|           v|operator-version-stable|          A Helm chart for MinIO Operator
+         git clone --depth 1 --branch v|operator-version-stable| https://github.com/aursu/operator
+
+      The Tenant chart is in ``./operator/helm/tenant``.
 
    #. Create a local copy of the Helm ``values.yaml`` for modification
 
       .. code-block:: shell
          :class: copyable
 
-         curl -sLo values.yaml https://raw.githubusercontent.com/aursu/operator/master/helm/tenant/values.yaml
+         cp operator/helm/tenant/values.yaml values.yaml
 
       Open the ``values.yaml`` object in your preferred text editor.
 
@@ -210,7 +193,7 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          --namespace TENANT-NAMESPACE \
          --create-namespace \
          --values values.yaml \
-         TENANT-NAME minio-operator/tenant
+         TENANT-NAME ./operator/helm/tenant
 
       You can monitor the progress using the following command:
 
@@ -253,20 +236,20 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
 Deploy a Tenant using a Local Helm Chart
 ----------------------------------------
 
-The following procedure deploys a Tenant using a local copy of the Helm Charts.
-This method may support easier pre-configuration of the Tenant compared to the :ref:`repo-based installation  <deploy-tenant-helm-repo>`.
+The following procedure deploys a Tenant using a local copy of the Helm Charts, edited in place.
+The :ref:`procedure above <deploy-tenant-helm-repo>` keeps your settings in a separate ``values.yaml`` instead.
 
 #. Download the Helm charts
 
-   On your local host, download the Tenant Helm charts to a convenient directory:
+   On your local host, clone the ``aursu/operator`` repository at the release tag of the installed Operator:
 
    .. code-block:: shell
       :class: copyable
       :substitutions:
 
-      curl -O https://raw.githubusercontent.com/aursu/operator/master/helm-releases/tenant-|operator-version-stable|.tgz
+      git clone --depth 1 --branch v|operator-version-stable| https://github.com/aursu/operator
 
-   Each chart contains a ``values.yaml`` file you can customize to suit your needs.
+   The Tenant chart in ``./operator/helm/tenant`` contains a ``values.yaml`` file you can customize to suit your needs.
    For details on the options available in the MinIO Tenant ``values.yaml``, see :ref:`minio-tenant-chart-values`.
    
    Open the ``values.yaml`` object in your preferred text editor.
@@ -350,7 +333,7 @@ This method may support easier pre-configuration of the Tenant compared to the :
       helm install \
       --namespace TENANT-NAMESPACE \
       --create-namespace \
-      TENANT-NAME tenant-|operator-version-stable|.tgz
+      TENANT-NAME ./operator/helm/tenant
 
    To deploy more than one Tenant, create a Helm chart with the details of the new Tenant and repeat the deployment steps.
    Redeploying the same chart updates the previously deployed Tenant.

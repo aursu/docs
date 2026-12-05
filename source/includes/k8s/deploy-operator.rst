@@ -21,6 +21,12 @@ The MinIO Kubernetes Operator supports deploying MinIO Tenants onto private and 
 
 The following procedure installs the latest stable version (|operator-version-stable|) of the MinIO Operator on Kubernetes infrastructure.
 
+.. important::
+
+   This documentation installs the Operator of the `aursu/operator <https://github.com/aursu/operator>`__ fork: images ``ghcr.io/aursu/minio/operator`` and ``ghcr.io/aursu/minio/operator-sidecar``, and ``ghcr.io/aursu/minio`` as the default MinIO image of new Tenants.
+   Its charts are not published to a Helm repository: install with Kustomize or Helm from git at the release tag, or with Argo CD, as the fork's |operator-install-guide| describes.
+   To replace an upstream MinIO Operator, follow the fork's |operator-upgrade-guide|.
+
 The MinIO Operator installs a :kube-docs:`Custom Resource Definition (CRD) <concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions>` to support describing MinIO tenants as a Kubernetes :kube-docs:`object <concepts/overview/working-with-objects/>`. 
 See the MinIO Operator :aursu-git:`CRD Reference <operator/blob/master/docs/tenant_crd.adoc>` for complete documentation on the MinIO CRD.
 
@@ -61,6 +67,11 @@ Each Tenant pod runs three containers:
      
      The Sidecar has its own image and release cycle separate from the rest of the MinIO Operator.
      The MinIO Operator stores the tenant's environment variables in the sidecar, allowing the Operator to update the variables without requiring a rolling restart.
+
+  .. versionchanged:: Operator v7.1.1-aursu.3
+
+     An Operator release of the ``aursu/operator`` fork uses the sidecar image of the same release, ``ghcr.io/aursu/minio/operator-sidecar:<release tag>``, unless ``OPERATOR_SIDECAR_IMAGE`` (Helm value ``operator.sidecarImage``) names another one.
+     Upgrading the Operator therefore replaces every Tenant pod once.
 
 The tenant utilizes Persistent Volume Claims to talk to the Persistent Volumes that store the objects.
 

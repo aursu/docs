@@ -104,10 +104,10 @@ The MinIO Operator supports expanding a MinIO Tenant by adding additional pools.
 
          .. code-block:: shell
 
-            helm upgrade TENANT-NAME minio-operator/tenant -f values.yaml -n TENANT-NAMESPACE
+            helm upgrade TENANT-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
 
-         The command above assumes use of the MinIO Operator Chart repository.
-         If you installed the Chart manually or by using a different repository name, specify that chart or name in the command.
+         The command above assumes the Tenant chart of the ``aursu/operator`` repository, cloned at the release tag of the installed Operator (see :ref:`deploy-tenant-helm`).
+         If your chart is elsewhere, specify its path in the command.
 
          Replace ``TENANT-NAME`` and ``TENANT-NAMESPACE`` with the name and namespace of the Tenant respectively.
          You can use ``helm list -n TENANT-NAMESPACE`` to validate the Tenant name.

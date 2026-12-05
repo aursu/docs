@@ -1,30 +1,68 @@
 #!/bin/bash
+#
+# Copies the Tenant CRD reference and the Operator and Tenant chart values
+# from the latest aursu/operator release into source/includes/k8s/. Run it
+# after an Operator release and commit the result. The CRD reference needs
+# asciidoc and pandoc.
+#
+# Links in the copied files to upstream's documentation (min.io/docs,
+# docs.min.io), which redirects to MinIO's commercial product, are pointed at
+# the same pages of this documentation, and links to the Operator's docs/ at
+# the fork's copy.
 
 set -e
 
-function main() {
-   OPERATOR=$(curl --retry 10 -Ls -o /dev/null -w "%{url_effective}" https://github.com/minio/operator/releases/latest | sed "s/https:\/\/github.com\/minio\/operator\/releases\/tag\///" | sed "s/v//");
+SITE=https://aursu.github.io/minio/
 
-   curl --retry 10 -Ls https://raw.githubusercontent.com/minio/operator/v${OPERATOR}/docs/tenant_crd.adoc | asciidoc -b docbook - | pandoc -f docbook -t markdown_strict - -o source/includes/k8s/ext-tenant-crd.md
-
-   curl --retry 10 -Ls https://raw.githubusercontent.com/minio/operator/v${OPERATOR}/helm/operator/values.yaml -o source/includes/k8s/operator-values.yaml
-   curl --retry 10 -Ls https://raw.githubusercontent.com/minio/operator/v${OPERATOR}/helm/tenant/values.yaml -o source/includes/k8s/tenant-values.yaml
-
-   # To make the include nicer, this strips out the top H1 and reorders all headers thereafter
-
-   KNAME=$(uname -s)
-   case "${KNAME}" in
-   "Darwin")
-      sed -i '' 's%# API Reference%%g' source/includes/k8s/ext-tenant-crd.md
-      sed -i '' 's%minio.min.io/v2%Operator CRD v2 Reference%g' source/includes/k8s/ext-tenant-crd.md
-      sed -i '' 's%k8s-api-github-com-minio-operator-pkg-apis-minio-min-io-v2-%%g' source/includes/k8s/ext-tenant-crd.md
-      sed -i '' 's%# % %g' source/includes/k8s/ext-tenant-crd.md;;
-   *)
-      sed -i 's%# API Reference%%g' source/includes/k8s/ext-tenant-crd.md
-      sed -i 's%minio.min.io/v2%Operator CRD v2 Reference%g' source/includes/k8s/ext-tenant-crd.md
-      sed -i 's%k8s-api-github-com-minio-operator-pkg-apis-minio-min-io-v2-%%g' source/includes/k8s/ext-tenant-crd.md
-      sed -i 's%# % %g' source/includes/k8s/ext-tenant-crd.md;;
-   esac
+# The fork tags its releases v<upstream version>-aursu.<N> and publishes no
+# GitHub Release objects, so releases/latest does not see them.
+latest_operator_tag() {
+   git ls-remote --tags --refs https://github.com/aursu/operator 'v*-aursu.*' \
+      | sed 's#.*refs/tags/##' | sort -V | tail -n 1
 }
 
-main
+# sed -i on GNU and BSD (macOS) sed.
+sed_inplace() {
+   if sed --version >/dev/null 2>&1; then
+      sed -i "$@"
+   else
+      sed -i '' "$@"
+   fi
+}
+
+site_links() {
+   sed_inplace \
+      -e "s%https://min\.io/docs/minio/kubernetes/upstream/%${SITE}%g" \
+      -e "s%https://docs\.min\.io/community/minio-object-store/%${SITE}%g" \
+      -e 's%https://github\.com/minio/operator/blob/master/docs/%https://github.com/aursu/operator/blob/master/docs/%g' \
+      -e 's%network-encryption\.html#self-signed-internal-and-private-certificates%network-encryption.html#self-signed-internal-private-certificates-and-public-cas-with-intermediate-certificates%g' \
+      "$@"
+}
+
+main() {
+   local tag raw
+   tag=$(latest_operator_tag)
+   raw=https://raw.githubusercontent.com/aursu/operator/${tag}
+   echo "aursu/operator ${tag}"
+
+   curl --retry 10 -fLs "${raw}/helm/operator/values.yaml" -o source/includes/k8s/operator-values.yaml
+   curl --retry 10 -fLs "${raw}/helm/tenant/values.yaml" -o source/includes/k8s/tenant-values.yaml
+   site_links source/includes/k8s/operator-values.yaml source/includes/k8s/tenant-values.yaml
+
+   if [ "${1:-}" = --values-only ]; then
+      return
+   fi
+
+   curl --retry 10 -fLs "${raw}/docs/tenant_crd.adoc" | asciidoc -b docbook - | pandoc -f docbook -t markdown_strict - -o source/includes/k8s/ext-tenant-crd.md
+
+   # To make the include nicer, this strips out the top H1 and reorders all headers thereafter
+   sed_inplace \
+      -e 's%# API Reference%%g' \
+      -e 's%minio.min.io/v2%Operator CRD v2 Reference%g' \
+      -e 's%k8s-api-github-com-minio-operator-pkg-apis-minio-min-io-v2-%%g' \
+      -e 's%# % %g' \
+      source/includes/k8s/ext-tenant-crd.md
+   site_links source/includes/k8s/ext-tenant-crd.md
+}
+
+main "$@"

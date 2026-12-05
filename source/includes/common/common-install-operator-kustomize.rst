@@ -3,7 +3,7 @@
 Install the MinIO Operator using Kustomize
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following procedure uses ``kubectl -k`` to install the Operator from the MinIO Operator GitHub repository.
+The following procedure uses ``kubectl -k`` to install the Operator from the ``resources/`` directory of the `aursu/operator <https://github.com/aursu/operator>`__ GitHub repository at the release tag.
 ``kubectl -k`` and ``kubectl --kustomize`` are aliases that perform the same command.
 
 .. important::
@@ -21,9 +21,10 @@ The following procedure uses ``kubectl -k`` to install the Operator from the Min
       :class: copyable
       :substitutions:
 
-      kubectl apply -k "github.com/minio/operator?ref=v|operator-version-stable|"
+      kubectl apply --server-side -k "github.com/aursu/operator/resources?ref=v|operator-version-stable|"
 
    The command outputs a list of installed resources.
+   Server-side apply is recommended for the CRDs: the ``Tenant`` CRD is close to the size limit of the ``last-applied-configuration`` annotation that client-side apply writes.
 
 #. Verify the Operator pods are running:
 
@@ -40,7 +41,7 @@ The following procedure uses ``kubectl -k`` to install the Operator from the Min
       minio-operator-6c758b8c45-nkhlx   1/1     Running   0          2m42s
       minio-operator-6c758b8c45-dgd8n   1/1     Running   0          2m42s
 
-   In this example, the ``minio-operator`` pod is MinIO Operator and the ``console`` pod is the Operator Console.
+   In this example, both ``minio-operator`` pods run the MinIO Operator.
 
    You can modify your Operator deployment by applying kubectl patches.
    You can find examples for common configurations in the `Operator GitHub repository <https://github.com/aursu/operator/tree/master/examples/kustomization>`__.

@@ -210,9 +210,11 @@ rst_prolog = """
 .. |MNMD| replace:: :abbr:`MNMD (Multi-Node Multi-Drive)`
 
 .. |operator-version-stable| replace:: OPERATOR
-.. |helm-charts| replace:: `Helm Charts <https://github.com/minio/operator/tree/vOPERATOR/helm>`__
-.. |helm-operator-chart| replace:: `Helm Operator Charts <https://github.com/minio/operator/blob/vOPERATOR/helm/operator>`__
-.. |helm-tenant-chart| replace:: `Helm Tenant Charts <https://github.com/minio/operator/tree/vOPERATOR/helm/tenant>`__
+.. |helm-charts| replace:: `Helm Charts <https://github.com/aursu/operator/tree/vOPERATOR/helm>`__
+.. |helm-operator-chart| replace:: `Helm Operator Charts <https://github.com/aursu/operator/blob/vOPERATOR/helm/operator>`__
+.. |helm-tenant-chart| replace:: `Helm Tenant Charts <https://github.com/aursu/operator/tree/vOPERATOR/helm/tenant>`__
+.. |operator-install-guide| replace:: `install guide <https://github.com/aursu/operator/blob/master/fork/install.md>`__
+.. |operator-upgrade-guide| replace:: `upgrade guide <https://github.com/aursu/operator/blob/master/fork/upgrade.md>`__
 .. |k8s-floor| replace:: K8SFLOOR
 
 .. |cpp-sdk-version| replace:: CPPVERSION

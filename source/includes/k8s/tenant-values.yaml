@@ -6,31 +6,32 @@ tenant:
   # Change this to match your preferred MinIO Tenant name.
   name: myminio
   ###
-  # Specify the Operator container image to use for the deployment.
-  # ``image.tag`` 
-  # For example, the following sets the image to the ``quay.io/minio/operator`` repo and the v7.0.0 tag.
+  # Specify the MinIO container image to use for the Tenant.
+  # ``image.tag``
+  # The default is the latest release of the aursu/minio server fork; upstream's
+  # images are no longer served.
   # The container pulls the image if not already present:
   #
   # .. code-block:: yaml
-  # 
+  #
   #    image:
-  #       repository: quay.io/minio/minio
-  #       tag: RELEASE.2024-11-07T00-52-20Z
+  #       repository: ghcr.io/aursu/minio
+  #       tag: RELEASE.2026-12-03T07-45-06Z.aursu.8
   #       pullPolicy: IfNotPresent
   #
   # The chart also supports specifying an image based on digest value:
-  # 
+  #
   # .. code-block:: yaml
-  # 
+  #
   #    image:
-  #       repository: quay.io/minio/minio@sha256
-  #       digest: 28c80b379c75242c6fe793dfbf212f43c602140a0de5ebe3d9c2a3a7b9f9f983
+  #       repository: ghcr.io/aursu/minio@sha256
+  #       digest: <digest of the release, without "sha256:">
   #       pullPolicy: IfNotPresent
   #
   #
   image:
-    repository: quay.io/minio/minio
-    tag: RELEASE.2024-11-07T00-52-20Z
+    repository: ghcr.io/aursu/minio
+    tag: RELEASE.2026-12-03T07-45-06Z.aursu.8
     pullPolicy: IfNotPresent
   ###
   #
@@ -62,15 +63,16 @@ tenant:
   #
   initContainers: [ ]
   ###
+  #
+  # Specify `sideCars <https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/>`__.
+  # See https://github.com/aursu/operator/blob/master/docs/tenant_crd.adoc#sidecars
+  #
+  sideCars: { }
+  ###
   # The Kubernetes `Scheduler <https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/>`__ to use for dispatching Tenant pods.
   #
   # Specify an empty dictionary ``{}`` to dispatch pods with the default scheduler.
   scheduler: { }
-  ###
-  # The Kubernetes secret name that contains MinIO environment variable configurations.
-  # The secret is expected to have a key named config.env containing environment variables exports.
-  configuration:
-    name: myminio-env-configuration
   ###
   # Root key for dynamically creating a secret for use with configuring root MinIO User
   # Specify the ``name`` and then a list of environment variables.
@@ -86,7 +88,7 @@ tenant:
   #
   #    name: myminio-env-configuration
   #    accessKey: minio
-  #      secretKey: minio123
+  #    secretKey: minio123
   #
   configSecret:
     name: myminio-env-configuration
@@ -122,7 +124,7 @@ tenant:
   ###
   # Top level key for configuring MinIO Pool(s) in this Tenant.
   #
-  # See `Operator CRD: Pools <https://docs.min.io/community/minio-object-store/reference/operator-crd.html#pool>`__ for more information on all subfields.
+  # See `Operator CRD: Pools <https://aursu.github.io/minio/reference/operator-crd.html#pool>`__ for more information on all subfields.
   pools:
     ###
     # The number of MinIO Tenant Pods / Servers in this pool.
@@ -138,6 +140,9 @@ tenant:
       ###
       # The capacity per volume requested per MinIO Tenant Pod.
       size: 10Gi
+      ###
+      # The `terminationGracePeriodSeconds <https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination-grace-period>`__ for MinIO Tenant Pods.
+      # terminationGracePeriodSeconds: 30
       ###
       # The `storageClass <https://kubernetes.io/docs/concepts/storage/storage-classes/>`__ to associate with volumes generated for this pool.
       #
@@ -244,7 +249,7 @@ tenant:
     #
     # This is used by MinIO to verify TLS connections from clients using those CAs
     # If you omit this and have clients using TLS certificates minted by an external CA, those connections may fail with warnings around certificate verification.
-    # See `Operator CRD: TenantSpec <https://docs.min.io/community/minio-object-store/reference/operator-crd.html#tenantspec>`__.
+    # See `Operator CRD: TenantSpec <https://aursu.github.io/minio/reference/operator-crd.html#tenantspec>`__.
     externalCaCertSecret: [ ]
     ###
     # Specify an array of Kubernetes secrets, where each entry corresponds to a secret contains the TLS private key and public certificate pair.
@@ -253,14 +258,14 @@ tenant:
     # 
     # If you omit this field *and* set ``requestAutoCert`` to false, the Tenant starts without TLS.
     #
-    # See `Operator CRD: TenantSpec <https://docs.min.io/community/minio-object-store/reference/operator-crd.html#tenantspec>`__.
+    # See `Operator CRD: TenantSpec <https://aursu.github.io/minio/reference/operator-crd.html#tenantspec>`__.
     #
     # .. important::
     #
     #    The MinIO Operator may output TLS connectivity errors if it cannot trust the Certificate Authority (CA) which minted the custom certificates.
     #
     #    You can pass the CA to the Operator to allow it to trust that cert.
-    #    See `Self-Signed, Internal, and Private Certificates <https://docs.min.io/community/minio-object-store/operations/network-encryption.html#self-signed-internal-private-certificates-and-public-cas-with-intermediate-certificates>`__ for more information.
+    #    See `Self-Signed, Internal, and Private Certificates <https://aursu.github.io/minio/operations/network-encryption.html#self-signed-internal-private-certificates-and-public-cas-with-intermediate-certificates>`__ for more information.
     #    This step may also be necessary for globally trusted CAs where you must provide intermediate certificates to the Operator to help build the full chain of trust.
     externalCertSecret: [ ]
     ###
@@ -276,11 +281,11 @@ tenant:
     # MinIO defaults to using the internal Kubernetes DNS name for the pod
     # The default DNS name format is typically ``*.minio.default.svc.cluster.local``.
     #
-    # See `Operator CRD: CertificateConfig <https://docs.min.io/community/minio-object-store/reference/operator-crd.html#certificateconfig>`__
+    # See `Operator CRD: CertificateConfig <https://aursu.github.io/minio/reference/operator-crd.html#certificateconfig>`__
     certConfig: { }
   ###
   # MinIO features to enable or disable in the MinIO Tenant
-  # See `Operator CRD: Features <https://docs.min.io/community/minio-object-store/reference/operator-crd.html#features>`__.
+  # See `Operator CRD: Features <https://aursu.github.io/minio/reference/operator-crd.html#features>`__.
   features:
     bucketDNS: false
     domains: { }
@@ -297,8 +302,9 @@ tenant:
   buckets: [ ]
   ###
   # Array of Kubernetes secrets from which the Operator generates MinIO users during tenant provisioning.
-  #
+  # Each element in the array is an object consisting of a key-value pair ``name: <string>``, where the ``<string>`` references an opaque Kubernetes secret.
   # Each secret should specify the ``CONSOLE_ACCESS_KEY`` and ``CONSOLE_SECRET_KEY`` as the access key and secret key for that user.
+  # The Operator creates each user with the ``consoleAdmin`` policy by default. You can change the assigned policy after the Tenant starts.
   users: [ ]
   ###
   # The `PodManagement <https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#pod-management-policy>`__ policy for MinIO Tenant Pods. 
@@ -386,14 +392,14 @@ tenant:
   #  # Image from tag (original behavior), for example:
   #  # image:
   #  #   repository: quay.io/minio/kes
-  #  #   tag: 2024-11-25T13-44-31Z
+  #  #   tag: 2025-03-12T09-35-18Z
   #  # Image from digest (added after original behavior), for example:
   #  # image:
   #  #   repository: quay.io/minio/kes@sha256
   #  #   digest: fb15af611149892f357a8a99d1bcd8bf5dae713bd64c15e6eb27fbdb88fc208b
   #  image:
   #    repository: quay.io/minio/kes
-  #    tag: 2024-11-25T13-44-31Z
+  #    tag: 2025-03-12T09-35-18Z
   #    pullPolicy: IfNotPresent
   #  env: [ ]
   #  replicas: 2
@@ -476,6 +482,11 @@ tenant:
   #        - ALL
   #    seccompProfile:
   #      type: RuntimeDefault
+
+  ###
+  # Customize sideCars, as defined in https://aursu.github.io/minio/reference/operator-crd.html#sidecars
+  #sideCars:
+  #  resources: { }
 
 ###
 # Configures `Ingress <https://kubernetes.io/docs/concepts/services-networking/ingress/>`__ for the Tenant S3 API and Console.
