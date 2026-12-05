@@ -104,14 +104,30 @@ For deployments managed using ``systemctl``, see :ref:`minio-upgrade-systemctl`.
 Update using ``mc admin update``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. important::
+.. versionchanged:: RELEASE.2026-12-03T07-45-06Z.aursu.8
 
-   :mc:`mc admin update` makes every server download the new binary from
-   ``dl.min.io``, and :mc:`mc update` downloads ``mc`` from there too.
-   ``dl.min.io`` no longer serves binaries, and the ``aursu/minio`` release
-   files are not in its layout, so neither command can update a deployment of
-   this fork. Replace the binary as described below, then restart the
-   deployment with :mc-cmd:`mc admin service restart`.
+   :mc:`mc admin update` updates a deployment of this fork from its own
+   releases. Each server reads the newest release from
+   ``https://aursu.github.io/server/minio/release/linux-<arch>/minio.sha256sum``,
+   downloads ``minio-linux-<arch>`` from the GitHub Release of
+   ``aursu/minio``, and checks its SHA-256 and its minisign signature with
+   the release key
+   ``RWTvgOld+/06Lrk1N2l2Xl/dlFuXqfNFB94zvnrREww9vLNQix3OIt16`` before it
+   replaces its binary. All servers then restart together.
+
+   Servers on ``RELEASE.2026-12-01T11-12-05Z.aursu.7`` or older still look
+   for ``dl.min.io``, which no longer serves binaries: replace their binary
+   once by hand, as described below.
+
+Run the command with the :mc-cmd:`alias <mc alias>` of the deployment:
+
+.. code-block:: shell
+   :class: copyable
+
+   mc admin update ALIAS
+
+Binaries exist for Linux on ``amd64`` and ``arm64``. The user running each
+server needs write permission on the path of its binary.
 
 Update by manually replacing the binary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
