@@ -1,37 +1,24 @@
 .. start-common-deploy-pull-latest-minio-image
 
 Select the tab for either Podman or Docker to see instructions for pulling the MinIO container image.
-The instructions include examples for both quay.io and DockerHub:
+The image of the latest ``aursu/minio`` release is ``ghcr.io/aursu/minio``
+(tag ``latest``, or the release tag, such as |minio-latest|):
 
 .. tab-set::
 
    .. tab-item:: Podman
 
-      quay.io
-         .. code-block:: shell
-            :class: copyable
+      .. code-block:: shell
+         :class: copyable
 
-            podman pull quay.io/minio/minio
-
-      DockerHub
-         .. code-block:: shell
-            :class: copyable
-
-            podman pull docker://minio/minio
+         podman pull ghcr.io/aursu/minio
 
    .. tab-item:: Docker
 
-      quay.io
-         .. code-block:: shell
-            :class: copyable
+      .. code-block:: shell
+         :class: copyable
 
-            docker pull quay.io/minio/minio
-
-      DockerHub
-         .. code-block:: shell
-            :class: copyable
-
-            docker pull docker://minio/minio
+         docker pull ghcr.io/aursu/minio
 
 .. end-common-deploy-pull-latest-minio-image
 

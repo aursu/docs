@@ -81,7 +81,7 @@ The following command starts the MinIO Container and attaches it to the ``minio-
    podman run -dt \
           --name minio-server \
           --pod minio-keycloak \
-          quay.io/minio/minio:RELEASE.2023-02-22T18-23-45Z server /mnt/data --console-address :9001
+          ghcr.io/aursu/minio server /mnt/data --console-address :9001
 
 Go to ``localhost:9001`` to access the MinIO Console.
 Log in using the default credentials ``minioadmin:minioadmin``.

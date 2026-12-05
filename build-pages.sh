@@ -9,8 +9,9 @@
 # csplit and ex (vim). Runs from the repository root. The steps follow the
 # Makefile's "mindocs" target:
 #   1. source/conf.py from source/default-conf.py;
-#   2. KES and Operator versions, the metrics lists (from aursu/minio) and the
-#      SDK API pages, fetched as the upstream build does;
+#   2. the latest aursu/minio release tag, the KES and Operator versions, the
+#      metrics lists (from aursu/minio) and the SDK API pages, fetched as the
+#      upstream build does;
 #   3. the theme's CSS and JS (gulp);
 #   4. sphinx-build -b html.
 
@@ -24,16 +25,17 @@ latest_tag() {
 }
 
 configure() {
-   local kes operator k8s_floor
+   local minio kes operator k8s_floor
    cp source/default-conf.py source/conf.py
 
+   minio=$(latest_tag aursu/minio)
    kes=$(latest_tag minio/kes)
    operator=$(latest_tag minio/operator); operator=${operator#v}
    k8s_floor=$(curl --retry 10 -Ls https://raw.githubusercontent.com/minio/operator/master/testing/kind-config-floor.yaml \
       | grep -F -m 1 'node:v' | awk -F: '{print $3}')
-   log "KES ${kes}, Operator ${operator}, Kubernetes floor ${k8s_floor}"
+   log "aursu/minio ${minio}, KES ${kes}, Operator ${operator}, Kubernetes floor ${k8s_floor}"
 
-   sed -i -e "s|KESLATEST|${kes}|g" -e "s|OPERATOR|${operator}|g" -e "s|K8SFLOOR|${k8s_floor}|g" source/conf.py
+   sed -i -e "s|MINIOLATEST|${minio}|g" -e "s|KESLATEST|${kes}|g" -e "s|OPERATOR|${operator}|g" -e "s|K8SFLOOR|${k8s_floor}|g" source/conf.py
 }
 
 sync_content() {

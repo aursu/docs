@@ -111,7 +111,7 @@ Install methods
 
   - JAR
 
-    Download the latest JAR file for version |java-sdk-version| of the SDK from the `Sonatype Maven Central Repository <|java-jar-url|>`__.
+    Download the latest JAR file for version |java-sdk-version| of the SDK from the |java-jar-link|.
 
 .. _dotnet-sdk:
 

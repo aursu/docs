@@ -107,7 +107,7 @@ Choose a tab below depending on how the tenant was deployed:
      namespace: my-tenant-ns
 
    spec:
-     image: minio/minio:|minio-tag|
+     image: ghcr.io/aursu/minio:|minio-latest|
 
 This file instructs Kustomize to upgrade the tenant using the specified image.
 The name of this file, ``upgrade-minio-tenant.yaml``, must match the ``patches.path`` filename specified in the ``kustomization.yaml`` file created in the previous step.

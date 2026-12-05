@@ -201,7 +201,7 @@ rst_prolog = """
 
 .. |kes-tag| replace:: `KESLATEST <https://github.com/minio/kes/releases/tag/KESLATEST>`__
 .. |kes-stable| replace:: KESLATEST
-.. |minio-tag| replace:: `MINIOLATEST <https://github.com/minio/minio/releases/tag/MINIOLATEST>`__
+.. |minio-tag| replace:: `MINIOLATEST <https://github.com/aursu/minio/releases/tag/MINIOLATEST>`__
 .. |minio-latest| replace:: MINIOLATEST
 .. |subnet| replace:: MinIO SUBNET
 .. |subnet-short| replace:: SUBNET
@@ -219,7 +219,7 @@ rst_prolog = """
 .. |dotnet-sdk-version| replace:: DOTNETVERSION
 .. |go-sdk-version| replace:: GOVERSION
 .. |haskell-sdk-version| replace:: HASKELLVERSION
-.. |java-jar-url| replace:: JAVAURL
+.. |java-jar-link| replace:: `Maven Central Repository <JAVAURL>`__
 .. |java-sdk-version| replace:: JAVAVERSION
 .. |javascript-sdk-version| replace:: JAVASCRIPTVERSION
 .. |python-sdk-version| replace:: PYTHONVERSION

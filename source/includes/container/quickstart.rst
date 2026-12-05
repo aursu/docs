@@ -40,7 +40,7 @@ Procedure
                   -v ~/minio/data:/data \
                   -e "MINIO_ROOT_USER=ROOTNAME" \
                   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-                  quay.io/minio/minio server /data --console-address ":9001"
+                  ghcr.io/aursu/minio server /data --console-address ":9001"
    
             The example above works this way:
    
@@ -65,7 +65,7 @@ Procedure
                   -v D:\minio\data:/data \
                   -e "MINIO_ROOT_USER=ROOTNAME" \
                   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-                  quay.io/minio/minio server /data --console-address ":9001"
+                  ghcr.io/aursu/minio server /data --console-address ":9001"
    
             The example above works this way:
    
@@ -97,7 +97,7 @@ Procedure
                   -v ~/minio/data:/data \
                   -e "MINIO_ROOT_USER=ROOTNAME" \
                   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-                  quay.io/minio/minio server /data --console-address ":9001"
+                  ghcr.io/aursu/minio server /data --console-address ":9001"
          
             The example above works this way:
    
@@ -124,7 +124,7 @@ Procedure
                   -v D:\minio\data:/data \
                   -e "MINIO_ROOT_USER=ROOTUSER" \
                   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-                  quay.io/minio/minio server /data --console-address ":9001"
+                  ghcr.io/aursu/minio server /data --console-address ":9001"
                
             The example above works this way:
    
@@ -157,7 +157,7 @@ Procedure
                   -e "MINIO_ROOT_USER=ROOTUSER" \
                   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
                   -v ${HOME}/minio/data:/data \
-                  quay.io/minio/minio server /data --console-address ":9001"
+                  ghcr.io/aursu/minio server /data --console-address ":9001"
          
             The example above works this way:
    
@@ -190,7 +190,7 @@ Procedure
                   -e "MINIO_ROOT_USER=ROOTUSER" \
                   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
                   -v D:\data:/data \
-                  quay.io/minio/minio server /data --console-address ":9001"
+                  ghcr.io/aursu/minio server /data --console-address ":9001"
    
             The example above works this way:
    
