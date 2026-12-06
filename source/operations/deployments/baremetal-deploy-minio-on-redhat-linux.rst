@@ -77,9 +77,10 @@ it to ``/usr/local/bin``:
       .. code-block:: shell
          :class: copyable
 
-         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
-         curl -fL -o minio.sha256sum https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64.sha256sum
-         sha256sum -c minio.sha256sum
+         curl -fLO https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64
+         curl -fLO https://github.com/aursu/minio/releases/latest/download/minio-linux-amd64.sha256sum
+         sha256sum -c minio-linux-amd64.sha256sum
+         mv minio-linux-amd64 minio
          chmod +x minio
          sudo mv minio /usr/local/bin/
 
@@ -88,9 +89,10 @@ it to ``/usr/local/bin``:
       .. code-block:: shell
          :class: copyable
 
-         curl -fL -o minio https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64
-         curl -fL -o minio.sha256sum https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64.sha256sum
-         sha256sum -c minio.sha256sum
+         curl -fLO https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64
+         curl -fLO https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64.sha256sum
+         sha256sum -c minio-linux-arm64.sha256sum
+         mv minio-linux-arm64 minio
          chmod +x minio
          sudo mv minio /usr/local/bin/
 
