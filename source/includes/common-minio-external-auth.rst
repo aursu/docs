@@ -56,6 +56,38 @@ following:
 
 .. end-minio-openid-config-url
 
+.. start-minio-openid-issuer
+
+.. versionadded:: RELEASE.2026-12-11T23-52-10Z.aursu.14
+
+   MinIO checks the ``iss`` claim of each token against the issuer of the provider.
+   Older releases do not check the ``iss`` claim.
+
+Specify the issuers that tokens from the provider carry in their ``iss`` claim, as a comma-separated list.
+
+MinIO accepts a token only if its ``iss`` claim matches the ``issuer`` field of the provider's discovery document or, if this setting is defined, one of the listed issuers.
+The check applies to every sign-in through the provider, including the MinIO Console.
+
+Define this setting if the provider issues tokens under a different name than the one MinIO uses to read the discovery document.
+For example, MinIO reaches Keycloak through an internal service name (``http://keycloak:8080/realms/main``) while users sign in through a public host name (``https://sso.example.com/realms/main``).
+
+Once this setting is defined, MinIO no longer accepts the issuer of the discovery document on its own.
+Include it in the list if tokens carry both.
+
+MinIO ignores a trailing slash, replaces ``{tenantid}`` with the ``tid`` claim of the token, and matches ``accounts.google.com`` with ``https://accounts.google.com``.
+
+If the issuer of a token does not match, MinIO responds to the STS request with ``400`` and an error that names both issuers.
+
+.. important::
+
+   MinIO releases older than RELEASE.2026-12-11T23-52-10Z.aursu.14 do not recognize this setting.
+   If the setting is defined, those releases reject the entire OpenID configuration and respond to every OpenID sign-in with ``503 STSIAMNotInitialized``.
+
+   Before rolling back to an older release, set the value to an empty string (``issuer=``) on each provider while the newer release is still running.
+   If you set it with an environment variable, remove the variable as part of the rollback.
+
+.. end-minio-openid-issuer
+
 .. start-minio-openid-claim-name
 
 Specify the name of the 
@@ -155,6 +187,13 @@ Specify the Keycloak Realm to use as part of Keycloak Admin API Operations, such
 Specify the Keycloak Admin API URL. 
 MinIO can use this URL if configured to periodically validate authenticated Keycloak users as active/existing.
 For example, ``https://keycloak-endpoint:port/admin/``.
+Keycloak 17 and later serve the Admin API without the ``/auth`` prefix of older releases.
+
+.. versionchanged:: RELEASE.2026-12-11T23-52-10Z.aursu.14
+
+   MinIO removes the credentials of a user for whom Keycloak responds ``404`` only if the user list of the realm responds.
+   Older releases removed the access keys of every OpenID user at each periodic check if the Admin API URL or the realm was wrong, without logging an error.
+   With a wrong Admin API URL or realm, MinIO now logs an error and removes no credentials.
 
 .. end-minio-openid-keycloak-admin-url
 
