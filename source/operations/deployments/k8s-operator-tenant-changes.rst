@@ -14,6 +14,7 @@ This page describes how the MinIO Operator of the ``aursu/operator`` fork, ``v``
 
 The fork's Operator restarts the MinIO servers itself instead of leaving it to the StatefulSet.
 If you come from an upstream MinIO Operator, expect a different order of restarts, new fields in the Tenant status, and changes of Secrets that wait for your confirmation.
+For the steps of each change, see :ref:`minio-k8s-change-minio-tenant`.
 
 .. _minio-k8s-operator-tenant-changes-startup:
 
