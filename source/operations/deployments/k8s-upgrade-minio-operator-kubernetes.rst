@@ -14,15 +14,30 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
 
 .. important::
 
-   The Operator puts its own sidecar into every Tenant pod, so an upgrade to a new Operator release replaces every Tenant pod once.
-   When the Tenant's configuration changes as well, as it does when the fork's Operator replaces an upstream one, the restarted MinIO servers wait for each other and the Tenant does not accept writes for a while.
-   Plan a maintenance window for each Tenant.
+   The Operator puts its own sidecar into every Tenant pod, so every release changes the Tenant pods.
+   What that costs depends on the release you upgrade from:
+
+   - From ``v7.1.1-aursu.8``, the Operator patches the new sidecar image into the running pods, one pod at a time, and restarts no MinIO server for it.
+   - From an upstream MinIO Operator, or from a fork release up to ``v7.1.1-aursu.7``, every MinIO server restarts once.
+     The restarted servers wait for each other and the Tenant does not accept writes for a while.
+     Plan a maintenance window for each Tenant.
+
+   A Tenant that does not set ``spec.image`` runs the Operator's default MinIO image and moves to the new release's default image in the same upgrade.
+   From ``v7.1.1-aursu.8``, the Operator patches that image into every pod at once, and only the MinIO containers restart.
+   For ``v7.1.1-aursu.9`` that is :aursu-git:`RELEASE.2026-12-11T23-52-10Z.aursu.14 <minio/releases/tag/RELEASE.2026-12-11T23-52-10Z.aursu.14>`, which needs the steps in :ref:`minio-k8s-upgrade-minio-tenant`.
+   Set ``spec.image`` before the upgrade if the Tenant should keep its image.
 
    To replace an upstream MinIO Operator (v6.0.x, v7.0.x, v7.1.x), or to upgrade from an earlier release of the fork, follow the fork's |operator-upgrade-guide|: the audit before the upgrade, the order of the steps that replaces each pod only once, the checks after it, and what to do when it goes wrong.
    The steps below are the upgrade commands for each installation method.
 
 The fork's guide does not cover upstream Operators older than v6.0.x.
 :ref:`minio-k8s-upgrade-minio-operator-to-5.0.15` and the pages it links describe upstream's own upgrade path to Operator 5.0.15.
+
+.. important::
+
+   ``v7.1.1-aursu.9`` adds ``watch`` on ``controllerrevisions`` to the Operator's ``ClusterRole``.
+   ``helm upgrade`` and the Kustomize ``resources/`` update the ``ClusterRole`` with the Operator.
+   If you manage the Operator's RBAC apart from them, for example as a ``ClusterRole`` of your own in a GitOps repository, add ``watch`` to the ``apps`` ``controllerrevisions`` rule before the upgrade.
 
 
 .. admonition:: Operator 6.0.0 Deprecates the Operator Console
@@ -105,6 +120,14 @@ Upgrade MinIO Operator to |operator-version-stable|
             The fork's ``resources/`` keeps upstream's names (namespace ``minio-operator``, Deployment ``minio-operator``).
             Server-side apply is recommended for the CRDs: the ``Tenant`` CRD is close to the size limit of the ``last-applied-configuration`` annotation that client-side apply writes.
             Apply the CRDs over the existing ones; never delete them first, as deleting a CRD deletes every Tenant.
+
+            ``v7.1.1-aursu.9`` removes the Service ``operator``, which led to port 4221 of earlier releases.
+            Kustomize does not delete it. When upgrading from ``v7.1.1-aursu.8`` or earlier, delete it:
+
+            .. code-block:: shell
+               :class: copyable
+
+               kubectl -n minio-operator delete service operator --ignore-not-found
 
          #. Validate the Operator upgrade
 
