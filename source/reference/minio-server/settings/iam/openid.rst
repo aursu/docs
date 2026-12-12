@@ -76,6 +76,28 @@ Config URL
    :start-after: start-minio-openid-config-url
    :end-before: end-minio-openid-config-url
 
+Issuer
+~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_IDENTITY_OPENID_ISSUER
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: identity_openid issuer
+         :delimiter: " "
+
+.. include:: /includes/common-minio-external-auth.rst
+   :start-after: start-minio-openid-issuer
+   :end-before: end-minio-openid-issuer
+
 Enabled
 ~~~~~~~
 
