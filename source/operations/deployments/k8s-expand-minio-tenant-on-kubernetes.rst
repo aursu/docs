@@ -17,7 +17,7 @@ This procedure documents expanding the available storage capacity of an existing
 
    The MinIO Operator Console is deprecated and removed in Operator 6.0.0.
 
-   See :ref:`minio-k8s-modify-minio-tenant` for instructions on migrating Tenants installed via the Operator Console to Kustomization.
+   See :ref:`minio-upgrade-tenant-kustomize` for instructions on migrating Tenants installed via the Operator Console to Kustomization.
 
 Prerequisites
 -------------
@@ -25,7 +25,7 @@ Prerequisites
 MinIO Kubernetes Operator
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This procedure on this page *requires* a valid installation of the MinIO Kubernetes Operator and assumes the local host has a matching installation of the MinIO Kubernetes Operator.
+This procedure on this page *requires* a valid installation of the MinIO Kubernetes Operator.
 This procedure assumes the latest stable Operator, version |operator-version-stable|.
 
 See :ref:`deploy-operator-kubernetes` for complete documentation on deploying the MinIO Operator.
@@ -104,13 +104,13 @@ The MinIO Operator supports expanding a MinIO Tenant by adding additional pools.
 
          .. code-block:: shell
 
-            helm upgrade TENANT-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
+            helm upgrade RELEASE-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
 
          The command above assumes the Tenant chart of the ``aursu/operator`` repository, cloned at the release tag of the installed Operator (see :ref:`deploy-tenant-helm`).
          If your chart is elsewhere, specify its path in the command.
 
-         Replace ``TENANT-NAME`` and ``TENANT-NAMESPACE`` with the name and namespace of the Tenant respectively.
-         You can use ``helm list -n TENANT-NAMESPACE`` to validate the Tenant name.
+         Replace ``RELEASE-NAME`` with the Helm release name of the Tenant and ``TENANT-NAMESPACE`` with its namespace.
+         You can use ``helm list -n TENANT-NAMESPACE`` to find the release name.
 
 The Operator creates the StatefulSet of the new pool, then restarts the servers of the existing pools once, at once, with the new pool in their arguments.
 The Tenant has no write quorum for several seconds.

@@ -94,9 +94,9 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
 
       The MinIO Operator supports the following Kubernetes Affinity and Anti-Affinity configurations:
 
-      - Node Affinity (``spec.pools[n].nodeAffinity``)
-      - Pod Affinity (``spec.pools[n].podAffinity``)
-      - Pod Anti-Affinity (``spec.pools[n].podAntiAffinity``)
+      - Node Affinity (``spec.pools[n].affinity.nodeAffinity``)
+      - Pod Affinity (``spec.pools[n].affinity.podAffinity``)
+      - Pod Anti-Affinity (``spec.pools[n].affinity.podAntiAffinity``)
 
       MinIO recommends configuring Tenants with Pod Anti-Affinity to ensure that the Kubernetes schedule does not schedule multiple pods on the same worker node.
 
@@ -113,27 +113,27 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          * - Field
            - Description
 
-         * - ``tenant.certificate.requestAutoCert``
+         * - ``spec.requestAutoCert``
            - Enable or disable MinIO :ref:`automatic TLS certificate generation <minio-tls>`
 
              Defaults to ``true`` or enabled if omitted.
 
-         * - ``tenant.certificate.certConfig``
+         * - ``spec.certConfig``
            - Customize the behavior of :ref:`automatic TLS <minio-tls>`, if enabled.
 
-         * - ``tenant.certificate.externalCertSecret``
+         * - ``spec.externalCertSecret``
            - Enable TLS for multiple hostnames via Server Name Indication (SNI)
          
              Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` or ``cert-manager``.
 
-         * - ``tenant.certificate.externalCACertSecret``
-           - Enable validation of client TLS certificates signed by unknown, third-party, or internal Certificate Authorities (CA).
+         * - ``spec.externalCaCertSecret``
+           - Trust TLS certificates signed by unknown, third-party, or internal Certificate Authorities (CA), such as those of a KES server, an identity provider, or a replication target.
          
              Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` containing the full chain of CA certificates for a given authority.
 
    #. Configure MinIO Environment Variables
 
-      You can set MinIO Server environment variables using the ``tenant.configuration`` field.
+      You can set MinIO Server environment variables using the ``spec.configuration`` field.
 
       .. list-table::
          :header-rows: 1
@@ -142,11 +142,11 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          * - Field
            - Description
 
-         * - ``tenant.configuration``
-           - Specify a Kubernetes opaque secret whose data payload ``config.env`` contains each MinIO environment variable you want to set.
+         * - ``spec.configuration``
+           - Specify a Kubernetes opaque secret whose payload ``config.env`` contains each MinIO environment variable you want to set.
 
-             The ``config.env`` data payload **must** be a base64-encoded string.
-             You can create a local file, set your environment variables, and then use ``cat LOCALFILE | base64`` to create the payload.
+             Under ``stringData``, as in the ``base`` template, ``config.env`` is plain text.
+             Under ``data``, it **must** be a base64-encoded string: create a local file, set your environment variables, and then use ``cat LOCALFILE | base64`` to create the payload.
 
       The YAML includes an object ``kind: Secret`` with ``metadata.name: storage-configuration`` that sets the root username, password, erasure parity settings, and enables Tenant Console.
 
@@ -226,8 +226,8 @@ For Kubernetes services which use a custom ``kubectl`` analog, you can substitut
 
    NAME                               TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
    minio                              LoadBalancer   10.97.114.60     <pending>     443:30979/TCP    2d3h
-   TENANT-NAMESPACE-console           LoadBalancer   10.106.103.247   <pending>     9443:32095/TCP   2d3h
-   TENANT-NAMESPACE-hl                ClusterIP      None             <none>        9000/TCP         2d3h
+   TENANT-NAME-console                LoadBalancer   10.106.103.247   <pending>     9443:32095/TCP   2d3h
+   TENANT-NAME-hl                     ClusterIP      None             <none>        9000/TCP         2d3h
 
 - The ``minio`` service corresponds to the MinIO Tenant service. 
   Applications should use this service for performing operations against the MinIO Tenant.

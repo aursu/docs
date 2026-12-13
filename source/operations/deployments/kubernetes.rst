@@ -28,10 +28,9 @@ The MinIO Operator is a first-party Kubernetes-native operator that manages the 
 
 The Operator provides MinIO-centric functionality around Tenant management, including support for configuring all core MinIO features. 
 
-You can interact with the Operator through the MinIO :kube-docs:`Custom Resource Definition (CRD) <concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions>`, or through the Operator Console UI.
+You can interact with the Operator through the MinIO :kube-docs:`Custom Resource Definition (CRD) <concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions>`.
 
 The CRD provides a highly customizable entry point for using tools like Kustomize for deploying Tenants.
-You can also use the MinIO Operator Console, a rich web-based UI that has complete support for deploying and configuring MinIO Tenants.
 
 .. important:: 
 

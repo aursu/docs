@@ -40,22 +40,23 @@ The method for modifying the Tenant depends on how you deployed the tenant:
 
       .. code-block:: shell
 
-         helm upgrade TENANT-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
+         helm upgrade RELEASE-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
 
       The command above assumes the Tenant chart of the ``aursu/operator`` repository, cloned at the release tag of the installed Operator (see :ref:`deploy-tenant-helm`).
       If your chart is elsewhere, specify its path in the command.
 
-      Replace ``TENANT-NAME`` and ``TENANT-NAMESPACE`` with the name and namespace of the Tenant, respectively.
-      You can use ``helm list -n TENANT-NAMESPACE`` to validate the Tenant name.
+      Replace ``RELEASE-NAME`` with the Helm release name of the Tenant and ``TENANT-NAMESPACE`` with its namespace.
+      You can use ``helm list -n TENANT-NAMESPACE`` to find the release name.
 
 Add Trusted Certificate Authorities
-   The MinIO Tenant validates the TLS certificate presented by each connecting client against the host system's trusted root certificate store.
-   The MinIO Operator can attach additional third-party Certificate Authorities (CA) to the Tenant to allow validation of client TLS certificates signed by those CAs.
+   The MinIO Tenant validates the TLS certificates of the services it connects to, such as a KES server, an identity provider, or a replication target, against the container OS's trusted root certificate store.
+   The MinIO Operator can attach additional third-party Certificate Authorities (CA) to the Tenant to allow validation of TLS certificates signed by those CAs.
 
-   To customize the trusted CAs mounted to each Tenant MinIO pod, enable the :guilabel:`Custom Certificates` switch.
-   Select the :guilabel:`Add CA Certificate +` button to add third party CA certificates.
+   List the Kubernetes secrets that hold the CA certificates in ``spec.externalCaCertSecret`` (Helm: ``tenant.certificate.externalCaCertSecret``), each with its ``name`` and ``type``, for example ``kubernetes.io/tls``.
+   The Operator mounts each certificate into every MinIO pod of the Tenant.
+   A change to the list changes the pods, so the Operator restarts the MinIO servers, see :ref:`minio-k8s-operator-tenant-changes`.
 
-   If the MinIO Tenant cannot match an incoming client's TLS certificate issuer against either the container OS's trust store *or* an explicitly attached CA, MinIO rejects the connection as invalid.
+   If the MinIO Tenant cannot match a TLS certificate issuer against either the container OS's trust store *or* an explicitly attached CA, MinIO rejects the connection as invalid.
 
 
 Manage Tenant Pools
@@ -64,9 +65,7 @@ Manage Tenant Pools
 Specify Runtime Class
 ~~~~~~~~~~~~~~~~~~~~~
 
-.. versionadded:: Console 0.23.1
-
-When adding a new pool or modifying an existing pool for a tenant, you can specify the :kube-docs:`Runtime Class Name <concepts/containers/runtime-class/>` for pools to use.
+When adding a new pool or modifying an existing pool for a tenant, you can specify the :kube-docs:`Runtime Class Name <concepts/containers/runtime-class/>` for the pool's pods to use in ``spec.pools[n].runtimeClassName``.
 
 .. Following link is intended for K8s only
 

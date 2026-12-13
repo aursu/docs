@@ -20,7 +20,7 @@ Your Kubernetes infrastructure must meet the following pre-requisites for deploy
 MinIO Kubernetes Operator
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The procedures on this page *requires* a valid installation of the MinIO Kubernetes Operator and assumes the local host has a matching installation of the MinIO Kubernetes Operator. 
+The procedures on this page *requires* a valid installation of the MinIO Kubernetes Operator.
 This procedure assumes the latest stable Operator, version |operator-version-stable|.
 
 See :ref:`deploy-operator-kubernetes` for complete documentation on deploying the MinIO Operator.
@@ -108,11 +108,11 @@ Each Tenant pod runs three containers:
 - MinIO Container that runs all of the standard MinIO functions, equivalent to basic MinIO installation on baremetal.
   This container stores and retrieves objects in the provided mount points (persistent volumes). 
 
-- InitContainer that only exists during the launch of the pod to manage configuration secrets during startup.
-  Once startup completes, this container terminates. 
+- InitContainer that only exists during the launch of the pod.
+  It copies the configuration the Operator rendered for the pod's revision to where MinIO reads it, then terminates.
+  The Operator does not render a configuration without root credentials, see :ref:`minio-k8s-operator-tenant-changes`.
 
-- SideCar container that monitors configuration secrets for the tenant and updates them as they change.
-  This container also monitors for root credentials and creates an error if it does not find root credentials. 
+- SideCar container that serves the pod's readiness checks and the Tenant's bucket DNS endpoint.
 
 Starting with v5.0.6, the MinIO Operator supports custom :kube-docs:`init containers <concepts/workloads/pods/init-containers>` for additional pod initialization that may be required for your environment.
 

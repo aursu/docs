@@ -109,7 +109,6 @@ To replace an upstream MinIO Operator, follow the fork's |operator-upgrade-guide
       pod/minio-operator-699f797b8b-nkrn9   1/1     Running   0          25h
 
       NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
-      service/operator   ClusterIP   10.43.44.204    <none>        4221/TCP            25h
       service/sts        ClusterIP   10.43.70.4      <none>        4223/TCP            25h
 
       NAME                             READY   UP-TO-DATE   AVAILABLE   AGE

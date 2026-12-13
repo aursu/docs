@@ -11,8 +11,6 @@ The following procedure uses ``kubectl -k`` to install the Operator from the ``r
    If you use Kustomize to install the Operator, you must use Kustomize to manage or upgrade that installation.
    Do not use ``kubectl krew``, a Helm chart, or similar methods to manage or upgrade a MinIO Operator installation deployed with Kustomize.
 
-   You can, however, use Kustomize to upgrade a previous version of Operator (5.0.14 or earlier) installed with the MinIO Kubernetes Plugin.
-
 #. Install the latest version of Operator
 
    The following command installs the Operator to the ``minio-operator`` namespace:
@@ -66,7 +64,6 @@ The following procedure uses ``kubectl -k`` to install the Operator from the ``r
       pod/minio-operator-6c758b8c45-dgd8n   1/1     Running   0          5m20s
 
       NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                         AGE
-      service/operator   ClusterIP   10.43.135.241   <none>        4221/TCP                        5m20s
       service/sts        ClusterIP   10.43.117.251   <none>        4223/TCP                        5m20s
 
       NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
