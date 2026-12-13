@@ -10,7 +10,7 @@ Change a Running MinIO Tenant
    :local:
    :depth: 1
 
-This page describes, step by step, the common changes of a running Tenant with the MinIO Operator of the ``aursu/operator`` fork, ``v``\ |operator-version-stable|: the MinIO image, the environment, a rotated Secret, a pool added or removed, resources and probes, the pod management policy, and pod disruption budgets.
+This page describes, step by step, the common changes of a running Tenant with the MinIO Operator of the ``aursu/operator`` fork, |operator-release|: the MinIO image, the environment, a rotated Secret, a pool added or removed, resources and probes, the pod management policy, and pod disruption budgets.
 
 Each procedure says which pods restart and what clients notice.
 :ref:`minio-k8s-operator-tenant-changes` explains why the Operator restarts the pods the way it does.

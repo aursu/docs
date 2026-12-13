@@ -10,7 +10,7 @@ MinIO Operator Annotations, Status, and Events
    :local:
    :depth: 2
 
-This page lists the Tenant annotations, the Tenant status fields, and the events of the MinIO Operator of the ``aursu/operator`` fork, ``v``\ |operator-version-stable|, that the upstream MinIO Operator does not have.
+This page lists the Tenant annotations, the Tenant status fields, and the events of the MinIO Operator of the ``aursu/operator`` fork, |operator-release|, that the upstream MinIO Operator does not have.
 
 :ref:`minio-k8s-operator-tenant-changes` explains how the Operator uses them, :ref:`minio-k8s-change-minio-tenant` describes the procedures, and :ref:`minio-k8s-troubleshoot-tenant-changes` describes what to do when a change does not reach the pods.
 The Operator's environment variables are in :ref:`minio-operator-envvars`.

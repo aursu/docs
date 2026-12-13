@@ -36,6 +36,17 @@ Design 3, in the style of aursu.github.io:
   takes a row of its own; below 640px the text links hide.
 - `:focus-visible` outline in the primary colour (the base styles removed
   every focus outline).
+- **The Operator release in running text** (`default-conf.py`): two new
+  substitutions, `|operator-release|` (``` ``vOPERATOR`` ```) and
+  `|operator-image|` (``` ``ghcr.io/aursu/minio/operator:vOPERATOR`` ```).
+  Seven pages wrote the release as ``` ``v``\ |operator-version-stable| ```
+  and the upgrade page the image as
+  ``` ``ghcr.io/aursu/minio/operator:v``\ |operator-version-stable| ```: a
+  substitution does not expand inside an inline literal, so only `v` (or the
+  image name up to `v`) was monospaced and the version followed as plain
+  text. The text of a `replace::` directive is parsed as inline markup, so a
+  substitution can carry the literal itself; `build-pages.sh` fills
+  `OPERATOR` in `conf.py` as before.
 
 ## Why this way
 

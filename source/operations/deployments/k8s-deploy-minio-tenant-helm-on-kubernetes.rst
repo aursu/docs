@@ -60,7 +60,7 @@ In addition, MinIO strongly recommends using a dedicated namespace for the tenan
 Deploy a MinIO Tenant using Helm Charts
 ---------------------------------------
 
-The following procedure uses Helm to deploy a MinIO Tenant using the Tenant chart of the ``aursu/operator`` fork, release ``v``\ |operator-version-stable|.
+The following procedure uses Helm to deploy a MinIO Tenant using the Tenant chart of the ``aursu/operator`` fork, release |operator-release|.
 The fork does not publish its charts to a Helm repository: the chart is the ``helm/tenant`` directory of the `aursu/operator <https://github.com/aursu/operator>`__ git repository at the release tag.
 The repository at https://operator.min.io serves upstream's charts, which use upstream's images.
 
