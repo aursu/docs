@@ -23,27 +23,13 @@ window.addEventListener("DOMContentLoaded", (event) => {
   const activeDocEl = document.querySelector(".docs a.current");
   const tocEl = document.querySelector(".content__toc");
 
-  function setSidebarHeight() { //TODO: Clean this up
-    var headerViewHeight = headerEl.clientHeight - root.scrollTop;
-    var sidebarHeight = headerViewHeight > 0 ? `calc(100vh - ${headerViewHeight}px)` : "100vh";
-    var sidebarReadModeHeight = window.innerWidth > 991 ? sidebarHeight : "100vh";
-      
-    if(!root.classList.contains("read-mode")) {
-      sidebarEl.style.setProperty("height", sidebarHeight);
-      tocEl.style.setProperty("height", sidebarHeight);
-    }
-    else {
-      sidebarEl.style.setProperty("height", sidebarReadModeHeight);
-      
-      if(window.innerWidth > 991) {
-        tocEl.style.setProperty("height", sidebarReadModeHeight);
-      }
-      else {
-        tocEl.style.removeProperty("height");
-      }
-    }
+  // The app bar is sticky: CSS sizes the sidebar and the TOC from its
+  // height (--appbar-h, kept by md3.js). Clear any inline height.
+  function setSidebarHeight() {
+    sidebarEl.style.removeProperty("height");
+    tocEl.style.removeProperty("height");
   }
-  
+
   setTimeout(() => {
     setSidebarHeight();
     
