@@ -82,7 +82,7 @@ After each change, follow the restart until its phase is ``Done``:
 
 Replace ``TENANT-NAME`` and ``TENANT-NAMESPACE`` with the name and namespace of the Tenant, respectively.
 If the phase is ``Blocked`` or ``Failed``, the message and the Tenant events say why.
-See :ref:`minio-k8s-operator-tenant-changes-stages`.
+See :ref:`minio-k8s-operator-tenant-changes-stages` and :ref:`minio-k8s-troubleshoot-tenant-changes`.
 
 .. _minio-k8s-change-minio-tenant-image:
 
