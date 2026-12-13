@@ -14,8 +14,11 @@ Upgrade a MinIO Tenant
 The following procedures upgrade a single MinIO Tenant, using either Kustomize or Helm.
 MinIO recommends you test upgrades in a lower environment such as a Dev or QA Tenant, before upgrading production Tenants.
 
-A new MinIO image restarts every server of the Tenant, and the Tenant can refuse writes until about half of its servers run the new image.
-The fork's |operator-install-guide| ("Servers that restart") describes what to expect and how to shorten that window.
+A new MinIO image restarts the MinIO servers of the Tenant once, at once.
+The Operator first pulls the image on every node that runs a pod of the Tenant and checks the configuration with the new binary.
+It then patches the image into every pod, and requests fail for a few seconds.
+Change the image on its own: a new image together with another field of the pod template, such as a resource request, deletes every pod at once.
+See :ref:`minio-k8s-operator-tenant-changes` for what each change costs, and :ref:`minio-k8s-troubleshoot-tenant-changes` if the upgrade does not reach the pods.
 
 .. important::
 
@@ -149,6 +152,8 @@ Refer to the :kube-docs:`Kustomize Documentation <tasks/manage-kubernetes-object
 
      tenant.minio.min.io/my-tenant configured
 
+  The upgrade is done when ``status.restart.phase`` of the Tenant is ``Done``, see :ref:`minio-k8s-operator-tenant-changes-status`.
+
 
 .. _minio-upgrade-tenant-helm:
 
@@ -207,3 +212,4 @@ If you deployed the Tenant using Kustomize, use the :ref:`minio-upgrade-tenant-k
 #. Validate the Tenant Upgrade
 
    Check that all services and pods are online and functioning normally.
+   The upgrade is done when ``status.restart.phase`` of the Tenant is ``Done``, see :ref:`minio-k8s-operator-tenant-changes-status`.
