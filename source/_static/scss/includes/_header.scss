@@ -164,7 +164,7 @@
 		&:not(.icon--switch) {
 			& > svg {
 				//fill: var(--header-text-color);
-				fill: $black;
+				fill: var(--md-on-surface-variant);
 			}
 
 			&:hover {
@@ -187,7 +187,7 @@
 .header__title {
 	font-size: clamp(40px, 6vw, 60px);
     line-height: 1.2;
-	color: $black;
+	color: var(--md-on-surface);
 	padding-bottom: 2rem;
 	margin-left: -0.25rem;
 	font-family: $font-family-heading;

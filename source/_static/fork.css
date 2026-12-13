@@ -1,34 +1,4 @@
-/* aursu/minio: header brand, site links and Sphinx search box. */
-
-.header__brand {
-   font-weight: 700;
-   font-size: 1.35rem;
-   letter-spacing: -0.01em;
-   color: var(--headings-color);
-   text-decoration: none;
-}
-.header__brand span { color: var(--link-color, #c72c48); padding: 0 0.1em; }
-
-.header__links {
-   margin-left: auto;
-   display: flex;
-   gap: 1.25rem;
-   font-size: 0.9rem;
-}
-.header__links a { color: var(--text-muted-color, inherit); text-decoration: none; }
-.header__links a:hover { text-decoration: underline; }
-
-.header__search { margin: 0 0 1rem; }
-.header__search input {
-   width: 100%;
-   max-width: 32rem;
-   padding: 0.6rem 0.85rem;
-   border: 1px solid var(--border-color, #d0d5dd);
-   border-radius: 0.4rem;
-   font: inherit;
-   background: var(--input-bg-color, #fff);
-   color: inherit;
-}
+/* aursu/minio: additions to the theme. The header is in scss/includes/_appbar.scss. */
 
 /* The TOC aside shows its icon buttons on narrow screens only (the theme
    hides `.content__toc .icon` from 992px); the search link is one of them. */
@@ -41,7 +11,7 @@
 
 /* The search page (Sphinx's search.html, form without an action): the
    theme's reset strips its input and button, so style them like the header
-   search box, side by side. */
+   search field, side by side. */
 .content__body form[action=""] {
    display: flex;
    flex-wrap: wrap;
@@ -53,23 +23,22 @@
 .content__body form[action=""] input[type="text"] {
    flex: 1 1 14rem;
    padding: 0.6rem 0.85rem;
-   border: 1px solid var(--border-color, #d0d5dd);
-   border-radius: 0.4rem;
+   border: 1px solid var(--md-outline);
+   border-radius: 999px;
    font: inherit;
-   background: var(--input-bg-color, #fff);
+   background: var(--md-surface-container-high);
    color: inherit;
 }
 .content__body form[action=""] input[type="submit"] {
    padding: 0.6rem 1.1rem;
-   border: 1px solid var(--link-color, #006da0);
-   border-radius: 0.4rem;
+   border: 0;
+   border-radius: 999px;
    font: inherit;
-   font-weight: 600;
-   background: transparent;
-   color: var(--link-color, #006da0);
+   font-weight: 500;
+   background: var(--md-primary);
+   color: var(--md-on-primary);
    cursor: pointer;
 }
 .content__body form[action=""] input[type="submit"]:hover {
-   background: var(--link-color, #006da0);
-   color: #fff;
+   box-shadow: var(--md-elev-1);
 }
