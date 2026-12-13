@@ -214,3 +214,176 @@
   syncScrollBehavior();
   reduceMotion.addEventListener("change", syncScrollBehavior);
 })();
+
+// Material Design 3 page components (step 3):
+//   - a snackbar confirms a copy from a code block (sphinx-copybutton marks
+//     its button with the class "success");
+//   - a back-to-top FAB appears after the first screen;
+//   - a ripple on buttons, links of the app bar and the drawer, tabs and
+//     the FAB, from the primary button only and not under reduced motion;
+//   - an indicator that slides between the tabs of a tab set.
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function onReady(fn) {
+    var done = false;
+    function run() {
+      if (done) return;
+      done = true;
+      fn();
+    }
+    if (document.readyState === "complete") {
+      setTimeout(run, 0);
+    } else {
+      window.addEventListener("DOMContentLoaded", function () { setTimeout(run, 0); });
+      window.addEventListener("load", run);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Snackbar
+  // ------------------------------------------------------------------
+  var snackbar = null;
+  var snackbarTimer = null;
+
+  function showSnackbar(text) {
+    if (!snackbar) {
+      snackbar = document.createElement("div");
+      snackbar.className = "md3-snackbar";
+      snackbar.setAttribute("role", "status");
+      snackbar.setAttribute("aria-live", "polite");
+      document.body.appendChild(snackbar);
+    }
+    snackbar.textContent = text;
+    // Restart the entry transition when a second copy follows quickly.
+    snackbar.classList.remove("is-visible");
+    void snackbar.offsetWidth;
+    snackbar.classList.add("is-visible");
+    clearTimeout(snackbarTimer);
+    snackbarTimer = setTimeout(function () {
+      snackbar.classList.remove("is-visible");
+    }, 2500);
+  }
+
+  function watchCopyButtons() {
+    if (!("MutationObserver" in window)) return;
+    var observer = new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        var el = record.target;
+        if (el.classList.contains("success") &&
+            !(record.oldValue || "").split(/\s+/).includes("success")) {
+          showSnackbar("Copied to clipboard");
+        }
+      });
+    });
+    document.querySelectorAll("button.copybtn").forEach(function (button) {
+      observer.observe(button, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Back-to-top FAB
+  // ------------------------------------------------------------------
+  function addFab() {
+    var fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "md3-fab";
+    fab.setAttribute("aria-label", "Back to top");
+    fab.title = "Back to top";
+    fab.tabIndex = -1;
+    document.body.appendChild(fab);
+
+    var visible = false;
+    function update() {
+      var show = window.scrollY > window.innerHeight;
+      if (show !== visible) {
+        visible = show;
+        fab.classList.toggle("is-visible", show);
+        fab.tabIndex = show ? 0 : -1;
+      }
+    }
+
+    var queued = false;
+    window.addEventListener("scroll", function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () {
+        queued = false;
+        update();
+      });
+    }, { passive: true });
+
+    fab.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      var brand = document.querySelector(".appbar__brand");
+      if (brand) brand.focus({ preventScroll: true });
+    });
+
+    update();
+  }
+
+  // ------------------------------------------------------------------
+  // Ripple
+  // ------------------------------------------------------------------
+  var RIPPLE_HOSTS = ".appbar__icon, .appbar__link, .docs a, .sd-tab-set > label, button.copybtn, .md3-fab";
+
+  function addRipples() {
+    document.querySelectorAll(RIPPLE_HOSTS).forEach(function (el) {
+      el.classList.add("md3-ripple-host");
+    });
+
+    document.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0 || reduceMotion.matches) return;
+      var host = event.target.closest && event.target.closest(".md3-ripple-host");
+      if (!host) return;
+      var box = host.getBoundingClientRect();
+      var size = Math.max(box.width, box.height) * 2;
+      var ripple = document.createElement("span");
+      ripple.className = "md3-ripple";
+      ripple.style.width = ripple.style.height = size + "px";
+      ripple.style.left = (event.clientX - box.left - size / 2) + "px";
+      ripple.style.top = (event.clientY - box.top - size / 2) + "px";
+      host.appendChild(ripple);
+      ripple.addEventListener("animationend", function () { ripple.remove(); });
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Tab indicator
+  // ------------------------------------------------------------------
+  function addTabIndicators() {
+    document.querySelectorAll(".sd-tab-set").forEach(function (set) {
+      var indicator = document.createElement("span");
+      indicator.className = "md3-tab-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      set.appendChild(indicator);
+      set.classList.add("md3-tabs");
+
+      function move() {
+        var input = set.querySelector(":scope > input:checked");
+        var label = input && input.nextElementSibling;
+        if (!label || set.offsetParent === null) return;
+        indicator.style.width = label.offsetWidth + "px";
+        indicator.style.transform = "translate(" + label.offsetLeft + "px, " +
+          (label.offsetTop + label.offsetHeight - 3) + "px)";
+      }
+
+      set.addEventListener("change", move);
+      window.addEventListener("resize", move);
+      // A tab set inside another tab's content has no size until shown.
+      document.addEventListener("change", function (event) {
+        if (event.target.closest(".sd-tab-set") !== set) setTimeout(move, 0);
+      });
+      move();
+    });
+  }
+
+  onReady(function () {
+    watchCopyButtons();
+    addFab();
+    addRipples();
+    addTabIndicators();
+  });
+})();
