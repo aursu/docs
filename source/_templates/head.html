@@ -9,6 +9,11 @@
       if (docsTheme === "dark" || docsTheme === "light") {
          document.documentElement.classList.add(docsTheme + "-mode");
       }
+      // A navigation drawer the reader collapsed stays collapsed on wide
+      // screens; narrow screens always start with it closed.
+      if (localStorage.getItem("docs-drawer") === "collapsed" && window.innerWidth > 991) {
+         document.documentElement.classList.add("drawer-collapsed");
+      }
    } catch (e) {}
 </script>
 

@@ -1,0 +1,213 @@
+// Material Design 3 navigation drawer (the left sidebar), the sticky app bar
+// offsets, the table of contents that follows the reading position, and the
+// modal drawer on narrow screens. Behaviour in js/md3.js.
+
+:root {
+    --appbar-h: 65px; // replaced with the measured height by md3.js
+}
+
+html {
+    scroll-padding-top: calc(var(--appbar-h) + 1rem);
+
+    // Narrow screens: the table of contents row is sticky under the app bar.
+    @include breakpoint-max(breakpoints(lg)) {
+        scroll-padding-top: calc(var(--appbar-h) + 6rem);
+    }
+}
+
+// ----------------------
+// Sticky app bar
+// ----------------------
+.appbar {
+    position: sticky;
+    top: 0;
+    z-index: $z-index-header;
+}
+
+// ----------------------
+// Drawer (wide screens)
+// ----------------------
+@include breakpoint-min(breakpoints(lg)) {
+    div.sidebar {
+        top: var(--appbar-h);
+        height: calc(100vh - var(--appbar-h));
+        padding: 1.25rem 0.75rem 2rem 0;
+        background-color: transparent;
+        transition: none;
+    }
+
+    .content__toc {
+        top: var(--appbar-h);
+        height: calc(100vh - var(--appbar-h));
+    }
+
+    :root.drawer-collapsed {
+        div.sidebar {
+            display: none;
+        }
+    }
+}
+
+.sidebar__title {
+    padding: 0 1rem;
+    font-size: 1rem;
+}
+
+.docs {
+    font-size: 0.875rem;
+
+    ul {
+        & > li {
+            & > a {
+                padding: 0.45rem 1rem;
+                border-radius: var(--radius-pill);
+                color: var(--md-on-surface-variant);
+                line-height: 1.35;
+                transition: background-color 150ms, color 150ms;
+
+                &:hover {
+                    color: var(--md-on-surface);
+                    background-color: var(--md-surface-container-high);
+                }
+            }
+
+            // An ancestor of the page being read.
+            &.current > a {
+                color: var(--md-on-surface);
+                font-weight: $font-weight-medium;
+            }
+
+            // The page being read: the active indicator.
+            & > a.current {
+                color: var(--md-on-primary-container);
+                background-color: var(--md-primary-container);
+                font-weight: $font-weight-medium;
+
+                &:hover {
+                    background-color: var(--md-primary-container);
+                }
+            }
+        }
+
+        ul {
+            margin: 0.125rem 0 0.125rem 1.25rem;
+            padding-left: 0.25rem;
+            border-left: 1px solid var(--md-outline-variant);
+        }
+    }
+}
+
+.docs__title {
+    margin: 1.75rem 0 0.4rem;
+    padding: 0 1rem;
+    border-bottom: 0;
+    font-size: 0.75rem;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--md-on-surface-variant);
+}
+
+// ----------------------
+// Table of contents
+// ----------------------
+#table-of-contents > ul {
+    position: relative;
+
+    a {
+        transition: color 150ms;
+
+        &.is-active {
+            color: var(--md-primary);
+            font-weight: $font-weight-medium;
+        }
+    }
+}
+
+// The guide line of the table of contents and the indicator that slides
+// along it to the section being read.
+@include breakpoint-min(breakpoints(lg)) {
+    #table-of-contents > ul:before {
+        background-color: var(--md-outline-variant);
+    }
+
+    .toc-indicator {
+        position: absolute;
+        left: 0.2rem;
+        top: 0;
+        width: 2px;
+        border-radius: 1px;
+        background-color: var(--md-primary);
+        opacity: 0;
+        transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms;
+        pointer-events: none;
+    }
+}
+
+@include breakpoint-max(breakpoints(lg)) {
+    .toc-indicator {
+        display: none;
+    }
+
+    // The menu and search buttons of the theme's narrow layout: the app bar
+    // has both now.
+    .content__toc {
+        top: var(--appbar-h);
+
+        & > .icon {
+            display: none !important;
+        }
+    }
+}
+
+// ----------------------
+// Modal drawer (narrow screens)
+// ----------------------
+@include breakpoint-max(breakpoints(lg)) {
+    div.sidebar {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: min(20rem, 85vw);
+        padding: 1rem 0.75rem 2rem;
+        background-color: var(--md-surface-container-low);
+        border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        box-shadow: var(--md-elev-2);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 250ms;
+        overflow-y: auto;
+    }
+
+    .doc-active div.sidebar {
+        transform: none;
+        visibility: visible;
+        transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), visibility 0s;
+    }
+
+    .aside-backdrop {
+        background-color: rgba(0, 0, 0, 0.32);
+        animation: md3-scrim-in 200ms ease-out;
+    }
+}
+
+@keyframes md3-scrim-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .docs ul > li > a,
+    #table-of-contents > ul a,
+    .toc-indicator,
+    div.sidebar,
+    .doc-active div.sidebar {
+        transition: none !important;
+    }
+
+    .aside-backdrop {
+        animation: none;
+    }
+}

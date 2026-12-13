@@ -165,6 +165,7 @@ html_css_files = ['css/main.min.css', 'custom.css', 'fork.css']
 # Search is Sphinx's own (searchindex.js), served with the site.
 html_js_files = [
     ('js/main.js', {'defer': 'defer'}),
+    ('js/md3.js', {'defer': 'defer'}),
 ]
 
 html_extra_path = [ 'extra']
