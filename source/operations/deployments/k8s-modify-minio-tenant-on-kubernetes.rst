@@ -14,6 +14,10 @@ Modify a MinIO Tenant
 You can modify tenants after deployment to change mutable configuration settings.
 See :ref:`minio-operator-crd` for a complete description of available settings in the MinIO Custom Resource Definition.
 
+The Operator applies most changes by restarting the MinIO servers.
+:ref:`minio-k8s-operator-tenant-changes` describes how it restarts them and what each change costs.
+:ref:`minio-k8s-change-minio-tenant` gives the steps for each change, and :ref:`minio-k8s-troubleshoot-tenant-changes` covers a change that does not reach the pods.
+
 The method for modifying the Tenant depends on how you deployed the tenant:
 
 .. tab-set::
@@ -69,9 +73,9 @@ When adding a new pool or modifying an existing pool for a tenant, you can speci
 Decommission a Tenant Server Pool
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MinIO Operator 4.4.13 and later support decommissioning a server pool in a Tenant.
-Specifically, you can follow the :doc:`Decommission a Server pool </operations/deployments/baremetal-decommission-server-pool>` procedure to remove the pool from the tenant, then edit the tenant YAML to drop the pool from the StatefulSet.
-When removing the Tenant pool, ensure the ``spec.pools.[n].name`` fields have values for all remaining pools.
+To remove a pool from a Tenant, decommission the pool first, then remove it from ``spec.pools``.
+The Operator restarts the remaining servers without the pool and deletes the StatefulSet of the pool.
+See :ref:`minio-k8s-change-minio-tenant-remove-pool` for the steps.
 
 .. include:: /includes/common-installation.rst
    :start-after: start-pool-order-must-not-change

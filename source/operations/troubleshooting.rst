@@ -54,18 +54,12 @@ MinIO Client
    Update to the `mc` release that occurs immediately after the MinIO release, within one or two weeks.
 
 MinIO Operator
-   Use a MinIO version no earlier than the latest at the time of the Operator release.
-   The MinIO version latest at time of release can be found in the quay.io link in the example tenant kustomization yaml file for the Operator release.
+   Use a MinIO release no older than the default MinIO image of the Operator release.
+   :ref:`minio-k8s-upgrade-minio-operator` names the default image of the latest release.
 
-   - 4.5.5: MinIO RELEASE.2022-12-07T00-56-37Z or later
-   - 4.5.6: MinIO RELEASE.2023-01-02T09-40-09Z or later
-   - 4.5.7: MinIO RELEASE.2023-01-12T02-06-16Z or later
-   - 4.5.8: MinIO RELEASE.2023-01-12T02-06-16Z or later
-
-   When creating a new tenant, the Operator uses either the latest available MinIO release image or the image you specify when creating the tenant.
-   
-   :ref:`Upgrading the Operator <minio-k8s-upgrade-minio-operator>` does **not** automatically upgrade existing tenants.
-   :ref:`Upgrade existing tenant <minio-k8s-upgrade-minio-tenant>` MinIO versions separately.
+   A Tenant that does not set ``spec.image`` runs the default image of the installed Operator.
+   :ref:`Upgrading the Operator <minio-k8s-upgrade-minio-operator>` moves such a Tenant to the new release's default image.
+   A Tenant that sets ``spec.image`` keeps its image: :ref:`upgrade its MinIO version separately <minio-k8s-upgrade-minio-tenant>`.
 
 .. toctree::
    :titlesonly:

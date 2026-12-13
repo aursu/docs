@@ -72,7 +72,7 @@ The MinIO Operator supports expanding a MinIO Tenant by adding additional pools.
 
          The ``spec.pools`` array describes the current pool topology.
 
-      #. Add a new entry to the ``spec.pools`` array.
+      #. Add a new entry at the end of the ``spec.pools`` array.
 
          The new pool must reflect your intended combination of Worker nodes, volumes per server, storage class, and affinity/scheduler settings.
          See :ref:`minio-operator-crd` for more complete documentation on Pool-related configuration settings.
@@ -93,7 +93,7 @@ The MinIO Operator supports expanding a MinIO Tenant by adding additional pools.
 
          The ``tenant.pools`` array describes the current pool topology.
 
-      #. Add a new entry to the ``tenant.pools`` array.
+      #. Add a new entry at the end of the ``tenant.pools`` array.
 
          The new pool must reflect your intended combination of Worker nodes, volumes per server, storage class, and affinity/scheduler settings.
          See :ref:`minio-tenant-chart-values` for more complete documentation on Pool-related configuration settings.
@@ -112,6 +112,11 @@ The MinIO Operator supports expanding a MinIO Tenant by adding additional pools.
          Replace ``TENANT-NAME`` and ``TENANT-NAMESPACE`` with the name and namespace of the Tenant respectively.
          You can use ``helm list -n TENANT-NAMESPACE`` to validate the Tenant name.
 
+The Operator creates the StatefulSet of the new pool, then restarts the servers of the existing pools once, at once, with the new pool in their arguments.
+The Tenant has no write quorum for several seconds.
+If the Tenant namespace has a ResourceQuota, it must have room for every pod of the new pool, see :ref:`minio-k8s-change-minio-tenant-add-pool`.
+
 You can use the ``kubectl get events -n TENANT-NAMESPACE --watch`` to monitor the progress of expansion.
+The event ``PoolInitialized`` says that every server restarted with the new pool.
 The MinIO Operator updates services to route connections appropriately across the new nodes.
 If you use customized services, routes, ingress, or similar Kubernetes network components, you may need to update those components for the new pod hostname ranges.
