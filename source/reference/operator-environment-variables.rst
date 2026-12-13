@@ -98,3 +98,18 @@ Available MinIO Operator Environment Variables
    A comma-separated list of the namespace(s) Operator should watch for tenants.
    
    When not specified, the default value is ``""`` to watch all namespaces.
+
+.. envvar:: OPERATOR_SIDECAR_IMAGE
+
+   The image of the init container and the sidecar of the Tenant pods.
+
+   When not specified, a release of the ``aursu/operator`` fork uses ``ghcr.io/aursu/minio/operator-sidecar`` with its own release tag.
+
+.. envvar:: OPERATOR_POOL_DISRUPTION_BUDGETS
+
+   Toggle a PodDisruptionBudget per Tenant pool ``on`` or ``off``, sized from the erasure layout and the state of the drives.
+
+   The Tenant annotation ``v1.min.io/pdb`` with ``enabled`` or ``disabled`` overrides it for one Tenant.
+   See :ref:`minio-k8s-change-minio-tenant-pdb`.
+
+   When not specified, the default value is ``off``.
