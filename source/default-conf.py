@@ -36,6 +36,7 @@ extensions = [
     'cond',
     'sphinx_copybutton',
     'sphinx_substitution_extensions',
+    'pagetoc',
     'sphinx_togglebutton',
     'sphinx_sitemap',
     'sphinxcontrib.images',
