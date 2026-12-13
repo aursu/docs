@@ -15,7 +15,7 @@
 
 .nav__item a, 
 .nav__item a:hover {
-    color: #000;
+    color: var(--md-on-surface);
 }
 
 .nav__link {
@@ -25,28 +25,28 @@
     letter-spacing: 1.5px;
     font-size: $font-size-xs;
 	font-family: $font-family-heading;
-	color: $black;
+	color: var(--md-on-surface);
 
 	&:hover {
-		color: $black;
+		color: var(--md-on-surface);
 	}
 
 	&.nav__link--alt {
-		color: $theme-red;
+		color: var(--md-primary);
 	}
 }
 
 .nav__link--download {
-	background-color: $theme-red;
+	background-color: var(--md-primary);
 	border-radius: $border-radius-lg;
 	padding: 0.5rem 1rem !important;
 	font-weight: $font-weight-medium;
 	transition: background-color 300ms, color 300ms;
-	color: $white !important;
+	color: var(--md-on-primary) !important;
 
 	&:hover {
-		background-color: darken($theme-red, 5%);
-		color: $white;
+		background-color: var(--md-on-primary-container);
+		color: var(--md-on-primary);
 	}
 }
 
@@ -199,7 +199,7 @@ a.nav__sub {
 			left: 0;
 			top: 60px;
 			transition: opacity 300ms, transform 300ms;
-			background-color: $white;
+			background-color: var(--md-surface-container-low);
 			z-index: 1;
 			isolation: isolate;
 			padding-inline: 2rem;
@@ -216,8 +216,8 @@ a.nav__sub {
 				bottom: 0;
 				pointer-events: none;
 				z-index: -1;
-				background-color: $white;
-				border-top: 1px solid $neutral-subtle;
+				background-color: var(--md-surface-container-low);
+				border-top: 1px solid var(--md-outline-variant);
 				box-shadow: 24px 24px 48px 0px rgba(0, 0, 0, 0.08);
 			}
 			
@@ -421,7 +421,7 @@ a.nav__sub {
 .platform-nav__sub {
 	position: relative;
 	overflow: hidden;
-	box-shadow: 0 1px 0 0 $neutral-subtle;
+	box-shadow: 0 1px 0 0 var(--md-outline-variant);
 
 	nav {
 
@@ -449,19 +449,19 @@ a.nav__sub {
 		align-items: center;
 
 		& > a {
-			color: $black;
+			color: var(--md-on-surface);
 			font-weight: $font-weight-medium;
 			padding: 0 1.2rem;
 
 			&.active {
 				//border-bottom-color: var(--content-nav-active-border-color);
 				//color: var(--text-muted-hover-color);
-				border-bottom-color: $theme-red;
+				border-bottom-color: var(--md-primary);
 			}
 
 			&:hover,
 			&.active {
-				color: $theme-red;
+				color: var(--md-primary);
 			}
 
 		}

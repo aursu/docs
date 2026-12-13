@@ -210,6 +210,8 @@ rst_prolog = """
 .. |MNMD| replace:: :abbr:`MNMD (Multi-Node Multi-Drive)`
 
 .. |operator-version-stable| replace:: OPERATOR
+.. |operator-release| replace:: ``vOPERATOR``
+.. |operator-image| replace:: ``ghcr.io/aursu/minio/operator:vOPERATOR``
 .. |helm-charts| replace:: `Helm Charts <https://github.com/aursu/operator/tree/vOPERATOR/helm>`__
 .. |helm-operator-chart| replace:: `Helm Operator Charts <https://github.com/aursu/operator/blob/vOPERATOR/helm/operator>`__
 .. |helm-tenant-chart| replace:: `Helm Tenant Charts <https://github.com/aursu/operator/tree/vOPERATOR/helm/tenant>`__

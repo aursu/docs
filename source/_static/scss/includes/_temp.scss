@@ -20,7 +20,7 @@
     box-sizing: border-box;
     border-width: 0;
     border-style: solid;
-    border-color: #D6DAE1;
+    border-color: var(--md-outline-variant);
 }
 
 .sr-only {
@@ -160,7 +160,7 @@
     padding-left: 1.5rem;
   }
   .font-heading {
-    font-family: Satoshi, sans-serif;
+    font-family: $font-family-heading;
   }
   .text-md {
     font-size: 1rem;
@@ -395,7 +395,7 @@
   padding: 0.125rem;
 }
 .font-heading {
-  font-family: Satoshi, sans-serif;
+  font-family: $font-family-heading;
 }
 .font-bold {
   font-weight: 700;
@@ -447,13 +447,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: $black;
+    color: var(--md-on-surface);
     white-space: nowrap;
     padding: 0 2rem;
     min-width: 7rem;
 
     &:hover {
-      color: $theme-red;
+      color: var(--md-primary);
     }
    }
 }

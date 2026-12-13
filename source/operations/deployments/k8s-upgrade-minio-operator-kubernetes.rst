@@ -10,7 +10,7 @@ Upgrade MinIO Operator
    :local:
    :depth: 1
 
-This page describes how to upgrade the MinIO Operator to the release of the ``aursu/operator`` fork, ``v``\ |operator-version-stable|.
+This page describes how to upgrade the MinIO Operator to the release of the ``aursu/operator`` fork, |operator-release|.
 
 .. important::
 
@@ -132,7 +132,7 @@ Upgrade MinIO Operator to |operator-version-stable|
 
          #. Validate the Operator upgrade
 
-            The ``kubectl`` command used previously shows the new image, ``ghcr.io/aursu/minio/operator:v``\ |operator-version-stable|:
+            The ``kubectl`` command used previously shows the new image, |operator-image|:
 
             .. code-block:: shell
                :class: copyable

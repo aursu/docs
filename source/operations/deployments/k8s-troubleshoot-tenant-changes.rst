@@ -10,7 +10,7 @@ Troubleshoot Tenant Changes
    :local:
    :depth: 2
 
-This page describes what to do when a change of a Tenant does not reach its pods with the MinIO Operator of the ``aursu/operator`` fork, ``v``\ |operator-version-stable|.
+This page describes what to do when a change of a Tenant does not reach its pods with the MinIO Operator of the ``aursu/operator`` fork, |operator-release|.
 Each entry gives the symptom, its cause, how to check it, and how to fix it.
 
 :ref:`minio-k8s-operator-tenant-changes` explains the stages of a restart and the fields of ``status.restart``.

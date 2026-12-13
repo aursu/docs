@@ -10,7 +10,7 @@ How the Operator Applies Tenant Changes
    :local:
    :depth: 1
 
-This page describes how the MinIO Operator of the ``aursu/operator`` fork, ``v``\ |operator-version-stable|, brings a change of a Tenant to the Tenant's pods: which pods restart, in which order, what clients notice, and how to follow the change in the Tenant status.
+This page describes how the MinIO Operator of the ``aursu/operator`` fork, |operator-release|, brings a change of a Tenant to the Tenant's pods: which pods restart, in which order, what clients notice, and how to follow the change in the Tenant status.
 
 The fork's Operator restarts the MinIO servers itself instead of leaving it to the StatefulSet.
 If you come from an upstream MinIO Operator, expect a different order of restarts, new fields in the Tenant status, and changes of Secrets that wait for your confirmation.

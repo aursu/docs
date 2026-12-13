@@ -1,0 +1,143 @@
+// Material Design 3 colour tokens, shared with aursu.github.io (the blog's
+// assets/css/main.scss uses the same names and values), plus the tertiary
+// and error roles the documentation's admonitions need.
+//
+// Light is the default. Dark applies when the reader chose it (html.dark-mode,
+// set by the toggle in the header and kept in localStorage) or, without a
+// choice, when the system prefers it and the reader did not choose light
+// (html.light-mode).
+
+@mixin md3-light {
+    --md-surface: #f9fafb;
+    --md-surface-container-low: #ffffff;
+    --md-surface-container: #f2f4f7;
+    --md-surface-container-high: #e8ecf0;
+    --md-on-surface: #181c20;
+    --md-on-surface-variant: #555f6d;
+    --md-outline: #c6cdd6;
+    --md-outline-variant: #dde2e8;
+    --md-primary: #216b58;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #d3f0e5;
+    --md-on-primary-container: #0c3d30;
+    --md-secondary-container: #e4eaf1;
+    --md-on-secondary-container: #2c3846;
+    --md-tertiary-container: #fbefc9;
+    --md-on-tertiary-container: #5a4300;
+    --md-error-container: #fbe4e3;
+    --md-on-error-container: #8c1d18;
+    --md-elev-1: 0 1px 2px rgba(0, 0, 0, 0.12), 0 1px 3px 1px rgba(0, 0, 0, 0.08);
+    --md-elev-2: 0 2px 6px 2px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --md-card-bg: #ffffff;
+
+    // Images and filters that differ per scheme.
+    --header-link-icon: url("../img/icons/anchor.svg");
+    --content-nav-icon-filter: none;
+    --toc-caret-icon: url("../img/icons/chevron-down.svg");
+    --nav-item-arrow: url(../img/icons/nav-arrow.svg);
+    --recommended-videos-marker: url("../img/icons/play.svg");
+    --is-search-icon: url(../img/icons/search-light.svg);
+
+    color-scheme: light;
+}
+
+@mixin md3-dark {
+    --md-surface: #111418;
+    --md-surface-container-low: #171b21;
+    --md-surface-container: #1c2128;
+    --md-surface-container-high: #242a33;
+    --md-on-surface: #e3e7ee;
+    --md-on-surface-variant: #9aa3b2;
+    --md-outline: #38404d;
+    --md-outline-variant: #272d37;
+    --md-primary: #72cdb0;
+    --md-on-primary: #00382b;
+    --md-primary-container: #1b3a31;
+    --md-on-primary-container: #a9ebd5;
+    --md-secondary-container: #232c37;
+    --md-on-secondary-container: #c5d1e0;
+    --md-tertiary-container: #3a3018;
+    --md-on-tertiary-container: #f0d78f;
+    --md-error-container: #3d1a1a;
+    --md-on-error-container: #ffb4ab;
+    --md-elev-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.18);
+    --md-elev-2: 0 2px 6px 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.34);
+    --md-card-bg: #1c2128;
+
+    --header-link-icon: url("../img/icons/anchor-dark.svg");
+    --content-nav-icon-filter: invert(100%) sepia(12%) saturate(777%) hue-rotate(181deg) brightness(100%) contrast(85%);
+    --toc-caret-icon: url("../img/icons/chevron-down-dark.svg");
+    --nav-item-arrow: url(../img/icons/nav-arrow-dark.svg);
+    --recommended-videos-marker: url("../img/icons/play-dark.svg");
+    --is-search-icon: url(../img/icons/search-dark.svg);
+
+    color-scheme: dark;
+}
+
+:root {
+    @include md3-light;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+}
+
+:root.dark-mode {
+    @include md3-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light-mode) {
+        @include md3-dark;
+    }
+}
+
+// Keyboard focus stays visible (the base styles remove the outline on :focus).
+:focus-visible {
+    outline: 2px solid var(--md-primary) !important;
+    outline-offset: 2px;
+}
+
+// Syntax highlighting (Pygments classes) in both schemes, over the theme's
+// pygments.css: comments, keywords, names, strings, numbers, operators,
+// prompts and diffs.
+.highlight {
+    .c, .c1, .cm, .cp, .cs, .ch, .cpf { color: #6a737d; font-style: italic; }
+    .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: #a3174a; font-style: normal; font-weight: 400; }
+    .nb, .bp, .nc, .nn, .no, .ne { color: #1b5fa8; font-weight: 400; }
+    .nf, .fm, .nd { color: #7a3eb1; font-weight: 400; }
+    .na, .nt, .nv, .vc, .vg, .vi { color: #116329; }
+    .s, .s1, .s2, .sa, .sb, .sc, .sd, .sh, .sx, .sr, .ss, .dl { color: #0a5c7a; }
+    .se, .si { color: #8a4b00; }
+    .m, .mb, .mf, .mh, .mi, .il, .mo { color: #8a4b00; }
+    .o { color: var(--md-on-surface-variant); font-weight: 400; }
+    .gp { color: var(--md-on-surface-variant); user-select: none; }
+    .gd { color: #8c1d18; background-color: transparent; }
+    .gi { color: #116329; background-color: transparent; }
+    .err { color: inherit; border: 0; }
+}
+
+@mixin md3-dark-highlight {
+    .highlight {
+        .c, .c1, .cm, .cp, .cs, .ch, .cpf { color: #8b949e; }
+        .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: #ff8fb1; }
+        .nb, .bp, .nc, .nn, .no, .ne { color: #8cc4ff; }
+        .nf, .fm, .nd { color: #d2a8ff; }
+        .na, .nt, .nv, .vc, .vg, .vi { color: #7ee2a8; }
+        .s, .s1, .s2, .sa, .sb, .sc, .sd, .sh, .sx, .sr, .ss, .dl { color: #9bd6f0; }
+        .se, .si, .m, .mb, .mf, .mh, .mi, .il, .mo { color: #f2c27a; }
+        .gd { color: #ffb4ab; }
+        .gi { color: #7ee2a8; }
+    }
+}
+
+:root.dark-mode {
+    @include md3-dark-highlight;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light-mode) {
+        @include md3-dark-highlight;
+    }
+}

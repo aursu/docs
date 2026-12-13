@@ -40,7 +40,7 @@ While this documentation may provide guidance for configuring or deploying Kuber
 Install the MinIO Operator using Helm Charts
 --------------------------------------------
 
-The following procedure installs the Operator of the ``aursu/operator`` fork, release ``v``\ |operator-version-stable|, from its Helm chart.
+The following procedure installs the Operator of the ``aursu/operator`` fork, release |operator-release|, from its Helm chart.
 The fork does not publish its charts to a Helm repository: the chart is the ``helm/operator`` directory of the `aursu/operator <https://github.com/aursu/operator>`__ git repository at the release tag.
 The repository at https://operator.min.io serves upstream's charts, which install upstream's images.
 
