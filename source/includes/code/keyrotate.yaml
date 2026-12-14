@@ -11,8 +11,8 @@ keyrotate:
   # for all objects
   flags:
     filter:
-      newerThan: "7d" # match objects newer than this value (e.g. 7d10h31s)
-      olderThan: "7d" # match objects older than this value (e.g. 7d10h31s)
+      newerThan: "168h" # match objects newer than this value (e.g. 178h31m)
+      olderThan: "168h" # match objects older than this value (e.g. 178h31m)
       createdAfter: "date" # match objects created after this date and time in RFC3339 format
       createdBefore: "date" # match objects created before this date and time in RFC3339 format
       tags:
@@ -21,7 +21,7 @@ keyrotate:
       metadata:
         - key: "content-type"
           value: "image/*" # match objects with 'content-type', with all values starting with 'image/'
-      kmskey: "key-id" # match objects with KMS key-id (applicable only for sse-kms)
+      kmskeyid: "key-id" # match objects with KMS key-id (applicable only for sse-kms)
     notify:
       endpoint: "https://notify.endpoint" # notification endpoint to receive job status events
       token: "Bearer xxxxx" # optional authentication token for the notification endpoint

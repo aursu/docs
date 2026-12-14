@@ -73,7 +73,8 @@ You can also pull objects from the remote deployment at ``minio-remote/invoices`
 Small File Optimization
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Starting with :minio-release:`RELEASE.2023-12-09T18-17-51Z`, batch replication by default automatically batches and compresses objects smaller than 5MiB to efficiently transfer data between the source and remote.
+Starting with :minio-release:`RELEASE.2023-12-09T18-17-51Z`, batch replication between two MinIO deployments by default automatically batches objects smaller than 5MiB to efficiently transfer data between the source and remote.
+Compression of the batches is off by default.
 The remote MinIO deployment can check and immediately apply lifecycle management tiering rules to batched objects.
 The functionality resembles that offered by S3 Snowball Edge small file batching.
 
@@ -94,9 +95,8 @@ Optionally, the YAML can also define flags to filter which objects replicate, se
 
 .. versionchanged:: MinIO RELEASE.2024-08-03T04-33-23Z
 
-   This release introduces a new version of the Batch Job Replicate API, ``v2``.
-   The updated API allows you to list multiple prefixes on the source to replicate from.
-   To replicate multiple prefixes from a source, specify ``replicate.apiVersion`` as ``v2``.
+   The source ``prefix`` accepts a list of prefixes to replicate from.
+   Keep ``replicate.apiVersion`` as ``v1``: MinIO refuses any other value.
 
    .. code-block::
       :class: copyable
@@ -120,7 +120,7 @@ For the **source deployment**
      :width: 100%
 
      * - ``type:``
-       - Must be ``minio``.
+       - ``minio``, or ``s3`` for a remote S3-compatible deployment.
      * - ``bucket:`` 
        - The bucket on the deployment.
 
@@ -132,8 +132,7 @@ For the **source deployment**
 
      * - ``prefix:`` 
        - | The prefix on the object(s) that should replicate.
-         | Beginning with MinIO Server ``RELEASE.2024-08-03T04-33-23Z``, v2 of the Batch Job Replicate API allows you to list multiple prefixes.
-         | Specify ``replicate.apiVersion`` as ``v2`` to replicate from multiple prefixes.
+         | Beginning with MinIO Server ``RELEASE.2024-08-03T04-33-23Z``, you can list multiple prefixes.
 
      * - ``endpoint:`` 
        - | Location of the deployment to use for either the source or the target of a replication batch job. 
@@ -178,7 +177,7 @@ For the **source deployment**
          | Defaults to ``false`` or no compression.
 
      * - ``snowball.smallerThan``
-       - | Specify the size of object in Megabits (MiB) under which MinIO should batch objects.
+       - | Specify the size of object in mebibytes (MiB) under which MinIO should batch objects.
          | Defaults to ``5MiB``.
 
      * - ``snowball.skipErrs``
@@ -193,8 +192,8 @@ For the **target deployment**
      :widths: 25 75
      :width: 100%
 
-     * - ``type:`` 
-       - Must be ``minio``.
+     * - ``type:``
+       - ``minio``, or ``s3`` for a remote S3-compatible deployment.
      * - ``bucket:`` 
        - The bucket on the deployment.
 

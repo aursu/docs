@@ -56,7 +56,7 @@ How does MinIO secure data?
 
 MinIO supports methods that encode objects while on drive (encryption-at-rest) and during transition from one location to another (encryption-in-transit, or "in flight").
 When enabled, MinIO utilizes :ref:`server-side encryption <minio-encryption-overview>` to write objects in an encrypted state.
-To retrieve and read an encrypted object, the user must have appropriate access privileges and also provide the object's decryption key.
+To retrieve and read an encrypted object, the user must have appropriate access privileges; for objects encrypted with client-provided keys (SSE-C), the user must also provide the object's key.
 
 MinIO supports **Transport Layer Security** (TLS) versions 1.2 and 1.3 encrypting objects.
 TLS replaces the previously used Secure Socket Layer (SSL) method that has since been deprecated.
