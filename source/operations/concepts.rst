@@ -108,7 +108,7 @@ Once you create a server pool you cannot change its size, but you can add or rem
 See :ref:`Baremetal: Expand a MinIO deployment <expand-minio-distributed>` and :ref:`Kubernetes: Expand a MinIO Tenant <minio-k8s-expand-minio-tenant>` for more information on expansion in Baremetal and Kubernetes infrastructures respectively.
 
 For deployments which have multiple server pools, you can :ref:`decommission <minio-decommissioning>` the older pools and migrate that data to the newer pools in the deployment.
-Once started, decommissioning cannot be stopped.
+Once started, decommissioning can be cancelled, but the pool does not return to active status.
 MinIO intends decommissioning for use with removing older pools with aged hardware, and not as an operation performed regularly within any deployment.
 
 .. include:: /includes/common-installation.rst

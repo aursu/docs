@@ -31,7 +31,7 @@ For example, scraping the following endpoint returns all cluster metrics:
 
    http://HOSTNAME:PORT/minio/v2/metrics/cluster
 
-The base endpoint alone, ``/minio/v2/metrics/``, returns cluster metrics.
+Node metrics are also available per node at ``/minio/v2/metrics/node``.
 
 For more flexible scraping and a wider range of metrics, use :ref:`metrics version 3. <minio-metrics-and-alerts>`
    Existing deployments can continue to use version 2 :ref:`metrics <minio-metrics-v2>` and :ref:`Grafana dashboards <minio-grafana>`.

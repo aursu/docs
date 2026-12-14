@@ -48,7 +48,7 @@ MinIO uses a deterministic algorithm to select the erasure set for a given objec
 
 MinIO requires :ref:`read and write quorum <minio-read-quorum>` to perform read and write operations against an erasure set.
    The quorum depends on the configured parity for the deployment.
-   Read quorum always equals the configured parity, such that MinIO can perform read operations against any erasure set that has not lost more drives than parity.
+   Read quorum equals the number of data shards (the erasure set size minus parity), such that MinIO can perform read operations against any erasure set that has not lost more drives than parity.
 
    .. figure:: /images/availability/availability-erasure-sharding-degraded.svg
       :figwidth: 100%
@@ -61,7 +61,7 @@ MinIO requires :ref:`read and write quorum <minio-read-quorum>` to perform read 
    With the default parity of ``EC:4``, the deployment can tolerate the loss of 4 (four) drives per erasure set and still serve read operations.
 
 Write quorum depends on the configured parity and the size of the erasure set.
-   If parity is less than 1/2 (half) the number of erasure set drives, write quorum equals parity and functions similarly to read quorum.
+   If parity is less than 1/2 (half) the number of erasure set drives, write quorum equals the number of data shards, the same as read quorum.
 
    MinIO automatically increases the parity of objects written to a degraded erasure set to ensure that object can meet the same :abbr:`SLA (Service Level Agreement)` as objects in healthy erasure sets.
    The parity upgrade behavior provides an additional layer of risk mitigation, but cannot replace the long-term solution of repairing or replacing damaged drives to bring the erasure set back to full healthy status.

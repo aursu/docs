@@ -47,7 +47,7 @@ For example, by default, MinIO pauses the scanner to make I/O operations availab
 This can lengthen the time it takes for a scan to complete.
 
 MinIO waits between each scan by a factor multiplication of the time it takes each scan operation to complete.
-By default, the value of this factor is ``10.0``, meaning MinIO waits 10x the length of an operation after one scan completes before starting the next scan.
+By default, the value of this factor is ``2``, meaning MinIO waits twice the length of an operation after one scan completes before starting the next scan.
 The value of this factor changes depending on the configured :ref:`scanner speed setting <minio-scanner-speed-options>`. 
 
 Scanner Performance
@@ -76,7 +76,7 @@ Scanner Metrics
 
 MinIO provides a number of :doc:`metrics related to the scanner </operations/monitoring/metrics-v2>`.
 
-Use ``mc admin scanner info`` to see the current status of the scanner and the time since the last full scan.
+Use ``mc admin scanner status`` to see the current status of the scanner and the time since the last full scan.
 This can help in understanding the metrics provided by the scanner operation.
 
 Scanner metrics, including usage metrics, reflect the last completed scan. 
