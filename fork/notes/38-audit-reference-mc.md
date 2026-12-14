@@ -1,4 +1,4 @@
-# 38 — Audit against the code: Reference, mc and mc admin (commands and flags)
+# 38 — Audit against the code: Reference, mc and mc admin (commands and flags), S3 API
 
 Date: 2026-12-14.
 
@@ -46,6 +46,12 @@ was then looked up in the mc source, because a hidden flag still works.
   - `stat --verbose`.
 
   The descriptions are those of `--help`.
+
+- **S3 API compatibility**: bucket CORS calls are not needed because MinIO
+  answers CORS with the `api cors_allow_origin` origins (`cmd/handler-api.go:205-210`,
+  default `*`). The page said CORS was simply enabled for all verbs. The
+  bucket CORS handlers answer `NotImplemented` (`cmd/dummy-handlers.go:170-245`),
+  as the page's unsupported list says.
 
 ## Checked as current
 
