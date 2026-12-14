@@ -45,7 +45,7 @@ Server-Side Bucket Replication
 ------------------------------
 
 MinIO server-side bucket replication is an automatic bucket-level configuration that synchronizes objects between a source and destination bucket. 
-MinIO server-side replication *requires* the source and destination bucket be two separate MinIO clusters running the same MinIO Server version.
+MinIO server-side replication *requires* the destination bucket be on a MinIO deployment: a separate MinIO cluster running the same MinIO Server version, or the same deployment with a different bucket.
 
 For each write operation to the bucket, MinIO checks all configured replication rules for the bucket and applies the matching rule with highest configured priority. 
 MinIO synchronizes new objects *and* object mutations, such as new object versions or changes to object metadata. 
@@ -68,9 +68,9 @@ Resynchronization (Disaster Recovery)
 
 Resynchronization primarily supports recovery after partial or total loss of the
 data on a MinIO deployment using a healthy deployment in the replica
-configuration. Use the :mc:`mc replicate resync` command completely
-resynchronize the remote target (:mc:`mc admin bucket remote`) using the
-specified source bucket. 
+configuration. Use the :mc:`mc replicate resync` command to completely
+resynchronize the remote target of a replication rule using the
+specified source bucket.  
 
 The resynchronization process checks all objects in the source bucket against
 all configured replication rules that include :ref:`existing object replication
@@ -108,11 +108,11 @@ deleting specific object versions *and* new
 replication uses the same :ref:`replication process <minio-replication-process>`
 as all other replication operations. 
 
-MinIO requires explicitly enabling versioned deletes and delete marker
-replication . Use the :mc-cmd:`mc replicate add --replicate` field to
-specify both or either ``delete`` and ``delete-marker`` to enable versioned
-deletes and delete marker replication respectively. To enable both, specify both
-strings using a comma separator ``delete,delete-marker``.
+:mc:`mc replicate add` enables versioned deletes and delete marker
+replication by default. The :mc-cmd:`mc replicate add --replicate` field
+lists the enabled features: ``delete`` enables versioned deletes and
+``delete-marker`` enables delete marker replication. Omit either string from
+the list to disable that feature.
 
 For delete marker replication, MinIO begins the replication process after
 a delete operation creates the delete marker. MinIO uses the 
@@ -199,9 +199,9 @@ Synchronous vs Asynchronous Replication
    :start-after: start-replication-sync-vs-async
    :end-before: end-replication-sync-vs-async
 
-You must explicitly enable synchronous replication when configuring the remote
-target target using the :mc-cmd:`mc admin bucket remote add` command with the
-:mc-cmd:`~mc admin bucket remote add` flag.
+You must explicitly enable synchronous replication when creating the
+replication rule using the :mc:`mc replicate add` command with the
+:mc-cmd:`~mc replicate add --sync` flag.
 
 Replication Internals
 ~~~~~~~~~~~~~~~~~~~~~

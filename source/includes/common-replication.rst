@@ -10,7 +10,11 @@ As part of the replication process, MinIO *decrypts* the object on the source bu
 The destination MinIO deployment then re-encrypts the object using the encryption settings from the target. 
 MinIO therefore *strongly recommends* :ref:`enabling TLS <minio-TLS>` on both source and destination deployments to ensure the safety of objects during transmission.
 
-MinIO does *not* support replicating client-side encrypted objects (SSE-C).
+MinIO replicates objects encrypted with client-provided keys (SSE-C) as they are stored, without decrypting them.
+Clients must provide the same key to read the replica.
+
+By default the destination encrypts SSE-KMS objects with the same key name as the source.
+Set ``MINIO_KMS_REPLICATE_KEYID`` to ``off`` on the source to have the destination use its own default key instead.
 
 .. end-replication-encrypted-objects
 
@@ -119,7 +123,7 @@ While this may result in stale or missing objects on the remote, it mitigates th
 
 With synchronous replication, MinIO attempts to replicate the object *prior* to completing the originating ``PUT`` operation.
 MinIO returns a successful ``PUT`` operation whether or not the replication attempt succeeds.
-This reduces the risk of slow write operations at a possible cost of stale or missing objects on the remote location.
+This reduces the risk of stale or missing objects on the remote location at the cost of slower write operations.
 
 .. end-replication-sync-vs-async
 
