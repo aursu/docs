@@ -10,10 +10,6 @@
 
 .. mc:: mc quota
 
-.. versionchanged:: RELEASE.2024-07-31T15-58-33Z
-
-   ``mc quota`` and its subcommands are deprecated.
-
 Description
 -----------
 
@@ -48,17 +44,17 @@ Subcommands
      - Description
 
    * - :mc:`~mc quota clear`
-     - .. include:: /reference/deprecated/mc-quota-clear.rst
+     - .. include:: /reference/minio-mc/mc-quota-clear.rst
           :start-after: start-mc-quota-clear-desc
           :end-before: end-mc-quota-clear-desc
 
    * - :mc:`~mc quota info`
-     - .. include:: /reference/deprecated/mc-quota-info.rst
+     - .. include:: /reference/minio-mc/mc-quota-info.rst
           :start-after: start-mc-quota-info-desc
           :end-before: end-mc-quota-info-desc
 
    * - :mc:`~mc quota set`
-     - .. include:: /reference/deprecated/mc-quota-set.rst
+     - .. include:: /reference/minio-mc/mc-quota-set.rst
           :start-after: start-mc-quota-set-desc
           :end-before: end-mc-quota-set-desc
 
@@ -66,6 +62,6 @@ Subcommands
    :titlesonly:
    :hidden:
    
-   /reference/deprecated/mc-quota-clear
-   /reference/deprecated/mc-quota-info
-   /reference/deprecated/mc-quota-set
+   /reference/minio-mc/mc-quota-clear
+   /reference/minio-mc/mc-quota-info
+   /reference/minio-mc/mc-quota-set

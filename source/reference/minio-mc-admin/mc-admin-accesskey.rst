@@ -31,7 +31,7 @@ Each access key also supports an optional inline policy which further restricts 
 :mc:`mc admin user svcacct` only supports creating access keys for :ref:`MinIO-managed <minio-users>` accounts.
 
 To create access keys for :ref:`Active Directory/LDAP-managed <minio-external-identity-management-ad-ldap>` accounts, use :mc:`mc idp ldap accesskey` and its subcommands.
-To manage access keys for :ref:`OpenID Connect-managed users <minio-external-identity-management-openid>`, log into the :ref:`MinIO Console <minio-console>` and generate the access keys through the UI.
+To manage access keys for :ref:`OpenID Connect-managed users <minio-external-identity-management-openid>`, use :mc:`mc idp openid accesskey` and its subcommands, or the :ref:`MinIO Console <minio-console>`.
 
 :mc:`mc admin accesskey` command has the following subcommands:
 
@@ -77,6 +77,11 @@ To manage access keys for :ref:`OpenID Connect-managed users <minio-external-ide
           :start-after: start-mc-admin-accesskey-remove-desc
           :end-before: end-mc-admin-accesskey-remove-desc
 
+   * - :mc:`~mc admin accesskey sts-revoke`
+     - .. include:: /reference/minio-mc-admin/mc-admin-accesskey-sts-revoke.rst
+          :start-after: start-mc-admin-accesskey-sts-revoke-desc
+          :end-before: end-mc-admin-accesskey-sts-revoke-desc
+
 
 .. toctree::
    :titlesonly:
@@ -89,4 +94,5 @@ To manage access keys for :ref:`OpenID Connect-managed users <minio-external-ide
    /reference/minio-mc-admin/mc-admin-accesskey-info
    /reference/minio-mc-admin/mc-admin-accesskey-list
    /reference/minio-mc-admin/mc-admin-accesskey-remove
+   /reference/minio-mc-admin/mc-admin-accesskey-sts-revoke
 

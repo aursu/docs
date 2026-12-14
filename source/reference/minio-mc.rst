@@ -203,6 +203,13 @@ The following table lists :mc-cmd:`mc` commands:
           :start-after: start-mc-cp-desc
           :end-before: end-mc-cp-desc
      
+   * - | :mc:`mc cors get`
+       | :mc:`mc cors remove`
+       | :mc:`mc cors set`
+     - .. include:: /reference/minio-mc/mc-cors.rst
+          :start-after: start-mc-cors-desc
+          :end-before: end-mc-cors-desc
+
    * - :mc:`mc diff`
      - .. include:: /reference/minio-mc/mc-diff.rst
           :start-after: start-mc-diff-desc
@@ -256,7 +263,8 @@ The following table lists :mc-cmd:`mc` commands:
           :start-after: start-mc-idp-ldap-desc
           :end-before: end-mc-idp-ldap-desc
 
-   * - | :mc:`mc idp openid add`
+   * - | :mc:`mc idp openid accesskey`
+       | :mc:`mc idp openid add`
        | :mc:`mc idp openid disable`
        | :mc:`mc idp openid enable`
        | :mc:`mc idp openid info`
@@ -344,6 +352,13 @@ The following table lists :mc-cmd:`mc` commands:
      - .. include:: /reference/minio-mc/mc-put.rst
           :start-after: start-mc-put-desc
           :end-before: end-mc-put-desc  
+
+   * - | :mc:`mc quota clear`
+       | :mc:`mc quota info`
+       | :mc:`mc quota set`
+     - .. include:: /reference/minio-mc/mc-quota.rst
+          :start-after: start-mc-quota-desc
+          :end-before: end-mc-quota-desc
 
    * - :mc:`mc rb`
      - .. include:: /reference/minio-mc/mc-rb.rst
@@ -665,6 +680,7 @@ You can also define some of these options using :ref:`Environment Variables <min
    /reference/minio-mc/mc-anonymous
    /reference/minio-mc/mc-batch
    /reference/minio-mc/mc-cat
+   /reference/minio-mc/mc-cors
    /reference/minio-mc/mc-cp
    /reference/minio-mc/mc-diff
    /reference/minio-mc/mc-du
@@ -678,6 +694,7 @@ You can also define some of these options using :ref:`Environment Variables <min
    /reference/minio-mc/mc-idp-ldap-accesskey-create-with-login
    /reference/minio-mc/mc-idp-ldap-policy
    /reference/minio-mc/mc-idp-openid
+   /reference/minio-mc/mc-idp-openid-accesskey
    /reference/minio-mc/mc-ilm
    /reference/minio-mc/mc-legalhold
    /reference/minio-mc/mc-license
@@ -689,6 +706,7 @@ You can also define some of these options using :ref:`Environment Variables <min
    /reference/minio-mc/mc-ping
    /reference/minio-mc/mc-pipe
    /reference/minio-mc/mc-put
+   /reference/minio-mc/mc-quota
    /reference/minio-mc/mc-rb
    /reference/minio-mc/mc-ready
    /reference/minio-mc/mc-replicate

@@ -71,6 +71,11 @@ Subcommands
           :start-after: start-mc-admin-user-list-desc
           :end-before: end-mc-admin-user-list-desc
 
+   * - :mc:`~mc admin user policy`
+     - .. include:: /reference/minio-mc-admin/mc-admin-user-policy.rst
+          :start-after: start-mc-admin-user-policy-desc
+          :end-before: end-mc-admin-user-policy-desc
+
    * - :mc:`~mc admin user rm`
      - .. include:: /reference/minio-mc-admin/mc-admin-user-remove.rst
           :start-after: start-mc-admin-user-remove-desc
@@ -95,6 +100,7 @@ Subcommands
    /reference/minio-mc-admin/mc-admin-user-enable
    /reference/minio-mc-admin/mc-admin-user-info
    /reference/minio-mc-admin/mc-admin-user-list
+   /reference/minio-mc-admin/mc-admin-user-policy
    /reference/minio-mc-admin/mc-admin-user-remove
    /reference/minio-mc-admin/mc-admin-user-sts-info
    /reference/minio-mc-admin/mc-admin-user-svcacct

@@ -52,7 +52,7 @@ The :mc:`mc idp ldap accesskey info` outputs information about the specified acc
 
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment configured for AD/LDAP integration.
-      - Replace ``KEY`` with the access key to delete.
+      - Replace ``KEY`` with the access key to display.
         You can list more than one access key by separating each key with a space.
         
       .. include:: /includes/common-minio-mc.rst

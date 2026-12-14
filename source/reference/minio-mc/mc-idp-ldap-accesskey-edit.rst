@@ -41,7 +41,7 @@ Description
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] idp ldap accesskey rm                        \
+         mc [GLOBALFLAGS] idp ldap accesskey edit                      \
                                           ALIAS                        \
                                           KEY                          \
                                           [--secret-key <string>]      \
@@ -53,7 +53,7 @@ Description
 
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment configured for AD/LDAP integration.
-      - Replace ``KEY`` with the access key to delete.
+      - Replace ``KEY`` with the access key to modify.
         
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -77,7 +77,7 @@ Parameters
 .. mc-cmd:: KEY
    :required:
 
-   The configured access key to delete.
+   The configured access key to modify.
 
 .. mc-cmd:: --description
    :optional:
@@ -114,7 +114,7 @@ Parameters
 
    File path to the JSON-formatted policy to use for the account.
 
-   If not specified, the account uses the same policy as the authenticated user.
+   If not specified, the access key keeps its current policy.
 
 .. mc-cmd:: --secret-key
    :optional:
@@ -143,7 +143,7 @@ Modify the expiration duration for the access key ``mykey`` on the ``minio`` dep
 .. code-block:: shell
    :class: copyable
 
-   mc idp ldap accesskey edit myminio/ mykey ---expiry-duration 24h 
+   mc idp ldap accesskey edit myminio/ mykey --expiry-duration 24h 
 
 
 Global Flags

@@ -1,0 +1,151 @@
+.. _minio-mc-admin-accesskey-sts-revoke:
+
+=================================
+``mc admin accesskey sts-revoke``
+=================================
+
+.. default-domain:: minio
+
+.. contents:: Table of Contents
+   :local:
+   :depth: 2
+
+
+.. mc:: mc admin accesskey sts-revoke
+
+
+Description
+-----------
+
+.. start-mc-admin-accesskey-sts-revoke-desc
+
+:mc:`mc admin accesskey sts-revoke` revokes the temporary access keys that the :ref:`Security Token Service <minio-security-token-service>` issued to a user: all of them, or those of one token type.
+
+.. end-mc-admin-accesskey-sts-revoke-desc
+
+Use it for :ref:`MinIO-managed users <minio-users>`. For AD/LDAP users, use :mc:`mc idp ldap accesskey sts-revoke`.
+
+The token type is the value of the ``TokenRevokeType`` parameter the client sent with the STS request (``AssumeRole``, ``AssumeRoleWithWebIdentity``, ``AssumeRoleWithClientGrants``, ``AssumeRoleWithLDAPIdentity``, ``AssumeRoleWithCertificate`` or ``AssumeRoleWithCustomToken``).
+MinIO records it in the issued credentials.
+Revoking by type ends the sessions of one application of the user and leaves the others working.
+
+The command does not affect the user's long-term access keys.
+
+.. tab-set::
+
+   .. tab-item:: EXAMPLE
+
+      The following example revokes all temporary access keys of the user ``user1`` on the ``minio`` deployment:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc admin accesskey sts-revoke minio user1 --all
+
+   .. tab-item:: SYNTAX
+
+      The command has the following syntax:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc [GLOBALFLAGS] admin accesskey sts-revoke \
+                          ALIAS                      \
+                          [USER | --self]            \
+                          [--all | --token-type TYPE]
+
+      - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment.
+      - Replace ``USER`` with the name of a :ref:`MinIO-managed user <minio-users>`.
+      - Specify exactly one of ``--all`` or ``--token-type``.
+
+      .. include:: /includes/common-minio-mc.rst
+         :start-after: start-minio-syntax
+         :end-before: end-minio-syntax
+
+
+Parameters
+~~~~~~~~~~
+
+.. mc-cmd:: ALIAS
+   :required:
+
+   The :ref:`alias <alias>` of the MinIO deployment.
+
+.. mc-cmd:: USER
+   :optional:
+
+   The user whose temporary access keys to revoke: the name of a :ref:`MinIO-managed user <minio-users>`.
+
+   Revoking the keys of another user requires the ``admin:RemoveServiceAccount`` permission.
+   A user without it may name only themselves, and only when no policy of theirs denies that action.
+
+   Mutually exclusive with :mc-cmd:`~mc admin accesskey sts-revoke --self`.
+
+.. mc-cmd:: --all
+   :optional:
+
+   Revoke all temporary access keys of the user.
+
+   Mutually exclusive with :mc-cmd:`~mc admin accesskey sts-revoke --token-type`.
+
+.. mc-cmd:: --self
+   :optional:
+
+   Revoke the temporary access keys of the authenticated user.
+   When the authenticated user is itself a temporary or long-term access key, the command acts on its parent user.
+
+   With :mc-cmd:`~mc admin accesskey sts-revoke --all`, the request is refused when a policy of the authenticated user denies ``admin:RemoveServiceAccount``.
+
+.. mc-cmd:: --token-type
+   :optional:
+
+   Revoke only the temporary access keys issued with this ``TokenRevokeType`` value.
+
+   Mutually exclusive with :mc-cmd:`~mc admin accesskey sts-revoke --all`.
+
+Examples
+~~~~~~~~
+
+Revoke All Temporary Access Keys of a User
+++++++++++++++++++++++++++++++++++++++++++
+
+.. code-block:: shell
+   :class: copyable
+
+   mc admin accesskey sts-revoke minio user1 --all
+
+Revoke the Temporary Access Keys of One Application
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The following command revokes the temporary access keys the user received with ``TokenRevokeType=app-1``.
+
+.. code-block:: shell
+   :class: copyable
+
+   mc admin accesskey sts-revoke minio user1 --token-type app-1
+
+Revoke Your Own Temporary Access Keys
++++++++++++++++++++++++++++++++++++++
+
+.. code-block:: shell
+   :class: copyable
+
+   mc admin accesskey sts-revoke minio --self --all
+
+Global Flags
+~~~~~~~~~~~~
+
+.. include:: /includes/common-minio-mc.rst
+   :start-after: start-minio-mc-globals
+   :end-before: end-minio-mc-globals
+
+
+Behavior
+--------
+
+S3 Compatibility
+~~~~~~~~~~~~~~~~
+
+.. include:: /includes/common-minio-mc.rst
+   :start-after: start-minio-mc-s3-compatibility
+   :end-before: end-minio-mc-s3-compatibility
