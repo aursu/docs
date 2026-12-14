@@ -541,3 +541,45 @@ Comment
          :delimiter: " "
 
 Specify a comment to associate with the NATS configuration.
+
+NKey Seed
+~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_NOTIFY_NATS_NKEY_SEED
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: notify_nats nkey_seed
+         :delimiter: " "
+
+The path to the NKey seed file MinIO uses to authenticate to the NATS server.
+
+TLS Handshake First
+~~~~~~~~~~~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_NOTIFY_NATS_TLS_HANDSHAKE_FIRST
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: notify_nats tls_handshake_first
+         :delimiter: " "
+
+Specify ``on`` to start the TLS handshake before the NATS protocol exchange, for NATS servers configured with ``handshake_first``.
+
+Defaults to ``off``.

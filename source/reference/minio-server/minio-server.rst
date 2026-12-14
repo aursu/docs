@@ -416,6 +416,8 @@ If you set both a configuration value and the matching environment variable, Min
    
    /reference/minio-server/settings
    /reference/minio-server/settings/core
+   /reference/minio-server/settings/api
+   /reference/minio-server/settings/etcd
    /reference/minio-server/settings/root-credentials 
    /reference/minio-server/settings/storage-class
    /reference/minio-server/settings/console 

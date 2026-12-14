@@ -382,3 +382,282 @@ This is especially true on systems running budget hardware or spinning drives (H
 Applications or workloads which produce thousands or more versions per object may require design or architecture review to mitigate potential performance degradations.
 
 Setting a limit of no more than ``100`` should provide enough versions for most typical use cases.
+
+Site Name
+---------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SITE_NAME
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: site name
+         :delimiter: " "
+
+A name for the site, for example ``cal-rack0``.
+
+Site Region
+-----------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SITE_REGION
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: site region
+         :delimiter: " "
+
+The region of the deployment, for example ``us-west-1``.
+MinIO uses it as the region in signatures, bucket locations, and ARNs.
+
+Drive Max Timeout
+-----------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_DRIVE_MAX_TIMEOUT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: drive max_timeout
+         :delimiter: " "
+
+The longest time a single call to a drive may take.
+A call that takes longer fails.
+
+Defaults to ``30s``.
+
+Scanner Alert Excess Versions
+-----------------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SCANNER_ALERT_EXCESS_VERSIONS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: scanner alert_excess_versions
+         :delimiter: " "
+
+The scanner sends the :data:`s3:Scanner:ManyVersions` event for an object with at least this many versions.
+
+Defaults to ``100``.
+
+Scanner Alert Excess Folders
+----------------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SCANNER_ALERT_EXCESS_FOLDERS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: scanner alert_excess_folders
+         :delimiter: " "
+
+The scanner sends the :data:`s3:Scanner:BigPrefix` event for a prefix with more than this many sub-prefixes in an erasure set.
+
+Defaults to ``50000``.
+
+Batch Replication Workers Wait
+------------------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_BATCH_REPLICATION_WORKERS_WAIT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: batch replication_workers_wait
+         :delimiter: " "
+
+The longest pause between objects of a replication :ref:`batch job <minio-batch-framework>`, to slow the job down.
+
+Defaults to ``0ms``.
+
+Batch Key Rotation Workers Wait
+-------------------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_BATCH_KEYROTATION_WORKERS_WAIT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: batch keyrotation_workers_wait
+         :delimiter: " "
+
+The longest pause between objects of a key rotation :ref:`batch job <minio-batch-framework>`, to slow the job down.
+
+Defaults to ``0ms``.
+
+Batch Expiration Workers Wait
+-----------------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_BATCH_EXPIRATION_WORKERS_WAIT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: batch expiration_workers_wait
+         :delimiter: " "
+
+The longest pause between objects of a expiration :ref:`batch job <minio-batch-framework>`, to slow the job down.
+
+Defaults to ``0ms``.
+
+Callhome
+--------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_CALLHOME_ENABLE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: callhome enable
+         :delimiter: " "
+
+Set ``on`` to send a health diagnostics report of the deployment to MinIO SUBNET, MinIO's commercial support service, once per :envvar:`MINIO_CALLHOME_FREQUENCY`.
+The upload uses the ``subnet`` settings below.
+
+Defaults to ``off``.
+
+Callhome Frequency
+------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_CALLHOME_FREQUENCY
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: callhome frequency
+         :delimiter: " "
+
+The time between two callhome reports.
+
+Defaults to ``24h``.
+
+SUBNET License
+--------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SUBNET_LICENSE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: subnet license
+         :delimiter: " "
+
+The MinIO SUBNET license of the deployment.
+
+SUBNET API Key
+--------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SUBNET_API_KEY
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: subnet api_key
+         :delimiter: " "
+
+The MinIO SUBNET API key of the deployment.
+
+SUBNET Proxy
+------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SUBNET_PROXY
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: subnet proxy
+         :delimiter: " "
+
+The HTTP(S) proxy URL MinIO uses to reach SUBNET.
