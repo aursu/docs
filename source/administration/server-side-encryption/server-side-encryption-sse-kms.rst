@@ -96,20 +96,15 @@ This procedure requires the following components:
 
 Use the :kes-docs:`kes <cli/_index.md>` command line tool to create a new External Key (EK) for use with SSE-KMS Encryption.
 
-The following command retrieves the root :kes-docs:`identity <concepts/_index.md#authorization>` for the ``myminio`` KES server:
-
-.. code-block:: shell
-   :class: copyable
-
-   curl -sSL --tlsv1.2 \
-     -O 'https://raw.githubusercontent.com/aursu/minio-kes/master/root.key' \
-     -O 'https://raw.githubusercontent.com/aursu/minio-kes/master/root.cert'
+Use the private key and certificate of a KES :kes-docs:`identity <tutorials/configuration.md#policy-configuration>`
+that the KES server's policy allows to create and list keys, for example ``root.key`` and ``root.cert``.
 
 Set the following environment variables in the terminal or shell:
 
 .. code-block:: shell
    :class: copyable
 
+   export KES_SERVER=https://kes.example.net:7373
    export KES_CLIENT_KEY=root.key
    export KES_CLIENT_CERT=root.cert
 
@@ -118,9 +113,13 @@ Set the following environment variables in the terminal or shell:
    :widths: 40 60
    :width: 100%
 
+   * - ``KES_SERVER``
+     - The endpoint of the KES server.
+       Without it, the ``kes`` command line tool connects to ``127.0.0.1:7373``.
+
    * - ``KES_CLIENT_KEY``
      - The private key for an :kes-docs:`identity <concepts/_index.md#authorization>` on the KES server.
-       The identity must grant access to at minimum the ``/v1/create``, ``/v1/generate``, and ``/v1/list`` :kes-docs:`API endpoints <concepts/server-api.md>`. 
+       The identity must grant access to at minimum the ``/v1/key/create``, ``/v1/key/generate``, and ``/v1/key/list`` :kes-docs:`API endpoints <concepts/server-api.md>`. 
        The ``root`` identity of a KES server has access to all operations on it.
 
    * - ``KES_CLIENT_CERT``
@@ -148,7 +147,7 @@ MinIO server host in the deployment:
 
    export MINIO_KMS_KES_ENDPOINT=https://kes.example.net:7373
    export MINIO_KMS_KES_API_KEY=<API-key-identity-string-from-KES> # Replace with the key string for your credentials
-   export MINIO_KMS_KES_KEY_NAME=my-minio-sse-s3-key
+   export MINIO_KMS_KES_KEY_NAME=my-minio-sse-kms-key
 
 .. note::
    
@@ -210,12 +209,12 @@ Use the :mc:`mc encrypt set` command to enable automatic SSE-KMS protection of a
   :mc:`alias <mc alias>` of the MinIO deployment on which you enabled SSE-KMS.
 
 - Replace :mc-cmd:`BUCKET <mc encrypt set ALIAS>`  with the full path to the
-  bucket or bucket prefix on which you want to enable automatic SSE-KMS.
+  bucket on which you want to enable automatic SSE-KMS.
 
 Objects written to the specified bucket are automatically encrypted using the specified |EK|.
 
 Repeat this step for each bucket on which you want to enable automatic SSE-KMS encryption. 
-You can generate additional keys per bucket or bucket prefix, such that the scope of each |EK| is limited to a subset of objects.
+You can generate additional keys per bucket, such that the scope of each |EK| is limited to a subset of objects.
 
 
 .. _minio-encryption-sse-kms-erasure-locking:

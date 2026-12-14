@@ -94,6 +94,7 @@ MinIO does *not* store SSE-C encryption keys and cannot decrypt SSE-C encrypted 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Generate the 256-bit base64 raw encoded string or a hex encoded string for use as the encryption key.
+:mc:`mc` refuses base64 keys with ``=`` padding.
 
 The following example generates a string that meets the encryption key requirements. 
 The resulting string is appropriate for non-production environments:
@@ -101,7 +102,7 @@ The resulting string is appropriate for non-production environments:
 .. code-block:: shell
    :class: copyable
 
-   cat /dev/urandom | head -c 32 | base64 -
+   cat /dev/urandom | head -c 32 | base64 | tr -d '='
 
 Defer to your organizations requirements for generating cryptographically secure encryption keys.
 
@@ -120,13 +121,13 @@ MinIO supports the following AWS S3 headers for specifying SSE-C encryption:
 
 The MinIO :mc:`mc` commandline tool S3-compatible SDKs include specific syntax
 for setting headers. Certain :mc:`mc` commands like :mc:`mc cp` include specific
-arguments for enabling SSE-S3 encryption:
+arguments for enabling SSE-C encryption:
 
 .. code-block:: shell
    :class: copyable
 
    mc cp ~/data/mydata.json ALIAS/BUCKET/mydata.json \
-      --encrypt-key "ALIAS/BUCKET/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo="
+      --enc-c "ALIAS/BUCKET/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo"
 
 - Replace :mc-cmd:`ALIAS <mc encrypt set ALIAS>` with the 
   :mc:`alias <mc alias>` of the MinIO deployment on which you want to write
@@ -152,13 +153,14 @@ object to another S3-compatible service:
 
 The MinIO :mc:`mc` commandline tool S3-compatible SDKs include specific syntax
 for setting headers. Certain :mc:`mc` commands like :mc:`mc cp` include specific
-arguments for enabling SSE-S3 encryption:
+arguments for enabling SSE-C encryption:
 
 .. code-block:: shell
    :class: copyable
 
    mc cp SOURCE/BUCKET/mydata.json TARGET/BUCKET/mydata.json  \
-   --encrypt-key "SOURCE/BUCKET/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo=,TARGET/BUCKET/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo="
+   --enc-c "SOURCE/BUCKET/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo" \
+   --enc-c "TARGET/BUCKET/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo"
 
 - Replace :mc-cmd:`SOURCE/BUCKET <mc encrypt set ALIAS>` with the 
   :mc:`alias <mc alias>` of the MinIO deployment from which you are reading the
