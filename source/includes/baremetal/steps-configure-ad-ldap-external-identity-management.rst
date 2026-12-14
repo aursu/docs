@@ -4,6 +4,7 @@
 
    * MinIO Client
    * Environment variables
+   * MinIO Console
 
    All methods require starting/restarting the MinIO deployment to apply changes.
 
@@ -88,12 +89,21 @@
 
          For complete documentation on these variables, see :ref:`minio-server-envvar-external-identity-management-ad-ldap`.
 
+      .. tab-item:: MinIO Console
+
+         MinIO supports specifying the AD/LDAP provider settings using the :ref:`MinIO Console <minio-console>`.
+         For distributed deployments, configuring AD/LDAP from the Console applies the configuration to all nodes in the deployment.
+
+         .. include:: /includes/common-minio-external-auth.rst
+            :start-after: start-minio-ad-ldap-console-enable
+            :end-before: end-minio-ad-ldap-console-enable
+
 #. Restart the MinIO Deployment
 
    You must restart the MinIO deployment to apply the configuration changes.
 
-   If you configured AD/LDAP from the MinIO Console, no additional action is required.
-   The MinIO Console automatically restarts the deployment after saving the new AD/LDAP configuration.
+   If you configured AD/LDAP from the MinIO Console, the Console displays a notice that the instance needs to be restarted.
+   Select :guilabel:`Restart` in that notice to restart the deployment.
 
    For MinIO Client and environment variable configuration, use the :mc-cmd:`mc admin service restart` command to restart the deployment:
 

@@ -150,4 +150,6 @@ Create AD/LDAP service accounts with the :mc-cmd:`mc idp ldap accesskey create` 
 
 MinIO supports using :ref:`AssumeRoleWithLDAPIdentity <minio-sts-assumerolewithldapidentity>` to generate temporary access keys using the :ref:`Security Token Service <minio-security-token-service>`.
 
+Authenticated users can manage their own long-term Access Keys using the :ref:`MinIO Console <minio-console-user-access-keys>`.
+
 .. end-minio-ad-ldap-accesskey-creation

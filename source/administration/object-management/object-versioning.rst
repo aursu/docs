@@ -245,20 +245,42 @@ Enable Bucket Versioning
 You can enable versioning using the MinIO Console, the MinIO :mc:`mc` CLI, or
 using an S3-compatible SDK.
 
-Use the :mc:`mc version enable` command to enable versioning on an 
-existing bucket:
+.. tab-set::
 
-.. code-block:: shell
-   :class: copyable
+   .. tab-item:: MinIO Console
+      :sync: console
 
-   mc version enable ALIAS/BUCKET
+      Select the :guilabel:`Buckets` section of the MinIO Console to access bucket creation and management functions.
+      You can use the :guilabel:`Search Buckets` bar to filter the list.
 
-- Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured 
-  MinIO deployment.
+      Select the bucket row to open the management view for that bucket.
 
-- Replace ``BUCKET`` with the 
-  :mc-cmd:`target bucket <mc version enable ALIAS>` on which to enable
-  versioning.
+      In the :guilabel:`Versioning` area of the :guilabel:`Summary` section, select the edit icon next to :guilabel:`Current Status`.
+      In the :guilabel:`Versioning on Bucket` modal, toggle :guilabel:`Versioning Status` to :guilabel:`Enabled`.
+      The Console shows the :guilabel:`Versioning` area only on distributed deployments.
+
+      The MinIO Console also supports enabling versioning as part of bucket
+      creation. See :ref:`minio-console-buckets` for more information on
+      bucket management using the MinIO Console.
+
+   .. tab-item:: MinIO CLI
+      :sync: cli
+
+      Use the :mc:`mc version enable` command to enable versioning on an
+      existing bucket:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc version enable ALIAS/BUCKET
+
+      - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured
+        MinIO deployment.
+
+      - Replace ``BUCKET`` with the
+        :mc-cmd:`target bucket <mc version enable ALIAS>` on which to enable
+        versioning.
+
 
 Objects created prior to enabling versioning have a ``null`` :ref:`version ID <minio-bucket-versioning-id>`.
 
@@ -400,22 +422,43 @@ To disable folder exclusion and resume versioning all folders, repeat the :mc:`m
 Suspend Bucket Versioning
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can suspend bucket versioning using the MinIO :mc:`mc` CLI or using an S3-compatible SDK.
+You can suspend bucket versioning using the MinIO Console, the MinIO :mc:`mc` CLI, or using an S3-compatible SDK.
 MinIO refuses to suspend versioning on a bucket with object locking, on a bucket with a :ref:`replication <minio-bucket-replication>` configuration, or on any bucket of a deployment with :ref:`site replication <minio-site-replication-overview>`.
 
-Use the :mc:`mc version suspend` command to suspend versioning on an existing bucket:
+.. tab-set::
 
-.. code-block:: shell
-   :class: copyable
+   .. tab-item:: MinIO Console
+      :sync: console
 
-   mc version suspend ALIAS/BUCKET
+      Select the :guilabel:`Buckets` section of the MinIO Console to access bucket creation and management functions.
+      You can use the :guilabel:`Search Buckets` bar to filter the list.
 
-- Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured 
-  MinIO deployment.
+      Select the bucket row to open the management view for that bucket.
 
-- Replace ``BUCKET`` with the 
-  :mc-cmd:`target bucket <mc mb ALIAS>` on which to disable
-  versioning.
+      In the :guilabel:`Versioning` area of the :guilabel:`Summary` section, select the edit icon next to :guilabel:`Current Status`.
+      In the :guilabel:`Versioning on Bucket` modal, toggle :guilabel:`Versioning Status` to :guilabel:`Disabled` to suspend versioning.
+      The Console does not offer this change for buckets with object locking.
+
+      See :ref:`minio-console-buckets` for more information on bucket
+      management using the MinIO Console.
+
+   .. tab-item:: MinIO CLI
+      :sync: cli
+
+      Use the :mc:`mc version suspend` command to suspend versioning on an existing bucket:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc version suspend ALIAS/BUCKET
+
+      - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured
+        MinIO deployment.
+
+      - Replace ``BUCKET`` with the
+        :mc-cmd:`target bucket <mc mb ALIAS>` on which to disable
+        versioning.
+
 
 Objects created while versioning is suspended are assigned a ``null`` :ref:`version ID <minio-bucket-versioning-id>`. 
 Any mutations to an object while versioning is suspended result in overwriting that ``null`` versioned object. 

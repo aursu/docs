@@ -192,70 +192,125 @@ Create Bucket with Object Locking Enabled
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must enable object locking during bucket creation as per S3 behavior.
-You can create a bucket with object locking enabled using the MinIO :mc:`mc` CLI or using an S3-compatible SDK.
+You can create a bucket with object locking enabled using the MinIO Console,
+the MinIO :mc:`mc` CLI, or using an S3-compatible SDK.
 
-Use the :mc:`mc mb` command with the :mc-cmd:`~mc mb --with-lock`
-option to create a bucket with object locking enabled:
+.. tab-set::
 
-.. code-block:: shell
-   :class: copyable
+   .. tab-item:: MinIO Console
+      :sync: console
 
-   mc mb --with-lock ALIAS/BUCKET
+      Select the :guilabel:`Buckets` section of the MinIO Console, then select :guilabel:`Create Bucket`.
 
-- Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured 
-  MinIO deployment.
+      Enter the bucket name and toggle :guilabel:`Object Locking` on.
+      The Console enables :guilabel:`Versioning` with it, as object locking requires versioning.
+      On distributed deployments you can also set a bucket-default :guilabel:`Retention` rule here.
 
-- Replace ``BUCKET`` with the 
-  :mc-cmd:`name <mc mb ALIAS>` of the bucket to create.
+   .. tab-item:: MinIO CLI
+      :sync: cli
+
+      Use the :mc:`mc mb` command with the :mc-cmd:`~mc mb --with-lock`
+      option to create a bucket with object locking enabled:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc mb --with-lock ALIAS/BUCKET
+
+      - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured
+        MinIO deployment.
+
+      - Replace ``BUCKET`` with the
+        :mc-cmd:`name <mc mb ALIAS>` of the bucket to create.
+
 
 Configure Bucket-Default Object Retention
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can configure object locking rules ("object retention") using the MinIO :mc:`mc` CLI, or using an S3-compatible SDK. 
+You can configure object locking rules ("object retention") using the 
+MinIO Console, the MinIO :mc:`mc` CLI, or using an S3-compatible SDK.  
 
 MinIO supports setting both bucket-default *and* per-object retention rules. 
 The following examples set bucket-default retention. For per-object retention
 settings, defer to the documentation for the ``PUT`` operation used by your
 preferred SDK.
 
+.. tab-set::
 
-Use the :mc:`mc retention set` command with the
-:mc-cmd:`--default <mc retention set --default>` option to set the
-default retention mode for a bucket:
+   .. tab-item:: MinIO Console
+      :sync: console
 
-.. code-block:: shell
-   :class: copyable
+      Select the :guilabel:`Buckets` section of the MinIO Console to access bucket creation and management functions.
+      You can use the :guilabel:`Search Buckets` bar to filter the list.
 
-   mc retention set --default MODE DURATION ALIAS/BUCKET
+      Select the bucket row to open the management view for that bucket.
 
-- Replace :mc-cmd:`MODE <mc retention set MODE>` with either either :ref:`COMPLIANCE <minio-object-locking-compliance>` or :ref:`GOVERNANCE <minio-object-locking-governance>`.
+      In the :guilabel:`Summary` section, select the edit icon next to :guilabel:`Retention` in the :guilabel:`Retention` area.
+      This area is only visible for buckets created with object locking enabled.
 
-- Replace :mc-cmd:`DURATION <mc retention set VALIDITY>` with the duration for which the object lock remains in effect.
+      From the :guilabel:`Set Retention Configuration` modal, set the desired bucket default retention settings.
 
-- Replace :mc-cmd:`ALIAS <mc retention set ALIAS>` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
+      - For :guilabel:`Retention Mode`, select either :ref:`Compliance <minio-object-locking-compliance>` or :ref:`Governance <minio-object-locking-governance>`.
 
-- Replace :mc-cmd:`BUCKET <mc retention set ALIAS>` with the name of the bucket on which to set the default retention rule.
+      - For :guilabel:`Retention Unit`, select the retention duration units of :guilabel:`Days` or :guilabel:`Years`.
+
+      - For :guilabel:`Retention Validity`, set the duration of time for which MinIO holds objects under the specified retention mode for the bucket.
+
+   .. tab-item:: MinIO CLI
+      :sync: cli
+
+      Use the :mc:`mc retention set` command with the
+      :mc-cmd:`--default <mc retention set --default>` option to set the
+      default retention mode for a bucket:
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc retention set --default MODE DURATION ALIAS/BUCKET
+
+      - Replace :mc-cmd:`MODE <mc retention set MODE>` with either either :ref:`COMPLIANCE <minio-object-locking-compliance>` or :ref:`GOVERNANCE <minio-object-locking-governance>`.
+
+      - Replace :mc-cmd:`DURATION <mc retention set VALIDITY>` with the duration for which the object lock remains in effect.
+
+      - Replace :mc-cmd:`ALIAS <mc retention set ALIAS>` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
+
+      - Replace :mc-cmd:`BUCKET <mc retention set ALIAS>` with the name of the bucket on which to set the default retention rule.
+
 
 Enable Legal Hold Retention
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can enable or disable indefinite legal hold retention for an object using the MinIO :mc:`mc` CLI or using an S3-compatible SDK. 
+You can enable or disable indefinite legal hold retention for an object using the MinIO Console, the MinIO :mc:`mc` CLI, or using an S3-compatible SDK.  
 
 You can place a legal hold on an object already held under a :ref:`COMPLIANCE <minio-object-locking-compliance>` or :ref:`GOVERNANCE <minio-object-locking-governance>` lock. 
 The object remains WORM locked under the legal hold even when the retention lock expires. 
 You or another user with the necessary permissions must explicitly lift the legal hold to remove the WORM lock.
 
-Use the :mc:`mc legalhold set` command to place a legal hold on an object.
-Use :mc:`mc legalhold clear` to lift it.
+.. tab-set::
 
-.. code-block:: shell
-   :class: copyable
+   .. tab-item:: MinIO Console
+      :sync: console
 
-   mc legalhold set ALIAS/PATH
+      Select the :guilabel:`Object Browser` section of the MinIO Console, then select the bucket.
 
-- Replace :mc-cmd:`ALIAS <mc legalhold set ALIAS>` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
+      Browse to the object and select it to open the object details view.
+      Select the :guilabel:`Legal Hold` action, toggle :guilabel:`Legal Hold Status` in the :guilabel:`Set Legal Hold` modal, and select :guilabel:`Save`.
 
-- Replace :mc-cmd:`PATH <mc legalhold set ALIAS>` with the path to the object for which to enable the legal hold. 
+   .. tab-item:: MinIO CLI
+      :sync: cli
+
+      Use the :mc:`mc legalhold set` command to place a legal hold on an object.
+      Use :mc:`mc legalhold clear` to lift it.
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc legalhold set ALIAS/PATH
+
+      - Replace :mc-cmd:`ALIAS <mc legalhold set ALIAS>` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
+
+      - Replace :mc-cmd:`PATH <mc legalhold set ALIAS>` with the path to the object for which to enable the legal hold.
+
 
 .. _minio-object-locking-retention-modes:
 
