@@ -140,18 +140,25 @@ The command accepts the following arguments:
    Valid keys:
 
    - ``address``, which takes a single port to use for the server, typically ``8021``
+
+     Defaults to ``:8021``.
    
    - *(Optional)* ``passive-port-range``, which restricts the range of potential ports the server can use to transfer data, such as when tight firewall rules limit the port the FTP server can request for the connection
    
-   - *(Optional)* ``tls-private-key``, which takes the path to the user's private key for accessing the MinIO deployment by TLS
+   - *(Optional)* ``tls-private-key``, which takes the path to the private key the FTP server uses for TLS
      
      Use with ``tls-public-cert``.
    
-   - *(Optional)* ``tls-public-cert``, which takes the path to the certificate for accessing the MinIO deployment by TLS
-     
+   - *(Optional)* ``tls-public-cert``, which takes the path to the certificate the FTP server uses for TLS
+
      Use with ``tls-private-key``.
 
-   For MinIO deployments with TLS enabled, omit ``tls-private-key`` and ``tls-public-key`` to direct MinIO to use the default TLS keys for the MinIO deployment. 
+   - *(Optional)* ``force-tls``, which takes ``true`` to refuse clients that do not switch the connection to TLS before they log in
+
+     Requires TLS: ``tls-private-key`` and ``tls-public-cert``, or a MinIO deployment with TLS enabled.
+     Defaults to ``false``.
+
+   For MinIO deployments with TLS enabled, omit ``tls-private-key`` and ``tls-public-cert`` to direct MinIO to use the default TLS keys for the MinIO deployment. 
    See :ref:`minio-tls` for more information.
    You only need to specify a certificate and private key to a different set of TLS certificate and key than the MinIO default (for example, to use a different domain).
 
@@ -186,15 +193,20 @@ The command accepts the following arguments:
    
       * - ``address``
         - Port to use for connecting to SFTP.
+          Defaults to ``:8022``.
         - Any valid port number, typically ``8022``.
    
       * - ``ssh-private-key``
-        - Path to the user's private key file.
+        - *Required*
+
+          Path to the private key the SFTP server uses as its SSH host key.
+          Clients verify the server with this key.
         - Absolute path or relative path from current location to the key file to use.
  
       * - ``trusted-user-ca-key``
         - Specifies a file containing public key of a certificate authority that is trusted to sign user certificates for authentication.
-          The file must contain a `user principals list <https://man.openbsd.org/ssh-keygen#CERTIFICATES>`__, and the list must include the user(s) that can authenticate with the key. 
+          Each user certificate must contain a `principals list <https://man.openbsd.org/ssh-keygen#CERTIFICATES>`__ that includes the user who authenticates with it.
+          See :ref:`minio-certificate-key-file-sftp-k8s`.
         - Absolute path or relative path from current location to the user's trusted certificate authority public key file.
 
       * - ``pub-key-algos``
@@ -215,6 +227,7 @@ The command accepts the following arguments:
 
       * - ``kex-algos``
         - Comma-separated list in priority order of the key-exchange algorithms to support.
+          Defaults to all listed algorithms except ``diffie-hellman-group16-sha512`` and ``diffie-hellman-group1-sha1``.
         - 
           .. code-block:: text
           
@@ -229,7 +242,8 @@ The command accepts the following arguments:
              diffie-hellman-group1-sha1
 
       * - ``cipher-algos``
-        - Comma-separated list of cipher algorithms to support
+        - Comma-separated list of cipher algorithms to support.
+          Defaults to the ``aes*-ctr``, ``aes*-gcm@openssh.com`` and ``chacha20-poly1305@openssh.com`` algorithms.
         - 
           .. code-block:: text
 
@@ -260,7 +274,9 @@ The command accepts the following arguments:
 
       * - ``disable-password-auth``
         - Disable password authentication.
-        - ``true``
+          Users then log in only with SSH keys or certificates.
+          Defaults to ``false``.
+        - ``true`` or ``false``
 
    For example:
 

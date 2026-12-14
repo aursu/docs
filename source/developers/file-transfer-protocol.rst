@@ -209,6 +209,19 @@ Once the MinIO Server verifies the client's certificate, the user can connect to
    
    sftp -P <SFTP port> <server IP>
 
+Connect LDAP users with an SSH key
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Active Directory/LDAP users can log in to SFTP with an SSH key stored in the ``sshPublicKey`` attribute of their directory entry.
+
+- Add ``sshPublicKey`` to :envvar:`MINIO_IDENTITY_LDAP_USER_DN_ATTRIBUTES`, so that MinIO reads the attribute when it looks the user up.
+- The attribute must hold exactly one key in ``authorized_keys`` format.
+  MinIO cannot use the attribute of a user with several ``sshPublicKey`` values, and refuses such a user's key login.
+- The user must have at least one policy, directly or through a group.
+
+MinIO looks the user up with the lookup bind account and compares the key the client offers with the stored one.
+Users without the attribute can still log in with their password.
+
 Require service account or LDAP for authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

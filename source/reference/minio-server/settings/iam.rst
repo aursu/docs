@@ -17,6 +17,7 @@ There is a page of settings for each of the IAM methods MinIO supports.
 - :ref:`OpenID <minio-server-envvar-external-identity-management-openid>`
 - :ref:`MinIO Identity Management Plugin <minio-server-envvar-external-identity-management-plugin>`
 - :ref:`MinIO Access Management Plugin <minio-server-envvar-external-identity-management-plugin>`
+- :ref:`TLS Client Certificates <minio-server-envvar-identity-tls>`
 
 .. toctree::
    :titlesonly:
@@ -26,3 +27,4 @@ There is a page of settings for each of the IAM methods MinIO supports.
    /reference/minio-server/settings/iam/openid
    /reference/minio-server/settings/iam/minio-identity-plugin
    /reference/minio-server/settings/iam/minio-access-plugin
+   /reference/minio-server/settings/iam/identity-tls
