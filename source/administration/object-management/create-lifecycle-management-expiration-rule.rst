@@ -95,7 +95,7 @@ delete markers:
 .. code-block:: shell
    :class: copyable
 
-   mc ilm rule add ALIAS/PATH \ 
+   mc ilm rule add ALIAS/PATH \
       --noncurrent-expire-days NONCURRENT_DAYS \
       --expire-delete-marker
 
@@ -105,7 +105,8 @@ delete markers:
   .. code-block:: shell
      :class: copyable
   
-     mc ilm rule add ALIAS/PATH \ 
+     mc ilm rule add ALIAS/PATH \
+        --expire-days DAYS \
         --expire-all-object-versions
 
 - Replace :mc-cmd:`ALIAS <mc ilm rule add ALIAS>` with the 
@@ -116,5 +117,8 @@ delete markers:
 
 - Replace :mc-cmd:`NONCURRENT_DAYS 
   <mc ilm rule add --noncurrent-expire-days>` with the number of days after
-  which to expire noncurrent object versions. For example, specify ``30d`` to
+  which to expire noncurrent object versions. For example, specify ``30`` to
   expire a version after it has been noncurrent for at least 30 days.
+
+- Replace :mc-cmd:`DAYS <mc ilm rule add --expire-days>` with the number of days after
+  object creation after which to expire all versions of the object.

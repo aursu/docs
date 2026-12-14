@@ -10,7 +10,7 @@ specified number of calendar days:
    mc ilm rule add ALIAS/BUCKET \
    --transition-tier TIERNAME \
    --transition-days DAYS \
-   --noncurrent-transition-days NONCURRENT_DAYS
+   --noncurrent-transition-days NONCURRENT_DAYS \
    --noncurrent-transition-tier TIERNAME
 
 The example above specifies the following arguments:

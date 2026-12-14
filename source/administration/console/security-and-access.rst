@@ -78,7 +78,8 @@ This section or its contents may not be visible if the authenticated user does n
 
   The :guilabel:`Raw Policy` view displays the raw JSON policy.
 
-Use the :guilabel:`Users` and :guilabel:`Groups` views to assign a created policy to users and groups, respectively.
+The :guilabel:`Users` and :guilabel:`Groups` views list the users and groups assigned to the policy.
+To assign a policy, open the user or group in the :ref:`Identity <minio-console-admin-identity>` section and use its :guilabel:`Policies` view.
 
 .. _minio-console-admin-identity:
 
@@ -95,7 +96,7 @@ Users
 
 The :guilabel:`Users` section displays all MinIO-managed  :ref:`users <minio-users>` on the deployment.
 
-This section is not visible for deployments using an external identity manager such as Active Directory or an OIDC-compatible provider.
+This section is not visible for deployments using an :ref:`Active Directory or LDAP <minio-external-identity-management-ad-ldap>` identity provider.
 
 - Select :guilabel:`Create User` to create a new MinIO-managed user. 
         
@@ -112,7 +113,7 @@ Groups
 
 The :guilabel:`Groups` section displays all :ref:`groups <minio-groups>` on the MinIO deployment. 
 
-This section is not visible for deployments using an external identity manager such as Active Directory or an OIDC-compatible provider.
+This section is not visible for deployments using an :ref:`Active Directory or LDAP <minio-external-identity-management-ad-ldap>` identity provider.
 
 - Select :guilabel:`Create Group` to create a new MinIO Group. 
         

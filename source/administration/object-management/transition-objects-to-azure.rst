@@ -82,7 +82,8 @@ Create the remote :azure-docs:`Azure storage account <storage/common/storage-acc
 When :azure-docs:`creating the Azure storage account <storage/common/storage-account-create>`, ensure the storage account corresponds to either Standard or Premium blob storage with the locally redundant storage (LRS) redundancy option.
 The Azure Go SDK API used by MinIO does not support any other redundancy options.
 
-If you set a Storage Account :azure-docs:`default access tier <storage/blobs/access-tiers-online-manage>`, MinIO uses that default *if* you do not specify a :mc-cmd:`storage class <mc ilm tier add --storage-class>` when defining the remote tier.
+:mc:`mc ilm tier add` does not pass an access tier for an Azure tier: MinIO writes transitioned blobs with the Storage Account :azure-docs:`default access tier <storage/blobs/access-tiers-online-manage>`.
+MinIO tiering depends on the remote storage returning objects immediately, so set the default access tier to ``Hot`` or ``Cool``.
 Ensure you document the settings of both your Azure storage account and MinIO tiering configuration to avoid any potential confusion, misconfiguration, or other unexpected outcomes.
 
 For more information on Azure storage accounts, see :azure-docs:`Storage accounts <storage/common/storage-account-overview#types-of-storage-accounts>`.
@@ -136,8 +137,7 @@ Use the :mc:`mc ilm tier add` command to add a new remote storage tier:
       --account-key KEY \
       --bucket CONTAINER \
       --endpoint ENDPOINT \
-      --prefix PREFIX \
-      --storage-class STORAGE_CLASS
+      --prefix PREFIX
 
 
 The example above uses the following arguments:
@@ -193,18 +193,6 @@ The example above uses the following arguments:
        source MinIO deployment to facilitate ease of operations related to
        diagnostics, maintenance, or disaster recovery.
 
-   * - :mc-cmd:`STORAGE_CLASS <mc ilm tier add --storage-class>`
-     - The Azure access tier MinIO applies to objects transitioned to the Azure container.
-
-       MinIO tiering behavior depends on the remote storage returning objects immediately (milliseconds to seconds) upon request.
-       MinIO therefore *cannot* support remote storage which requires rehydration, wait periods, or manual intervention.
-
-       The following Azure access tiers meet MinIO's requirements as a remote tier:
-
-       - ``Hot``
-       - ``Cool``
-
-       For more information, see :azure-docs:`Hot, cool, and archive access tiers for blob data <storage/blobs/access-tiers-overview>`.
 
 3) Create and Apply the Transition Rule
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

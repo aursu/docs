@@ -15,7 +15,7 @@ Managing Your Deployment
 
 You can use the MinIO Console to perform many of the deployment monitoring and management functions available in MinIO, such as:
 
-- :ref:`Monitor <minio-console-monitoring>` the deployment activity and health by viewing a dashboard of metrics, server or audit logs, trace history, S3 events, or drive health.
+- :ref:`Monitor <minio-console-monitoring>` the deployment activity and health by viewing a dashboard of metrics, server or audit logs, or drive health.
 - Configure alerts by adding or managing a :ref:`notification target <minio-console-notifications>`.
 - Configure deployment :ref:`settings <minio-console-settings>`.
 
@@ -68,23 +68,6 @@ Audit
 
 The Audit Log section provides an interface for viewing :ref:`audit logs <minio-logging>` collected by a configured PostgreSQL service.
 
-Trace
-~~~~~
-
-The :guilabel:`Trace` section provides HTTP trace functionality for a bucket or buckets on the deployment. 
-This section provides similar functionality to :mc:`mc admin trace`.
-
-You can modify the trace to show only specific trace calls.
-The default is to show only :guilabel:`S3` related HTTP traces.
-      
-Select :guilabel:`Filters` to open additional filters to apply to trace output, such as restricting the :guilabel:`Path` on which the trace applies to a specific bucket or bucket prefix.
-
-Watch
-~~~~~
-
-The :guilabel:`Watch` section displays S3 events as they occur on the selected bucket. 
-This section provides similar functionality to :mc:`mc watch`.
-
 Encryption
 ~~~~~~~~~~
 
@@ -127,7 +110,7 @@ You can use keys created or listed in this view for object encryption operations
 Configuration
 -------------
 
-The :guilabel:`Settings` section provides an interface for viewing and retrieving :ref:`configuration settings <minio-server-configuration-settings>` for all MinIO Servers in the deployment. 
+The :guilabel:`Configuration` section provides an interface for viewing and retrieving :ref:`configuration settings <minio-server-configuration-settings>` for all MinIO Servers in the deployment. 
 Use the buttons to :guilabel:`Export` and :guilabel:`Import` the settings between deployments.
 
 This section contains the following subsections.

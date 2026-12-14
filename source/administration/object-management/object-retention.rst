@@ -124,7 +124,7 @@ due to the object locking settings:
 
 .. code-block:: shell
 
-   $ mc rm --version-id 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 myminio/data.csv
+   $ mc rm --version-id 62429eb1-9cb7-4dc5-b507-9cc23d0cc691 myminio/locking-guide/data.csv
 
      Removing `myminio/locking-guide/data.csv` (versionId=62429eb1-9cb7-4dc5-b507-9cc23d0cc691).
      mc: <ERROR> Failed to remove `myminio/locking-guide/data.csv`. 
@@ -220,14 +220,13 @@ preferred SDK.
 
 
 Use the :mc:`mc retention set` command with the
-:mc-cmd:`--recursive <mc retention set --recursive>` and
-:mc-cmd:`--default <mc retention set --default>` options to set the
+:mc-cmd:`--default <mc retention set --default>` option to set the
 default retention mode for a bucket:
 
 .. code-block:: shell
    :class: copyable
 
-   mc retention set --recursive --default MODE DURATION ALIAS/BUCKET
+   mc retention set --default MODE DURATION ALIAS/BUCKET
 
 - Replace :mc-cmd:`MODE <mc retention set MODE>` with either either :ref:`COMPLIANCE <minio-object-locking-compliance>` or :ref:`GOVERNANCE <minio-object-locking-governance>`.
 
@@ -246,7 +245,8 @@ You can place a legal hold on an object already held under a :ref:`COMPLIANCE <m
 The object remains WORM locked under the legal hold even when the retention lock expires. 
 You or another user with the necessary permissions must explicitly lift the legal hold to remove the WORM lock.
 
-Use the :guilabel:`mc legalhold set` command to toggle the legal hold status on an object.
+Use the :mc:`mc legalhold set` command to place a legal hold on an object.
+Use :mc:`mc legalhold clear` to lift it.
 
 .. code-block:: shell
    :class: copyable

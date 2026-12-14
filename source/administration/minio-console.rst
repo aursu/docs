@@ -140,7 +140,8 @@ The Console defaults to providing a username and password prompt for a :ref:`Min
 Documentation
 -------------
 
-The :guilabel:`Documentation` tab opens this documentation site in a separate browser window or tab.
+The :guilabel:`Documentation` menu entry opens the upstream MinIO documentation at ``min.io`` in a separate browser window or tab.
+The Console does not link to this documentation site.
 
 .. toctree::
    :titlesonly:
