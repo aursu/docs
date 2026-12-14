@@ -42,7 +42,7 @@ To update deployments managed using ``systemctl``, see :ref:`minio-upgrade-syste
    
             wget -O minio https://github.com/aursu/minio/releases/latest/download/minio-linux-arm64
             chmod +x minio
-            MINIO_ROOT_USER=admin MINIO_ROOT_PASSWORD=password ./minio server /mnt/data --console-address ":9001"
+            sudo mv minio /usr/local/bin/
 
 .. dropdown:: Other Architectures
 
@@ -141,7 +141,7 @@ Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/li
 
    [Unit]
    Description=MinIO
-   Documentation=https://docs.min.io/community/minio-object-store/index.html
+   Documentation=https://aursu.github.io/minio/
    Wants=network-online.target
    After=network-online.target
    AssertFileIsExecutable=/usr/local/bin/minio
@@ -177,8 +177,6 @@ Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/li
 
    [Install]
    WantedBy=multi-user.target
-
-   # Built for ${project.name}-${project.version} (${project.name})
 
 The ``minio.service`` file runs as the ``minio-user`` User and Group by default.
 You can create the user and group using the ``groupadd`` and ``useradd``

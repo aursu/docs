@@ -65,15 +65,16 @@ private key (``.key``) in the MinIO ``${HOME}/.minio/certs`` directory.
 
 For ``systemd``-managed deployments, use the ``$HOME`` directory for the
 user which runs the MinIO server process. The provided ``minio.service``
-file runs the process as ``minio-user``. The previous step includes instructions
-for creating this user with a home directory ``/home/minio-user``.
+file runs the process as ``minio-user``. The ``systemd`` step creates this
+user without creating its home directory ``/home/minio-user``: create the
+``/home/minio-user/.minio/certs`` directory, owned by ``minio-user``.
 
 - Place TLS certificates into ``/home/minio-user/.minio/certs`` on each host.
 
-- If *any* MinIO server or client uses certificates signed by an unknown
-  Certificate Authority (self-signed or internal CA), you *must* place the CA
-  certs in the ``/home/minio-user/.minio/certs/CAs`` on all MinIO hosts in the
-  deployment. MinIO rejects invalid certificates (untrusted, expired, or
+- If *any* MinIO server, or any service MinIO connects to, uses certificates
+  signed by an unknown Certificate Authority (self-signed or internal CA), you
+  *must* place the CA certs in the ``/home/minio-user/.minio/certs/CAs`` on all
+  MinIO hosts in the deployment. MinIO rejects invalid certificates (untrusted, expired, or
   malformed).
 
 If the ``minio.service`` file specifies a different user account, use the

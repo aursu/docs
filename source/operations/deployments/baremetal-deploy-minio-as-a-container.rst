@@ -13,7 +13,7 @@ Deploy MinIO as a Container
 This page documents deploying MinIO as a Container onto any operating system that supports containerized processes.
 
 This documentation assumes installation of Docker, Podman, or a similar runtime which supports the standard container image format.
-MinIO images use `Red Hat Universal Base Image 9 Micro <https://catalog.redhat.com/en/software/container-stacks/detail/609560d9e2b160d361d24f98>`__.
+The ``ghcr.io/aursu/minio`` images use Rocky Linux's `9-ubi-micro <https://quay.io/repository/rockylinux/rockylinux?tab=tags>`__ base image, a rebuild of Red Hat Universal Base Image 9 Micro.
 
 Functionality and performance of the MinIO container may be constrained by the base OS.
 

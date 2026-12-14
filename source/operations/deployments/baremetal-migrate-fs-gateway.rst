@@ -183,7 +183,7 @@ Procedure
             - Use the existing MinIO Client.
             - Replace ``ALIAS`` with the alias for your existing deployment.
 
-            This command creates a ``cluster-metadata.zip`` file with metadata for each bucket.
+            This command creates a ``ALIAS-bucket-metadata.zip`` file with metadata for each bucket.
 
          e. Import **bucket metadata** to the new deployment with the new MinIO Client.
 
@@ -192,7 +192,7 @@ Procedure
             .. code-block:: shell
                :class: copyable
 
-               mc admin cluster bucket import ALIAS cluster-metadata.zip
+               mc admin cluster bucket import ALIAS ALIAS-bucket-metadata.zip
 
             - Use the new MinIO Client.
             - Replace ``ALIAS`` with the alias for the new deployment.
