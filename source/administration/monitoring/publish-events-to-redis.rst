@@ -67,6 +67,7 @@ You can configure a new Redis service endpoint using either environment variable
                set MINIO_NOTIFY_REDIS_ADDRESS_<IDENTIFIER>="<ENDPOINT>"
                set MINIO_NOTIFY_REDIS_KEY_<IDENTIFIER>="<STRING>"
                set MINIO_NOTIFY_REDIS_FORMAT_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_REDIS_USER_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_REDIS_PASSWORD_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_REDIS_QUEUE_DIR_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_REDIS_QUEUE_LIMIT_<IDENTIFIER>="<string>"
@@ -81,6 +82,7 @@ You can configure a new Redis service endpoint using either environment variable
                export MINIO_NOTIFY_REDIS_ADDRESS_<IDENTIFIER>="<ENDPOINT>"
                export MINIO_NOTIFY_REDIS_KEY_<IDENTIFIER>="<STRING>"
                export MINIO_NOTIFY_REDIS_FORMAT_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_REDIS_USER_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_REDIS_PASSWORD_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_REDIS_QUEUE_DIR_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_REDIS_QUEUE_LIMIT_<IDENTIFIER>="<string>"
@@ -97,8 +99,8 @@ You can configure a new Redis service endpoint using either environment variable
         :mc-cmd:`mc admin config get notify_redis <mc admin config get>` to
         review the currently configured Redis endpoints on the MinIO deployment.
 
-      - Replace ``<ENDPOINT>`` with the URL of the Redis service endpoint.
-        For example: ``https://redis.example.com:6369``
+      - Replace ``<ENDPOINT>`` with the hostname and port of the Redis service endpoint.
+        For example: ``redis.example.com:6379``
 
 
       See :ref:`Redis Service for Bucket Notifications
@@ -127,6 +129,7 @@ You can configure a new Redis service endpoint using either environment variable
            address="ENDPOINT" \
            key="<string>" \
            format="<string>" \
+           user="<string>" \
            password="<string>" \
            queue_dir="<string>" \
            queue_limit="<string>" \
@@ -142,14 +145,14 @@ You can configure a new Redis service endpoint using either environment variable
         :mc-cmd:`mc admin config get notify_redis <mc admin config get>` to
         review the currently configured Redis endpoints on the MinIO deployment.
 
-      - Replace ``ENDPOINT`` with the URL of the Redis service endpoint.
-        For example: ``https://redis.example.com:6369``
+      - Replace ``ENDPOINT`` with the hostname and port of the Redis service endpoint.
+        For example: ``redis.example.com:6379``
 
       See :ref:`Redis Bucket Notification Configuration Settings
       <minio-server-config-bucket-notification-redis>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -255,8 +258,8 @@ The command output resembles the following:
 
 .. code-block:: shell
 
-   notify_redis:primary address="https://redis.example.com:6369" format="namespace" key="minioevent" password="" queue_dir="" queue_limit="0"
-   notify_redis:secondary address="https://redis.example.com:6369" format="namespace" key="minioevent" password="" queue_dir="" queue_limit="0"
+   notify_redis:primary address="redis.example.com:6379" format="namespace" key="minioevent" password="" queue_dir="" queue_limit="0"
+   notify_redis:secondary address="redis.example.com:6379" format="namespace" key="minioevent" password="" queue_dir="" queue_limit="0"
 
 The :mc-conf:`notify_redis` key is the top-level configuration key for an
 :ref:`minio-server-config-bucket-notification-redis`. The 
@@ -280,13 +283,14 @@ for the Redis service endpoint:
       address="ENDPOINT" \
       key="<string>" \
       format="<string>" \
+      user="<string>" \
       password="<string>" \
       queue_dir="<string>" \
       queue_limit="<string>" \
       comment="<string>"
 
-The :mc-conf:`notify_redis address <notify_redis.address>` configuration setting
-is the *minimum* required for an Redis service endpoint. All other configuration
+The :mc-conf:`notify_redis address <notify_redis.address>` and :mc-conf:`notify_redis key <notify_redis.key>` configuration settings
+are the *minimum* required for an Redis service endpoint. All other configuration
 settings are *optional*. See
 :ref:`minio-server-config-bucket-notification-redis` for a complete list of
 Redis configuration settings.

@@ -100,7 +100,7 @@ To enable synchronous bucket notifications for *all configured remote targets*, 
 
 .. note::
 
-   For synchronous and asynchronous events, MinIO maintains a per-remote queue where it stores unsent and pending events.
+   If you set the ``QUEUE_DIR`` environment variable or configuration setting for a remote, MinIO stores unsent and pending events for that remote in a queue in that directory.
    The queue limit defaults to ``100000``.
 
    MinIO discards new events when the queue is full.
@@ -123,6 +123,7 @@ Object events
 
 MinIO supports triggering notifications on the following S3 object events:
 
+.. data:: s3:ObjectAccessed:Attributes
 .. data:: s3:ObjectAccessed:Get
 .. data:: s3:ObjectAccessed:GetLegalHold
 .. data:: s3:ObjectAccessed:GetRetention
@@ -137,6 +138,19 @@ MinIO supports triggering notifications on the following S3 object events:
 .. data:: s3:ObjectCreated:PutTagging
 .. data:: s3:ObjectRemoved:Delete
 .. data:: s3:ObjectRemoved:DeleteMarkerCreated
+
+.. data:: s3:ObjectRemoved:DeleteAllVersions
+
+   A lifecycle expiration rule with ``--expire-all-object-versions`` removes all versions of an object.
+
+.. data:: s3:ObjectRemoved:NoOP
+
+   A delete request names an object or version that does not exist.
+
+.. data:: s3:LifecycleDelMarkerExpiration:Delete
+
+   A lifecycle delete marker expiration rule removes an object whose latest version is a delete marker.
+   No wildcard selects this event: specify it by name.
 
 Specify the wildcard ``*`` character to select all events related to a prefix:
 
@@ -194,11 +208,21 @@ MinIO supports triggering notifications on the following S3 :ref:`scanner <minio
 
 .. data:: s3:Scanner:ManyVersions
 
-   :ref:`Scanner <minio-concepts-scanner>` finds objects with more than 1,000 versions.
+   :ref:`Scanner <minio-concepts-scanner>` finds objects with 100 or more versions.
+   Set ``MINIO_SCANNER_ALERT_EXCESS_VERSIONS`` to change the threshold.
+
+.. data:: s3:Scanner:LargeVersions
+
+   :ref:`Scanner <minio-concepts-scanner>` finds objects whose versions together take 1 TiB or more.
 
 .. data:: s3:Scanner:BigPrefix
 
    :ref:`Scanner <minio-concepts-scanner>` finds prefixes with more than 50,000 sub-folders.
+   Set ``MINIO_SCANNER_ALERT_EXCESS_FOLDERS`` to change the threshold.
+
+Specify the wildcard ``*`` character to select all ``s3:Scanner`` events:
+
+.. data:: s3:Scanner:*
 
 Global events
 ~~~~~~~~~~~~~
@@ -206,8 +230,8 @@ Global events
 MinIO supports triggering notifications on the following global events. 
 You can only listen to these events through the `ListenNotification <https://github.com/minio/minio-go/blob/master/docs/API.md#ListenNotification>`__ API:
 
-.. data:: s3:BucketCreated
-.. data:: s3:BucketRemoved
+.. data:: s3:BucketCreated:*
+.. data:: s3:BucketRemoved:*
 
 .. todo
 

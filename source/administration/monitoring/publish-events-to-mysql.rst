@@ -167,7 +167,7 @@ You can configure a new MySQL service endpoint using either environment variable
       <minio-server-config-bucket-notification-mysql>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 

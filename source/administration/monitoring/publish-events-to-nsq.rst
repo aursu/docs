@@ -94,8 +94,8 @@ You can configure a new NSQ service endpoint using either environment variables
         :mc-cmd:`mc admin config get notify_nsq <mc admin config get>` to
         review the currently configured NSQ endpoints on the MinIO deployment.
 
-      - Replace ``<ENDPOINT>`` with the URL of the NSQ service endpoint.
-        For example, ``https://nsq-service.example.com:4150``.
+      - Replace ``<ENDPOINT>`` with the hostname and port of the NSQ daemon.
+        For example, ``nsq-service.example.com:4150``.
 
       See :ref:`NSQ Service for Bucket Notifications
       <minio-server-envvar-bucket-notification-nsq>` for complete documentation
@@ -146,7 +146,7 @@ You can configure a new NSQ service endpoint using either environment variables
       <minio-server-config-bucket-notification-nsq>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -240,8 +240,8 @@ The command output resembles the following:
 
 .. code-block:: shell
 
-   notify_nsq:primary nsqd_address="https://nsq.example.com" queue_dir="" queue_limit="0"  tls="off" tls_skip_verify="off" topic=""
-   notify_nsq:secondary nsqd_address="https://nsq.example.com" queue_dir="" queue_limit="0"  tls="off" tls_skip_verify="off" topic=""
+   notify_nsq:primary nsqd_address="nsq.example.com:4150" queue_dir="" queue_limit="0"  tls="off" tls_skip_verify="off" topic=""
+   notify_nsq:secondary nsqd_address="nsq.example.com:4150" queue_dir="" queue_limit="0"  tls="off" tls_skip_verify="off" topic=""
 
 The :mc-conf:`notify_nsq` key is the top-level configuration key for an :ref:`minio-server-config-bucket-notification-nsq`. 
 The :mc-conf:`nsqd_address <notify_nsq.nsqd_address>` key specifies the NSQ service endpoint for the given `notify_nsq` key. 
@@ -258,7 +258,7 @@ Use the :mc-cmd:`mc admin config set` command to set the new configuration for t
    :class: copyable
 
    mc admin config set ALIAS/ notify_nsq:<IDENTIFIER> \
-      nsqd_address="NSQ://user:password@hostname:port" \
+      nsqd_address="hostname:port" \
       topic="<string>" \
       tls="<string>" \
       tls_skip_verify="<string>" \
@@ -266,7 +266,7 @@ Use the :mc-cmd:`mc admin config set` command to set the new configuration for t
       queue_limit="<string>" \
       comment="<string>"
 
-The :mc-conf:`notify_nsq nsqd_address <notify_nsq.nsqd_address>` configuration setting is the *minimum* required for an NSQ service endpoint. 
+The :mc-conf:`notify_nsq nsqd_address <notify_nsq.nsqd_address>` and :mc-conf:`notify_nsq topic <notify_nsq.topic>` configuration settings are the *minimum* required for an NSQ service endpoint. 
 All other configuration settings are *optional*. 
 See :ref:`minio-server-config-bucket-notification-nsq` for a complete list of NSQ configuration settings.
 

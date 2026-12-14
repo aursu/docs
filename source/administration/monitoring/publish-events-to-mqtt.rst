@@ -154,8 +154,8 @@ You can configure a new MQTT service endpoint using either environment variables
             username="username" \
             password="password" \
             qos="<integer>" \
-            keep_alive_interval="60s|m|h|d"
-            reconnect_interval="60s|m|h|d"
+            keep_alive_interval="60s|m|h" \
+            reconnect_interval="60s|m|h" \
             queue_dir="<string>" \
             queue_limit="<string>" \
             comment="<string>"
@@ -182,7 +182,7 @@ You can configure a new MQTT service endpoint using either environment variables
       <minio-server-config-bucket-notification-mqtt>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -322,16 +322,13 @@ for the MQTT service endpoint:
    :class: copyable
 
    mc admin config set ALIAS/ notify_mqtt:<IDENTIFIER> \
-      url="MQTT://user:password@hostname:port" \
-      exchange="<string>" \
-      exchange_type="<string>" \
-      routing_key="<string>" \
-      mandatory="<string>" \
-      durable="<string>" \
-      no_wait="<string>" \
-      internal="<string>" \
-      auto_deleted="<string>" \
-      delivery_mode="<string>" \
+      broker="ENDPOINT" \
+      topic="TOPIC" \
+      username="username" \
+      password="password" \
+      qos="<integer>" \
+      keep_alive_interval="60s|m|h" \
+      reconnect_interval="60s|m|h" \
       queue_dir="<string>" \
       queue_limit="<string>" \
       comment="<string>"
