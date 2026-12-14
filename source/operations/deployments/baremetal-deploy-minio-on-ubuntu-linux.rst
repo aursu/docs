@@ -115,7 +115,7 @@ Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/li
 
    [Unit]
    Description=MinIO
-   Documentation=https://docs.min.io/community/minio-object-store/index.html
+   Documentation=https://aursu.github.io/minio/
    Wants=network-online.target
    After=network-online.target
    AssertFileIsExecutable=/usr/local/bin/minio
@@ -151,8 +151,6 @@ Create the following `systemd <https://systemd.io/>`__ service file at ``/usr/li
 
    [Install]
    WantedBy=multi-user.target
-
-   # Built for ${project.name}-${project.version} (${project.name})
 
 3. Create a User and Group for MinIO
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -201,7 +199,7 @@ Place the certificates in a directory accessible by the ``minio-user`` user/grou
    cp public.crt /opt/minio/certs
 
 
-MinIO verifies client certificates against the OS/System's default list of trusted Certificate Authorities.
+MinIO verifies the certificates of the servers it connects to, such as other MinIO nodes, KES, identity providers, or replication and notification targets, against the OS/System's default list of trusted Certificate Authorities.
 To enable verification of third-party or internally-signed certificates, place the CA file in the ``/opt/minio/certs/CAs`` folder.
 The CA file should include the full chain of trust from leaf to root to ensure successful verification.
 
@@ -372,24 +370,20 @@ On successful startup, the MinIO process emits a summary of the deployment that 
 
 .. code-block:: shell
 
+   ---------------------------
    MinIO Object Storage Server
-   Copyright: 2015-2024 MinIO, Inc.
+   Copyright: 2015-2026 MinIO, Inc.
    License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-   Version: RELEASE.2024-06-07T16-42-07Z (go1.22.4 linux/amd64)
+   Version: RELEASE.2026-12-12T17-34-29Z.aursu.15 (go1.27.5 linux/amd64)
 
-   API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000 
-      RootUser: minioadmin 
-      RootPass: minioadmin 
+   API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000
 
-   WebUI: https://minio-1.example.net:9001 https://203.0.113.10:9001 https://127.0.0.1:9001          
-      RootUser: minioadmin 
-      RootPass: minioadmin 
+   WebUI: https://minio-1.example.net:9001 https://203.0.113.10:9001 https://127.0.0.1:9001
 
-   CLI: https://docs.min.io/community/minio-object-store/reference/minio-mc.html#quickstart
-      $ mc alias set 'myminio' 'https://minio-1.example.net:9000' 'minioadmin' 'minioadmin'
+   Docs: https://aursu.github.io/minio/
+   ---------------------------
 
-   Docs: https://docs.min.io/community/minio-object-store/index.html
-   Status:         16 Online, 0 Offline. 
+Run in a terminal rather than by ``systemd``, MinIO also prints the root credentials and an ``mc alias set`` command for the deployment.
 
 You may see increased log churn as the cluster starts up and synchronizes. 
 
@@ -428,7 +422,7 @@ Following our checklists typically mitigates the risk of encountering those or s
       Follow the :ref:`installation instructions <mc-install>` for ``mc`` on your local host.
       Run ``mc --version`` to verify the installation.
 
-      If your MinIO deployment uses third-party or self-signed TLS certificates, copy the :abbr:`CA (Certificate Authority)` files to ``~/.mc/certs/CAs`` to allow ``mc`` 
+      If your MinIO deployment uses third-party or self-signed TLS certificates, copy the :abbr:`CA (Certificate Authority)` files to ``~/.mc/certs/CAs`` to allow ``mc`` to verify the deployment's certificates.
 
 
       Once installed, create an alias for the MinIO deployment:

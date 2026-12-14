@@ -204,12 +204,12 @@ The command returns output similar to the following:
 
 .. code-block:: shell
 
-   ┌─────┬────────────────────────────────────────────────────────────────┬──────────────────────────────────┬────────┐
-   │ ID  │ Pools                                                          │ Capacity                         │ Status │
-   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │  10 TiB (used) / 10  TiB (total) │ Active │
-   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │  60 TiB (used) / 100 TiB (total) │ Active │
-   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │  40 TiB (used) / 100 TiB (total) │ Active │
-   └─────┴────────────────────────────────────────────────────────────────┴──────────────────────────────────┴────────┘
+   ┌─────┬────────────────────────────────────────────────────────────────┬────────────────────────┬────────┐
+   │ ID  │ Pools                                                          │ Drives Usage           │ Status │
+   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │ 100.0% (total: 10 TiB) │ Active │
+   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │ 60.0% (total: 100 TiB) │ Active │
+   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │ 40.0% (total: 100 TiB) │ Active │
+   └─────┴────────────────────────────────────────────────────────────────┴────────────────────────┴────────┘
 
 The example deployment above has three pools. Each pool has four servers
 with four drives each.
@@ -274,12 +274,12 @@ The command returns output similar to the following:
 
 .. code-block:: shell
 
-   ┌─────┬────────────────────────────────────────────────────────────────┬──────────────────────────────────┬──────────┐
-   │ ID  │ Pools                                                          │ Capacity                         │ Status   │
-   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │  10 TiB (used) / 10  TiB (total) │ Draining │
-   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │  60 TiB (used) / 100 TiB (total) │ Active   │
-   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │  40 TiB (used) / 100 TiB (total) │ Active   │
-   └─────┴────────────────────────────────────────────────────────────────┴──────────────────────────────────┴──────────┘
+   ┌─────┬────────────────────────────────────────────────────────────────┬────────────────────────┬──────────┐
+   │ ID  │ Pools                                                          │ Drives Usage           │ Status   │
+   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │ 100.0% (total: 10 TiB) │ Draining │
+   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │ 60.0% (total: 100 TiB) │ Active   │
+   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │ 40.0% (total: 100 TiB) │ Active   │
+   └─────┴────────────────────────────────────────────────────────────────┴────────────────────────┴──────────┘
 
 You can retrieve more detailed information by specifying the description of
 the server pool to the command:
@@ -300,7 +300,7 @@ The command returns output similar to the following:
 :guilabel:`Complete` once decommissioning is completed. You can move on to
 the next step once decommissioning is completed.
 
-If :guilabel:`Status` reads as failed, you can re-run the
+If :guilabel:`Status` reads as :guilabel:`Draining(Failed)`, you can re-run the
 :mc-cmd:`mc admin decommission start` command to resume the process. 
 For persistent failures, use :mc:`mc admin logs` or review
 the ``systemd`` logs (e.g. ``journalctl -u minio``) to identify more specific
@@ -400,13 +400,13 @@ The command returns output similar to the following:
 
 .. code-block:: shell
 
-   ┌─────┬────────────────────────────────────────────────────────────────┬──────────────────────────────────┬────────┐
-   │ ID  │ Pools                                                          │ Capacity                         │ Status │
-   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │  10 TiB (used) / 10  TiB (total) │ Active │
-   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │  95 TiB (used) / 100 TiB (total) │ Active │
-   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │  40 TiB (used) / 500 TiB (total) │ Active │
-   │ 4th │ https://minio-{13...16}.example.com:9000/mnt/disk{1...4}/minio │  0  TiB (used) / 500 TiB (total) │ Active │
-   └─────┴────────────────────────────────────────────────────────────────┴──────────────────────────────────┴────────┘
+   ┌─────┬────────────────────────────────────────────────────────────────┬────────────────────────┬────────┐
+   │ ID  │ Pools                                                          │ Drives Usage           │ Status │
+   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │ 100.0% (total: 10 TiB) │ Active │
+   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │ 95.0% (total: 100 TiB) │ Active │
+   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │ 8.0% (total: 500 TiB)  │ Active │
+   │ 4th │ https://minio-{13...16}.example.com:9000/mnt/disk{1...4}/minio │ 0.0% (total: 500 TiB)  │ Active │
+   └─────┴────────────────────────────────────────────────────────────────┴────────────────────────┴────────┘
 
 The example deployment above has three pools. 
 Each pool has four servers with four drives each.
@@ -469,13 +469,13 @@ The command returns output similar to the following:
 
 .. code-block:: shell
 
-   ┌─────┬────────────────────────────────────────────────────────────────┬──────────────────────────────────┬──────────┐
-   │ ID  │ Pools                                                          │ Capacity                         │ Status   │
-   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │  10 TiB (used) / 10  TiB (total) │ Draining │
-   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │  95 TiB (used) / 100 TiB (total) │ Pending  │
-   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │  40 TiB (used) / 500 TiB (total) │ Active   │
-   │ 4th │ https://minio-{13...16}.example.com:9000/mnt/disk{1...4}/minio │  0  TiB (used) / 500 TiB (total) │ Active   │
-   └─────┴────────────────────────────────────────────────────────────────┴──────────────────────────────────┴──────────┘
+   ┌─────┬────────────────────────────────────────────────────────────────┬────────────────────────┬──────────┐
+   │ ID  │ Pools                                                          │ Drives Usage           │ Status   │
+   │ 1st │ https://minio-{01...04}.example.com:9000/mnt/disk{1...4}/minio │ 100.0% (total: 10 TiB) │ Draining │
+   │ 2nd │ https://minio-{05...08}.example.com:9000/mnt/disk{1...4}/minio │ 95.0% (total: 100 TiB) │ Draining │
+   │ 3rd │ https://minio-{09...12}.example.com:9000/mnt/disk{1...4}/minio │ 8.0% (total: 500 TiB)  │ Active   │
+   │ 4th │ https://minio-{13...16}.example.com:9000/mnt/disk{1...4}/minio │ 0.0% (total: 500 TiB)  │ Active   │
+   └─────┴────────────────────────────────────────────────────────────────┴────────────────────────┴──────────┘
 
 You can retrieve more detailed information by specifying the description of the server pool to the command:
 
@@ -492,9 +492,10 @@ The command returns output similar to the following:
    Started: 30 minutes ago
 
 :mc-cmd:`mc admin decommission status` marks the :guilabel:`Status` as :guilabel:`Complete` once decommissioning is completed. 
+Every listed pool shows :guilabel:`Draining` from the start, although MinIO drains them one at a time.
 You can move on to the next step once MinIO completes decommissioning for all pools.
 
-If :guilabel:`Status` reads as failed, you can re-run the :mc-cmd:`mc admin decommission start` command to resume the process. 
+If :guilabel:`Status` reads as :guilabel:`Draining(Failed)`, you can re-run the :mc-cmd:`mc admin decommission start` command to resume the process. 
 For persistent failures, use :mc:`mc admin logs` or review the ``systemd`` logs (e.g. ``journalctl -u minio``) to identify more specific errors.
 
 4) Remove the Decommissioned Pools from the Deployment Configuration
