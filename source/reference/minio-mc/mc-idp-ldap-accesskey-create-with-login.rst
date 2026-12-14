@@ -130,6 +130,16 @@ Parameters
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey create-with-login --expiry-duration`.
 
+.. mc-cmd:: --ldap-username
+   :optional:
+
+   The LDAP user name to log in as. ``mc`` prompts for it if omitted.
+
+.. mc-cmd:: --ldap-password
+   :optional:
+
+   The password of the LDAP user. ``mc`` prompts for it if omitted.
+
 
 Global Flags
 ~~~~~~~~~~~~

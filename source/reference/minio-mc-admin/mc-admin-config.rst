@@ -41,6 +41,11 @@ Syntax
    Sets a :ref:`configuration key <minio-server-configuration-settings>` on the MinIO deployment.
    Configurations defined by environment variables override configurations defined by this command.
 
+   .. mc-cmd:: --env
+      :optional:
+
+      List the environment variable names of the settings instead of their configuration keys.
+
 .. mc-cmd:: get
    :fullpath:
 
@@ -58,6 +63,16 @@ Syntax
 
    Configurations defined by environment variables do not show.
 
+   .. mc-cmd:: --count, n
+      :optional:
+
+      List only the last ``n`` entries. Defaults to ``10``.
+
+   .. mc-cmd:: --clear, c
+      :optional:
+
+      Clear the whole configuration history.
+
 .. mc-cmd:: import
    :fullpath:
 
@@ -68,6 +83,11 @@ Syntax
 
    Resets config to defaults.
    Configurations defined in environment variables are not affected.
+
+   .. mc-cmd:: --env
+      :optional:
+
+      List the environment variable names of the settings instead of their configuration keys.
 
 .. mc-cmd:: restore
    :fullpath:

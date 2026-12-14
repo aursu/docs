@@ -38,7 +38,7 @@ MinIO deployments, similar to the output of the ``top`` command in a shell.
 
 - :mc-cmd:`~mc support top api`
 - :mc-cmd:`~mc support top locks`
-- :mc-cmd:`~mc support top disk`
+- :mc-cmd:`~mc support top drive`
 - :mc-cmd:`~mc support top net`
 - :mc-cmd:`~mc support top rpc`
 

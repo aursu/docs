@@ -276,6 +276,12 @@ Parameters
    During copy, extract files from a `.zip` archive.
    Only functional when the source archive file exists on a MinIO deployment.
 
+.. mc-cmd:: --max-workers
+   :optional:
+
+   The maximum number of concurrent copies.
+   Defaults to a number that ``mc`` derives from the host.
+
 Global Flags
 ~~~~~~~~~~~~
 

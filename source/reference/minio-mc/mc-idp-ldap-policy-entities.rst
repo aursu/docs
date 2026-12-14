@@ -85,7 +85,7 @@ Parameters
    Returns a list of users and policies associated with the specified group.
    Repeat the flag to return a list for multiple groups.
 
-.. mc-cmd:: --policies
+.. mc-cmd:: --policy
    :optional:
 
    Returns a list of users and groups associated with the specified policy.
@@ -108,8 +108,8 @@ The following example lists the entities mapped to each of two policies, ``polic
    :class: copyable
 
    mc idp ldap policy entities myminio                                                 \
-                             policy1                                                 \
-                             policy2                                                 \
+                             --policy policy1                                        \
+                             --policy policy2                                        \
                              --group='cn=projectb,ou=groups,ou=swengg,dc=min,dc=io'
 
 

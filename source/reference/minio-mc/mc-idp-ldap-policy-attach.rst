@@ -79,6 +79,16 @@ Parameters
                                    --user='uid=bobfisher,ou=people,ou=hwengg,dc=min,dc=io'
 
 
+.. mc-cmd:: --user, u
+   :optional:
+
+   The user to attach the policies to, by DN or by login name.
+
+.. mc-cmd:: --group, g
+   :optional:
+
+   The LDAP group DN to attach the policies to.
+
 Example
 ~~~~~~~
 
@@ -91,7 +101,6 @@ The following example attaches two policies, ``policy1`` and ``policy2``, to the
                              policy1                                                 \
                              policy2                                                 \
                              --group='cn=projectb,ou=groups,ou=swengg,dc=min,dc=io'
-
 
 Global Flags
 ~~~~~~~~~~~~

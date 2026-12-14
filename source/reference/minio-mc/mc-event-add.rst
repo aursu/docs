@@ -123,6 +123,11 @@ Parameters
 
    Omit to trigger the event for all objects regardless of suffix.
 
+.. mc-cmd:: --ignore-existing, p
+   :optional:
+
+   Succeed without a change if the same event configuration already exists.
+
 Global Flags
 ~~~~~~~~~~~~
 

@@ -142,6 +142,21 @@ Parameters
 
    *Optional* Displays summarized information for the specified ``ALIAS`` path.
 
+.. mc-cmd:: --incomplete, I
+   :optional:
+
+   List incomplete multipart uploads.
+
+.. mc-cmd:: --storage-class, sc
+   :optional:
+
+   List only objects of the specified storage class.
+
+.. mc-cmd:: --zip
+   :optional:
+
+   List the files inside a ZIP archive object (MinIO servers only).
+
 Global Flags
 ~~~~~~~~~~~~
 

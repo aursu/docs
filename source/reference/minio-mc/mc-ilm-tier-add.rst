@@ -91,9 +91,9 @@ Syntax
                          [--use-aws-role^]            \
                          [--aws-role-arn^]            \
                          [--aws-web-identity-file^]   \
-                         [--azure-sp-tenant-id^]      \
-                         [--azure-sp-client-id^]      \
-                         [--azure-sp-client-secret^]  \
+                         [--az-sp-tenant-id^]      \
+                         [--az-sp-client-id^]      \
+                         [--az-sp-client-secret^]  \
                          [--account-name value^]      \
                          [--account-key value^]       \
                          [--credentials-file value^]  \
@@ -315,7 +315,7 @@ The command accepts the following arguments:
 
    This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``s3`` **and** the source is a MinIO pod on Amazon EKS.
 
-.. mc-cmd:: --azure-sp-tenant-id
+.. mc-cmd:: --az-sp-tenant-id
    :optional:
 
    Tenant ID for the `service principal account <https://learn.microsoft.com/en-us/cli/azure/azure-cli-sp-tutorial-1>`__ to use to log in to Azure storage.
@@ -323,7 +323,7 @@ The command accepts the following arguments:
    This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``azure`` and you log in using a service principal identity.
    This option has no effect for any other value of ``TIER_TYPE``.
 
-.. mc-cmd:: --azure-sp-client-id
+.. mc-cmd:: --az-sp-client-id
    :optional:
 
    Client ID for the `service principal account <https://learn.microsoft.com/en-us/cli/azure/azure-cli-sp-tutorial-1>`__ to use to log in to Azure storage.
@@ -331,7 +331,7 @@ The command accepts the following arguments:
    This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``azure`` and you log in using a service principal identity.
    This option has no effect for any other value of ``TIER_TYPE``.
 
-.. mc-cmd:: --azure-sp-client-secret
+.. mc-cmd:: --az-sp-client-secret
    :optional:
 
    The client secret for the `service principal account <https://learn.microsoft.com/en-us/cli/azure/azure-cli-sp-tutorial-1>`__ to use to log in to Azure storage.

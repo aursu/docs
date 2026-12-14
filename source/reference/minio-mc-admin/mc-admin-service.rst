@@ -85,6 +85,16 @@ Syntax
    :mc-cmd:`~mc admin service restart` restarts *all* MinIO servers in the
    deployment.
 
+   .. mc-cmd:: --dry-run
+      :optional:
+
+      Check the status of the peers without restarting them.
+
+   .. mc-cmd:: --wait, w
+      :optional:
+
+      Wait for the background initialization of the servers to complete.
+
 .. mc-cmd:: unfreeze
 
    Restart S3 API calls on a MinIO cluster.

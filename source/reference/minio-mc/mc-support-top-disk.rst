@@ -1,6 +1,6 @@
-=======================
-``mc support top disk``
-=======================
+========================
+``mc support top drive``
+========================
 
 .. default-domain:: minio
 
@@ -8,7 +8,7 @@
    :local:
    :depth: 2
 
-.. mc:: mc support top disk
+.. mc:: mc support top drive
 
 .. include:: /includes/common-mc-support.rst
    :start-after: start-minio-only
@@ -19,7 +19,7 @@ Syntax
 
 .. start-mc-support-top-disk-desc
 
-The :mc:`mc support top disk` command displays current drive statistics.
+The :mc:`mc support top drive` command displays current drive statistics.
 
 .. end-mc-support-top-disk-desc
 
@@ -32,7 +32,7 @@ The :mc:`mc support top disk` command displays current drive statistics.
       .. code-block:: shell
          :class: copyable
 
-         mc support top disk myminio/
+         mc support top drive myminio/
 
    .. tab-item:: SYNTAX
 
@@ -41,7 +41,7 @@ The :mc:`mc support top disk` command displays current drive statistics.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] support top disk                     \
+         mc [GLOBALFLAGS] support top drive                     \
                                       [--count, -c "integer"]  \
                                       TARGET
 

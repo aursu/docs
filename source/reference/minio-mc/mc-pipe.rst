@@ -108,6 +108,17 @@ Parameters
 
    Specify an ampersand-separated list of key-value pairs as ``KEY1=VALUE1&KEY2=VALUE2``, where each pair represents one tag to assign to the objects.
 
+.. mc-cmd:: --concurrent
+   :optional:
+
+   The number of concurrent part uploads.
+   Higher values use more memory. Defaults to ``1``.
+
+.. mc-cmd:: --part-size
+   :optional:
+
+   The size of each part. Defaults to ``528MiB``.
+
 Global Flags
 ~~~~~~~~~~~~
 
