@@ -12,7 +12,7 @@
    .. code-block:: yaml
 
       kes:
-         image: "" # minio/kes:2024-06-17T15-47-05Z
+         image: "" # minio/kes:2025-03-12T09-35-18Z
          env: [ ]
          replicas: 2
          kesSecret:
@@ -24,9 +24,10 @@
 
    Reference :aursu-git:`the Kustomize example <operator/blob/master/examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml>` for additional guidance.
 
-#. Create or Modify your Tenant YAML to set the values of ``TenantSpec.configuration`` as necessary.
+#. Name the encryption key in ``spec.kes.keyName``.
 
-   TODO
+   The Operator sets the KES endpoint, the client certificate, key and CA, and the key name (``MINIO_KMS_KES_KEY_NAME``) in the MinIO configuration itself.
+   Do not set these variables in the Secret named by ``TenantSpec.configuration``.
 
 #. Generate a New Encryption Key
 

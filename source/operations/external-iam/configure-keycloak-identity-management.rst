@@ -225,7 +225,7 @@ MinIO supports multiple methods for configuring Keycloak Admin API Support:
 
          mc idp openid update ALIAS KEYCLOAK_IDENTIFIER \
             vendor="keycloak" \
-            keycloak_admin_url="https://keycloak-url:port/admin"
+            keycloak_admin_url="https://keycloak-url:port/admin" \
             keycloak_realm="REALM"
 
       - Replace ``KEYCLOAK_IDENTIFIER`` with the name of the configured Keycloak IDP.

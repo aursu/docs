@@ -83,9 +83,10 @@ This procedure assumes a *total loss* of one or more peer sites versus replicati
    .. code-block:: shell
       :class: copyable
 
-      mc admin replicate add HEALTHY_PEER NEW_PEER
+      mc admin replicate add HEALTHY_PEER [HEALTHY_PEER ...] NEW_PEER
 
-   - Replace ``HEALTHY_PEER`` with the :ref:`alias <alias>` of any healthy peer in the replication configuration
+   - Replace ``HEALTHY_PEER`` with the :ref:`alias <alias>` of each healthy peer remaining in the replication configuration.
+     MinIO refuses the command unless it names every existing peer.
 
    - Replace ``NEW_PEER`` with the alias of the new peer
 

@@ -13,20 +13,20 @@ Encrypting Files
 Description
 -----------
 
-You can encrypt the output of the :mc:`mc support inspect` command for enhanced security when transmitting the files to |SUBNET|.
+The output of the :mc:`mc support inspect` command is encrypted for enhanced security when you share the files.
 
 Encryption
 ----------
 
-You can choose to encrypt the output zip file for enhanced security with the ``--encrypt`` flag.
+Unless a public key is present at ``support_public.pem`` in the ``mc`` configuration directory, MinIO encrypts the output file with a key generated for that file.
 MinIO provides a binary to decrypt the file.
 
-When the encryption flag, the output provides a decryption key.
+The output provides the decryption key.
 The output resembles the following:
 
 .. code-block:: shell
 
-   $ mc support inspect --encrypt myminio/test123/test*/*/part.*
+   $ mc support inspect myminio/test123/test*/*/part.*
    mc: Encrypted file data successfully downloaded as inspect.ad2b43d8.enc
    mc: Decryption key: ad2b43d847fdb14e54c5836200177f7158b3f745433525f5d23c0e0208e50c9948540b54
 
