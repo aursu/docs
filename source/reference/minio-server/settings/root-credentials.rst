@@ -72,6 +72,58 @@ Root Password
       This setting does not have a configuration variable setting.
       Use the Environment Variable instead.
 
+Root User File
+--------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_ROOT_USER_FILE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The path of a file that holds the root user name.
+A path relative to ``/run/secrets/``, as Docker and Podman mount secrets, also works.
+MinIO uses the file in place of :envvar:`MINIO_ROOT_USER`.
+
+Root Password File
+------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_ROOT_PASSWORD_FILE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The path of a file that holds the root password.
+A path relative to ``/run/secrets/`` also works.
+MinIO uses the file in place of :envvar:`MINIO_ROOT_PASSWORD`.
+
+.. warning::
+
+   MinIO ignores a file that does not exist.
+   If no other root credentials are set, the server then starts with the default credentials ``minioadmin`` / ``minioadmin`` and only logs a warning.
+   Check the path of both files.
+
 .. _minio-disable-root-access:
 
 Root Access

@@ -15,6 +15,7 @@ There is a page of settings for each of the IAM methods MinIO supports.
 
 - :ref:`Active Directory / LDAP <minio-server-envvar-external-identity-management-ad-ldap>`
 - :ref:`OpenID <minio-server-envvar-external-identity-management-openid>`
+- :ref:`Login Limits <minio-server-envvar-login-limits>` for MinIO and Active Directory / LDAP users
 - :ref:`MinIO Identity Management Plugin <minio-server-envvar-external-identity-management-plugin>`
 - :ref:`MinIO Access Management Plugin <minio-server-envvar-external-identity-management-plugin>`
 
@@ -24,5 +25,6 @@ There is a page of settings for each of the IAM methods MinIO supports.
    
    /reference/minio-server/settings/iam/ldap
    /reference/minio-server/settings/iam/openid
+   /reference/minio-server/settings/iam/login-limits
    /reference/minio-server/settings/iam/minio-identity-plugin
    /reference/minio-server/settings/iam/minio-access-plugin

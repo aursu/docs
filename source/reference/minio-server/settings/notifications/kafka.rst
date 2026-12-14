@@ -525,3 +525,25 @@ Controls the level of compression applied based on the configured compression co
 
 Specify an integer value greater than or equal to ``0``.
 The effect of the value depends on the selected codec.
+
+Batch Commit Timeout
+~~~~~~~~~~~~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_NOTIFY_KAFKA_BATCH_COMMIT_TIMEOUT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: notify_kafka batch_commit_timeout
+         :delimiter: " "
+
+The longest time MinIO collects events into a batch before it sends the batch, when :envvar:`MINIO_NOTIFY_KAFKA_BATCH_SIZE` is greater than ``1``.
+
+Defaults to ``0s``.

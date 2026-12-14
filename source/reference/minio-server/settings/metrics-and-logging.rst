@@ -344,6 +344,73 @@ Queue Size
 
 An integer value to use for the queue size for logger webhook targets.
 
+HTTP Timeout
+++++++++++++
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_LOGGER_WEBHOOK_HTTP_TIMEOUT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: logger_webhook http_timeout
+         :delimiter: " "
+
+The longest time one request to the webhook may take.
+
+Defaults to ``5s``.
+
+Max Retry
++++++++++
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_LOGGER_WEBHOOK_MAX_RETRY
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: logger_webhook max_retry
+         :delimiter: " "
+
+How many times MinIO retries a failed delivery before it drops the log entries.
+``0`` retries without limit.
+
+Defaults to ``0``.
+
+Retry Interval
+++++++++++++++
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_LOGGER_WEBHOOK_RETRY_INTERVAL
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: logger_webhook retry_interval
+         :delimiter: " "
+
+The pause between two retries, at most ``1m``.
+
+Defaults to ``3s``.
+
 .. _minio-server-envvar-logging-audit:
 .. _minio-server-config-logging-audit:
 
@@ -643,6 +710,73 @@ Queue Size
 
 An integer value to use for the queue size for audit webhook targets.
 The default is ``100000`` events.
+
+HTTP Timeout
+++++++++++++
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_AUDIT_WEBHOOK_HTTP_TIMEOUT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: audit_webhook http_timeout
+         :delimiter: " "
+
+The longest time one request to the webhook may take.
+
+Defaults to ``5s``.
+
+Max Retry
++++++++++
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_AUDIT_WEBHOOK_MAX_RETRY
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: audit_webhook max_retry
+         :delimiter: " "
+
+How many times MinIO retries a failed delivery before it drops the audit events.
+``0`` retries without limit.
+
+Defaults to ``0``.
+
+Retry Interval
+++++++++++++++
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_AUDIT_WEBHOOK_RETRY_INTERVAL
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: audit_webhook retry_interval
+         :delimiter: " "
+
+The pause between two retries, at most ``1m``.
+
+Defaults to ``3s``.
 
 .. _minio-server-envvar-logging-audit-kafka:
 .. _minio-server-config-logging-kafka-audit:

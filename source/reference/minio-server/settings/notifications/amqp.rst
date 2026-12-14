@@ -376,3 +376,28 @@ Comment
          :delimiter: " "
 
 Specify a comment for the AMQP configuration.
+
+Publisher Confirms
+~~~~~~~~~~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_NOTIFY_AMQP_PUBLISHING_CONFIRMS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: notify_amqp publisher_confirms
+         :delimiter: " "
+
+Specify ``on`` to have the AMQP broker confirm each published event.
+Use it with :envvar:`MINIO_NOTIFY_AMQP_QUEUE_DIR` for guaranteed delivery of all events.
+
+The environment variable is ``MINIO_NOTIFY_AMQP_PUBLISHING_CONFIRMS``, while the configuration setting is ``publisher_confirms``.
+
+Defaults to ``off``.
