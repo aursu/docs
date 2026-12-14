@@ -38,6 +38,20 @@ MinIO supports the following STS API endpoints:
    * - :ref:`AssumeRoleWithCustomToken <minio-sts-assumerolewithcustomtoken>`
      - MinIO Identity Plugin
      - Generates a token for use with an external identity provider and the :ref:`MinIO Identity Plugin <minio-external-identity-management-plugin>`.
+
+   * - ``AssumeRole``
+     - MinIO
+     - Generates an access key and secret key for a MinIO user who signs the request with their own access keys.
+       Service accounts and temporary credentials cannot call this endpoint.
+
+   * - ``AssumeRoleWithClientGrants``
+     - OpenID Connect
+     - Same as ``AssumeRoleWithWebIdentity``, with the JWT passed in the ``Token`` parameter.
+
+   * - ``AssumeRoleWithCertificate``
+     - TLS client certificates
+     - Generates an access key and secret key from the TLS client certificate the application presents on the connection.
+       Disabled unless the ``identity_tls`` configuration enables it.
  
 
 .. toctree::
