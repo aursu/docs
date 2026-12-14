@@ -85,6 +85,10 @@ When enabled, MinIO supports the following SFTP operations:
 
 MinIO does not support either ``append`` or ``rename`` operations.
 
+``rmdir`` on a prefix deletes every object under that prefix, not only an empty directory.
+``rmdir`` on a bucket deletes the bucket, and fails if the bucket still holds objects.
+FTP and FTPS behave the same way.
+
 Considerations
 --------------
 
@@ -110,6 +114,9 @@ MinIO supports the following authentication providers:
 
 :ref:`STS <minio-security-token-service>` credentials **cannot** access buckets or objects over SFTP.
 
+When the deployment uses Active Directory/LDAP, FTP and FTPS accept only LDAP users and service accounts.
+MinIO IDP users cannot log in over FTP or FTPS on such a deployment, but can still log in over SFTP.
+
 Authenticated users can access buckets and objects based on the :ref:`policies <minio-policy>` assigned to the user or parent user account.
 
 The SFTP protocol does not require any of the ``admin:*`` :ref:`permissions <minio-policy-mc-admin-actions>`.
@@ -124,6 +131,9 @@ Prerequisites
       :sync: k8s
 
       - MinIO Operator v5.0.7 or later.
+      - TLS enabled for the Tenant.
+        The Operator uses the Tenant's TLS private key as the SFTP host key.
+        Without TLS, the Tenant has no private key, and the MinIO server exits at startup.
       - Enable an SFTP port (8022) for the server.
       - A port to use for the SFTP commands and a range of ports to allow the SFTP server to request to use for the data transfer.
 
@@ -157,23 +167,21 @@ Connect to MinIO Using SFTP with a Certificate Key File
 .. versionadded:: RELEASE.2024-05-07T06-41-25Z
 
 
-MinIO supports mutual TLS (mTLS) certificate-based authentication on SFTP, where both the server and the client verify the authenticity of each other.
+MinIO supports SSH certificate-based authentication on SFTP, where MinIO accepts a user's SSH certificate signed by a trusted certificate authority.
 
 This type of authentication requires the following:
 
 1. Public key file for the trusted certificate authority
-2. Public key file for the MinIO Server minted and signed by the trusted certificate authority
-3. Public key file for the user minted and signed by the trusted certificate authority for the client connecting by SFTP and located in the user's ``.ssh`` folder (or equivalent for the operating system)
+2. Certificate for the user signed by the trusted certificate authority for the client connecting by SFTP and located in the user's ``.ssh`` folder (or equivalent for the operating system)
 
-The keys must include a `principals list <https://man.openbsd.org/ssh-keygen#CERTIFICATES>`__ of the user(s) that can authenticate with the key:
+The certificate must include a `principals list <https://man.openbsd.org/ssh-keygen#CERTIFICATES>`__ of the user(s) that can authenticate with it:
 
 .. code-block:: shell
    :class: copyable
 
    ssh-keygen -s ~/.ssh/ca_user_key -I miniouser -n miniouser -V +1h -z 1 miniouser1.pub
 
--  ``-s`` specifies the path to the certificate authority public key to use for generating this key.
-   The specified public key must have a ``principals`` list that includes this user.
+-  ``-s`` specifies the path to the certificate authority private key to sign the user's public key with.
 - ``-I`` specifies the key identity for the public key.
 - ``-n`` creates the ``user principals`` list for which this key is valid. 
   You must include the user for which this key is valid, and the user must match the username in MinIO.
@@ -190,9 +198,9 @@ Start or restart the MinIO Server and specify the path to the trusted certificat
 
    minio server {path-to-server} --sftp="trusted-user-ca-key=/path/to/.ssh/ca_user_key.pub" {...other flags}
 
-When connecting to the MinIO Server with SFTP, the client verifies the MinIO Server's certificate.
+When connecting to the MinIO Server with SFTP, the client verifies the MinIO Server's host key (the ``ssh-private-key``), as with any SSH server.
 The client then passes its own certificate to the MinIO Server.
-The MinIO Server verifies the key created above by comparing its value to the the known public key from the certificate authority provided at server startup.
+The MinIO Server verifies that the certificate is signed by the certificate authority provided at server startup and that its principals list includes the user.
 
 Once the MinIO Server verifies the client's certificate, the user can connect to the MinIO server over SFTP:
 
@@ -206,6 +214,8 @@ Require service account or LDAP for authentication
 
 To force authentication to SFTP using LDAP or service account credentials, append a suffix to the username.
 Valid suffixes are either ``=ldap`` or ``=svc``.
+``=ldap`` authenticates against Active Directory/LDAP only.
+``=svc`` skips Active Directory/LDAP and authenticates a service account or a MinIO IDP user.
 
 .. code-block:: console
 

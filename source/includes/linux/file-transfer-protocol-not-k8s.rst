@@ -20,6 +20,7 @@
          .. note:: 
 
             Omit ``tls-private-key`` and ``tls-public-cert`` to use the MinIO default TLS keys for FTPS.
+            MinIO uses its default TLS keys for FTP only if the MinIO server itself runs with TLS.
             For more information, see the :ref:`TLS on MinIO documentation <minio-tls>`.
 
       .. tab-item:: SFTP/FTP
@@ -43,7 +44,9 @@
          .. code-block:: shell
 
             MinIO FTP Server listening on :8021
-            MinIO SFTP Server listening on :8022
+            SFTP Server listening on :8022
+
+         With TLS, the first line reads ``MinIO FTP(Secure) Server listening on :8021``.
 
 2. Use your preferred FTP client to connect to the MinIO deployment.
    You must connect as a user whose :ref:`policies <minio-policy>` allow access to the desired buckets and objects.
@@ -81,7 +84,7 @@
 
             > ftp localhost -P 8021
             Connected to localhost.
-            220 Welcome to MinIO FTP Server
+            220 Welcome to 'MinIO' FTP Server Version='2026-12-12T17:34:29Z' License='GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html'
             Name (localhost:user): minio
             331 User name ok, password required
             Password:
@@ -126,7 +129,7 @@
 
             > ftp localhost -P 8021
             Connected to localhost.
-            220 Welcome to MinIO FTP Server
+            220 Welcome to 'MinIO' FTP Server Version='2026-12-12T17:34:29Z' License='GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html'
             Name (localhost:user): minio
             331 User name ok, password required
             Password:

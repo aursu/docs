@@ -113,14 +113,35 @@ Procedure
 5. Use an SDK that supports the ``AssumeRoleWithWebIdentity`` like behavior to send a call from your application to the deployment
 
    The STS API expects a JWT for the service account to exist in the Kubernetes environment.
-   When linked to a pod, such as through a deployment's ``.spec.spec.serviceAccountName`` field, Kubernetes mounts a :abbr:`JWT (JSON Web Token)` for the service account from a well-known location, such as ``/var/run/secrets/kubernetes.io/serviceaccount/token``.
-   
-   Alternatively, you can define the token path as an environment variable:
+   The Operator accepts only a token issued for the audience ``sts.min.io``.
+   The default token Kubernetes mounts at ``/var/run/secrets/kubernetes.io/serviceaccount/token`` is issued for the Kubernetes API server and is refused.
+   Mount a projected service account token with that audience instead:
+
+   .. code-block:: yaml
+      :class: copyable
+
+      volumeMounts:
+        - name: sa-token
+          mountPath: /var/run/secrets/sts.min.io/serviceaccount
+          readOnly: true
+      volumes:
+        - name: sa-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: sts.min.io
+                  expirationSeconds: 3600
+                  path: token
+
+   Then define the token path as an environment variable:
 
    .. code-block:: shell
       :class: copyable
 
-      AWS_WEB_IDENTITY_TOKEN_FILE=/var/run/secrets/kubernetes.io/serviceaccount/token
+      AWS_WEB_IDENTITY_TOKEN_FILE=/var/run/secrets/sts.min.io/serviceaccount/token
+
+   Send the request to the Operator STS endpoint for the Tenant's namespace, ``https://sts.minio-operator.svc.cluster.local:4223/sts/<tenant-namespace>``.
+   Replace ``minio-operator`` with the namespace of the Operator.
 
    The following MinIO SDKs support ``AssumeRoleRoleWithWebIdentity``:
 
@@ -172,7 +193,7 @@ The policies granted in the yaml definition **must** already exist on the MinIO 
 .. code-block:: yaml
    :class: copyable
 
-   apiVersion: sts.min.io/v1alpha1
+   apiVersion: sts.min.io/v1beta1
    kind: PolicyBinding
    metadata:
      name: binding-1
