@@ -122,6 +122,11 @@ Parameters
    Returns scanner status information for the specified node(s).
    Specify multiple nodes as a comma-separated list.
 
+.. mc-cmd:: --in
+   :optional:
+
+   Read a JSON output saved earlier from a file and replay it.
+
 
 Global Flags
 ~~~~~~~~~~~~

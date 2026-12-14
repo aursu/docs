@@ -46,7 +46,7 @@ the ``inotify -e modify,create,delete,move`` command.
          :class: copyable
 
          mc [GLOBALFLAGS] watch                \
-                          [--event "string"]   \
+                          [--events "string"]   \
                           [--prefix "string"]  \
                           [--recursive]        \
                           [--suffix "string"]  \
@@ -68,7 +68,7 @@ Parameters
 
       mc watch myminio/mybucket
 
-.. mc-cmd:: --event
+.. mc-cmd:: --events
    
 
    The event(s) to watch for. Specify multiple events using a comma ``,``
@@ -80,7 +80,7 @@ Parameters
    
 
    The bucket prefix in which to watch for the specified 
-   :mc-cmd:`~mc watch --event`.
+   :mc-cmd:`~mc watch --events`.
 
    For example, given a :mc-cmd:`~mc watch ALIAS` of ``myminio/mybucket`` and a 
    :mc-cmd:`~mc watch --prefix` of ``photos``, only events in 
@@ -96,7 +96,7 @@ Parameters
    
 
    The bucket suffix in which to watch for the specified 
-   :mc-cmd:`~mc watch --event`.
+   :mc-cmd:`~mc watch --events`.
 
    For example, given a :mc-cmd:`~mc watch ALIAS` of ``myminio/mybucket`` and a 
    :mc-cmd:`~mc watch --suffix` of ``.jpg``, only events in 

@@ -137,6 +137,11 @@ Parameters
    - :mc-cmd:`~mc stat --rewind`
    - :mc-cmd:`~mc stat --recursive`
 
+.. mc-cmd:: --verbose, v
+   :optional:
+
+   Show extended statistics of a bucket.
+
 Global Flags
 ~~~~~~~~~~~~
 

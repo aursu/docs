@@ -200,6 +200,16 @@ Parameters
    :aws-docs:`Storage Classes <AmazonS3/latest/userguide/storage-class-intro.html>` 
    for more information on S3 storage classses.
 
+.. mc-cmd:: --checksum
+   :optional:
+
+   Add a checksum to the uploaded objects: ``CRC64NVME``, ``CRC32``, ``CRC32C``, ``SHA1``, or ``SHA256``.
+
+.. mc-cmd:: --tags
+   :optional:
+
+   Apply one or more tags to the uploaded objects.
+
 Global Flags
 ~~~~~~~~~~~~
 

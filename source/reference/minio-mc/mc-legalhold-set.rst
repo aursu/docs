@@ -100,6 +100,11 @@ Parameters
       :start-after: start-version-id-desc
       :end-before: end-version-id-desc
 
+.. mc-cmd:: --versions
+   :optional:
+
+   Apply the command to all versions of the object.
+
 Global Flags
 ~~~~~~~~~~~~
 

@@ -88,6 +88,28 @@ Parameters
    When specified, the command returns a list of any new or deleted objects that have not replicated to the remote target.
    If not specified, the command returns a list of new or deleted objects on the source deployment that have not replicated to any remote target.
 
+.. mc-cmd:: --arn
+   :optional:
+
+   Show only the backlog of the replication target with this ARN.
+
+.. mc-cmd:: --full, a
+   :optional:
+
+   List all replication failures of the bucket.
+
+.. mc-cmd:: --nodes, n
+   :optional:
+
+   Show the most recent failures of ``all`` nodes or of the named node. Defaults to ``all``.
+
+.. mc-cmd:: --verbose, v
+   :optional:
+
+   Include the versions that did replicate.
+
+
+
 Global Flags
 ~~~~~~~~~~~~
 

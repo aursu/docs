@@ -110,6 +110,11 @@ Parameters
       Use this option for distributed deployments where you have direct access to each node or pod.
       This flag does not work when nodes are placed behind a service, such as a load balancer.
 
+.. mc-cmd:: --node
+   :optional:
+
+   Ping only the specified node.
+
 Global Flags
 ~~~~~~~~~~~~
 

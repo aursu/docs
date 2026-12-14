@@ -99,6 +99,11 @@ Parameters
 
       mc admin prometheus generate ALIAS api --bucket mybucket --api-version v3
 
+.. mc-cmd:: --public
+   :optional:
+
+   Generate a scrape configuration without a bearer token, for metrics endpoints that need no authentication.
+
 .. mc-cmd:: TYPE
    :optional:
 

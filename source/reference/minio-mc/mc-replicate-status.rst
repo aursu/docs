@@ -107,6 +107,16 @@ Parameters
 
    If not specified, MinIO uses an unlimited upload rate.
 
+.. mc-cmd:: --backlog, b
+   :optional:
+
+   Show the most recent failures of ``all`` nodes or of the named node.
+
+.. mc-cmd:: --nodes, n
+   :optional:
+
+   Show the replication speed of every node.
+
 
 Global Flags
 ~~~~~~~~~~~~

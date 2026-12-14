@@ -285,6 +285,16 @@ Parameters
    specified remote tier to the new remote tier. MinIO continues to
    route requests for objects stored on the old remote tier.
 
+.. mc-cmd:: --size-gt
+   :optional:
+
+   Select only objects larger than this size for the lifecycle action.
+
+.. mc-cmd:: --size-lt
+   :optional:
+
+   Select only objects smaller than this size for the lifecycle action.
+
 Global Flags
 ~~~~~~~~~~~~
 

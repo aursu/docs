@@ -43,7 +43,7 @@ The :mc:`mc support top net` command displays realtime network metrics.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] support top disk                \
+         mc [GLOBALFLAGS] support top net                \
                                       [--interval value]  \
                                       TARGET
 

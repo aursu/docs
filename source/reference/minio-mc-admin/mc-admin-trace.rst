@@ -223,13 +223,7 @@ Syntax
 .. mc-cmd:: --response-duration
 
    Trace calls with response duration greater than the specified value.
-
-.. mc-cmd:: --response-threshold
-
    Takes a time string as a value, such as ``5ms``.
-   Returns only calls with a response time greater than the supplied threshold.
-
-   If not specified, MinIO returns calls with a response time greater than 5ms.
 
 .. mc-cmd:: --status-code
 
@@ -293,6 +287,11 @@ Syntax
 .. mc-cmd:: --verbose
    
    Returns verbose output.
+
+.. mc-cmd:: --in
+   :optional:
+
+   Read a JSON trace saved earlier from a file and replay it.
 
 
 Global Flags

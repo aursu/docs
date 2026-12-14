@@ -63,6 +63,13 @@ Parameters
 
    The unique identifier of the batch job to cancel.
    To find the ID of a job, use :mc:`mc batch list`.
+
+.. mc-cmd:: --id
+   :optional:
+
+   The ID of the job to cancel, in place of the ``JOBID`` argument.
+
+
    
 Global Flags
 ~~~~~~~~~~~~

@@ -330,6 +330,12 @@ Parameters
    After the operation, objects A and D exist on the Source.
    Objects A, C, and D exist on the Target.
 
+.. mc-cmd:: --max-workers
+   :optional:
+
+   The maximum number of concurrent copies.
+   Defaults to a number that ``mc`` derives from the host.
+
 
 Global Flags
 ~~~~~~~~~~~~

@@ -108,7 +108,7 @@ Parameters
    You can retrieve the ARN using :mc-cmd:`mc replicate ls` with the ``--json`` option.
    The ``rule.Destination.Bucket`` field contains the ARN for any given replication rule.
 
-.. mc-cmd:: older-than
+.. mc-cmd:: --older-than
    :optional:
 
    Specify a duration in days where MinIO only resynchronizes
