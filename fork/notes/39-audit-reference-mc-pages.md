@@ -56,8 +56,57 @@ the build host; behaviour from the mc source and from aursu/minio
     user", but without `--policy` the key keeps its policy
     (`cmd/idp-ldap-accesskey-edit.go:133-143`);
   - `info`: `KEY` was "the access key to delete".
+- **Access key expiry**, found while checking the edit pages:
+  - `--expiry-duration` is read with `time.ParseDuration` (mc `ctx.Duration`,
+    minio/cli `flag_generated.go:141-151`), which has no `d` unit and returns
+    0 for a value it cannot parse. The LDAP `create`, `create-with-login`,
+    `edit` pages (and the OpenID `edit` page copied from them) promised
+    `#d#h#s` with `7d` and `5d12h30s`. On the test server `--expiry-duration
+    7d` and `1d` created keys **without** an expiration; on `edit` mc says no
+    property is edited. The pages now give the Go units, as the `mc admin
+    accesskey` pages already did, and say what happens to `7d`;
+  - MinIO accepts an expiration between 15 minutes and 365 days from now
+    (`cmd/iam-store.go:88-89,3130-3144`); added to the `--expiry` and
+    `--expiry-duration` entries of all six create/edit pages. `--expiry`
+    lists the five accepted formats (mc `cmd/admin-user-svcacct-add.go:167-172`);
+  - `mc admin accesskey edit` said `--expiry-duration` cannot be added to a
+    key that has an `--expiry`; on the test server it replaced the date.
 - **S3 API compatibility**: the CORS sentence now links the setting and the
   variable (both documented since #38).
+
+## Live checks
+
+On the test server (aursu/minio `RELEASE.2026-12-12T17-34-29Z.aursu.15`,
+mc aursu.8 in a client container on the same network), 2026-12-15:
+
+- `mc cors get`: "No bucket CORS configuration found.", rc 0 (`--json`:
+  `"status": "not found"`); `set`, `remove`: `NotImplemented`, rc 1.
+- `mc quota set --size 1MiB`: a 2 MiB object refused at once ("Bucket quota
+  exceeded"); two 600 KiB objects accepted (1.2 MiB, the usage the scanner
+  had not yet counted); `info`, `clear` as documented.
+- `mc admin user policy`: only the direct policy (`readonly`), not the group
+  one (`writeonly`); same output with `--json`; a user with a group policy
+  only: "policy not found", rc 1. `mc admin policy entities --user` shows the
+  group and the effective policies.
+- `mc admin accesskey sts-revoke`: two AssumeRole sessions with
+  `TokenRevokeType=app-1` and one with `app-2`; `--token-type app-1` ended
+  both app-1 sessions, app-2 kept working; the user's long-term key stayed.
+  `--self` alone: mc syntax error. A non-admin naming another user: Access
+  Denied; naming themselves `--all`, or `--self --all`: done. A user whose
+  policy denies `admin:RemoveServiceAccount`: `--self --all` Access Denied,
+  `--self --token-type` done. Temporary credentials with `--self
+  --token-type`: done.
+- Expiry: see above (`7d`/`1d` no expiry, 9000h and 10m refused, 8759h and a
+  date within a year accepted, edit with a date past a year refused, edit
+  `--expiry-duration` over an `--expiry` date accepted).
+
+Not checked live: OpenID and LDAP (no identity provider on the test
+server). For them the pages rest on the code read above: `AssumeRoleWithWebIdentity`
+and `AssumeRoleWithClientGrants` both run `AssumeRoleWithSSO`
+(`cmd/sts-handlers.go:661-673`); the OpenID ID claim defaults to `sub`
+(`internal/config/identity/openid/openid.go:728-737`); an OpenID session
+creating its own access key gets it under its parent user with its claims
+(`cmd/admin-handlers-users.go:660-705`).
 
 ## Code issues, reported to the mc maintainer, not changed here
 
@@ -71,6 +120,15 @@ the build host; behaviour from the mc source and from aursu/minio
   `--token-type`) fail the command's own syntax check.
 - `mc idp openid accesskey enable|disable` help says "LDAP access key"
   (`cmd/idp-openid-accesskey-enable.go:41`, `-disable.go:41`).
+- `--expiry-duration` is a string flag read with `ctx.Duration`: a value it
+  cannot parse (`7d`) is dropped silently, and `create` makes a key without
+  an expiration. The `idp ldap accesskey edit` help example has
+  `---expiry-duration` (`cmd/idp-ldap-accesskey-edit.go:80`).
+- Server: an expiration outside 15 minutes – 365 days is answered with
+  `InternalError` (500), not a client error.
+- Server: `getUserWithProvider` (`cmd/user-provider-utils.go:39-55`)
+  dereferences `res` when it is nil, for an LDAP DN not in the directory
+  with `validate` false (the LDAP `revoke-tokens` path).
 
 ## Not in this branch
 

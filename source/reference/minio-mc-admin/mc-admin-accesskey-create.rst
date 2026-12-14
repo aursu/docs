@@ -105,6 +105,7 @@ Parameters
    Set an expiration date for the access key.
    The date must be in the future.
    You may not set an expiration date that has already passed.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Allowed date and time formats:
 
@@ -127,6 +128,9 @@ Parameters
    .. code-block::
 
       --expiry-duration 720h
+
+   :program:`mc` ignores a value it cannot parse, such as ``7d``, and creates the access key without an expiration.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc admin accesskey create --expiry`.
 
