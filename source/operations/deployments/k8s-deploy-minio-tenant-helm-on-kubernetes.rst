@@ -125,8 +125,8 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
 
       The Tenant Chart supports the following Kubernetes Selector, Affinity and Anti-Affinity configurations:
 
-      - Node Selector (``tenant.nodeSelector``)
-      - Node/Pod Affinity or Anti-Affinity (``spec.pools[n].affinity``)
+      - Node Selector (``tenant.pools[n].nodeSelector``)
+      - Node/Pod Affinity or Anti-Affinity (``tenant.pools[n].affinity``)
 
       MinIO recommends configuring Tenants with Pod Anti-Affinity to ensure that the Kubernetes schedule does not schedule multiple pods on the same worker node.
 
@@ -156,14 +156,14 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          
              Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` or ``cert-manager``.
 
-         * - ``tenant.certificate.externalCACertSecret``
-           - Enable validation of client TLS certificates signed by unknown, third-party, or internal Certificate Authorities (CA).
+         * - ``tenant.certificate.externalCaCertSecret``
+           - Trust TLS certificates signed by unknown, third-party, or internal Certificate Authorities (CA), such as those of a KES server, an identity provider, or a replication target.
          
              Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` containing the full chain of CA certificates for a given authority.
 
    #. Configure MinIO Environment Variables
 
-      You can set MinIO Server environment variables using the ``tenant.configuration`` field.
+      You can set the Tenant's root credentials using the ``tenant.configSecret`` field.
 
       .. list-table::
          :header-rows: 1
@@ -172,13 +172,12 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          * - Field
            - Description
 
-         * - ``tenant.configuration``
-           - Specify a Kubernetes opaque secret whose data payload ``config.env`` contains each MinIO environment variable you want to set.
+         * - ``tenant.configSecret``
+           - ``name``, ``accessKey`` and ``secretKey``: the chart creates a Kubernetes opaque secret of that name whose ``config.env`` sets the root username and password.
 
-             The ``config.env`` data payload **must** be a base64-encoded string.
-             You can create a local file, set your environment variables, and then use ``cat LOCALFILE | base64`` to create the payload.
+             ``existingSecret: true``: the chart creates no secret and the Tenant uses an existing secret of that name, whose ``config.env`` contains each MinIO environment variable you want to set.
 
-      The YAML includes an object ``kind: Secret`` with ``metadata.name: storage-configuration`` that sets the root username, password, erasure parity settings, and enables Tenant Console.
+      Set other MinIO environment variables in ``tenant.env``, or in an existing secret.
 
       Modify this as needed to reflect your Tenant requirements.
 
@@ -193,7 +192,7 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          --namespace TENANT-NAMESPACE \
          --create-namespace \
          --values values.yaml \
-         TENANT-NAME ./operator/helm/tenant
+         RELEASE-NAME ./operator/helm/tenant
 
       You can monitor the progress using the following command:
 
@@ -201,6 +200,9 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          :class: copyable
 
          watch kubectl get all -n TENANT-NAMESPACE
+
+      Replace ``RELEASE-NAME`` with a name for the Helm release.
+      The Tenant takes its name from ``tenant.name`` in ``values.yaml`` (``myminio`` by default), not from the release.
 
    #. Expose the Tenant MinIO S3 API port
 
@@ -282,8 +284,8 @@ The :ref:`procedure above <deploy-tenant-helm-repo>` keeps your settings in a se
 
    The Tenant Chart supports the following Kubernetes Selector, Affinity and Anti-Affinity configurations:
 
-   - Node Selector (``tenant.nodeSelector``)
-   - Node/Pod Affinity or Anti-Affinity (``spec.pools[n].affinity``)
+   - Node Selector (``tenant.pools[n].nodeSelector``)
+   - Node/Pod Affinity or Anti-Affinity (``tenant.pools[n].affinity``)
 
    MinIO recommends configuring Tenants with Pod Anti-Affinity to ensure that the Kubernetes schedule does not schedule multiple pods on the same worker node.
 
@@ -311,16 +313,16 @@ The :ref:`procedure above <deploy-tenant-helm-repo>` keeps your settings in a se
         - Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` or ``cert-manager``.
           MinIO uses these certificates for performing TLS handshakes based on hostname (Server Name Indication).
 
-      * - ``tenant.certificate.externalCACertSecret``
-        - Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` with the Certificate Authority (CA) chains which the Tenant must trust for allowing client TLS connections.
+      * - ``tenant.certificate.externalCaCertSecret``
+        - Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` with the Certificate Authority (CA) chains which the Tenant must trust for its own TLS connections, such as to a KES server, an identity provider, or a replication target.
 
 #. Configure MinIO Environment Variables
 
-   You can set MinIO Server environment variables using the ``tenant.configuration`` field.
+   You can set the Tenant's root credentials using the ``tenant.configSecret`` field.
 
-   The field must specify a Kubernetes opaque secret whose data payload ``config.env`` contains each MinIO environment variable you want to set.
-
-   The YAML includes an object ``kind: Secret`` with ``metadata.name: storage-configuration`` that sets the root username, password, erasure parity settings, and enables Tenant Console.
+   The chart creates a Kubernetes opaque secret named ``tenant.configSecret.name`` whose ``config.env`` sets the root username and password from ``accessKey`` and ``secretKey``.
+   With ``existingSecret: true``, the chart creates no secret and the Tenant uses an existing secret of that name.
+   Set other MinIO environment variables in ``tenant.env``, or in an existing secret.
 
    Modify this as needed to reflect your Tenant requirements.
 
@@ -333,7 +335,10 @@ The :ref:`procedure above <deploy-tenant-helm-repo>` keeps your settings in a se
       helm install \
       --namespace TENANT-NAMESPACE \
       --create-namespace \
-      TENANT-NAME ./operator/helm/tenant
+      RELEASE-NAME ./operator/helm/tenant
+
+   Replace ``RELEASE-NAME`` with a name for the Helm release.
+   The Tenant takes its name from ``tenant.name`` in ``values.yaml`` (``myminio`` by default), not from the release.
 
    To deploy more than one Tenant, create a Helm chart with the details of the new Tenant and repeat the deployment steps.
    Redeploying the same chart updates the previously deployed Tenant.
@@ -356,9 +361,8 @@ The :ref:`procedure above <deploy-tenant-helm-repo>` keeps your settings in a se
 
         mc alias set myminio https://localhost:9000 minio minio123 --insecure
 
-     This example uses the non-TLS ``myminio-hl`` service, which requires the ``--insecure`` option..
-
-     If you have a TLS cert configured, omit ``--insecure`` and use ``svc/minio`` instead.
+     Replace ``TENANT-NAME`` with the Tenant's ``tenant.name``.
+     With automatic TLS, the Kubernetes cluster CA signs the Tenant's certificate and ``localhost`` is not among its names, which requires the ``--insecure`` option.
 
    You can use :mc:`mc mb` to create a bucket on the Tenant:
    

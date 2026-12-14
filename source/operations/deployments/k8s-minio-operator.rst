@@ -17,10 +17,8 @@ The MinIO Kubernetes Operator supports deploying MinIO Tenants onto private and 
 The MinIO Operator installs a :kube-docs:`Custom Resource Definition (CRD) <concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions>` to support describing MinIO tenants as a Kubernetes :kube-docs:`object <concepts/overview/working-with-objects/>`. 
 
 The MinIO Operator exists in its own namespace.
-Within the Operator's namespace, the MinIO Operator utilizes two pods:
-
-- The Operator pod for the base Operator functions to deploy, manage, modify, and maintain tenants.
-- Console pod for the Operator's Graphical User Interface, the Operator Console.
+Within the Operator's namespace, the ``minio-operator`` Deployment runs two Operator pods that deploy, manage, modify, and maintain tenants.
+One of the pods leads and does the work; the other takes over if the leader fails.
 
 See the MinIO Operator :aursu-git:`CRD Reference <operator/blob/master/docs/tenant_crd.adoc>` for complete documentation on the MinIO CRD.
 
@@ -54,12 +52,10 @@ Kubernetes TLS Certificate API
 
 The MinIO Operator manages TLS Certificate Signing Requests (CSR) using the Kubernetes ``certificates.k8s.io`` :kube-docs:`TLS certificate management API <tasks/tls/managing-tls-in-a-cluster/>` to create signed TLS certificates in the following circumstances:
 
-- When ``autoCert`` is enabled.
-- For the MinIO Console when the :envvar:`MINIO_CONSOLE_TLS_ENABLE` environment variable is set to ``on``.
-- For :ref:`STS service <minio-security-token-service>` when :envvar:`OPERATOR_STS_ENABLED` environment variable is set to ``on``.
-- For retrieving the health of the cluster.
+- When ``autoCert`` is enabled, for MinIO and for KES.
+- For the :ref:`STS service <minio-security-token-service>`, which is enabled unless the :envvar:`OPERATOR_STS_ENABLED` environment variable is set to a value other than ``on``.
 
-The MinIO Operator reads certificates inside the ``operator-ca-tls`` secret and syncs this secret within the tenant namespace to trust private certificate authorities, such as when using cert-manager.
+The MinIO Operator reads certificates inside secrets named ``operator-ca-tls`` (or starting with ``operator-ca-tls``) in its own namespace to trust private certificate authorities, such as when using cert-manager.
 
 For any of these circumstances, the MinIO Operator *requires* that the Kubernetes ``kube-controller-manager`` configuration include the following :kube-docs:`configuration settings <reference/command-line-tools-reference/kube-controller-manager/#options>`:
 
