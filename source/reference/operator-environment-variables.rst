@@ -40,22 +40,14 @@ Available MinIO Operator Environment Variables
 
    Valid values are ``v1`` or ``v1beta1``.
 
-   When not specified, the default is the API Kubernetes provides.
-
-.. envvar:: MINIO_OPERATOR_RUNTIME
-
-   Specify the type of runtime to use.
-
-   Valid values are ``EKS``, ``Rancher``, or ``OpenShift``.
-   Leave blank if none of the options apply.
-
-   When set as ``EKS``, the :envvar:`MINIO_OPERATOR_CSR_SIGNER_NAME` must be ``beta.eks.amazonaws.com/app-serving``.
+   When not specified, the Operator uses ``v1beta1`` if the cluster still serves it, and ``v1`` otherwise.
 
 .. envvar:: MINIO_OPERATOR_CSR_SIGNER_NAME
 
    Override the default signer for certificate signing requests (CSRs).
 
    When not specified, the default value is ``kubernetes.io/kubelet-serving``.
+   On Amazon EKS the Operator recognizes the cluster from its nodes and uses ``beta.eks.amazonaws.com/app-serving`` instead.
 
 .. envvar:: OPERATOR_CERT_PASSWD
    
@@ -73,25 +65,12 @@ Available MinIO Operator Environment Variables
 
    For versions prior to Operator 5.0.11, the default value was ``off``.
 
-.. envvar:: MINIO_CONSOLE_DEPLOYMENT_NAME
+.. envvar:: OPERATOR_STS_AUTO_TLS_ENABLED
 
-   The name to use for the Operator Console.
+   Toggle ``on`` or ``off`` whether the Operator issues the certificate of its STS service itself, through a certificate signing request.
+   Set ``off`` when you provide the certificate, for example with cert-manager, in the secret ``sts-tls`` in the Operator namespace.
 
-   When not specified, the default value is ``operator``.
-
-.. envvar:: MINIO_CONSOLE_TLS_ENABLE
-
-   Toggle Console TLS service ``on`` or ``off``.
-
-   When not specified, the default value is ``off``.
-
-.. envvar:: MINIO_OPERATOR_IMAGE
-
-   .. versionadded:: v5.0.11
-
-   Specify the image of the MinIO instance sidecar container loaded by the Operator.
-
-   Omit to use the Operator image.
+   When not specified, the default value is ``on``.
 
 .. envvar:: WATCHED_NAMESPACE
 
@@ -113,3 +92,39 @@ Available MinIO Operator Environment Variables
    See :ref:`minio-k8s-change-minio-tenant-pdb`.
 
    When not specified, the default value is ``off``.
+
+.. envvar:: TENANT_MINIO_IMAGE
+
+   The MinIO image for a Tenant that does not specify ``spec.image``.
+
+   When not specified, the Operator uses the MinIO release it was released with.
+
+.. envvar:: TENANT_KES_IMAGE
+
+   The KES image for a Tenant that does not specify ``spec.kes.image``.
+
+   When not specified, the Operator uses the KES release it was released with.
+
+.. envvar:: CLUSTER_DOMAIN
+
+   The Kubernetes cluster domain the Operator uses in the service addresses of Tenants.
+
+   When not specified, the default value is ``cluster.local``.
+
+.. envvar:: MONITORING_INTERVAL
+
+   How often, in minutes, the Operator checks the health of every Tenant.
+
+   When not specified, the default value is ``5``.
+
+.. envvar:: PROMETHEUS_NAMESPACE
+
+   The namespace of the Prometheus Operator ``Prometheus`` resource to which the Operator adds the scrape configuration of Tenants with ``spec.prometheusOperator: true``.
+
+   When not specified, the default value is ``default``.
+
+.. envvar:: PROMETHEUS_NAME
+
+   The name of that ``Prometheus`` resource.
+
+   When not specified, the Operator uses every ``Prometheus`` resource in :envvar:`PROMETHEUS_NAMESPACE`.
