@@ -27,7 +27,7 @@ MinIO also supports publishing server logs and audit logs to an HTTP webhook.
   supports security standards and regulations which require detailed tracking
   of operations.
 
-MinIO publishes logs as a JSON document as a ``PUT`` request to each configured
+MinIO publishes logs as a JSON document as a ``POST`` request to each configured
 endpoint. The endpoint server is responsible for processing each JSON document.
 MinIO requires explicit configuration of each webhook endpoint and does *not*
 publish logs to a webhook by default.
@@ -360,17 +360,12 @@ MinIO audit logs resemble the following JSON document:
 - The ``api.timeToFirstByte`` and ``api.timeToResponse`` fields are expressed
   in nanoseconds.
 
-- For :ref:`erasure coded setups <minio-erasure-coding>` 
-  ``tags.objectErasureMap`` provides per-object details on the following:
-
-  - The :ref:`Server Pool <minio-intro-server-pool>` on which the object
-    operation was performed.
-
-  - The :ref:`erasure set <minio-ec-erasure-set>` on which the object
-    operation was performed.
-
-  - The list of drives in the erasure set which participated in the
-    object operation.
+- For :ref:`erasure coded setups <minio-erasure-coding>`, ``tags`` has an
+  entry for each erasure set call of the operation, named after the call
+  (for example ``PutObject`` or ``CompleteMultipartUpload``). Its value
+  gives the object name and the :ref:`Server Pool <minio-intro-server-pool>`
+  and :ref:`erasure set <minio-ec-erasure-set>` on which the object
+  operation was performed: ``name=OBJECT,pool=N,set=N``.
 
 .. code-block:: json
 
@@ -425,17 +420,7 @@ MinIO audit logs resemble the following JSON document:
          "X-Xss-Protection": "1; mode=block"
       },
       "tags": {
-         "objectLocation": {
-               "name": "Mousepad Template-v03final.jpg",
-               "poolId": 1,
-               "setId": 1,
-               "disks": [
-                  "/mnt/drive-1",
-                  "/mnt/drive-2",
-                  "/mnt/drive-3",
-                  "/mnt/drive-4"
-               ]
-         }
+         "CompleteMultipartUpload": "name=test-data.csv,pool=1,set=1"
       },
       "accessKey": "minioadmin"
    }

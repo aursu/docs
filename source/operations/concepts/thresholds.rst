@@ -26,20 +26,19 @@ S3 API Limits
      - Specification 
 
    * - Maximum object size
-     - 50 TiB
+     - No separate limit: 5 TiB for a single ``PUT``, 10,000 parts of up to 5 TiB each for a multipart upload
 
    * - Minimum object size
      - 0 B
 
    * - Maximum object size per PUT operation
-     - | 5 TiB for non-multipart upload
-       | 50 TiB for multipart upload
+     - 5 TiB
 
    * - Maximum number of parts per upload
      - 10,000
 
    * - Part size range
-     - 5 MiB to 5 GiB. Last part can be 0 B to 5 GiB
+     - 5 MiB to 5 TiB. Last part can be 0 B to 5 TiB
 
    * - Maximum number of parts returned per list parts request
      - 10,000
@@ -48,7 +47,7 @@ S3 API Limits
      - 1,000
 
    * - Maximum number of multipart uploads returned per list multipart uploads request
-     - 1,000
+     - 10,000
 
    * - Maximum length for bucket names
      - 63
@@ -60,7 +59,7 @@ S3 API Limits
      - 255
 
    * - Maximum number of object versions for a unique object
-     - 10000 (Configurable)
+     - No limit by default (configurable)
 
 Erasure Code Limits
 -------------------
@@ -89,10 +88,10 @@ Erasure Code Limits
      - no limit
 
    * - Read quorum
-     - :math:`N/2`
+     - :math:`N - M` (the data drives :math:`K` of an erasure set of :math:`N` drives with parity :math:`M`)
 
    * - Write quorum
-     - :math:`(N/2)+1`
+     - :math:`K`, or :math:`K+1` when :math:`M = N/2`
 
 Object Name Limitations
 -----------------------

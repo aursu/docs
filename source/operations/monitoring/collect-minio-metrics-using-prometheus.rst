@@ -62,9 +62,6 @@ Use the :mc:`mc admin prometheus generate` command to generate the scrape config
       .. code-block:: yaml
          :class: copyable
       
-         global:
-            scrape_interval: 60s
-         
          scrape_configs:
             - job_name: minio-job
               bearer_token: TOKEN
@@ -87,16 +84,13 @@ Use the :mc:`mc admin prometheus generate` command to generate the scrape config
       .. code-block:: yaml
          :class: copyable
       
-         global:
-            scrape_interval: 60s
-         
          scrape_configs:
             - job_name: minio-job-node
               bearer_token: TOKEN
               metrics_path: /minio/v2/metrics/node
               scheme: https
               static_configs:
-              - targets: [minio-1.example.net, minio-2.example.net, minio-N.example.net]
+              - targets: [minio.example.net]
 		      
    .. tab-item:: Buckets
 
@@ -112,9 +106,6 @@ Use the :mc:`mc admin prometheus generate` command to generate the scrape config
       .. code-block:: yaml
          :class: copyable
       
-         global:
-            scrape_interval: 60s
-         
          scrape_configs:
             - job_name: minio-job-bucket
               bearer_token: TOKEN
@@ -139,9 +130,6 @@ Use the :mc:`mc admin prometheus generate` command to generate the scrape config
       .. code-block:: yaml
          :class: copyable
 
-         global:
-            scrape_interval: 60s
-
          scrape_configs:
             - job_name: minio-job-resource
               bearer_token: TOKEN
@@ -150,6 +138,9 @@ Use the :mc:`mc admin prometheus generate` command to generate the scrape config
               static_configs:
               - targets: [minio.example.net]
       
+The command prints the ``scrape_configs`` entry only, with the alias host as the single target.
+When adding it to the Prometheus configuration:
+
 - Set an appropriate ``scrape_interval`` value to ensure each scraping operation completes before the next one begins.
   The recommended value is 60 seconds.
 

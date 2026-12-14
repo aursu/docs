@@ -46,7 +46,7 @@ MinIO also supports publishing server logs and audit logs to an HTTP webhook.
 - :ref:`Audit logs <minio-logging-publish-audit-logs>` are more granular descriptions of each operation on the MinIO deployment. 
   Audit logging supports security standards and regulations which require detailed tracking of operations.
 
-MinIO publishes logs as a JSON document as a ``PUT`` request to each configured endpoint. 
+MinIO publishes logs as a JSON document as a ``POST`` request to each configured endpoint. 
 The endpoint server is responsible for processing each JSON document.
 MinIO requires explicit configuration of each webhook endpoint and does *not* publish logs to a webhook by default.
 
