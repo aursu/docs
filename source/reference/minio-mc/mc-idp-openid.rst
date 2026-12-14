@@ -41,6 +41,11 @@ The :mc-cmd:`mc idp openid` command has the following subcommands:
    * - Subcommand
      - Description
 
+   * - :mc-cmd:`mc idp openid accesskey`
+     - .. include:: /reference/minio-mc/mc-idp-openid-accesskey.rst
+          :start-after: start-mc-idp-openid-accesskey-desc
+          :end-before: end-mc-idp-openid-accesskey-desc
+
    * - :mc-cmd:`mc idp openid add`
      - Create an OpenID IDP server configuration.
 

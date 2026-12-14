@@ -41,7 +41,7 @@ Description
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] idp ldap accesskey rm                        \
+         mc [GLOBALFLAGS] idp ldap accesskey edit                      \
                                           ALIAS                        \
                                           KEY                          \
                                           [--secret-key <string>]      \
@@ -53,7 +53,7 @@ Description
 
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment configured for AD/LDAP integration.
-      - Replace ``KEY`` with the access key to delete.
+      - Replace ``KEY`` with the access key to modify.
         
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -77,7 +77,7 @@ Parameters
 .. mc-cmd:: KEY
    :required:
 
-   The configured access key to delete.
+   The configured access key to modify.
 
 .. mc-cmd:: --description
    :optional:
@@ -89,18 +89,21 @@ Parameters
    :optional:
 
    The date after which the access key expires.
-   Enter the date in YYYY-MM-DD format.
+   Allowed date and time formats: ``2027-06-30``, ``2027-06-30T10:00``, ``2027-06-30T10:00:00``, ``2027-06-30T10:00:00Z``, ``2027-06-30T10:00:00-07:00``.
 
-   For example, to expire the credentials after December 31, 2024, enter ``2024-12-31``.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey edit --expiry-duration`.
 
 .. mc-cmd:: --expiry-duration
    :optional:
 
-   Length of time the access key pair should remain valid for use in ``#d#h#s`` format.
-       
-   For example, ``7d``, ``24h``, ``5d12h30s`` are valid strings.
+   Length of time for which the access key remains valid.
+   Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+   For example, ``720h`` expires the credentials after 30 days.
+
+   :program:`mc` ignores a value it cannot parse, such as ``7d``: the command then reports that no property is edited.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey edit --expiry`.
 
@@ -114,7 +117,7 @@ Parameters
 
    File path to the JSON-formatted policy to use for the account.
 
-   If not specified, the account uses the same policy as the authenticated user.
+   If not specified, the access key keeps its current policy.
 
 .. mc-cmd:: --secret-key
    :optional:
@@ -143,7 +146,7 @@ Modify the expiration duration for the access key ``mykey`` on the ``minio`` dep
 .. code-block:: shell
    :class: copyable
 
-   mc idp ldap accesskey edit myminio/ mykey ---expiry-duration 24h 
+   mc idp ldap accesskey edit myminio/ mykey --expiry-duration 24h 
 
 
 Global Flags

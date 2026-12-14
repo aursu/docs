@@ -109,9 +109,12 @@ Parameters
 .. mc-cmd:: --expiry-duration
    :optional:
 
-   Length of time the access key pair should remain valid for use in ``#d#h#s`` format.
-       
-   For example, ``7d``, ``24h``, ``5d12h30s`` are valid strings.
+   Length of time for which the access key remains valid.
+   Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+   For example, ``720h`` expires the credentials after 30 days.
+
+   :program:`mc` ignores a value it cannot parse, such as ``7d``, and creates the access key without an expiration.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey create --expiry`.
 
@@ -119,9 +122,9 @@ Parameters
    :optional:
 
    The date after which the access key expires.
-   Enter the date in YYYY-MM-DD format.
+   Allowed date and time formats: ``2027-06-30``, ``2027-06-30T10:00``, ``2027-06-30T10:00:00``, ``2027-06-30T10:00:00Z``, ``2027-06-30T10:00:00-07:00``.
 
-   For example, to expire the credentials after December 31, 2024, enter ``2024-12-31``.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey create --expiry-duration`.
 

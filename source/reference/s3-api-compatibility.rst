@@ -162,6 +162,6 @@ MinIO alternatives for unsupported Bucket resources
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - For calls to ``BucketACL`` or ``ObjectACL`` operations, use :ref:`Policies <minio-policy>`.
-- Calls to ``BucketCORS`` operations are not needed: MinIO answers CORS requests for all buckets with the origins of the ``api cors_allow_origin`` setting (``MINIO_API_CORS_ALLOW_ORIGIN``), ``*`` by default.
+- Calls to ``BucketCORS`` operations are not needed: MinIO answers CORS requests for all buckets with the origins of the :mc-conf:`api cors_allow_origin` setting (:envvar:`MINIO_API_CORS_ALLOW_ORIGIN`), ``*`` by default.
 - For calls to ``BucketWebsite`` operations, use ``caddy`` or ``nginx``.
 - For calls to ``BucketAnalytics``, ``BucketMetrics``, or ``BucketLogging`` operations, use :ref:`Bucket Notifications <minio-bucket-notifications>`.

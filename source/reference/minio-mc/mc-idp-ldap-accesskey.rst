@@ -73,6 +73,11 @@ The :mc-cmd:`mc idp ldap accesskey` command has the following subcommands:
           :start-after: start-mc-idp-ldap-accesskey-rm-desc
           :end-before: end-mc-idp-ldap-accesskey-rm-desc
 
+   * - :mc-cmd:`mc idp ldap accesskey sts-revoke`
+     - .. include:: /reference/minio-mc/mc-idp-ldap-accesskey-sts-revoke.rst
+          :start-after: start-mc-idp-ldap-accesskey-sts-revoke-desc
+          :end-before: end-mc-idp-ldap-accesskey-sts-revoke-desc
+
 .. toctree::
    :titlesonly:
    :hidden:
@@ -83,3 +88,4 @@ The :mc-cmd:`mc idp ldap accesskey` command has the following subcommands:
    /reference/minio-mc/mc-idp-ldap-accesskey-info
    /reference/minio-mc/mc-idp-ldap-accesskey-ls
    /reference/minio-mc/mc-idp-ldap-accesskey-rm
+   /reference/minio-mc/mc-idp-ldap-accesskey-sts-revoke

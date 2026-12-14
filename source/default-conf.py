@@ -128,7 +128,11 @@ images_config = {
 # `.rst` for source assumed in the rules
 # `.html` for target must be included
 redirects = {
-    "reference/minio-mc-admin/mc-admin-top": "../deprecated/mc-admin-top.html"
+    "reference/minio-mc-admin/mc-admin-top": "../deprecated/mc-admin-top.html",
+    "reference/deprecated/mc-quota": "../minio-mc/mc-quota.html",
+    "reference/deprecated/mc-quota-clear": "../minio-mc/mc-quota-clear.html",
+    "reference/deprecated/mc-quota-info": "../minio-mc/mc-quota-info.html",
+    "reference/deprecated/mc-quota-set": "../minio-mc/mc-quota-set.html"
 }
 
 

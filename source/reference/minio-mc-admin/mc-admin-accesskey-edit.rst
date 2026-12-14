@@ -85,6 +85,7 @@ Parameters
 
    Set or modify an expiration date for the access key.
    The date must be in the future, you may not set an expiration date that has already passed.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Allowed date and time formats:
 
@@ -107,6 +108,9 @@ Parameters
    .. code-block::
 
       --expiry-duration 720h
+
+   :program:`mc` ignores a value it cannot parse, such as ``7d``: the command then reports that no property is edited.
+   The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc admin accesskey edit --expiry`.
 
@@ -161,7 +165,7 @@ The following command changes the expiration value for the access key ``myuserac
 
    mc admin accesskey edit myminio/ myuseraccesskey --expiry-duration 24h
 
-The :mc-cmd:`~mc admin accesskey edit --expiry-duration` cannot be added if the access key already has a value set for :mc-cmd:`~mc admin accesskey edit --expiry`.
+The :mc-cmd:`~mc admin accesskey edit --expiry-duration` replaces an expiration set earlier, also one set with :mc-cmd:`~mc admin accesskey edit --expiry`.
 
 
 Behavior
