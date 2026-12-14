@@ -86,7 +86,8 @@ Click to expand any of the following:
 
    MinIO supports automatically replicating existing objects in a bucket.
 
-   MinIO requires explicitly enabling replication of existing objects using the :mc-cmd:`mc replicate add --replicate` or :mc-cmd:`mc replicate update --replicate` and including the ``existing-objects`` replication feature flag. 
+   :mc:`mc replicate add` enables replication of existing objects by default, through the ``existing-objects`` feature flag of :mc-cmd:`mc replicate add --replicate`.
+   To disable it, omit ``existing-objects`` from :mc-cmd:`mc replicate add --replicate` or :mc-cmd:`mc replicate update --replicate`. 
    This procedure includes the required flags for enabling replication of existing objects.
 
 .. dropdown:: Replication of Delete Operations
@@ -99,7 +100,8 @@ Click to expand any of the following:
 
    - For delete operations on versions of an object, MinIO replication also deletes those versions on the target bucket.
 
-   MinIO requires explicitly enabling replication of delete operations using the :mc-cmd:`mc replicate add --replicate` or :mc-cmd:`mc replicate update --replicate`. 
+   :mc:`mc replicate add` enables replication of delete operations by default.
+   To disable it, omit ``delete`` and ``delete-marker`` from :mc-cmd:`mc replicate add --replicate` or :mc-cmd:`mc replicate update --replicate`. 
    This procedure includes the required flags for enabling replication of delete operations and delete markers.
 
    MinIO does *not* replicate delete operations resulting from the application of :ref:`lifecycle management expiration rules <minio-lifecycle-management-expiration>`. 

@@ -9,8 +9,7 @@ Use the :mc:`mc replicate add` command to add a new replication rule to each Min
       --remote-bucket 'https://USER:PASSWORD@HOSTNAME:PORT/BUCKET' \
       --replicate "delete,delete-marker,existing-objects"
 
-- Replace ``ALIAS`` with the :ref:`alias <alias>` of the origin MinIO deployment.  
-  The name *must* match the bucket specified when creating the remote target in the previous step.
+- Replace ``ALIAS`` with the :ref:`alias <alias>` of the origin MinIO deployment.
 
 - Replace ``BUCKET`` with the name of the bucket to replicate from on the origin deployment. 
 
