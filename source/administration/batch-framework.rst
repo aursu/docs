@@ -86,8 +86,9 @@ The :mc:`mc batch` commands include
 Access to ``mc batch``
 ----------------------
 
-Each batch job executes using the credentials specified in the batch definition.
-The success of a given batch job depends on those credentials having the appropriate :ref:`permissions <minio-policy>` to perform all requested actions.
+A batch job acts on the :ref:`local <minio-batch-local>` deployment with the server's own access.
+MinIO checks only that the user may start the job (``admin:StartBatchJob``); it does not check that user's :ref:`permissions <minio-policy>` on the buckets and objects the job reads, writes, rotates, or deletes.
+A ``replicate`` job accesses the other, remote deployment with the credentials specified in the batch definition, and succeeds there only if those credentials have the appropriate permissions.
 
 The user executing the batch job must have the following permissions. 
 You can alternatively restrict users from accessing these functions by blocking or limiting access to these actions:
@@ -95,7 +96,7 @@ You can alternatively restrict users from accessing these functions by blocking 
 ``admin:ListBatchJobs``
   Grants the user the ability to see batch jobs currently in process.
 
-``admin:DescribeBatchJobs``
+``admin:DescribeBatchJob``
   Grants the user the ability to see the definition details of batch job currently in process.
 
 ``admin:StartBatchJob``
@@ -107,7 +108,7 @@ You can alternatively restrict users from accessing these functions by blocking 
 
 You can assign any of these actions to users independently or in any combination.
 
-The built-in ``ConsoleAdmin`` policy includes sufficient access to perform all of these types of batch job actions.
+The built-in ``consoleAdmin`` policy includes sufficient access to perform all of these types of batch job actions.
 
 .. _minio-batch-local:
 

@@ -41,7 +41,7 @@ Required Fields
        - Either ``sse-s3`` or ``sse-kms``.
      * - ``key:`` 
        - Only for use with the ``sse-kms`` type. 
-         The key to use to unseal the key vault.
+         The name of the KMS key to re-encrypt the objects with.
    
 Optional Fields
 ~~~~~~~~~~~~~~~
@@ -53,12 +53,13 @@ For **flag based filters**
    :width: 100%
 
    * - ``newerThan:`` 
-     - A string representing a length of time in ``#d#h#s`` format.
+     - A string representing a length of time in ``#h#m#s`` format.
        
        Keys rotate only for objects newer than the specified length of time.
-       For example, ``7d``, ``24h``, ``5d12h30s`` are valid strings.
+       For example, ``168h``, ``24h``, ``132h30s`` are valid strings.
+       Unlike the ``replicate`` and ``expire`` jobs, ``keyrotate`` does not accept days (``7d``): MinIO refuses the job.
    * - ``olderThan:`` 
-     - A string representing a length of time in ``#d#h#s`` format.
+     - A string representing a length of time in ``#h#m#s`` format.
        
        Keys rotate only for objects older than the specified length of time.
    * - ``createdAfter:`` 
@@ -71,13 +72,14 @@ For **flag based filters**
        Keys rotate only for objects created prior to the date.
    * - ``context:``
      - Only for use with the ``sse-kms`` type.
-       The context within which to perform actions. 
+       The KMS context for the new key, as base64-encoded JSON.  
    * - ``tags:``
      - Rotate keys only for objects with tags that match the specified ``key:`` and ``value:``.  
    * - ``metadata:``
      - Rotate keys only for objects with metadata that match the specified ``key:`` and ``value:``.  
-   * - ``kmskey:``
+   * - ``kmskeyid:``
      - Rotate keys only for objects with a KMS key-id that match the specified value.  
+       MinIO ignores a ``kmskey:`` field, so a filter under that name rotates the keys of all objects.  
        This is only applicable for the ``sse-kms`` type. 
 
 For **notifications**
@@ -108,7 +110,8 @@ For each retry, you can also define how long to wait between attempts.
 Sample YAML Description File for a ``keyrotate`` Job Type
 ---------------------------------------------------------
 
-Use :mc:`mc batch generate` to create a basic ``keyrotate`` batch job for further customization:
+Use :mc:`mc batch generate` to create a basic ``keyrotate`` batch job for further customization.
+The generated template uses ``"7d"`` for ``newerThan`` and ``olderThan`` and ``kmskey`` for the key-id filter: change them to hours and to ``kmskeyid`` as the sample below does.
 
 .. literalinclude:: /includes/code/keyrotate.yaml
    :language: yaml
