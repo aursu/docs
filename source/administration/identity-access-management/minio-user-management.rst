@@ -38,9 +38,10 @@ For more information, see:
 - :ref:`minio-external-identity-management-openid`
 - :ref:`minio-external-identity-management-ad-ldap`
 
-Enabling external identity management disables the MinIO internal IDP, with
+Enabling AD/LDAP external identity management disables the MinIO internal IDP, with
 the exception of creating :ref:`access keys
 <minio-idp-service-account>`.
+OIDC identity management does not disable it.
 
 .. _minio-idp-service-account:
 .. _minio-id-access-keys:
@@ -60,7 +61,7 @@ You can create access keys by using the :mc:`mc admin user svcacct add` command.
 Identities created by these methods do not expire until you remove the access key or the parent account.
 
 You can also create :ref:`security token service <minio-security-token-service>` accounts programmatically with the ``AssumeRole`` STS API endpoint.
-STS tokens default to expire in 1 hour, but you set expiration for up to 7 days from creation.
+STS tokens default to expire in 1 hour, but you set expiration for up to 365 days from creation.
 
 .. admonition:: Access Keys are for Programmatic Access
    :class: dropdown, note

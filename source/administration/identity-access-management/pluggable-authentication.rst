@@ -37,7 +37,7 @@ You can configure the MinIO Identity Management Plugin using the following envir
          MINIO_IDENTITY_PLUGIN_ROLE_POLICY="consoleAdmin"
          
          # All other envvars are optional
-         MINIO_IDENTITY_PLUGIN_TOKEN="Bearer TOKEN"         
+         MINIO_IDENTITY_PLUGIN_AUTH_TOKEN="Bearer TOKEN"         
          MINIO_IDENTITY_PLUGIN_ROLE_ID="external-auth-provider"
          MINIO_IDENTITY_PLUGIN_COMMENT="External Identity Management using PROVIDER"
 
@@ -48,12 +48,11 @@ You can configure the MinIO Identity Management Plugin using the following envir
       .. code-block:: shell
          :class: copyable
 
-         mc admin config set identity_plugin \
+         # All config settings after role_policy are optional
+         mc admin config set ALIAS/ identity_plugin \
             url="https://external-auth.example.net:8080/auth" \
             role_policy="consoleAdmin" \
-            
-            # All other config settings are optional
-            token="Bearer TOKEN" \
+            auth_token="Bearer TOKEN" \
             role_id="external-auth-provider" \
             comment="External Identity Management using PROVIDER"
 
@@ -91,7 +90,7 @@ The login flow for an application is as follows:
 
       * - ``claims``
         - A JSON string of ``"key": "value"`` pair claims associated with the requested credentials.
-          MinIO reserves and ignores the ``exp``, ``parent``, and ``sub`` claims objects if present.
+          MinIO reserves and ignores the ``exp``, ``parent``, ``roleArn``, and ``sub`` claims objects if present.
 
 4. MinIO returns a response to the STS API request that includes temporary credentials for use with making authenticated requests.
 
