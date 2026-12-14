@@ -130,7 +130,7 @@ You can configure a new NATS service endpoint using either environment variables
             username="<string>" \
             password="<string>" \
             token="<string>" \
-            nats_jetstream="<string>" \
+            jetstream="<string>" \
             tls="<string>" \
             tls_skip_verify="<string>" \
             ping_interval="<string>" \
@@ -153,7 +153,7 @@ You can configure a new NATS service endpoint using either environment variables
 
       See :ref:`NATS Bucket Notification Configuration Settings <minio-server-config-bucket-notification-nats>` for complete       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -258,8 +258,8 @@ The command output resembles the following:
 
 .. code-block:: shell
 
-   notify_nats:primary password="yoursecret" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming_enable="on" nats_jetstream="on"
-   notify_nats:secondary password="yoursecret" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming_enable="on" nats_jetstream="on"
+   notify_nats:primary password="yoursecret" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming="off" jetstream="on"
+   notify_nats:secondary password="yoursecret" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming="off" jetstream="on"
 
 The :mc-conf:`notify_nats` key is the top-level configuration key for an :ref:`minio-server-config-bucket-notification-nats`. 
 The :mc-conf:`address <notify_nats.address>` key specifies the NATS service endpoint for the given ``notify_nats`` key. 
@@ -284,7 +284,7 @@ Use the :mc-cmd:`mc admin config set` command to set the new configuration for t
       tls="<string>" \
       tls_skip_verify="<string>" \
       ping_interval="<string>" \
-      nats_jetstream="<string>" \
+      jetstream="<string>" \
       cert_authority="<string>" \
       client_cert="<string>" \
       client_key="<string>" \
@@ -292,7 +292,7 @@ Use the :mc-cmd:`mc admin config set` command to set the new configuration for t
       queue_limit="<string>" \
       comment="<string>"
 
-The :mc-conf:`notify_nats address <notify_nats.address>` configuration setting is the *minimum* required for an NATS service endpoint. 
+The :mc-conf:`notify_nats address <notify_nats.address>` and :mc-conf:`notify_nats subject <notify_nats.subject>` configuration settings are the *minimum* required for an NATS service endpoint. 
 All other configuration settings are *optional*. 
 See :ref:`minio-server-config-bucket-notification-nats` for a complete list of NATS configuration settings.
 

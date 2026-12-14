@@ -88,6 +88,10 @@ You can configure a new Kafka service endpoint using either environment variable
                set MINIO_NOTIFY_KAFKA_QUEUE_DIR_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_KAFKA_QUEUE_LIMIT_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_KAFKA_VERSION_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_KAFKA_BATCH_SIZE_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_KAFKA_BATCH_COMMIT_TIMEOUT_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_KAFKA_PRODUCER_COMPRESSION_CODEC_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_KAFKA_PRODUCER_COMPRESSION_LEVEL_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_KAFKA_COMMENT_<IDENTIFIER>="<string>"
 
       .. cond:: not windows
@@ -110,6 +114,10 @@ You can configure a new Kafka service endpoint using either environment variable
                export MINIO_NOTIFY_KAFKA_QUEUE_DIR_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_KAFKA_QUEUE_LIMIT_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_KAFKA_VERSION_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_KAFKA_BATCH_SIZE_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_KAFKA_BATCH_COMMIT_TIMEOUT_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_KAFKA_PRODUCER_COMPRESSION_CODEC_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_KAFKA_PRODUCER_COMPRESSION_LEVEL_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_KAFKA_COMMENT_<IDENTIFIER>="<string>"
 
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
@@ -150,6 +158,7 @@ You can configure a new Kafka service endpoint using either environment variable
          mc admin config set ALIAS/ notify_kafka:IDENTIFIER \
             brokers="<ENDPOINT>" \
             topic="<string>" \
+            sasl="<string>" \
             sasl_username="<string>" \
             sasl_password="<string>" \
             sasl_mechanism="<string>" \
@@ -159,6 +168,10 @@ You can configure a new Kafka service endpoint using either environment variable
             client_tls_cert="<string>" \
             client_tls_key="<string>" \
             version="<string>" \
+            batch_size="<string>" \
+            batch_commit_timeout="<string>" \
+            compression_codec="<string>" \
+            compression_level="<string>" \
             queue_dir="<string>" \
             queue_limit="<string>" \
             comment="<string>"
@@ -182,7 +195,7 @@ You can configure a new Kafka service endpoint using either environment variable
       <minio-server-config-bucket-notification-kafka>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -319,8 +332,9 @@ for the Kafka service endpoint:
    :class: copyable
 
    mc admin config set ALIAS/ notify_kafka:<IDENTIFIER> \
-      brokers="https://kafka1.example.net:9200, https://kafka2.example.net:9200" \
+      brokers="kafka1.example.net:9092,kafka2.example.net:9092" \
       topic="<string>" \
+      sasl="<string>" \
       sasl_username="<string>" \
       sasl_password="<string>" \
       sasl_mechanism="<string>" \
@@ -330,6 +344,10 @@ for the Kafka service endpoint:
       client_tls_cert="<string>" \
       client_tls_key="<string>" \
       version="<string>" \
+      batch_size="<string>" \
+      batch_commit_timeout="<string>" \
+      compression_codec="<string>" \
+      compression_level="<string>" \
       queue_dir="<string>" \
       queue_limit="<string>" \
       comment="<string>"

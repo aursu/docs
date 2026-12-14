@@ -16,7 +16,7 @@ MinIO supports publishing :ref:`bucket notification
 <minio-bucket-notifications>` events to a `AMQP 0-9-1 <https://www.amqp.org/>`__ 
 service endpoint such as `RabbitMQ <https://www.rabbitmq.com>`__. 
 
-MinIO relies on the :github:`streadway/amqp` project for AMQP connectivity. The
+MinIO relies on the :github:`rabbitmq/amqp091-go` project for AMQP connectivity. The
 project is primarily tested against `RabbitMQ <https://www.rabbitmq.com/>`__
 deployments, though other `AMQP 0-9-1-compatible <https://www.amqp.org/>`__
 services *may* also work. The procedures on this page assume a RabbitMQ
@@ -35,7 +35,7 @@ Prerequisites
 AMQP 0-9-1 Service Endpoint
 +++++++++++++++++++++++++++
 
-MinIO relies on the :github:`streadway/amqp` project for AMQP connectivity. The
+MinIO relies on the :github:`rabbitmq/amqp091-go` project for AMQP connectivity. The
 project is primarily tested against `RabbitMQ <https://www.rabbitmq.com/>`__
 deployments, though other `AMQP 0-9-1-compatible <https://www.amqp.org/>`__
 services *may* also work. This procedure assumes a RabbitMQ deployment 
@@ -89,6 +89,7 @@ You can configure a new AMQP service endpoint using either environment variables
                set MINIO_NOTIFY_AMQP_INTERNAL_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_AMQP_AUTO_DELETED_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_AMQP_DELIVERY_MODE_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_AMQP_PUBLISHING_CONFIRMS_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_AMQP_QUEUE_DIR_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_AMQP_QUEUE_LIMIT_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_AMQP_COMMENT_<IDENTIFIER>="<string>"
@@ -109,6 +110,7 @@ You can configure a new AMQP service endpoint using either environment variables
                export MINIO_NOTIFY_AMQP_INTERNAL_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_AMQP_AUTO_DELETED_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_AMQP_DELIVERY_MODE_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_AMQP_PUBLISHING_CONFIRMS_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_AMQP_QUEUE_DIR_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_AMQP_QUEUE_LIMIT_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_AMQP_COMMENT_<IDENTIFIER>="<string>"
@@ -160,6 +162,7 @@ You can configure a new AMQP service endpoint using either environment variables
            internal="<string>" \
            auto_deleted="<string>" \
            delivery_mode="<string>" \
+           publisher_confirms="<string>" \
            queue_dir="<string>" \
            queue_limit="<string>" \
            comment="<string>"
@@ -183,7 +186,7 @@ You can configure a new AMQP service endpoint using either environment variables
       <minio-server-config-bucket-notification-amqp>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -270,7 +273,7 @@ Prerequisites
 AMQP 0-9-1 Service Endpoint
 +++++++++++++++++++++++++++
 
-MinIO relies on the :github:`streadway/amqp` project for AMQP connectivity. The
+MinIO relies on the :github:`rabbitmq/amqp091-go` project for AMQP connectivity. The
 project is primarily tested against `RabbitMQ <https://www.rabbitmq.com/>`__
 deployments, though other `AMQP 0-9-1-compatible <https://www.amqp.org/>`__
 services *may* also work. This procedure *assumes* a RabbitMQ deployment 
@@ -336,6 +339,7 @@ for the AMQP service endpoint:
       internal="<string>" \
       auto_deleted="<string>" \
       delivery_mode="<string>" \
+      publisher_confirms="<string>" \
       queue_dir="<string>" \
       queue_limit="<string>" \
       comment="<string>"

@@ -32,9 +32,9 @@ Prerequisites
 Elasticsearch v7.0 and later
 ++++++++++++++++++++++++++++
 
-MinIO relies on the :github:`olivere/elastic` v7 project for Elastic
-connectivity. The ``elastic/v7`` library specifically targets Elasticsearch
-v7.0 and is *not compatible with earlier Elasticsearch versions*.
+MinIO relies on the :github:`elastic/go-elasticsearch` v7 client for Elastic
+connectivity. On startup MinIO checks the Elasticsearch version and refuses
+version 6.x and earlier.
 
 MinIO ``mc`` Command Line Tool
 ++++++++++++++++++++++++++++++
@@ -166,7 +166,7 @@ You can configure a new Elasticsearch service endpoint using either environment 
       <minio-server-config-bucket-notification-elasticsearch>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
@@ -252,9 +252,9 @@ Prerequisites
 Elasticsearch v7.0 and later
 ++++++++++++++++++++++++++++
 
-MinIO relies on the :github:`olivere/elastic` v7 project for Elastic
-connectivity. The ``elastic/v7`` library specifically targets Elasticsearch
-v7.0 and is *not compatible with earlier Elasticsearch versions*.
+MinIO relies on the :github:`elastic/go-elasticsearch` v7 client for Elastic
+connectivity. On startup MinIO checks the Elasticsearch version and refuses
+version 6.x and earlier.
 
 MinIO ``mc`` Command Line Tool
 ++++++++++++++++++++++++++++++
@@ -312,8 +312,8 @@ for the Elasticsearch service endpoint:
       queue_limit="<string>" \
       comment="<string>"
 
-The :mc-conf:`notify_elasticsearch url <notify_elasticsearch.url>` configuration
-setting is the *minimum* required for an Elasticsearch service endpoint. All
+The :mc-conf:`notify_elasticsearch url <notify_elasticsearch.url>` and :mc-conf:`notify_elasticsearch index <notify_elasticsearch.index>` configuration
+settings are the *minimum* required for an Elasticsearch service endpoint. All
 other configuration settings are *optional*. See
 :ref:`minio-server-config-bucket-notification-elasticsearch` for a complete list
 of Elasticsearch configuration settings.

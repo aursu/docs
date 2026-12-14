@@ -108,7 +108,7 @@ variables *or* by setting runtime configuration settings.
         for PostgreSQL service endpoint. MinIO supports ``key=value`` format for 
         the connection string. For example:
 
-        ``"host=https://postgresql.example.com port=5432 ..."``
+        ``"host=postgresql.example.com port=5432 ..."``
 
         For more complete documentation on supported PostgreSQL connection
         string parameters, see |postgresql-uri-reference|.
@@ -160,7 +160,7 @@ variables *or* by setting runtime configuration settings.
         of the PostgreSQL service endpoint. MinIO supports ``key=value`` format
         for the PostgreSQL connection string. For example:
 
-        ``"host=https://postgresql.example.com port=5432 ..."``
+        ``"host=postgresql.example.com port=5432 ..."``
 
         For more complete documentation on supported PostgreSQL connection
         string parameters, see |postgresql-uri-reference|.
@@ -169,7 +169,7 @@ variables *or* by setting runtime configuration settings.
       <minio-server-config-bucket-notification-postgresql>` for complete 
       documentation on each setting.
 
-1) Restart the MinIO Deployment
+2) Restart the MinIO Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must restart the MinIO deployment to apply the configuration changes. 
