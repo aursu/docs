@@ -129,6 +129,10 @@ Logging In
 The MinIO Console displays a login screen for unauthenticated users.
 The Console defaults to providing a username and password prompt for a :ref:`MinIO-managed user <minio-internal-idp>`.
 
+For deployments with an :ref:`AD/LDAP <minio-external-identity-management-ad-ldap>` identity provider, AD/LDAP users log in with their AD/LDAP username and password in the same prompt.
+For deployments with :ref:`OpenID Connect <minio-external-identity-management-openid>` providers, the login screen shows a single sign-on button with the provider's display name, or :guilabel:`Login with SSO` for several providers.
+To log in with credentials generated using a :ref:`Security Token Service (STS) <minio-security-token-service>` API, select :guilabel:`Use STS` from the :guilabel:`Other Authentication Methods` list and enter the access key, secret key, and session token.
+
 .. admonition:: Try out the Console with a local sandbox
    :class: note
 
@@ -143,8 +147,19 @@ Documentation
 The :guilabel:`Documentation` menu entry opens the upstream MinIO documentation at ``min.io`` in a separate browser window or tab.
 The Console does not link to this documentation site.
 
+Available Tasks
+---------------
+
+Once logged in to the MinIO Console, users can perform many kinds of tasks.
+
+- :ref:`Manage objects <minio-console-managing-objects>` by browsing existing objects, uploading objects, or modifying bucket settings.
+- :ref:`Review or modify identity and security <minio-console-security-access>` with access keys, policies, and Identity Provider settings.
+- :ref:`Monitor the health and activities <minio-console-managing-deployment>` with metrics, logs, and notifications.
+
 .. toctree::
    :titlesonly:
    :hidden:
 
    /administration/console/managing-objects
+   /administration/console/security-and-access
+   /administration/console/managing-deployment

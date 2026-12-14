@@ -156,24 +156,45 @@ MinIO uses the :envvar:`MINIO_KMS_KES_KEY_NAME` key for the following cryptograp
 
 .. start-kes-enable-sse-kms-desc
 
-Use the MinIO :mc:`mc` CLI to enable bucket-default SSE-KMS with the generated key:
+You can use either the MinIO Console or the MinIO :mc:`mc` CLI to enable bucket-default SSE-KMS with the generated key:
 
-The following commands:
+.. tab-set::
 
-- Create a new :ref:`alias <alias>` for the MinIO deployment
-- Create a new bucket for storing encrypted data
-- Enable SSE-KMS encryption on that bucket
+   .. tab-item:: MinIO Console
+      :sync: console
 
-.. code-block:: shell
-   :class: copyable
+      Open the MinIO Console by navigating to http://127.0.0.1:9001 in your preferred browser and logging in with the root credentials specified to the MinIO Server.
+      If you deployed MinIO using a different Console listen port, substitute ``9001`` with that port value.
 
-   mc alias set local http://127.0.0.1:9000 ROOTUSER ROOTPASSWORD
+      Once logged in, create a new bucket and name it to your preference.
+      Select the bucket row in the :guilabel:`Buckets` section to open the management view.
 
-   mc mb local/encryptedbucket
-   mc encrypt set SSE-KMS encrypted-bucket-key ALIAS/encryptedbucket
+      Select the edit icon next to the :guilabel:`Encryption` field to open the :guilabel:`Enable Bucket Encryption` modal.
 
-Write a file to the bucket using :mc:`mc cp` or any S3-compatible SDK with a ``PutObject`` function. 
-You can then run :mc:`mc stat` on the file to confirm the associated encryption metadata.
+      For :guilabel:`Encryption Type`, select :guilabel:`SSE-KMS`, then select the key created in the previous step as the :guilabel:`KMS Key ID` and select :guilabel:`Save`.
+
+      Once you save your changes, upload a file to the bucket and run :mc:`mc stat` on it to confirm the associated encryption metadata.
+
+   .. tab-item:: MinIO CLI
+      :sync: cli
+
+      The following commands:
+
+      - Create a new :ref:`alias <alias>` for the MinIO deployment
+      - Create a new bucket for storing encrypted data
+      - Enable SSE-KMS encryption on that bucket
+
+      .. code-block:: shell
+         :class: copyable
+
+         mc alias set local http://127.0.0.1:9000 ROOTUSER ROOTPASSWORD
+
+         mc mb local/encryptedbucket
+         mc encrypt set SSE-KMS encrypted-bucket-key local/encryptedbucket
+
+      Write a file to the bucket using :mc:`mc cp` or any S3-compatible SDK with a ``PutObject`` function.
+      You can then run :mc:`mc stat` on the file to confirm the associated encryption metadata.
+
 
 .. end-kes-enable-sse-kms-desc
 

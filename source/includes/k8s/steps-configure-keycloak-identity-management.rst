@@ -31,13 +31,47 @@
 
 #. Configure MinIO for Keycloak Authentication
 
-.. include:: /includes/common/common-configure-keycloak-identity-management.rst
-   :start-after: start-configure-keycloak-minio-cli
-   :end-before: end-configure-keycloak-minio-cli
+   MinIO supports multiple methods for configuring Keycloak authentication:
 
-Restart the MinIO deployment for the changes to apply.
+   - Using the MinIO Tenant Console
+   - Using a terminal/shell and the :mc:`mc idp openid` command
 
-Check the MinIO logs and verify that startup succeeded with no errors related to the OIDC configuration.
+   .. tab-set::
+
+      .. tab-item:: MinIO Tenant Console
+
+         You can use the MinIO Tenant Console to configure Keycloak as the External Identity Provider for the MinIO Tenant.
+
+         Access the Console service using the NodePort, Ingress, or Load Balancer endpoint.
+         You can use the following command to review the Console configuration:
+
+         .. code-block:: shell
+            :class: copyable
+
+            kubectl describe svc/TENANT_NAME-console -n TENANT_NAMESPACE
+
+         Replace ``TENANT_NAME`` and ``TENANT_NAMESPACE`` with the name of the MinIO Tenant and its Namespace, respectively.
+
+         .. include:: /includes/common/common-configure-keycloak-identity-management.rst
+            :start-after: start-configure-keycloak-minio-console
+            :end-before: end-configure-keycloak-minio-console
+
+      .. tab-item:: CLI
+
+         .. include:: /includes/common/common-configure-keycloak-identity-management.rst
+            :start-after: start-configure-keycloak-minio-cli
+            :end-before: end-configure-keycloak-minio-cli
+
+   Restart the MinIO deployment for the changes to apply.
+   If you configured Keycloak from the Tenant Console, select :guilabel:`Restart` in the notice the Console displays.
+
+   Check the MinIO logs and verify that startup succeeded with no errors related to the OIDC configuration.
+
+   If you attempt to log in with the Console, you should now see an (SSO) button using the configured :guilabel:`Display Name`.
+
+   Specify a configured user and attempt to log in.
+   MinIO should automatically redirect you to the Keycloak login entry.
+   Upon successful authentication, Keycloak should redirect you back to the MinIO Console using either the originating Console URL *or* the :guilabel:`Redirect URI` if configured.
 
 
 #. Generate Application Credentials using the Security Token Service (STS)
