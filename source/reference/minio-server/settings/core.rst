@@ -110,22 +110,7 @@ Environment Variable File Path
 Workers for Expiration
 ----------------------
 
-.. tab-set::
-
-   .. tab-item:: Environment Variable
-      :sync: envvar
-
-      .. envvar:: MINIO_ILM_EXPIRY_WORKERS
-
-         Specifies the number of workers to make available to expire objects configured with ILM rules for expiration.
-         When not set, MinIO defaults to using up to half of the available processing cores available.
-
-   .. tab-item:: Configuration Setting
-      :sync: config
-
-      .. include:: /includes/common-mc-admin-config.rst
-         :start-after: start-minio-settings-no-config-option
-         :end-before: end-minio-settings-no-config-option
+See :envvar:`MINIO_ILM_EXPIRATION_WORKERS` in :ref:`minio-server-envvar-ilm`.
 
 Domain
 ------

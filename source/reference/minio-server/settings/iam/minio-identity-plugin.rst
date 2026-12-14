@@ -133,12 +133,12 @@ Token
    .. tab-item:: Environment Variable
       :sync: envvar
 
-      .. envvar:: MINIO_IDENTITY_PLUGIN_TOKEN
+      .. envvar:: MINIO_IDENTITY_PLUGIN_AUTH_TOKEN
 
    .. tab-item:: Configuration Setting
       :sync: config
 
-      .. mc-conf:: identity_plugin token
+      .. mc-conf:: identity_plugin auth_token
          :delimiter: " "
 
 .. include:: /includes/common-minio-external-auth.rst

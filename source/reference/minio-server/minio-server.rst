@@ -83,7 +83,8 @@ The command accepts the following arguments:
 
    The :mc-cmd:`~minio server DIRECTORIES` path(s) *must* be empty when first starting the :mc:`minio <minio server>` process.
 
-   The :mc:`minio server` process requires *at least* 4 drives or directories to enable :ref:`erasure coding <minio-erasure-coding>`.
+   The :mc:`minio server` process requires *at least* 2 drives or directories to enable :ref:`erasure coding <minio-erasure-coding>`.
+   With a single drive or directory, MinIO runs without erasure coding.
 
    .. important::
 
@@ -95,6 +96,47 @@ The command accepts the following arguments:
       For production environments, MinIO does **not recommend** using multiple logical directories or partitions on a single physical disk. 
       While MinIO supports those configurations, the potential cost savings come at the risk of decreased reliability.
 
+
+.. mc-cmd:: --config
+   :optional:
+
+   Specifies a YAML file that describes the server pools in place of the ``HOSTNAME/DIRECTORIES`` arguments.
+   You can also set the path in the ``MINIO_CONFIG`` environment variable.
+   When set, MinIO ignores the ``HOSTNAME/DIRECTORIES`` arguments.
+
+   The file has the following form:
+
+   .. code-block:: yaml
+      :class: copyable
+
+      version: v2
+      address: ":9000"
+      console-address: ":9001"
+      certs-dir: "/etc/minio/certs"
+      rootUser: "minioadmin"
+      rootPassword: "minio-secret-key-CHANGE-ME"
+      pools:
+        - args:
+            - "https://minio{1...4}.example.net/mnt/disk{1...4}"
+          set-drive-count: 16
+        - args:
+            - "https://minio{5...8}.example.net/mnt/disk{1...4}"
+      options:
+        ftp:
+          address: ":8021"
+          passive-port-range: "30000-40000"
+        sftp:
+          address: ":8022"
+          ssh-private-key: "/home/miniouser/.ssh/id_rsa"
+
+   - ``version`` is ``v1`` or ``v2``, and is required.
+     With ``v1``, each entry of ``pools`` is a plain list of arguments, without ``args`` and ``set-drive-count``.
+   - ``set-drive-count`` sets the erasure set size of the pool.
+     The ``MINIO_ERASURE_SET_DRIVE_COUNT`` environment variable, if set, overrides it for every pool.
+   - ``address``, ``console-address`` and ``certs-dir`` replace the matching flags.
+   - MinIO uses ``rootUser`` and ``rootPassword`` only if neither :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` nor the legacy access and secret key variables are set.
+   - ``options`` accepts only the FTP and SFTP keys shown.
+     Pass other FTP and SFTP keys with the :mc-cmd:`~minio server --ftp` and :mc-cmd:`~minio server --sftp` flags.
 
 .. mc-cmd:: --address
    :optional:
@@ -318,6 +360,25 @@ The command accepts the following arguments:
    :optional:
 
    Outputs server logs and startup information in ``JSON`` format.
+
+.. mc-cmd:: --check-config
+   :optional:
+
+   Checks the configuration the command would start with, then exits without starting the server.
+
+   MinIO reads the arguments, flags, and environment variables as a real start does, and stops before it opens drives, listens on a port, resolves names, or contacts peers or external services.
+   The check does not read the configuration stored on the drives, such as settings made with :mc:`mc admin config set`.
+
+   The command writes one JSON line to standard output and exits with one of the following codes:
+
+   - ``0``: the configuration is valid, ``{"check":"config","result":"valid"}``.
+   - ``2``: the configuration is invalid.
+     The line lists each finding by subsystem and setting name, with the effect a real start would have: ``fatal`` if the server would exit, ``ignored`` if it would run without the setting.
+     The line never contains values.
+   - ``1``: the check did not run.
+
+   The MinIO Operator of the ``aursu/operator`` fork runs this check before it restarts a Tenant.
+   See :ref:`minio-k8s-operator-tenant-changes`.
 
 .. note::
 
