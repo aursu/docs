@@ -18,11 +18,11 @@ For identities managed by the external AD/LDAP provider, MinIO uses the user's D
 If the AD/LDAP configuration includes the necessary settings to query the user's AD/LDAP group membership, MinIO *also* uses those group Distinguished Names and attempts to map each against an existing :ref:`policy <minio-policy>`.
 
 MinIO by default denies access to all actions or resources not explicitly allowed by a user's assigned or inherited :ref:`policies <minio-policy>`. 
-Users managed by an AD/LDAP provider must specify the necessary policies as part of the user profile data. 
-If no policies match either the user DN or group DNs, MinIO blocks all access to actions and resources on the deployment.
+Use :mc:`mc idp ldap policy attach` to attach policies to user and group DNs.
+If no policies are attached to either the user DN or any of the group DNs, MinIO refuses the login.
 
 The specific AD/LDAP queries MinIO issues to authenticate the user and retrieve it's group membership are configured as part of :ref:`deploying the cluster with Active Directory / LDAP identity management <minio-external-iam-ad-ldap>`.
-This page covers creation of MinIO policies to match the possible returned Distinguished Names.
+This page covers attaching MinIO policies to the possible returned Distinguished Names.
 
 Authentication and Authorization Flow
 -------------------------------------
@@ -35,19 +35,21 @@ credentials is as follows:
 
 2. MinIO verifies the provided credentials against the AD/LDAP server. 
 
-3. MinIO checks for any :ref:`policy <minio-policy>` whose name matches the
-   user Distinguished Name (DN) and assigns that policy to the authenticated
-   user.
+3. MinIO assigns the :ref:`policies <minio-policy>` attached to the user
+   Distinguished Name (DN) to the authenticated user.
 
    If configured to perform group queries, MinIO also queries for a list of
-   AD/LDAP groups in which the user has membership. MinIO checks for any policy
-   whose name matches a returned group DN and assigns that
-   policy to the authenticated user.
-   
+   AD/LDAP groups in which the user has membership. MinIO assigns the policies
+   attached to each returned group DN to the authenticated user.
+
+   If no policies are attached to the user DN or to any group DN, MinIO
+   refuses the request, unless an :ref:`access management plugin
+   <minio-external-access-management-plugin>` is configured.
+
 4. MinIO returns temporary credentials in the STS API response in the form of an
    access key, secret key, and session token. The credentials have permissions
-   matching those policies whose name matches either the authenticated user DN
-   *or* a group DN.
+   matching the policies attached to the authenticated user DN and to its
+   group DNs.
 
 MinIO provides an example Go application
 :aursu-git:`ldap.go <minio/blob/master/docs/sts/ldap.go>` that handles the
@@ -56,8 +58,6 @@ full login flow.
 AD/LDAP users can alternatively create :ref:`access keys <minio-idp-service-account>` associated to their AD/LDAP user Distinguished Name. 
 Access Keys are long-lived credentials which inherit their privileges from the parent user. 
 The parent user can further restrict those privileges while creating the access keys. 
-Use either of the following methods to create a new access key:
-
 Use the :mc:`mc admin user svcacct add` command to create the access keys. 
 Specify the user Distinguished Name as the username to which to associate the access keys.
 
@@ -69,7 +69,7 @@ The following commands use :mc:`mc idp ldap policy attach` to associate an exist
 
 .. code-block:: shell
 
-   mc idp ldap policy attach myminio consoleAdmin \ 
+   mc idp ldap policy attach myminio consoleAdmin \
      --user='cn=sisko,cn=users,dc=example,dc=com'
    
    mc idp ldap policy attach myminio readwrite,diagnostics \

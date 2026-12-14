@@ -106,15 +106,15 @@ choice of IDP:
 
    * - :ref:`Active Directory / LDAP (AD/LDAP)
        <minio-external-identity-management-ad-ldap>`
-     - MinIO checks for a policy whose name matches the Distinguished Name (DN)
-       of the authenticated AD/LDAP user.
+     - MinIO assigns the policies attached to the Distinguished Name (DN)
+       of the authenticated AD/LDAP user with :mc:`mc idp ldap policy attach`.
 
-       MinIO also supports querying for the authenticated AD/LDAP user's 
-       group memberships. MinIO assigns any policy whose name matches the
-       DN for each returned group.
+       MinIO also supports querying for the authenticated AD/LDAP user's
+       group memberships. MinIO assigns the policies attached to each
+       returned group DN.
 
-       If no policies match either the user DN *or* any of the user's group DNs,
-       the user cannot perform any action on the MinIO deployment.
+       If no policies are attached to either the user DN *or* any of the user's
+       group DNs, MinIO refuses the login.
 
        See :ref:`Access Control for Externally Managed Identities
        <minio-external-identity-management-ad-ldap-access-control>` for more

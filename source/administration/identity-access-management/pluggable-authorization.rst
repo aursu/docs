@@ -47,10 +47,9 @@ You can configure the MinIO External Access Management Plugin using the followin
       .. code-block:: shell
          :class: copyable
 
-         mc admin config set policy_plugin \
+         # All config settings after url are optional
+         mc admin config set ALIAS/ policy_plugin \
             url="https://external-authz.example.net:8080/authz" \
-
-            # All other config settings are optional
             auth_token="Bearer TOKEN" \
             enable_http2="off" \
             comment="External Access Management using PROVIDER"
