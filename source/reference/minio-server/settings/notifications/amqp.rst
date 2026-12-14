@@ -204,6 +204,31 @@ Mandatory
 Specify ``off`` to ignore undelivered messages errors. 
 Defaults to ``on``.
 
+Immediate
+~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_NOTIFY_AMQP_IMMEDIATE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Specify ``on`` to publish with the AMQP ``immediate`` flag.
+RabbitMQ 3.0 and later do not support the flag.
+For a target with an identifier, append it: ``MINIO_NOTIFY_AMQP_IMMEDIATE_<ID>``.
+
+Defaults to ``off``.
+
 Durable
 ~~~~~~~
 

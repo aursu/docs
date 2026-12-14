@@ -53,6 +53,29 @@ Specifies the authentication mode for the Prometheus :ref:`scraping endpoints <m
 
 - ``public`` MinIO does not require that scraping clients authenticate their requests.
 
+OpenMetrics Format
+------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_PROMETHEUS_OPEN_METRICS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Set to ``on`` to let the :ref:`metrics version 3 <minio-metrics-and-alerts>` endpoints answer in the OpenMetrics text format to scrapers that ask for it.
+
+Defaults to ``off``.
+
 .. _minio-server-envvar-logging-regular:
 .. _minio-server-config-logging-regular:
 

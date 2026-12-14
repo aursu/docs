@@ -82,6 +82,8 @@ Storage Volumes
          Functionally equivalent to setting :mc-cmd:`minio server DIRECTORIES`.
          Use this value when configuring MinIO to run using an environment file.
 
+         If ``MINIO_ARGS`` is set, MinIO reads the storage arguments from it instead.
+
    .. tab-item:: Configuration Setting
 
       .. include:: /includes/common-mc-admin-config.rst
@@ -145,6 +147,191 @@ Domain
          :start-after: start-minio-settings-no-config-option
          :end-before: end-minio-settings-no-config-option
 
+Public IPs
+----------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_PUBLIC_IPS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+A comma-separated list of IP addresses or host names that MinIO publishes for its buckets in the shared bucket DNS of a federated deployment (:ref:`etcd <minio-server-envvar-etcd>` with :envvar:`MINIO_DOMAIN`).
+MinIO resolves host names to their addresses.
+
+When not set, MinIO publishes the IPv4 addresses of the local interfaces and the host names of its endpoints.
+
+DNS Webhook
+-----------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_DNS_WEBHOOK_ENDPOINT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The URL of a webhook that maintains bucket DNS records, as an alternative to etcd.
+When a bucket is created, MinIO sends ``POST <URL>?bucket=<name>&delete=false``; when it is removed, ``delete=true``.
+If the URL contains a user and password (``https://user:password@host/path``), MinIO signs each request with a bearer token: an HS512 JWT whose issuer is the user, signed with the password.
+
+Root Drive Threshold
+--------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_ROOTDRIVE_THRESHOLD_SIZE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+MinIO refuses to use a drive that is on the root file system.
+Set a size (for example ``100GiB``) to replace the check: MinIO then treats every drive of that size or smaller as a root drive.
+
+Synchronous Writes
+------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_FS_OSYNC
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Set to ``on`` to open object files on the drives with ``O_SYNC``, so each write reaches the drive before it returns.
+
+Defaults to ``off``.
+
+Object Lock NTP Server
+----------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_NTP_SERVER
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The NTP server, as ``host`` or ``host:port``, that MinIO asks for the current time when it decides whether an :ref:`object lock retention <minio-object-locking>` has expired.
+If the server does not answer, MinIO keeps the object retained.
+
+When not set, MinIO uses the system clock.
+
+In-place Update
+---------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_UPDATE
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Set to ``off`` to refuse :mc-cmd:`mc admin update` on this deployment and to drop the update notice from the startup messages.
+
+Defaults to ``on``.
+
+Synchronous Boot
+----------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SYNC_BOOT
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Set to ``on`` to hold all S3 and admin API requests at startup until the configuration, IAM and bucket metadata are loaded.
+MinIO warns when this takes longer than five minutes.
+
+Defaults to ``off``.
+
+TLS Private Key Password
+------------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_CERT_PASSWD
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The password of an encrypted (PEM ``Proc-Type: 4,ENCRYPTED``) TLS private key in the :ref:`certificates directory <minio-tls>`.
+MinIO also passes it to the embedded Console.
+
 .. _minio-scanner-speed-options:
 
 Scanner Speed
@@ -168,6 +355,32 @@ Manage the maximum wait period for the :ref:`scanner <minio-concepts-scanner>` w
 .. include:: /includes/common/scanner.rst
    :start-after: start-scanner-speed-values
    :end-before: end-scanner-speed-values
+
+Scanner Idle Speed
+------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SCANNER_IDLE_SPEED
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Whether the scanner keeps the pauses set by :envvar:`MINIO_SCANNER_SPEED`.
+
+- ``on`` - the scanner pauses between folders and objects as the speed setting says.
+- ``off`` - the scanner does not pause and runs at full speed, whatever the speed setting.
+
+Defaults to ``on``.
 
 Batch Replication
 -----------------

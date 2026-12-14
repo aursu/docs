@@ -32,6 +32,10 @@ MinIO settings define runtime behavior of the MinIO :mc:`server <minio server>` 
 Additional settings include those to customize:
 
 - :ref:`Core settings <minio-server-envvar-core>`
+- :ref:`S3 API <minio-server-envvar-api>`
+- :ref:`etcd <minio-server-envvar-etcd>`
+- :ref:`Heal <minio-server-envvar-heal>`
+- :ref:`Object lifecycle management <minio-server-envvar-ilm>`
 - :ref:`Root credentials <minio-server-envvar-root>`
 - :ref:`Storage class <minio-server-envvar-storage-class>`
 - :ref:`MinIO Console <minio-server-envvar-console>`

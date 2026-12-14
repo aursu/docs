@@ -13,6 +13,7 @@ Erasure Code Settings
 
 This page covers settings that configure the :ref:`Erasure Code <minio-erasure-coding>` :ref:`parity <minio-ec-parity>` to use for objects written to the MinIO cluster.
 This impacts how MinIO uses the space on the drive(s) and how MinIO can recover objects stored on lost drives or similar issues.
+The ``storage_class`` settings exist only on deployments with more than one drive.
 
 .. include:: /includes/common-mc-admin-config.rst
    :start-after: start-minio-settings-defined
@@ -170,3 +171,28 @@ Comment
          :end-before: end-minio-settings-no-config-option
 
 Adds a comment to the storage class settings.
+
+Inline Block
+------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_STORAGE_CLASS_INLINE_BLOCK
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: storage_class inline_block
+         :delimiter: " "
+
+The largest erasure shard of an object that MinIO stores inline in the object's metadata file (``xl.meta``) instead of in a separate data file.
+In versioned buckets the limit is an eighth of this value.
+
+MinIO logs a warning above ``128KiB``: larger values may slow down writes.
+
+Defaults to ``128KiB``.

@@ -350,3 +350,73 @@ Trusted Proxy Header
 The header the trusted proxies write the client address to: ``x-forwarded-for``, ``x-real-ip``, or ``forwarded`` (:rfc:`7239`).
 
 Defaults to ``x-forwarded-for``.
+
+Gzip Objects
+------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_API_GZIP_OBJECTS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: api gzip_objects
+         :delimiter: " "
+
+Set to ``on`` to let MinIO gzip-compress ``GetObject`` responses for clients that accept gzip.
+
+Defaults to ``off``.
+
+Secure Ciphers
+--------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_API_SECURE_CIPHERS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Set to ``off`` to also accept the TLS 1.2 cipher suites that MinIO leaves out by default: the CBC suites and those without ECDHE key exchange.
+Use it only for clients that support no others.
+
+Defaults to ``on``.
+
+S3 Select Parquet
+-----------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_API_SELECT_PARQUET
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Set to ``on`` to allow S3 Select queries on Parquet objects.
+Without it MinIO refuses them with ``parquet format parsing not enabled on server``.
+
+Defaults to ``off``.

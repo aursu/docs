@@ -138,3 +138,13 @@ Provide a static KMS key or key file to use for encryption.
 
    Path to the file to read the static KMS key from.
 
+Auto Encryption
+---------------
+
+.. envvar:: MINIO_KMS_AUTO_ENCRYPTION
+
+   Set to ``on`` to encrypt with SSE-KMS, using the default key, every object written without encryption headers to a bucket that has no default encryption configuration.
+   A bucket's own encryption configuration takes precedence.
+   Requires one of the key management configurations above; without it MinIO does not start.
+
+   Defaults to ``off``.
