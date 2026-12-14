@@ -48,10 +48,10 @@ MinIO supports the following STS API endpoints:
      - OpenID Connect
      - Same as ``AssumeRoleWithWebIdentity``, with the JWT passed in the ``Token`` parameter.
 
-   * - ``AssumeRoleWithCertificate``
+   * - :ref:`AssumeRoleWithCertificate <minio-sts-assumerolewithcertificate>`
      - TLS client certificates
      - Generates an access key and secret key from the TLS client certificate the application presents on the connection.
-       Disabled unless the ``identity_tls`` configuration enables it.
+       Disabled unless :envvar:`MINIO_IDENTITY_TLS_ENABLE` enables it.
  
 
 .. toctree::
