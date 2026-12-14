@@ -62,7 +62,8 @@ Objects of these types are never compressed:
 Data Compression and Encryption
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MinIO supports encrypting compressed objects but recommends against combining compression and encryption without a prior risk assessment.
+MinIO does not compress objects written with :ref:`server-side encryption <minio-sse>` unless you set the :mc-conf:`compression` key :mc-conf:`~compression.allow_encryption` option to ``on`` (environment variable ``MINIO_COMPRESSION_ALLOW_ENCRYPTION``).
+MinIO recommends against combining compression and encryption without a prior risk assessment.
 Before enabling encryption for compressed objects, carefully consider the security needs of your environment.
 
 
@@ -151,12 +152,14 @@ Compress Objects by File Extension
 
 To compress objects with certain file extensions, use :mc-cmd:`mc admin config set` to set the desired file extensions in an :mc-conf:`~compression.extensions` argument.
 
+Separate the entries with commas and no spaces: MinIO keeps a space after a comma as part of the next entry, which then matches nothing.
+
 The following command compresses files with the extensions ``.bin`` and ``.txt``:
 
 .. code-block:: shell
    :class: copyable
 
-   mc admin config set ALIAS compression extensions=".bin, .txt"
+   mc admin config set ALIAS compression extensions=".bin,.txt"
 
 - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
 
@@ -168,7 +171,7 @@ The following adds ``.pdf`` to the list of file extensions from the previous exa
 .. code-block:: shell
    :class: copyable
 
-   mc admin config set ALIAS compression extensions=".bin, .txt, .pdf"
+   mc admin config set ALIAS compression extensions=".bin,.txt,.pdf"
 
 - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
 
@@ -183,7 +186,7 @@ The following example compresses files of types ``application/json`` and ``image
 .. code-block:: shell
    :class: copyable
 
-   mc admin config set ALIAS compression mime_types="application/json, image/bmp"
+   mc admin config set ALIAS compression mime_types="application/json,image/bmp"
 
 - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured MinIO deployment.
 
@@ -196,6 +199,6 @@ The following command adds all ``text`` subtypes to the list from the previous e
 .. code-block:: shell
    :class: copyable
 
-   mc admin config set ALIAS compression mime_types="application/json, image/bmp, text/*"
+   mc admin config set ALIAS compression mime_types="application/json,image/bmp,text/*"
 
 - Replace ``ALIAS`` with the :mc:`alias <mc alias>` of a configured MinIO deployment.

@@ -80,7 +80,8 @@ Remote Bucket Must Exist
 
 Create the remote GCS bucket *prior* to configuring lifecycle management tiers or rules using that bucket as the target.
 
-If you set a default GCS :gcs-docs:`storage class <storage-classes>`, MinIO uses that default *if* you do not specify a :mc-cmd:`storage class <mc ilm tier add --storage-class>` when defining the remote tier.
+:mc:`mc ilm tier add` does not pass a storage class for a GCS tier: MinIO writes transitioned objects with the default GCS :gcs-docs:`storage class <storage-classes>` of the bucket.
+MinIO tiering depends on the remote storage returning objects immediately, so set the bucket default to a class such as ``STANDARD``, ``NEARLINE`` or ``COLDLINE``.
 Ensure you document the settings of both your GCS bucket and MinIO tiering configuration to avoid any potential confusion, misconfiguration, or other unexpected outcomes.
 
 Considerations
@@ -132,8 +133,7 @@ service as the remote storage tier:
    mc ilm tier add gcs TARGET TIER_NAME \
       --bucket BUCKET \
       --prefix PREFIX \
-      --credentials-file CREDENTIALS \
-      --storage-class STORAGE_CLASS
+      --credentials-file CREDENTIALS
 
 The example above uses the following arguments:
 
@@ -179,19 +179,6 @@ The example above uses the following arguments:
        :ref:`permissions 
        <minio-lifecycle-management-transition-to-gcs-permissions-remote>`.
 
-   * - :mc-cmd:`STORAGE_CLASS <mc ilm tier add --storage-class>`
-     - The :abbr:`GCS (Google Cloud Storage)` storage class MinIO applies to objects transitioned to the GCS bucket.
-
-       MinIO tiering behavior depends on the remote storage returning objects immediately (milliseconds to seconds) upon request.
-       MinIO therefore *cannot* support remote storage which requires rehydration, wait periods, or manual intervention.
-
-       The following GCS storage classes meet MinIO's requirements as a remote tier:
-
-       - ``STANDARD``
-       - ``NEARLINE``
-       - ``COLDLINE``
-
-       For more information, see :gcs-docs:`GCS storage class <storage-classes>`.
 
 
 3) Create and Apply the Transition Rule

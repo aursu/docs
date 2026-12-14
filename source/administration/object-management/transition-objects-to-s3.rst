@@ -202,8 +202,8 @@ The example above uses the following arguments:
        The following S3 storage classes meet MinIO's requirements as a remote tier:
 
        - ``STANDARD``
-       - ``STANDARD-IA``
-       - ``STANDARD-ONEZONE``
+       - ``REDUCED_REDUNDANCY``
+       - ``STANDARD_IA``
 
        Omit this value to use the default storage class for the bucket.
        Specifying this value overrides the bucket storage class.

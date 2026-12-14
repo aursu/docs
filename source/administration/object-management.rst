@@ -113,7 +113,8 @@ For a deeper discussion on the benefits of limiting prefix contents, see the art
 
 .. note::
 
-   MinIO does not support the ``\`` or ``:`` characters in object names, regardless of support for those characters in Windows filesystems.
+   MinIO built for Windows rejects object names containing ``\``, ``:``, ``*``, ``?``, ``"``, ``|``, ``<`` or ``>``.
+   The aursu/minio fork releases Linux binaries only, which accept these characters.
    Use ``/`` as a delimiter in object names to have MinIO automatically create a folder structure using :term:`prefixes <prefix>`.
 
 Object Versioning

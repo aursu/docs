@@ -77,5 +77,6 @@ While creating a bucket, you can enable :ref:`versioning <minio-bucket-versionin
 
    If you enable versioning, you can specify prefixes to exclude from versioning.
 
-You can configure locking and versioning options only when you create the bucket.
-You cannot change these settings for the bucket later.
+You can enable object locking only when you create the bucket.
+You cannot enable it for the bucket later.
+You can enable or suspend versioning later from the bucket summary, except that a bucket with object locking cannot suspend versioning.

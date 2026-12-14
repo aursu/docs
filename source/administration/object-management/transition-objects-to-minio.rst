@@ -136,7 +136,6 @@ new remote storage tier:
       --secret-key SECRET_KEY           \
       --bucket BUCKET                   \
       --prefix PREFIX                   \
-      --storage-class STORAGE_CLASS     \
       --region REGION 
 
 The example above uses the following arguments:
@@ -188,18 +187,14 @@ The example above uses the following arguments:
        source MinIO deployment to facilitate ease of operations related to
        diagnostics, maintenance, or disaster recovery.
 
-   * - :mc-cmd:`STORAGE_CLASS <mc ilm tier add --storage-class>`
-     - The :ref:`Erasure Coding storage class <minio-ec-storage-class>` MinIO applies to objects transitions to the remote MinIO bucket. 
-       Specify one of the following supported storage classes:
-
-       - ``STANDARD`` *Recommended*
-       - ``REDUCED``
-
    * - :mc-cmd:`REGION <mc ilm tier add --region>`
      - The MinIO region of the specified ``BUCKET``.
 
        MinIO deployments typically do not require setting a region as part of setup.
        Only include this option if you explicitly set the ``MINIO_SITE_REGION`` configuration setting for the deployment.
+
+:mc:`mc ilm tier add` does not pass a storage class for a MinIO tier.
+The remote deployment writes transitioned objects with its default storage class (``STANDARD``).
 
 3) Create and Apply the Transition Rule
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

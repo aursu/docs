@@ -43,7 +43,8 @@ Versioned Objects
 
 ``DELETE`` operations work differently when an object is versioned.
 
-The user or service account must have the :policy-action:`s3:DeleteObjectVersion` action permission for the bucket and object.
+The user or service account must have the :policy-action:`s3:DeleteObject` action permission for the bucket and object.
+An explicit ``Deny`` for :policy-action:`s3:DeleteObjectVersion` blocks deleting a specific version.
 
 Delete operations on the current version
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

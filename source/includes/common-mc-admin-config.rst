@@ -27,7 +27,7 @@
      - | ``*.jpg``
        | ``*.png``
        | ``*.gif``
-     - ``application/x-compress`` (LZW)
+     -
 
    * - 7ZIP Compressed
      - ``*.7z``
@@ -35,7 +35,7 @@
 
    * - BZIP2 Compressed
      - ``*.bz2``
-     - ``application/x-bz2``
+     -
 
    * - GZIP Compressed
      - ``*.gz``
@@ -47,12 +47,16 @@
 
    * - LZMA Compressed
      - ``*.xz``
-     - ``application/x-xz``
+     -
 
    * - ZIP Compressed
      - ``*.zip``
      - | ``application/zip``
-       | ``application-x-zip-compressed``
+       | ``application/x-zip-compressed``
+
+   * - Other
+     -
+     - ``application/x-spoon``
 
    * - Smaller than 4 KiB
      -
