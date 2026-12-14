@@ -60,7 +60,7 @@ MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryptio
       SSE encryption as part of the write operation instead.
 
       MinIO encrypts backend data as part of enabling server-side encryption.
-      You cannot disable SSE-KMS encryption once enabled.
+      You cannot disable SSE-S3 encryption once enabled.
 
       For a tutorial on enabling SSE-s3 in a local (non-production) MinIO
       Deployment, see :ref:`minio-encryption-sse-s3-quickstart`. For
@@ -78,12 +78,13 @@ MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryptio
       :sync: sse-c
 
       Clients specify an |EK| as part of the write operation for an object.
-      MinIO uses the specified |EK| to perform SSE-S3. 
+      MinIO uses the specified |EK| to encrypt the object.
 
       SSE-C does not support bucket-default encryption settings and requires
       clients perform all key management operations.
 
-MinIO SSE requires enabling :ref:`minio-tls`. 
+MinIO refuses SSE-C requests made without :ref:`minio-tls`.
+SSE-KMS and SSE-S3 do not require TLS between clients and MinIO; MinIO always connects to KES over TLS.
 
 .. _minio-encryption-sse-secure-erasure-locking:
 
