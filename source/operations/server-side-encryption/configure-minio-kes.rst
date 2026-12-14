@@ -41,8 +41,7 @@ Server-Side Object Encryption with KES
       #. Create or modify a MinIO deployment with support for |SSE| using |KES|.
          Defer to the :ref:`Deploy Distributed MinIO <minio-mnmd>` tutorial for guidance on production-ready MinIO deployments.
 
-      #. Use the MinIO Operator Console to create or manage a MinIO Tenant.
-      #. Access the :guilabel:`Encryption` settings for that tenant and configure |SSE| using a :kes-docs:`supported Key Management System <_index.md#supported-kms-targets>`.
+      #. Create or modify the ``spec.kes`` section of a MinIO Tenant to configure |SSE| using a :kes-docs:`supported Key Management System <_index.md#supported-kms-targets>`.
       #. Create a new |EK| for use with |SSE|.
       #. Configure automatic bucket-default :ref:`SSE-KMS <minio-encryption-sse-kms>`.
 

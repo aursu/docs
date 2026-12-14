@@ -125,18 +125,21 @@ You can calculate the maximum number of concurrent requests per node with this f
 
 To calculate the amount of RAM used for each request, use this formula:
 
-   :math:`((2MiB + 128KiB) * driveCount) + (2 * 10MiB) + (2 * 1 MiB)`
+   :math:`((1MiB + 32KiB) * driveCount) + (2 * 1MiB)`
 
-   10MiB is the default erasure block size v1.
+   ``driveCount`` is the number of drives in the largest erasure set of the deployment.
    1 MiB is the default erasure block size v2.
+   Deployments that hold data written with the older erasure block size v1 (10 MiB) add :math:`2 * 10MiB` to each request.
 
-The following table lists the maximum concurrent requests on a node based on the number of host drives and the *free* system RAM:
+``totalRam`` is the memory MinIO allows itself: 90% of the container's memory limit, or of the available system memory.
+
+The following table lists the maximum concurrent requests on a node based on the number of drives per erasure set and that memory:
 
 .. list-table::
    :header-rows: 1
    :width: 100%
 
-   * - Number of Drives
+   * - Drives per Erasure Set
      - 32 GiB of RAM
      - 64 GiB of RAM
      - 128 GiB of RAM
@@ -144,25 +147,25 @@ The following table lists the maximum concurrent requests on a node based on the
      - 512 GiB of RAM
 
    * - 4 Drives
-     - 1,074 
-     - 2,149 
-     - 4,297 
-     - 8,595 
-     - 17,190 
+     - 5,349
+     - 10,699
+     - 21,399
+     - 42,799
+     - 85,598
 
    * - 8 Drives
-     - 840 
-     - 1,680 
-     - 3,361 
-     - 6,722 
-     - 13,443 
+     - 3,196
+     - 6,393
+     - 12,787
+     - 25,575
+     - 51,150
 
    * - 16 Drives
-     - 585 
-     - 1,170 
-     - 2.341 
-     - 4,681 
-     - 9,362 
+     - 1,771
+     - 3,542
+     - 7,084
+     - 14,169
+     - 28,339
 
 The following table provides general guidelines for allocating memory for use by MinIO based on the total amount of local storage on the node:
 

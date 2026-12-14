@@ -75,9 +75,18 @@ Configure MinIO with OpenID External Identity Management
    You can also configure ``RoleArn``-based functionality where all authenticated users have a single policy dictated by the ``role_policy`` setting.
    For example, set ``role_policy="readOnly"`` to assign all authenicated users the built-in read-only policy.
 
-2. Review the MinIO Server logs
+   MinIO accepts a token only if its ``iss`` claim matches the issuer of the provider's discovery document.
+   If the provider issues tokens with a different issuer, for example behind a proxy, set :mc-conf:`issuer <identity_openid.issuer>` to that issuer.
 
-   The MinIO process restarts as part of the new configuration.
+2. Restart MinIO and review the server logs
+
+   Restart the deployment to apply the new configuration:
+
+   .. code-block:: shell
+      :class: copyable
+
+      mc admin service restart ALIAS
+
    Examine the logs to ensure the OIDC configuration persisted successfully.
 
    If configuring ``role_policy`` for one or more configurations, the output includes an ARN for use with the STS API.

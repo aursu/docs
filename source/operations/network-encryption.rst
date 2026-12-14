@@ -67,9 +67,7 @@ cert-manager Certificate Management
    For instructions for deploying the MinIO Operator and tenants using cert-manager, refer to the :ref:`cert-manager page <minio-certmanager>`.
 
 Manual Certificate Management
-   The Tenant CRD spec ``spec.externalCertsSecret`` supp      .. include:: /includes/common/common-configure-keycloak-identity-management.rst
-               :start-after: start-configure-keycloak-minio-cli
-      orts specifying either ``opaque`` or ``kubernetes.io/tls`` type :kube-docs:`secrets <concepts/configuration/secret/#secret-types>` containing the ``private.key`` and ``public.crt`` to use for TLS.
+   The Tenant CRD spec ``spec.externalCertSecret`` supports specifying either ``opaque`` or ``kubernetes.io/tls`` type :kube-docs:`secrets <concepts/configuration/secret/#secret-types>` containing the ``private.key`` and ``public.crt`` to use for TLS.
 
    You can specify multiple certificates to support Tenants which have multiple assigned hostnames.
 
@@ -96,14 +94,15 @@ You can specify multiple CAs in a single certificate, as long as you maintain th
 
    The ``public.crt`` file must correspond to a valid TLS certificate containing one or more CA definitions.
 
-2. Restart the Operator
+2. Check that the Operator loaded the CAs
 
-   Once created, you must restart the Operator to load the new CAs:
+   The Operator watches secrets whose name starts with ``operator-ca-tls`` in its namespace and loads their CAs without a restart.
+   Its log reports the change:
 
    .. code-block:: shell
       :class: copyable
 
-      kubectl rollout restart deployments.apps/minio-operator -n minio-operator
+      kubectl -n minio-operator logs deployment/minio-operator | grep operator-ca-tls
 
 Third-Party Certificate Authorities
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,8 +113,9 @@ You can add, update, or remove CAs from the tenant at any time.
 You must restart the MinIO Tenant for the changes to the configured CAs to apply.
 
 The Operator places the specified CAs on each MinIO Server pod such that all pods have a consistent set of trusted CAs. 
+MinIO trusts them for its own TLS connections to other services, such as KES, identity providers, or replication and notification targets.
 
-If the MinIO Server cannot match an incoming client's TLS certificate issuer against any of the available CAs, the server rejects the connection as invalid.
+If MinIO cannot match the issuer of a service's TLS certificate against the OS trust store or any of the available CAs, it rejects the connection as invalid.
 
 .. _minio-tls-baremetal:
 
@@ -193,7 +193,7 @@ If the provided file is not an X.509 certificate, MinIO ignores it and may retur
 Third-Party Certificate Authorities
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The MinIO Server validates the TLS certificate presented by each connecting client against the host system's trusted root certificate store.
+The MinIO Server validates the TLS certificates of the services it connects to, such as KES, identity providers, or replication and notification targets, against the host system's trusted root certificate store and the CAs in the ``/certs/CAs`` folder.
 
 Place the CA certificates in the ``/certs/CAs`` folder.
 The root path for this folder depends on whether you use the default certificate path *or* a custom certificate path (:mc-cmd:`minio server --certs-dir` or ``-S``)
@@ -204,7 +204,7 @@ The root path for this folder depends on whether you use the default certificate
 
       .. code-block:: shell
 
-         mv myCA.crt ${HOME}/certs/CAs
+         mv myCA.crt ${HOME}/.minio/certs/CAs
 
    .. tab-item:: Custom Certificate Path
 
@@ -216,7 +216,7 @@ The root path for this folder depends on whether you use the default certificate
 
 Place the certificate file for each CA into the ``/CAs`` subdirectory.
 Ensure all hosts in the MinIO deployment have a consistent set of trusted CAs in that directory.
-If the MinIO Server cannot match an incoming client's TLS certificate issuer against any of the available CAs, the server rejects the connection as invalid.
+If MinIO cannot match the issuer of a service's TLS certificate against the OS trust store or any of the available CAs, it rejects the connection as invalid.
 
 .. _minio-TLS-supported-cipher-suites:
 

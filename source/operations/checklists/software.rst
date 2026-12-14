@@ -104,5 +104,4 @@ Post Install Tasks
    :width: 100%
 
    * - :octicon:`circle`
-     - | Authenticate to MinIO with :ref:`Security Token Service (STS) <minio-security-token-service>`
-       | Enabling this requires MinIO support.
+     - Authenticate to MinIO with :ref:`Security Token Service (STS) <minio-security-token-service>`
