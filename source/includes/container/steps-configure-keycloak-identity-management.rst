@@ -81,10 +81,14 @@ The following command starts the MinIO Container and attaches it to the ``minio-
    podman run -dt \
           --name minio-server \
           --pod minio-keycloak \
+          -e MINIO_ROOT_USER=minioadmin \
+          -e MINIO_ROOT_PASSWORD=minioadmin \
           ghcr.io/aursu/minio server /mnt/data --console-address :9001
 
+The image does not start without root credentials: for anything but a local test, choose your own values.
+
 Go to ``localhost:9001`` to access the MinIO Console.
-Log in using the default credentials ``minioadmin:minioadmin``.
+Log in with the credentials ``minioadmin:minioadmin`` that the command sets.
 
 7) Configure MinIO for Keycloak Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

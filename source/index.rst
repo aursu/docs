@@ -40,6 +40,7 @@ Quickstart
          :class: copyable
 
          docker run -d --name minio-sandbox -p 9000:9000 -p 9001:9001 \
+           -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
            ghcr.io/aursu/minio server /data --console-address :9001
 
       Follow the :mc:`mc` CLI :ref:`installation guide <mc-install>` to install the utility on your local host,
@@ -65,8 +66,9 @@ Quickstart
 
       .. important::
 
-         The sandbox uses the default credentials ``minioadmin`` / ``minioadmin`` and keeps its data
+         The sandbox sets the credentials ``minioadmin`` / ``minioadmin`` and keeps its data
          inside the container. Use it for evaluation only; ``docker rm -f minio-sandbox`` removes it.
+         The image does not start without root credentials: for anything but a local test, choose your own values.
 
    .. tab-item:: Baremetal
 

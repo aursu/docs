@@ -138,7 +138,7 @@ To log in with credentials generated using a :ref:`Security Token Service (STS) 
 
    Start the local sandbox of the :doc:`Quickstart </index>` and open
    http://localhost:9001. Log in with the username ``minioadmin`` and the
-   password ``minioadmin``. You can also access this deployment using
+   password ``minioadmin`` that the sandbox command sets. You can also access this deployment using
    :mc:`mc` and the ``myminio`` alias.
 
 Documentation
