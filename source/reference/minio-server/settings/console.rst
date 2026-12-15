@@ -132,14 +132,20 @@ Session Duration
 
          Specify the duration of a browser session for working with the MinIO Console.
 
-         MinIO supports the following units of time measurement:
+         Use the units ``s``, ``m`` and ``h``, for example ``90m`` or ``8h``.
+         The Console ignores a value it cannot parse, such as ``7d``, and behaves as without this setting.
 
-         - ``s`` - seconds, "60s"
-         - ``m`` - minutes, "60m"
-         - ``h`` - hours, "24h"
-         - ``d`` - days, "7d"
-      
-         Defaults to ``12h``.
+         Without this setting:
+
+         - a session that signs in with a user name and password lasts ``12h``;
+         - a session that signs in through an :ref:`OpenID Connect <minio-external-identity-management-openid>` provider (SSO) lasts as long as the provider's access token, at least 15 minutes and at most ``12h``.
+           With Keycloak's default access token lifetime of 5 minutes, users sign in again every 15 minutes.
+
+         Set this variable to give SSO sessions a fixed duration, for example ``8h``.
+         On Kubernetes, set it in the Tenant's ``spec.env``.
+
+         If ``MINIO_STS_DURATION`` is set, the Console uses that value instead.
+         ``MINIO_STS_DURATION`` also replaces the requested duration of every ``AssumeRoleWithWebIdentity`` call, for all OpenID clients, not only the Console.
 
    .. tab-item:: Configuration Setting
 
