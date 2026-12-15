@@ -247,6 +247,9 @@ The remaining subsections document actions for more advanced S3 operations:
 
    MinIO refuses a force-delete that names a version (``400 InvalidArgument``) and a force-delete in a bucket with object locking enabled.
 
+   :mc:`mc` releases before :aursu-git:`RELEASE.2026-12-15T01-27-25Z.aursu.9 <mc/releases/tag/RELEASE.2026-12-15T01-27-25Z.aursu.9>` refuse a policy file that lists ``s3:ForceDeleteObject`` (``unsupported action``) in the commands that take ``--policy``, such as :mc:`mc admin accesskey create`.
+   The ``mc`` bundled in the MinIO image of :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>` is such a release.
+
    .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
 
       Earlier releases check only :policy-action:`s3:DeleteObject` on the object for a force-delete.

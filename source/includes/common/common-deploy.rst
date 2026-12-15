@@ -11,7 +11,7 @@ The following example provides a starting environment file:
 
    # MINIO_ROOT_USER and MINIO_ROOT_PASSWORD sets the root account for the MinIO server.
    # This user has unrestricted permissions to perform S3 and administrative API operations on any resource in the deployment.
-   # Omit to use the default values 'minioadmin:minioadmin'.
+   # Omitted, the minio binary uses 'minioadmin:minioadmin'; the MinIO container image does not start.
    # MinIO recommends setting non-default values as a best practice, regardless of environment
 
    MINIO_ROOT_USER=myminioadmin
@@ -69,7 +69,7 @@ The following example provides a starting environment file:
 
    # MINIO_ROOT_USER and MINIO_ROOT_PASSWORD sets the root account for the MinIO server.
    # This user has unrestricted permissions to perform S3 and administrative API operations on any resource in the deployment.
-   # Omit to use the default values 'minioadmin:minioadmin'.
+   # Omitted, the minio binary uses 'minioadmin:minioadmin'; the MinIO container image does not start.
    # MinIO recommends setting non-default values as a best practice, regardless of environment.
 
    MINIO_ROOT_USER=myminioadmin
