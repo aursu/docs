@@ -53,13 +53,16 @@ For **flag based filters**
    :width: 100%
 
    * - ``newerThan:`` 
-     - A string representing a length of time in ``#h#m#s`` format.
+     - A string representing a length of time in ``#d#h#s`` format.
        
        Keys rotate only for objects newer than the specified length of time.
-       For example, ``168h``, ``24h``, ``132h30s`` are valid strings.
-       Unlike the ``replicate`` and ``expire`` jobs, ``keyrotate`` does not accept days (``7d``): MinIO refuses the job.
+       For example, ``7d``, ``24h``, ``5d12h30s`` are valid strings.
+
+       .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
+
+          Earlier releases refuse days (``d``) and weeks (``w``) here: use hours with them.
    * - ``olderThan:`` 
-     - A string representing a length of time in ``#h#m#s`` format.
+     - A string representing a length of time in ``#d#h#s`` format.
        
        Keys rotate only for objects older than the specified length of time.
    * - ``createdAfter:`` 
@@ -79,7 +82,11 @@ For **flag based filters**
      - Rotate keys only for objects with metadata that match the specified ``key:`` and ``value:``.  
    * - ``kmskeyid:``
      - Rotate keys only for objects with a KMS key-id that match the specified value.  
-       MinIO ignores a ``kmskey:`` field, so a filter under that name rotates the keys of all objects.  
+       MinIO also takes the name ``kmskey:``, which the template of :mc:`mc batch generate` uses, and refuses a job in which ``kmskey:`` and ``kmskeyid:`` name different keys.
+
+       .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
+
+          Earlier releases ignore ``kmskey:``, so a filter under that name rotates the keys of all objects.
        This is only applicable for the ``sse-kms`` type. 
 
 For **notifications**
@@ -111,7 +118,8 @@ Sample YAML Description File for a ``keyrotate`` Job Type
 ---------------------------------------------------------
 
 Use :mc:`mc batch generate` to create a basic ``keyrotate`` batch job for further customization.
-The generated template uses ``"7d"`` for ``newerThan`` and ``olderThan`` and ``kmskey`` for the key-id filter: change them to hours and to ``kmskeyid`` as the sample below does.
+The generated template uses ``"7d"`` for ``newerThan`` and ``olderThan`` and ``kmskey`` for the key-id filter; MinIO accepts both.
+Replace its placeholder values, such as ``"date"``, before you start the job.
 
 .. literalinclude:: /includes/code/keyrotate.yaml
    :language: yaml
