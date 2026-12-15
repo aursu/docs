@@ -63,11 +63,15 @@ They are listed here for historical reference only.
 
    .. deprecated:: RELEASE.2021-04-22T15-44-28Z
 
+   MinIO no longer reads this variable.
+
    To perform root credential rotation, modify the :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` environment variables.
 
 .. envvar:: MINIO_OPERATOR_DEPLOYMENT_NAME
 
    .. deprecated:: Operator 6.0.4
+
+   The Operator no longer reads this variable.
 
    Specifies the namespace to create and use for Operator.
 
@@ -77,23 +81,86 @@ They are listed here for historical reference only.
 
    .. deprecated:: RELEASE.2021-04-22T15-44-28Z
 
+   MinIO no longer reads this variable.
+
    To perform root credential rotation, modify the :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` environment variables.
 
-.. envvar:: MINIO_SERVER_URL
+Old Names Still Read
+~~~~~~~~~~~~~~~~~~~~
 
-   .. deprecated:: RELEASE.2024-05-10T01-41-38Z
+MinIO still reads the following old names.
+Use the replacement instead; where both are set, the entry says which one wins.
 
-   The `fully qualified domain name <https://en.wikipedia.org/wiki/Fully_qualified_domain_name>`__ (FQDN) the MinIO Console uses for connecting to the MinIO Server.
+.. envvar:: MINIO_COMPRESS
 
-   For the Console to function correctly, the MinIO server URL *must* be the FQDN of the host, resolveable, and reachable.
+   Replaced by :envvar:`MINIO_COMPRESSION_ENABLE`, which takes precedence, as does ``MINIO_COMPRESS_ENABLE``.
 
-   If the specified value does not resolve to the MinIO server, logins via the MinIO Console fail and return a network error after a wait period.
-   Older versions of the Console may return a generic 'Invalid Login' error instead.
-   Unset the value *or* address the FQDN resolution issue to allow Console logins to proceed.
-   This setting may be required if:
+.. envvar:: MINIO_COMPRESS_ENABLE
 
-   - The MinIO Server uses a TLS certificate that does not include the host local IP(s) in the certificate Subject Alternative Name (SAN).
+   Replaced by :envvar:`MINIO_COMPRESSION_ENABLE`, which takes precedence.
 
-   or
+.. envvar:: MINIO_COMPRESS_ALLOW_ENCRYPTION
 
-   - The Console must use a specific hostname to connect or reference the MinIO Server, such as due to a reverse proxy or similar configuration.
+   Replaced by :envvar:`MINIO_COMPRESSION_ALLOW_ENCRYPTION`, which takes precedence.
+
+.. envvar:: MINIO_COMPRESS_EXTENSIONS
+
+   Replaced by :envvar:`MINIO_COMPRESSION_EXTENSIONS`.
+   The released MinIO does not apply the value of the old variable: it only applies the new one again.
+
+.. envvar:: MINIO_COMPRESS_MIMETYPES
+
+   Replaced by :envvar:`MINIO_COMPRESSION_MIME_TYPES`.
+   If set, the old variable takes precedence over the new one.
+
+.. envvar:: MINIO_COMPRESS_MIME_TYPES
+
+   Replaced by :envvar:`MINIO_COMPRESSION_MIME_TYPES`.
+   If set, it takes precedence over the new variable and over ``MINIO_COMPRESS_MIMETYPES``.
+
+.. envvar:: MINIO_SCANNER_DELAY
+
+   Replaced by :envvar:`MINIO_SCANNER_SPEED`.
+   The released MinIO always applies the speed setting, so this variable, ``MINIO_SCANNER_MAX_WAIT``, ``MINIO_SCANNER_CYCLE``, ``MINIO_CRAWLER_DELAY``, ``MINIO_CRAWLER_MAX_WAIT`` and the ``scanner delay``, ``max_wait`` and ``cycle`` keys have no effect.
+
+.. envvar:: MINIO_REGION
+
+   Replaced by :envvar:`MINIO_SITE_REGION`.
+   If set, the old variable takes precedence over the new one.
+   The released MinIO ignores ``MINIO_REGION_NAME``.
+
+.. envvar:: MINIO_ENDPOINTS
+
+   Replaced by :envvar:`MINIO_VOLUMES`.
+   MinIO reads it only when neither ``MINIO_ARGS`` nor :envvar:`MINIO_VOLUMES` is set.
+
+.. envvar:: MINIO_POLICY_OPA_URL
+
+   Replaced by :envvar:`MINIO_POLICY_PLUGIN_URL`, with ``MINIO_POLICY_OPA_AUTH_TOKEN`` replaced by :envvar:`MINIO_POLICY_PLUGIN_AUTH_TOKEN`.
+   MinIO uses the OPA settings only when no access management plugin URL is set.
+   The same applies to the ``policy_opa url`` and ``auth_token`` keys and to the older ``MINIO_IAM_OPA_URL`` and ``MINIO_IAM_OPA_AUTHTOKEN``, which take precedence over them.
+
+.. envvar:: MINIO_ROOTDISK_THRESHOLD_SIZE
+
+   Replaced by :envvar:`MINIO_ROOTDRIVE_THRESHOLD_SIZE`, which takes precedence.
+
+.. envvar:: MINIO_LOGGER_HTTP_ENDPOINT
+
+   Replaced by :envvar:`MINIO_LOGGER_WEBHOOK_ENDPOINT`.
+   MinIO creates a server log webhook target from it, also with an ``_ID`` suffix.
+   Such a target takes precedence over the ``logger_webhook`` settings of the same target.
+
+.. envvar:: MINIO_AUDIT_LOGGER_HTTP_ENDPOINT
+
+   Replaced by :envvar:`MINIO_AUDIT_WEBHOOK_ENDPOINT`.
+   MinIO creates an audit log webhook target from it, also with an ``_ID`` suffix.
+   Such a target takes precedence over the ``audit_webhook`` settings of the same target.
+
+.. envvar:: MINIO_DELETE_CLEANUP_INTERVAL
+
+   Replaced by :envvar:`MINIO_API_DELETE_CLEANUP_INTERVAL`, which takes precedence.
+
+.. envvar:: MINIO_API_TRANSITION_WORKERS
+
+   Replaced by :envvar:`MINIO_ILM_TRANSITION_WORKERS`.
+   This variable and the ``api transition_workers`` key, ``100`` by default, apply only when the ILM setting is not set.
