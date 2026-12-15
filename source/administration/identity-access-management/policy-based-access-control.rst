@@ -239,6 +239,18 @@ The remaining subsections document actions for more advanced S3 operations:
    
    Controls access to the :s3-api:`DeleteObject <API_DeleteObject.html>` S3 API operation.
 
+.. policy-action:: s3:ForceDeleteObject
+
+   Controls access to the :s3-api:`DeleteObject <API_DeleteObject.html>` S3 API operation with the ``x-minio-force-delete`` header, which removes every version of the object and every object under ``<object>/`` (``mc rm --force --purge``).
+   MinIO checks it on the object, and checks it with :policy-action:`s3:DeleteObject` on ``<object>/*``.
+   ``s3:*`` includes it.
+
+   MinIO refuses a force-delete that names a version (``400 InvalidArgument``) and a force-delete in a bucket with object locking enabled.
+
+   .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
+
+      Earlier releases check only :policy-action:`s3:DeleteObject` on the object for a force-delete.
+
 .. policy-action:: s3:GetObject
    
    Controls access to the :s3-api:`GetObject <API_GetObject.html>` S3 API operation.

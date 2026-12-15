@@ -174,6 +174,14 @@ For more about how rebalancing works, see :ref:`managing objects across a deploy
 
 Likewise, MinIO does not write to pools in a decommissioning process.
 
+A new version of an existing object goes to the pool that holds the object, not by free space.
+If that pool has no room by the rule above, the write fails with ``507 Insufficient Storage``, even if another pool has room.
+An object in a pool that is being decommissioned or rebalanced is placed by free space like a new one.
+
+.. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
+
+   Earlier releases placed a new version of an existing object by free space too, so the versions of one object could spread over several pools.
+
 Expansion is Non-Disruptive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

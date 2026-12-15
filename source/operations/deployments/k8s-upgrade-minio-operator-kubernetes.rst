@@ -24,7 +24,7 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
 
    A Tenant that does not set ``spec.image`` runs the Operator's default MinIO image and moves to the new release's default image in the same upgrade.
    From ``v7.1.1-aursu.8``, the Operator patches that image into every pod at once, and only the MinIO containers restart.
-   For ``v7.1.1-aursu.10`` that is :aursu-git:`RELEASE.2026-12-12T17-34-29Z.aursu.15 <minio/releases/tag/RELEASE.2026-12-12T17-34-29Z.aursu.15>`.
+   For ``v7.1.1-aursu.11`` that is :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>`.
    A Tenant that moves to it from a MinIO release older than :aursu-git:`RELEASE.2026-12-11T23-52-10Z.aursu.14 <minio/releases/tag/RELEASE.2026-12-11T23-52-10Z.aursu.14>` needs the steps in :ref:`minio-k8s-upgrade-minio-tenant`.
    Set ``spec.image`` before the upgrade if the Tenant should keep its image.
 

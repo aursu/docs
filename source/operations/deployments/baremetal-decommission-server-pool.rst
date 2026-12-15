@@ -128,6 +128,14 @@ Complete any planned :ref:`hardware expansion <expand-minio-distributed>` prior 
 Decommissioning requires that a cluster's topology remain stable throughout the pool draining process.
 Do **not** attempt to perform expansion and decommission changes in a single step.
 
+Upgrade Every Server First
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run the same MinIO release on every server before you start a decommission or a rebalance.
+A server on an older release walks and cleans up its drives the old way: on releases before :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>`, objects stored under the name of another object (``k/...`` next to ``k``) can be lost.
+
+Objects nested under an object stored in the ``xl.json`` format of MinIO releases before 2020 are not moved: they stay on the decommissioned pool.
+
 Decommissioning is Resumable
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -363,6 +371,12 @@ to restart the MinIO service:
 Once the deployment is online, use :mc:`mc admin info` to confirm the
 uptime of all remaining servers in the deployment.
 
+.. important::
+
+   Restart the remaining servers without the decommissioned pool before you switch off its servers.
+   Until they restart, lifecycle "expire all versions", batch expiry, and a further decommission or rebalance that moves a delete marker or a version in a remote tier wait for the decommissioned pool and fail.
+
+
 .. _minio-decommission-multiple-pools:
 
 Decommission Multiple Server Pools
@@ -543,3 +557,9 @@ Issue the following commands on each node **simultaneously** in the deployment t
    :end-before: end-nondisruptive-upgrade-desc
 
 Once the deployment is online, use :mc:`mc admin info` to confirm the uptime of all remaining servers in the deployment.
+
+.. important::
+
+   Restart the remaining servers without the decommissioned pool before you switch off its servers.
+   Until they restart, lifecycle "expire all versions", batch expiry, and a further decommission or rebalance that moves a delete marker or a version in a remote tier wait for the decommissioned pool and fail.
+
