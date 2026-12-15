@@ -374,7 +374,7 @@ On successful startup, the MinIO process emits a summary of the deployment that 
    MinIO Object Storage Server
    Copyright: 2015-2026 MinIO, Inc.
    License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-   Version: RELEASE.2026-12-12T17-34-29Z.aursu.15 (go1.27.5 linux/amd64)
+   Version: RELEASE.2026-12-14T23-54-00Z.aursu.16 (go1.27.5 linux/amd64)
 
    API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000
 
