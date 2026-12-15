@@ -217,6 +217,7 @@ See :ref:`mc-sql-csv-format` for more information on CSV formatting fields.
 For ``.json`` file types, use :mc-cmd:`mc sql --json-input` to specify the JSON data format.
 
 For ``.parquet`` file types, :mc:`mc sql` automatically interprets the data format.
+MinIO answers queries on Parquet objects only with :envvar:`MINIO_API_SELECT_PARQUET` set to ``on``.
 
 :mc:`mc sql` determines the type by the file extension of the target object.
 For example, an object named ``data.json`` is interpreted as a JSON file.

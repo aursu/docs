@@ -446,3 +446,47 @@ Prometheus Auth Token
 
       This setting does not have a configuration variable setting.
       Use the Environment Variable instead.
+
+Prometheus Extra Labels
+~~~~~~~~~~~~~~~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_PROMETHEUS_EXTRA_LABELS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+Additional label filters the Console adds to its Prometheus queries, for a Prometheus that scrapes several deployments.
+Used only together with :envvar:`MINIO_PROMETHEUS_URL`; MinIO passes the value to the Console unchanged.
+
+Console Debug Log Level
+-----------------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_CONSOLE_DEBUG_LOGLEVEL
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The debug log level of the embedded Console.
+MinIO passes the value to the Console unchanged.

@@ -165,6 +165,8 @@ The command accepts the following arguments:
 
    If omitted, :mc:`minio <minio server>` binds to port ``9000`` on all configured IPv4 addresses, IPv6 addresses, and hostnames on the host machine.
 
+   You can also set the address in the ``MINIO_ADDRESS`` environment variable.
+
 .. mc-cmd:: --console-address
    :optional:
 
@@ -172,6 +174,8 @@ The command accepts the following arguments:
 
    Omit to direct MinIO to generate a dynamic port at server startup. 
    The MinIO server outputs the port to the system log.
+
+   You can also set the address in the ``MINIO_CONSOLE_ADDRESS`` environment variable.
 
 .. mc-cmd:: --ftp
    :optional:
@@ -424,6 +428,7 @@ If you set both a configuration value and the matching environment variable, Min
    /reference/minio-server/settings/metrics-and-logging 
    /reference/minio-server/settings/notifications 
    /reference/minio-server/settings/iam 
+   /reference/minio-server/settings/heal
    /reference/minio-server/settings/ilm 
    /reference/minio-server/settings/kes 
    /reference/minio-server/settings/object-lambda
