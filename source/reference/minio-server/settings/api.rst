@@ -292,8 +292,11 @@ O_DIRECT
       .. mc-conf:: api odirect
          :delimiter: " "
 
-Set ``off`` to stop MinIO from using ``O_DIRECT`` for writes where it otherwise would.
+Whether MinIO uses ``O_DIRECT`` for writes where it otherwise would.
 Do not turn it off without testing first.
+
+The released MinIO stops using ``O_DIRECT`` only when this setting is ``off`` **and** ``MINIO_API_DISABLE_ODIRECT`` is ``on``; either one alone has no effect.
+Set both as environment variables: ``mc admin config set`` cannot set the ``api disable_odirect`` key.
 
 Defaults to ``on``.
 

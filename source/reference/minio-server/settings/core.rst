@@ -147,6 +147,43 @@ Domain
          :start-after: start-minio-settings-no-config-option
          :end-before: end-minio-settings-no-config-option
 
+Server URL
+----------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_SERVER_URL
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The URL of the MinIO Server, such as ``https://minio.example.net:9000``, that the embedded MinIO Console uses for connecting to it.
+Use the `fully qualified domain name <https://en.wikipedia.org/wiki/Fully_qualified_domain_name>`__ (FQDN) of the host.
+
+For the Console to function correctly, the MinIO server URL *must* be the FQDN of the host, resolveable, and reachable.
+
+If the specified value does not resolve to the MinIO server, logins via the MinIO Console fail and return a network error after a wait period.
+Older versions of the Console may return a generic 'Invalid Login' error instead.
+Unset the value *or* address the FQDN resolution issue to allow Console logins to proceed.
+This setting may be required if:
+
+- The MinIO Server uses a TLS certificate that does not include the host local IP(s) in the certificate Subject Alternative Name (SAN).
+
+or
+
+- The Console must use a specific hostname to connect or reference the MinIO Server, such as due to a reverse proxy or similar configuration.
+
+MinIO also uses the value as the API endpoint in its startup message, as the ``x-minio-origin-endpoint`` element of bucket notification events, and as the host of the presigned URLs it sends to :ref:`Object Lambda <minio-server-envvar-object-lambda-webhook>` functions.
+
 Public IPs
 ----------
 
