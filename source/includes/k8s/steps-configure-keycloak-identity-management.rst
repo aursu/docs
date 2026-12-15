@@ -73,6 +73,16 @@
    MinIO should automatically redirect you to the Keycloak login entry.
    Upon successful authentication, Keycloak should redirect you back to the MinIO Console using either the originating Console URL *or* the :guilabel:`Redirect URI` if configured.
 
+   The Console session lasts as long as the Keycloak access token, at least 15 minutes: with Keycloak's default of 5 minutes, users sign in again every 15 minutes.
+   To give the sessions a fixed duration, set :envvar:`MINIO_BROWSER_SESSION_DURATION` in the Tenant's ``spec.env``:
+
+   .. code-block:: yaml
+
+      spec:
+        env:
+          - name: MINIO_BROWSER_SESSION_DURATION
+            value: "8h"
+
 
 #. Generate Application Credentials using the Security Token Service (STS)
 

@@ -131,6 +131,7 @@ The Console defaults to providing a username and password prompt for a :ref:`Min
 
 For deployments with an :ref:`AD/LDAP <minio-external-identity-management-ad-ldap>` identity provider, AD/LDAP users log in with their AD/LDAP username and password in the same prompt.
 For deployments with :ref:`OpenID Connect <minio-external-identity-management-openid>` providers, the login screen shows a single sign-on button with the provider's display name, or :guilabel:`Login with SSO` for several providers.
+A single sign-on session lasts as long as the provider's access token, at least 15 minutes, unless :envvar:`MINIO_BROWSER_SESSION_DURATION` sets a duration.
 To log in with credentials generated using a :ref:`Security Token Service (STS) <minio-security-token-service>` API, select :guilabel:`Use STS` from the :guilabel:`Other Authentication Methods` list and enter the access key, secret key, and session token.
 
 .. admonition:: Try out the Console with a local sandbox
