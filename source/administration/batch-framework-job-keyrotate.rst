@@ -83,11 +83,11 @@ For **flag based filters**
    * - ``kmskeyid:``
      - Rotate keys only for objects with a KMS key-id that match the specified value.  
        MinIO also takes the name ``kmskey:``, which the template of :mc:`mc batch generate` uses, and refuses a job in which ``kmskey:`` and ``kmskeyid:`` name different keys.
+       This is only applicable for the ``sse-kms`` type. 
 
        .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
 
           Earlier releases ignore ``kmskey:``, so a filter under that name rotates the keys of all objects.
-       This is only applicable for the ``sse-kms`` type. 
 
 For **notifications**
 
