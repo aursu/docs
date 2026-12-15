@@ -95,6 +95,9 @@ The path of a file that holds the root user name.
 A path relative to ``/run/secrets/``, as Docker and Podman mount secrets, also works.
 MinIO uses the file in place of :envvar:`MINIO_ROOT_USER`.
 
+The older ``MINIO_ACCESS_KEY_FILE`` and ``MINIO_SECRET_KEY_FILE`` work the same way; if both kinds are set, the root user and password files take precedence.
+The MinIO container image sets all four variables to ``access_key`` and ``secret_key`` in ``/run/secrets/``.
+
 Root Password File
 ------------------
 
@@ -120,9 +123,13 @@ MinIO uses the file in place of :envvar:`MINIO_ROOT_PASSWORD`.
 
 .. warning::
 
-   MinIO ignores a file that does not exist.
-   If no other root credentials are set, the server then starts with the default credentials ``minioadmin`` / ``minioadmin`` and only logs a warning.
-   Check the path of both files.
+   If a credential file named this way does not exist and no other root credentials are set, MinIO refuses to start with the default credentials and lists the missing files.
+   A missing file is not an error when the credentials come from elsewhere, such as :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD`.
+   An empty file always stops the server.
+
+   .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
+
+      Earlier releases ignore a missing or empty file: with no other root credentials, the server starts with the default credentials ``minioadmin`` / ``minioadmin`` and only logs a warning.
 
 .. _minio-disable-root-access:
 
