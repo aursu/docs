@@ -1,6 +1,6 @@
 #. Review the Tenant CRD
 
-   Review the :ref:`Tenant CRD <minio-operator-crd>` ``TenantSpec.kes`` object, the ``TenantSpec.configuration`` object, and the :kes-docs:`KES Configuration reference <tutorials/configuration.md>`.
+   Review the :ref:`Tenant CRD <minio-operator-crd>` ``TenantSpec.kes`` object, the ``TenantSpec.configuration`` object, and the :kes-docs:`KES Configuration reference <tutorials/configuration/>`.
 
    You must prepare all necessary configurations associated to your external Key Management Service of choice before proceeding.
 

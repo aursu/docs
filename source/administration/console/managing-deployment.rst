@@ -69,7 +69,7 @@ The Audit Log section provides an interface for viewing :ref:`audit logs <minio-
 Encryption
 ~~~~~~~~~~
 
-The :guilabel:`Encryption` section allows you to view the status and metrics for configured :kes-docs:`Key Encryption Service <_index.md>` providers.
+The :guilabel:`Encryption` section allows you to view the status and metrics for configured :kes-docs:`Key Encryption Service <>` providers.
 
 .. _minio-console-notifications:
 

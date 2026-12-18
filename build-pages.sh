@@ -9,9 +9,9 @@
 # csplit and ex (vim). Runs from the repository root. The steps follow the
 # Makefile's "mindocs" target:
 #   1. source/conf.py from source/default-conf.py;
-#   2. the latest aursu/minio release tag, the KES and Operator versions, the
-#      metrics lists (from aursu/minio) and the SDK API pages, fetched as the
-#      upstream build does;
+#   2. the latest aursu/minio and aursu/minio-kes release tags, the Operator
+#      version, the metrics lists (from aursu/minio) and the SDK API pages,
+#      fetched as the upstream build does;
 #   3. the theme's CSS and JS (gulp);
 #   4. sphinx-build -b html.
 
@@ -20,13 +20,21 @@ set -euo pipefail
 log() { printf '%s build-pages: %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
 
 # Latest release tag of a GitHub repository, from the releases/latest redirect.
+# A repository without releases redirects to its releases page instead: that
+# is an error, not a version.
 latest_tag() {
-   curl --retry 10 -Ls -o /dev/null -w '%{url_effective}' "https://github.com/$1/releases/latest" | sed 's#.*/releases/tag/##'
+   local url
+   url=$(curl --retry 10 -Ls -o /dev/null -w '%{url_effective}' "https://github.com/$1/releases/latest")
+   case $url in
+      */releases/tag/*) printf '%s\n' "${url##*/releases/tag/}" ;;
+      *) log "no release in $1 (releases/latest led to ${url})"; return 1 ;;
+   esac
 }
 
-# Latest aursu/operator release tag: the fork tags its releases
-# v<upstream version>-aursu.<N> without GitHub Release objects, so
-# releases/latest does not see them.
+# Latest aursu/operator release tag, v<upstream version>-aursu.<N>: the
+# highest such tag in git. The releases have GitHub Releases too (since
+# 2026-12-17), but a Release appears only when the release workflow has run;
+# the tag is there from the push.
 latest_operator_tag() {
    git ls-remote --tags --refs https://github.com/aursu/operator 'v*-aursu.*' \
       | sed 's#.*refs/tags/##' | sort -V | tail -n 1
@@ -37,7 +45,7 @@ configure() {
    cp source/default-conf.py source/conf.py
 
    minio=$(latest_tag aursu/minio)
-   kes=$(latest_tag minio/kes)
+   kes=$(latest_tag aursu/minio-kes)
    operator=$(latest_operator_tag); operator=${operator#v}
    k8s_floor=$(curl --retry 10 -Ls "https://raw.githubusercontent.com/aursu/operator/v${operator}/testing/kind-config-floor.yaml" \
       | grep -F -m 1 'node:v' | awk -F: '{print $3}')
