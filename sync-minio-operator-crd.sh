@@ -14,8 +14,9 @@ set -e
 
 SITE=https://aursu.github.io/minio/
 
-# The fork tags its releases v<upstream version>-aursu.<N> and publishes no
-# GitHub Release objects, so releases/latest does not see them.
+# The fork tags its releases v<upstream version>-aursu.<N>. GitHub Releases
+# exist since v7.1.1-aursu.14 (2026-12-17); the tag is still read from git,
+# which has every release.
 latest_operator_tag() {
    git ls-remote --tags --refs https://github.com/aursu/operator 'v*-aursu.*' \
       | sed 's#.*refs/tags/##' | sort -V | tail -n 1
