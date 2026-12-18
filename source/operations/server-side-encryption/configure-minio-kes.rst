@@ -34,14 +34,14 @@ Server-Side Object Encryption with KES
       :sync: k8s
 
       This procedure assumes you have access to a Kubernetes cluster with an active MinIO Operator installation.
-      For instructions on running KES, see the :kes-docs:`KES docs <tutorials/getting-started.md>`.
+      For instructions on running KES, see the :kes-docs:`KES docs <tutorials/getting-started/>`.
 
       As part of this procedure, you will:
 
       #. Create or modify a MinIO deployment with support for |SSE| using |KES|.
          Defer to the :ref:`Deploy Distributed MinIO <minio-mnmd>` tutorial for guidance on production-ready MinIO deployments.
 
-      #. Create or modify the ``spec.kes`` section of a MinIO Tenant to configure |SSE| using a :kes-docs:`supported Key Management System <_index.md#supported-kms-targets>`.
+      #. Create or modify the ``spec.kes`` section of a MinIO Tenant to configure |SSE| using a :kes-docs:`supported Key Management System <#supported-kms-targets>`.
       #. Create a new |EK| for use with |SSE|.
       #. Configure automatic bucket-default :ref:`SSE-KMS <minio-encryption-sse-kms>`.
 
@@ -49,7 +49,7 @@ Server-Side Object Encryption with KES
       :sync: baremetal
 
       This procedure provides guidance for deploying MinIO configured to use KES and enable :ref:`Server Side Encryption <minio-sse-data-encryption>`.
-      For instructions on running KES, see the :kes-docs:`KES docs <tutorials/getting-started.md>`.
+      For instructions on running KES, see the :kes-docs:`KES docs <tutorials/getting-started/>`.
 
       As part of this procedure, you will:
 
@@ -102,7 +102,7 @@ Ensure KES Access to a Supported KMS Target
    .. tab-item:: Kubernetes
       :sync: k8s
 
-      This procedure assumes an existing :kes-docs:`supported KMS installation <_index.md#supported-kms-targets>` accessible from the Kubernetes cluster.
+      This procedure assumes an existing :kes-docs:`supported KMS installation <#supported-kms-targets>` accessible from the Kubernetes cluster.
 
       - For deployments within the same Kubernetes cluster as the MinIO Tenant, you can use Kubernetes service names to allow the MinIO Tenant to establish connectivity to the target KMS service.
 
@@ -115,7 +115,7 @@ Ensure KES Access to a Supported KMS Target
       :sync: baremetal
 
       This procedure assumes an existing KES installation connected to a supported |KMS| installation accessible, both accessible from the local host.
-      Refer to the installation instructions for your :kes-docs:`supported KMS target <_index.md#supported-kms-targets>` to deploy KES and connect it to a KMS solution.
+      Refer to the installation instructions for your :kes-docs:`supported KMS target <#supported-kms-targets>` to deploy KES and connect it to a KMS solution.
    
 .. admonition:: KES Operations Require Unsealed Target
    :class: important
@@ -128,20 +128,20 @@ Ensure KES Access to a Supported KMS Target
 
    See the documentation for your chosen |KMS| solution for more information on whether unsealing may be required.
 
-Refer to the configuration instruction in the :kes-docs:`KES documentation <_index.md>` for your chosen supported |KMS|:
+Refer to the configuration instruction in the :kes-docs:`KES documentation <>` for your chosen supported |KMS|:
 
-- :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager.md>`
-- :kes-docs:`Azure KeyVault <integrations/azure-keyvault.md>`
-- :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol.md>`
-- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
-- :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager.md>`
-- :kes-docs:`HashiCorp Vault <integrations/hashicorp-vault-keystore.md>`
-- :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust.md>`
+- :kes-docs:`AWS Secrets Manager <integrations/aws-secrets-manager/>`
+- :kes-docs:`Azure KeyVault <integrations/azure-keyvault/>`
+- :kes-docs:`Entrust KeyControl <integrations/entrust-keycontrol/>`
+- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
+- :kes-docs:`Google Cloud Secret Manager <integrations/google-cloud-secret-manager/>`
+- :kes-docs:`HashiCorp Vault <integrations/hashicorp-vault-keystore/>`
+- :kes-docs:`Thales CipherTrust Manager (formerly Gemalto KeySecure) <integrations/thales-ciphertrust/>`
 
 Procedure
 ---------
 
-This procedure provides instructions for configuring and enabling Server-Side Encryption using your selected :kes-docs:`supported KMS solution <_index.md#supported-kms-targets>` in production environments. 
+This procedure provides instructions for configuring and enabling Server-Side Encryption using your selected :kes-docs:`supported KMS solution <#supported-kms-targets>` in production environments. 
 Specifically, this procedure assumes the following:
 
 - An existing production-grade KMS target

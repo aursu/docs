@@ -31,8 +31,8 @@ MinIO supports the following |KMS| as the central key store:
 - :ref:`AWS SecretsManager <minio-sse-aws>`
 - :ref:`Google Cloud SecretManager <minio-sse-gcp>`
 - :ref:`Azure Key Vault <minio-sse-azure>`
-- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms.md>`
-- :kes-docs:`Thales Digital Identity and Security (formerly Gemalto) <integrations/thales-ciphertrust.md>`
+- :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
+- :kes-docs:`Thales Digital Identity and Security (formerly Gemalto) <integrations/thales-ciphertrust/>`
 
 MinIO SSE requires enabling :ref:`minio-tls`. 
 

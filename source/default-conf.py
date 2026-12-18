@@ -76,7 +76,7 @@ extlinks = {
     'gcs-docs'        : ('https://docs.cloud.google.com/storage/docs/%s', None),
     'aks-docs'        : ('https://learn.microsoft.com/en-us/azure/aks/%s', None),
     'azure-docs'      : ('https://learn.microsoft.com/en-us/azure/%s', None),
-    'kes-docs'        : ('https://github.com/aursu/minio-kes-docs/blob/main/content/%s', None),
+    'kes-docs'        : ('https://aursu.github.io/minio/kes/%s', None),
 }
 
 suppress_warnings = [
@@ -205,7 +205,7 @@ rst_prolog = """
 
 .. |podman| replace:: `Podman <https://podman.io/>`__
 
-.. |kes-tag| replace:: `KESLATEST <https://github.com/minio/kes/releases/tag/KESLATEST>`__
+.. |kes-tag| replace:: `KESLATEST <https://github.com/aursu/minio-kes/releases/tag/KESLATEST>`__
 .. |kes-stable| replace:: KESLATEST
 .. |minio-tag| replace:: `MINIOLATEST <https://github.com/aursu/minio/releases/tag/MINIOLATEST>`__
 .. |minio-latest| replace:: MINIOLATEST

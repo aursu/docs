@@ -24,7 +24,7 @@ The commands in this section create the following resources:
      -e KES_SERVER=https://127.0.0.1:7373  \
      -e KES_CLIENT_KEY=/certs/kes-server.key  \
      -e KES_CLIENT_CERT=/certs/kes-server.cert  \
-     quay.io/minio/kes:|kes-stable| server  \
+     ghcr.io/aursu/kes:|kes-stable| server  \
        --auth  \
        --config=/etc/default/kes-config.yaml  \
 
@@ -70,14 +70,14 @@ The following commands create two TLS certificates that expire within 30 days of
 
     podman run --rm  \
       -v |kescertpath|:/certs  \
-      quay.io/minio/kes:|kes-stable| identity new  kes_server \
+      ghcr.io/aursu/kes:|kes-stable| identity new  kes_server \
         --key  /certs/kes-server.key  \
         --cert /certs/kes-server.cert  \
         kes-server
 
     podman run --rm  \
       -v |miniocertpath|:/certs  \
-      quay.io/minio/kes:|kes-stable| identity new minio_server \
+      ghcr.io/aursu/kes:|kes-stable| identity new minio_server \
         --key  /certs/minio-kes.key  \
         --cert /certs/minio-kes.cert  \
         minio-server
@@ -136,9 +136,9 @@ KES automatically creates this key if it does not already exist on the root KMS.
    Refer to the documentation for your chosen KMS solution for more information.
 
 MinIO requires that the |EK| exist on the root KMS *before* performing |SSE| operations using that key. 
-Use :kes-docs:`kes key create <cli/kes-key/create.md>` *or* :mc-cmd:`mc admin kms key create` to create a new |EK| for use with |SSE|.
+Use :kes-docs:`kes key create <cli/kes-key/create/>` *or* :mc-cmd:`mc admin kms key create` to create a new |EK| for use with |SSE|.
 
-The following command uses the :kes-docs:`kes key create <cli/kes-key/create.md>` command to add a new External Key (EK) stored on the root KMS server for use with encrypting the MinIO backend.
+The following command uses the :kes-docs:`kes key create <cli/kes-key/create/>` command to add a new External Key (EK) stored on the root KMS server for use with encrypting the MinIO backend.
 
 .. code-block:: shell
    :class: copyable
@@ -149,7 +149,7 @@ The following command uses the :kes-docs:`kes key create <cli/kes-key/create.md>
      -e KES_SERVER=https://127.0.0.1:7373  \
      -e KES_CLIENT_KEY=/certs/minio-kes.key  \
      -e KES_CLIENT_CERT=/certs/minio-kes.cert  \
-     kes:|kes-stable| key create -k my-new-encryption-key
+     ghcr.io/aursu/kes:|kes-stable| key create -k my-new-encryption-key
 
 You can specify any key name as appropriate for your use case, such as a bucket-specific key ``minio-mydata-key``.
 
