@@ -43,25 +43,24 @@ Procedure
    .. code-block:: shell
 
       API: http://192.0.2.10:9000  http://127.0.0.1:9000
-      RootUser: minioadmin
-      RootPass: minioadmin
+         RootUser: minioadmin
+         RootPass: minioadmin
 
-      Console: http://192.0.2.10:9001 http://127.0.0.1:9001
-      RootUser: minioadmin
-      RootPass: minioadmin
+      WebUI: http://192.0.2.10:9001 http://127.0.0.1:9001
+         RootUser: minioadmin
+         RootPass: minioadmin
 
-      Command-line: https://docs.min.io/community/minio-object-store/reference/minio-mc.html
-         $ mc alias set myminio http://192.0.2.10:9000 minioadmin minioadmin
+      CLI: https://aursu.github.io/minio/reference/minio-mc.html#quickstart
+         $ mc alias set 'myminio' 'http://192.0.2.10:9000' 'minioadmin' 'minioadmin'
 
-      Documentation: https://docs.min.io/community/minio-object-store/index.html
-
-      WARNING: Detected default credentials 'minioadmin:minioadmin', we recommend that you change these values with 'MINIO_ROOT_USER' and 'MINIO_ROOT_PASSWORD' environment variables.
+      Docs: https://aursu.github.io/minio/
+      WARN: Detected default credentials, we recommend that you change these values with 'MINIO_ROOT_USER' and 'MINIO_ROOT_PASSWORD' environment variables. While the default credentials are in use, anyone can forge Console sessions
 
 #. **Connect Your Browser to the MinIO Server**
 
    Open http://127.0.0.1:9000 in a web browser to access the :ref:`MinIO Console <minio-console>`. 
    You can alternatively enter any of the network addresses specified as part of the server command output.
-   For example, :guilabel:`Console: http://192.0.2.10:9001 http://127.0.0.1:9001` in the example output indicates two possible addresses to use for connecting to the Console.
+   For example, :guilabel:`WebUI: http://192.0.2.10:9001 http://127.0.0.1:9001` in the example output indicates two possible addresses to use for connecting to the Console.
 
    While the port ``9000`` is used for connecting to the API, MinIO automatically redirects browser access to the MinIO Console.
 

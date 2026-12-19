@@ -321,6 +321,10 @@ In-place Update
 
 Set to ``off`` to refuse :mc-cmd:`mc admin update` on this deployment and to drop the update notice from the startup messages.
 
+.. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+   ``off`` also closes the internode routes that verify and commit an update.
+
 Defaults to ``on``.
 
 Update Mirrors

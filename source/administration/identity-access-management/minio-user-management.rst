@@ -84,7 +84,9 @@ following environment variables:
 - :envvar:`MINIO_ROOT_PASSWORD`
 
 Rotating the root user credentials requires updating either or both variables
-for all MinIO servers in the deployment. Specify *long, unique, and random*
+for all MinIO servers in the deployment.
+Rotating them also ends every :ref:`MinIO Console <minio-console>` session and every pending SSO login: the Console derives its session keys from the root credentials.
+Specify *long, unique, and random*
 strings for root credentials. Exercise all possible precautions in storing the
 access key and secret key, such that only known and trusted individuals who
 *require* superuser access to the deployment can retrieve the ``root``

@@ -51,6 +51,9 @@ The command also supports using a private mirror server for environments where t
    - A blank ``MINIO_UPDATE_MINISIGN_PUBKEY`` no longer turns the signature
      check off: the update is refused.
    - No server installs the new binary unless every server verified it.
+     If the install then fails on one server, no server restarts, and the
+     servers that already installed it keep the new binary on disk until
+     they are restarted by hand.
    - An aursu.17 server cannot coordinate an update to aursu.18: the aursu.18
      servers refuse it. Update to aursu.18 by replacing the binary or the
      image; from aursu.18 on, :mc-cmd:`mc admin update` works again.

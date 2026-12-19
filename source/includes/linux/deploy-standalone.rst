@@ -43,21 +43,20 @@ to the following:
 .. code-block:: shell
 
    API: http://192.0.2.10:9000  http://127.0.0.1:9000
-   RootUser: minioadmin 
-   RootPass: minioadmin 
+      RootUser: minioadmin
+      RootPass: minioadmin
 
-   Console: http://192.0.2.10:9001 http://127.0.0.1:9001     
-   RootUser: minioadmin 
-   RootPass: minioadmin 
+   WebUI: http://192.0.2.10:9001 http://127.0.0.1:9001
+      RootUser: minioadmin
+      RootPass: minioadmin
 
-   Command-line: https://docs.min.io/community/minio-object-store/reference/minio-mc.html
-      $ mc alias set myminio http://192.0.2.10:9000 minioadmin minioadmin
+   CLI: https://aursu.github.io/minio/reference/minio-mc.html#quickstart
+      $ mc alias set 'myminio' 'http://192.0.2.10:9000' 'minioadmin' 'minioadmin'
 
-   Documentation: https://docs.min.io/community/minio-object-store/index.html
+   Docs: https://aursu.github.io/minio/
+   WARN: Detected default credentials, we recommend that you change these values with 'MINIO_ROOT_USER' and 'MINIO_ROOT_PASSWORD' environment variables. While the default credentials are in use, anyone can forge Console sessions
 
-   WARNING: Detected default credentials 'minioadmin:minioadmin', we recommend that you change these values with 'MINIO_ROOT_USER' and 'MINIO_ROOT_PASSWORD' environment variables
-
-Open your browser to any of the listed :guilabel:`Console` addresses to open the
+Open your browser to any of the listed :guilabel:`WebUI` addresses to open the
 :ref:`MinIO Console <minio-console>` and log in with the :guilabel:`RootUser`
 and :guilabel:`RootPass`.
 

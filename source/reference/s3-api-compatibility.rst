@@ -15,6 +15,51 @@ For reference documentation on any given API, see the corresponding documentatio
 
    MinIO strongly recommends using an :ref:`S3-Compatible SDK <minio-drivers>` for performing object storage operations.
 
+.. _minio-s3-request-signing:
+
+Request Signing
+---------------
+
+MinIO acts only on the request parts a signature covers.
+It refuses a request that carries a part the signature does not cover and that would change what the request does.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+   :width: 100%
+
+   * - Request
+     - Refused with
+   * - A Signature V4 request, presigned, signed in the ``Authorization`` header or streamed in chunks, with an ``x-amz-*`` or ``x-minio-*`` header that its ``SignedHeaders`` does not list.
+       ``x-amz-content-sha256`` is exempt: its value is part of the signature as the payload hash.
+       ``X-Minio-Internal-*`` headers are set by the server and are exempt.
+     - ``400 AccessDenied`` ("There were headers present in the request which were not signed")
+   * - A signed request, Signature V4 or V2, that sends an ``x-amz-*`` or ``x-minio-*`` header more than once, whether the signature lists it or not.
+       User metadata (``x-amz-meta-*``, ``x-minio-meta-*``), ``x-amz-trailer`` and ``x-amz-object-attributes`` may repeat; ``x-amz-meta-snowball-*`` and ``x-amz-meta-minio-*`` are settings and may not.
+     - ``400 AccessDenied``
+   * - A presigned Signature V2 URL with a query parameter that selects an API Signature V2 does not sign, such as ``lambdaArn`` (use Signature V4), with an ``x-minio-*`` header, with an ``x-amz-*``, ``x-minio-*`` or ``Content-Type`` query parameter not sent as the same signed header, or with a second ``Content-Type`` value.
+     - ``400 AuthorizationQueryParametersError``, or ``400 AccessDenied`` for headers
+
+The SDKs that MinIO checked sign every ``x-amz-*`` header they send and are not affected: minio-go (used by :mc:`mc`, the Console and the Operator) and botocore (boto3, the AWS CLI).
+A proxy or CDN that adds an ``x-amz-*`` header after the client signed the request makes every such request fail; CloudFront, for example, adds ``X-Amz-Cf-Id``.
+Remove such headers at the proxy before the request reaches MinIO.
+
+Signature V2 signs ``?replication`` as minio-go does: a Signature V2 client that does not sign it gets ``SignatureDoesNotMatch``.
+
+A ``POST`` policy upload writes a new object version.
+It takes no ``versionId`` and no ``x-minio-source-*`` value from the URL or the headers, which the signed form does not cover.
+A form that names SSE-C together with SSE-S3 or SSE-KMS is refused with ``400``.
+
+.. versionchanged:: RELEASE.2026-12-17T22-36-52Z.aursu.17
+
+   Unsigned ``x-amz-*`` headers on Signature V4 requests are refused.
+   Earlier releases checked only ``x-amz-meta-*`` headers on presigned URLs, so a presigned upload URL with an added ``x-amz-copy-source`` header could copy any object its signer can read (CVE-2026-97731, CVE-2026-122267).
+
+.. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+   Unsigned ``x-minio-*`` headers, repeated headers, the Signature V2 limits and the ``POST`` policy limits above.
+   Earlier releases took the identity of a presigned Signature V2 URL from the first ``AWSAccessKeyId`` in its query and checked the signature with the last, so any user could act as another user, root included.
+
 Object APIs
 -----------
 

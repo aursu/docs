@@ -152,21 +152,19 @@ The ``journalctl`` output should resemble the following:
 
 .. code-block:: shell
 
-   Status:         1 Online, 0 Offline. 
-   API: http://192.168.2.100:9000  http://127.0.0.1:9000       
-   RootUser: myminioadmin 
-   RootPass: minio-secret-key-change-me 
-   Console: http://192.168.2.100:9001 http://127.0.0.1:9001    
-   RootUser: myminioadmin 
-   RootPass: minio-secret-key-change-me 
+   MinIO Object Storage Server
+   Copyright: 2015-2026 MinIO, Inc.
+   License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+   Version: RELEASE.2026-12-18T14-49-06Z.aursu.18 (go1.27.5 linux/amd64)
 
-   Command-line: https://docs.min.io/community/minio-object-store/reference/minio-mc.html
-      $ mc alias set myminio http://10.0.2.100:9000 myminioadmin minio-secret-key-change-me
+   API: http://192.168.2.100:9000  http://127.0.0.1:9000
 
-   Documentation: https://docs.min.io/community/minio-object-store/index.html
+   WebUI: http://192.168.2.100:9001 http://127.0.0.1:9001
+
+   Docs: https://aursu.github.io/minio/
 
 The ``API`` block lists the network interfaces and port on which clients can access the MinIO S3 API.
-The ``Console`` block lists the network interfaces and port on which clients can access the MinIO Web Console.
+The ``WebUI`` block lists the network interfaces and port on which clients can access the MinIO Web Console.
 
 5) Connect to the MinIO Service
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
