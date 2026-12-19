@@ -14,6 +14,13 @@
 
 .. mc:: kubectl minio init
 
+.. note::
+
+   This page describes upstream's ``kubectl minio`` plugin of MinIO Operator 5.0.14, which installs upstream's ``minio/operator:v5.0.14`` image.
+   Upstream removed the plugin in Operator 5.0.15, and ``aursu/operator`` does not ship it.
+   It is kept as history.
+   The ``aursu/operator`` fork's |operator-install-guide| and |operator-upgrade-guide| cover installing and upgrading the Operator.
+
 Description
 -----------
 
@@ -33,7 +40,7 @@ Syntax
 
    .. tab-item:: EXAMPLE
 
-      The following command initializes a new MinIO Operator deployment running |operator-version-stable|.
+      The following command initializes a new MinIO Operator deployment running Operator 5.0.14.
 
       .. code-block:: shell
          :class: copyable
@@ -59,7 +66,8 @@ Syntax
                        [--namespace-to-watch]    \
                        [--output]                \
                        [--prometheus-name]       \
-                       [--prometheus-namespace]
+                       [--prometheus-namespace]  \
+                       [--sts]
 
 Flags
 -----
@@ -109,8 +117,8 @@ The command supports the following flags:
 .. mc-cmd:: --image
    :optional:
 
-   The image to use for deploying the operator. 
-   Defaults to the :minio-git:`latest release of the operator <operator/releases/latest>`.
+   The image to use for deploying the operator.
+   Defaults to ``minio/operator:v5.0.14``, the `version bundled in variable DefaultOperatorImage for the matching Operator release <https://github.com/aursu/operator/blob/v5.0.14/kubectl-minio/cmd/helpers/constants.go>`__.
 
 .. mc-cmd:: --image-pull-secret
    :optional:
@@ -142,13 +150,15 @@ The command supports the following flags:
    :optional:
 
    The name of the Prometheus service managed by the Prometheus Operator.
-   Defaults to ``PROMETHEUS_NAME``
+   The plugin passes the value to the Operator in the ``PROMETHEUS_NAME`` environment variable.
+   Unset by default.
 
 .. mc-cmd:: --prometheus-namespace
    :optional:
 
-   The namespace into which to deploy Prometheus.
-   Defaults to ``PROMETHEUS_NAMESPACE``
+   The namespace of the Prometheus service managed by the Prometheus Operator.
+   The plugin passes the value to the Operator in the ``PROMETHEUS_NAMESPACE`` environment variable.
+   Unset by default.
 
 .. mc-cmd:: --sts
    :optional:

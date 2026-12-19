@@ -184,7 +184,8 @@ The following table lists :mc-cmd:`mc` commands:
           :start-after: start-mc-anonymous-desc
           :end-before: end-mc-anonymous-desc
      
-   * - | :mc:`mc batch describe`
+   * - | :mc:`mc batch cancel`
+       | :mc:`mc batch describe`
        | :mc:`mc batch generate`
        | :mc:`mc batch list`
        | :mc:`mc batch start`
@@ -421,6 +422,8 @@ The following table lists :mc-cmd:`mc` commands:
        | :mc:`mc support top api`
        | :mc:`mc support top drive`
        | :mc:`mc support top locks`
+       | :mc:`mc support top net`
+       | :mc:`mc support top rpc`
        | :mc:`mc support upload`
      - .. include:: /reference/minio-mc/mc-support.rst
           :start-after: start-mc-support-desc
@@ -576,6 +579,11 @@ Global Options
 All :ref:`commands <minio-mc-commands>` support the following global options.
 You can also define some of these options using :ref:`Environment Variables <minio-server-envvar-mc>`.
 
+.. option:: --autocompletion
+
+   Installs auto-completion for :program:`mc` in the current user's shell: ``bash``, ``zsh`` or ``fish``.
+   Not available on Windows.
+
 .. option:: --config-dir
 
    The path to a ``JSON`` formatted configuration file that
@@ -583,6 +591,20 @@ You can also define some of these options using :ref:`Environment Variables <min
    more information on how :program:`mc` uses the configuration file.
 
    Alternatively, set the environment variable :envvar:`MC_CONFIG_DIR`.
+
+.. option:: --copyright
+
+   .. versionadded:: mc RELEASE.2026-12-09T11-44-12Z.aursu.6
+
+   Prints the copyright and license of :program:`mc`.
+   With :option:`--version`, prints them after the version line.
+
+.. option:: --custom-header, -H
+
+   .. versionadded:: mc RELEASE.2025-02-15T10-36-16Z
+
+   Adds a custom HTTP header to each request, in ``key:value`` format.
+   Repeat the flag to add more headers.
 
 .. option:: --debug
 
@@ -628,6 +650,20 @@ You can also define some of these options using :ref:`Environment Variables <min
 
    Alternatively, set the environment variable :envvar:`MC_JSON`.
 
+.. option:: --limit-download
+
+   Limits downloads to a maximum rate, in KiB/s, MiB/s or GiB/s, for example ``--limit-download 10MiB``.
+   Unlimited by default.
+
+   Alternatively, set the environment variable :envvar:`MC_LIMIT_DOWNLOAD`.
+
+.. option:: --limit-upload
+
+   Limits uploads to a maximum rate, in KiB/s, MiB/s or GiB/s, for example ``--limit-upload 10MiB``.
+   Unlimited by default.
+
+   Alternatively, set the environment variable :envvar:`MC_LIMIT_UPLOAD`.
+
 .. option:: --no-color
 
    Disables the built-in color theme for console output. Useful for dumb
@@ -637,7 +673,8 @@ You can also define some of these options using :ref:`Environment Variables <min
 
 .. option:: --quiet
 
-   Suppresses console output. 
+   Disables the progress bar and the color theme.
+   Commands still print their results.
 
    Alternatively, set the environment variable :envvar:`MC_QUIET`.
 
@@ -662,9 +699,13 @@ You can also define some of these options using :ref:`Environment Variables <min
 
    Repeat the flag multiple times to add additional custom DNS mappings.
 
-.. option:: --version
+.. option:: --version, -v
 
-   Displays the current version of :mc-cmd:`mc`. 
+   Displays the current version of :mc-cmd:`mc`.
+
+   .. versionchanged:: mc RELEASE.2026-12-09T11-44-12Z.aursu.6
+
+      ``-v`` prints the version on one line, ``-vv`` on two lines, and ``-vvv`` adds the copyright and license.
 
 .. mc-cmd:: --help
    :optional:
