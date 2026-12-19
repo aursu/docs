@@ -13,13 +13,15 @@
 .. versionchanged:: RELEASE.2022-12-24T15-21-38Z
 
    - ``mc admin bucket remote add`` replaced by :mc-cmd:`mc replicate add`
-   - ``mc admin bucket remote update`` replaced by :mc-cmd:`mc replicate update`
+   - ``mc admin bucket remote edit`` replaced by :mc-cmd:`mc replicate update`
    - ``mc admin bucket remote rm`` replaced by :mc-cmd:`mc replicate rm`
-   - ``mc admin bucket remote ls`` replaced by :mc-cmd:`mc replicate ls`
+   - ``mc admin bucket remote ls`` removed; use :mc-cmd:`mc replicate ls`
+
+   ``add``, ``edit`` and ``rm`` still exist and print the replacement command; ``ls`` is no longer a command.
 
 .. versionchanged:: RELEASE.2023-02-16T19-20-11Z
 
-   - ``mc admin bucket remote bandwidth`` replaced by :mc-cmd:`mc replicate status`
+   - ``mc admin bucket remote bandwidth`` removed; use :mc-cmd:`mc replicate status`
     
      Replication related statistics are moving to the ``mc replicate status`` command.
 
@@ -201,10 +203,10 @@ Syntax
 
    .. versionchanged:: RELEASE.2022-12-24T15-21-38Z
 
-      - ``mc admin bucket remote ls`` replaced by :mc-cmd:`mc replicate ls`
+      - ``mc admin bucket remote ls`` removed; use :mc-cmd:`mc replicate ls`
 
-   Lists all remote targets associated to a bucket on the MinIO deployment.
-   Use ``mc admin bucket remote ls --help`` for usage syntax.
+   Listed all remote targets associated to a bucket on the MinIO deployment.
+   Current ``mc`` releases no longer have this command.
 
 
 .. mc-cmd:: rm, remove

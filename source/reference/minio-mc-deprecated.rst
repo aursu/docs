@@ -84,9 +84,13 @@ Table of Deprecated Admin Commands
      - :mc-cmd:`mc replicate rm`
      - mc RELEASE.2022-12-24T15-21-38Z
 
-   * - ``mc admin bucket remote update``
+   * - ``mc admin bucket remote edit``
      - :mc-cmd:`mc replicate update`
      - mc RELEASE.2022-12-24T15-21-38Z
+
+   * - ``mc admin bucket remote bandwidth``
+     - :mc-cmd:`mc replicate status`
+     - mc RELEASE.2023-02-16T19-20-11Z
 
    * - ``mc admin bucket quota``
      - :mc-cmd:`mc quota clear`, :mc-cmd:`mc quota info`, :mc-cmd:`mc quota set`
@@ -94,7 +98,7 @@ Table of Deprecated Admin Commands
 
    * - ``mc admin console``
      - :mc-cmd:`mc admin logs`
-     - mc RELEASE.2022-06-26T18-51-48Z
+     - mc RELEASE.2022-12-02T23-48-47Z
 
    * - ``mc admin idp ldap add``
      - :mc-cmd:`mc idp ldap add`
