@@ -38,6 +38,23 @@ The command also supports using a private mirror server for environments where t
    for ``dl.min.io``, which no longer serves binaries. Replace their binary
    once by hand with a newer release.
 
+.. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+   - A mirror URL is accepted only under a prefix listed in
+     :envvar:`MINIO_UPDATE_MIRROR_URLS` on every server, and only over
+     ``https``. Without that variable the servers update only from the
+     fork's release feed.
+   - The signed comment of the binary's minisign signature must name the
+     asset and the release tag (``minio-linux-<arch> <release tag>``), and
+     the release must be newer than the running one. A mirror must serve the
+     release assets' own ``.minisig`` files.
+   - A blank ``MINIO_UPDATE_MINISIGN_PUBKEY`` no longer turns the signature
+     check off: the update is refused.
+   - No server installs the new binary unless every server verified it.
+   - An aursu.17 server cannot coordinate an update to aursu.18: the aursu.18
+     servers refuse it. Update to aursu.18 by replacing the binary or the
+     image; from aursu.18 on, :mc-cmd:`mc admin update` works again.
+
 After running the command, a prompt displays to confirm the update.
 Type ``y`` and ``[ENTER]`` to confirm and proceed with the update.
 
@@ -114,6 +131,9 @@ Syntax
    ``minio-linux-<arch>`` and ``minio-linux-<arch>.minisig`` renamed. Pass
    the URL of ``minio.sha256sum``. The signature is checked as without a
    mirror, so a mirror without ``.minisig`` files is refused.
+
+   The URL must lie under a prefix of :envvar:`MINIO_UPDATE_MIRROR_URLS` on
+   every server of the deployment.
 
 .. mc-cmd:: --yes, -y
    :optional:
