@@ -186,8 +186,8 @@ TLS Skip Verify
 
 Enables or disables TLS verification of the NSQ service broker TLS certificates.
 
-- Specify ``on`` to disable TLS verification (Default).
-- Specify ``off`` to enable TLS verification.
+- Specify ``on`` to disable TLS verification.
+- Specify ``off`` to enable TLS verification (Default).
 
 Queue Directory
 ~~~~~~~~~~~~~~~

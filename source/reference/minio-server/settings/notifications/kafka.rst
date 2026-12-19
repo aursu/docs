@@ -318,10 +318,10 @@ TLS Skip Verify
       .. mc-conf:: notify_kafka tls_skip_verify
          :delimiter: " "
 
-Enables or disables TLS verification of the NATS service endpoint TLS certificates.
+Enables or disables TLS verification of the Kafka broker TLS certificates.
 
-- Specify ``on`` to disable TLS verification *(Default)*.
-- Specify ``off`` to enable TLS verification.
+- Specify ``on`` to disable TLS verification.
+- Specify ``off`` to enable TLS verification *(Default)*.
 
 Client TLS Cert
 ~~~~~~~~~~~~~~~

@@ -282,8 +282,8 @@ TLS Skip Verify
 
 Enables or disables TLS verification of the NATS service endpoint TLS certificates.
 
-- Specify ``on`` to disable TLS verification (Default).
-- Specify ``off`` to enable TLS verification.
+- Specify ``on`` to disable TLS verification.
+- Specify ``off`` to enable TLS verification (Default).
 
 Ping Interval
 ~~~~~~~~~~~~~

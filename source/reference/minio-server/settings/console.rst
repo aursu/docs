@@ -177,7 +177,7 @@ Content Security Policy
 *Optional*
 
 Configure MinIO Console to generate a `Content-Security-Policy <https://en.wikipedia.org/wiki/Content_Security_Policy>`__ header in HTTP responses.
-Defaults to ``default-src 'self' 'unsafe-eval' 'unsafe-inline';``
+Defaults to ``default-src 'self' 'unsafe-eval' 'unsafe-inline'; script-src 'self' https://unpkg.com;  connect-src 'self' https://unpkg.com;``
 
 .. tab-set::
 
