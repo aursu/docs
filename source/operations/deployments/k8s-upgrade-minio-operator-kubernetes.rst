@@ -24,9 +24,13 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
 
    A Tenant that does not set ``spec.image`` runs the Operator's default MinIO image and moves to the new release's default image in the same upgrade.
    From ``v7.1.1-aursu.8``, the Operator patches that image into every pod at once, and only the MinIO containers restart.
-   For ``v7.1.1-aursu.11`` that is :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>`.
+   For ``v7.1.1-aursu.15`` that is :aursu-git:`RELEASE.2026-12-18T14-49-06Z.aursu.18 <minio/releases/tag/RELEASE.2026-12-18T14-49-06Z.aursu.18>`, a security release: Console users sign in again once every server runs it, and requests a proxy changes after signing may be refused.
+   Read "MinIO aursu.18" in the |operator-upgrade-guide| before the upgrade.
    A Tenant that moves to it from a MinIO release older than :aursu-git:`RELEASE.2026-12-11T23-52-10Z.aursu.14 <minio/releases/tag/RELEASE.2026-12-11T23-52-10Z.aursu.14>` needs the steps in :ref:`minio-k8s-upgrade-minio-tenant`.
    Set ``spec.image`` before the upgrade if the Tenant should keep its image.
+
+   From ``v7.1.1-aursu.15``, a Tenant with KES that does not set ``spec.kes.image`` moves to the KES fork's image, ``ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.1``.
+   The Operator replaces the KES pods one at a time and restarts no MinIO server for it.
 
    To replace an upstream MinIO Operator (v6.0.x, v7.0.x, v7.1.x), or to upgrade from an earlier release of the fork, follow the fork's |operator-upgrade-guide|: the audit before the upgrade, the order of the steps that replaces each pod only once, the checks after it, and what to do when it goes wrong.
    The steps below are the upgrade commands for each installation method.
