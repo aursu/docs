@@ -261,6 +261,50 @@ Display Name
    :start-after: start-minio-openid-display-name
    :end-before: end-minio-openid-display-name
 
+User Readable Claim
+~~~~~~~~~~~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_IDENTITY_OPENID_USER_READABLE_CLAIM
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: identity_openid user_readable_claim
+         :delimiter: " "
+
+The name of a claim in the OpenID token whose value MinIO shows as the user's readable name, for example ``preferred_username`` or ``email``.
+:mc:`mc idp openid accesskey ls` and :mc:`mc admin accesskey info` show it next to the access keys of OpenID users.
+Not set by default: the access key listings then show no readable name.
+
+User ID Claim
+~~~~~~~~~~~~~
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_IDENTITY_OPENID_USER_ID_CLAIM
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: identity_openid user_id_claim
+         :delimiter: " "
+
+The name of a claim in the OpenID token whose value identifies the user in :mc:`mc idp openid accesskey ls` and :mc:`mc admin accesskey info`.
+:mc:`mc idp openid accesskey ls` also accepts this value, next to the MinIO user name, to select the users whose access keys it lists.
+Defaults to ``sub``.
+
 Scopes
 ~~~~~~
 

@@ -201,8 +201,10 @@ Mandatory
       .. mc-conf:: notify_amqp mandatory 
          :delimiter: " "
 
-Specify ``off`` to ignore undelivered messages errors. 
-Defaults to ``on``.
+Sets the AMQP ``mandatory`` flag on each published event.
+With ``on`` the broker returns an event it cannot route to a queue; with ``off`` it drops it.
+MinIO does not read returned events, so with either value an event that reaches no queue is not reported as an error.
+Defaults to ``off``.
 
 Immediate
 ~~~~~~~~~
