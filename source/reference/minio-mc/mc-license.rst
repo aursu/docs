@@ -21,6 +21,11 @@ Use the commands to register a deployment, display information about the cluster
 
 .. end-mc-license-desc
 
+.. note::
+
+   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` hides :mc:`mc license` from the help and from shell completion.
+   The commands still run when typed.
+
 Subcommands
 -----------
 

@@ -20,7 +20,7 @@ Description
 The :mc:`mc admin config` command manages configuration settings for the
 :mc:`minio` server.
 
-.. end-mc-admin-bucket-remote-desc
+.. end-mc-admin-config-desc
 
 .. admonition:: Use ``mc admin`` on MinIO Deployments Only
    :class: note

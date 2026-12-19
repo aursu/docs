@@ -25,7 +25,8 @@ You can also upload generated health reports for further analysis by MinIO engin
 
    Upstream ``mc`` runs the ``mc support`` commands only for a deployment registered with |SUBNET|, except :mc-cmd:`mc support proxy set` and :mc-cmd:`mc support proxy remove`, which you may need to complete the registration.
 
-   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` runs the diagnostics without registration; the commands that talk to SUBNET appear only when SUBNET credentials are configured.
+   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` runs the diagnostics without registration.
+   The commands that only talk to SUBNET, :mc:`mc license`, :mc-cmd:`mc support callhome`, :mc-cmd:`mc support proxy` and :mc-cmd:`mc support upload`, are hidden from the help and from shell completion; they still run when typed.
 
 
 Subcommands

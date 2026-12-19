@@ -13,7 +13,7 @@ Upgrade Legacy MinIO Operators
 
 .. note::
 
-   This page describes upstream MinIO Operator's own upgrade paths up to Operator 5.0.15, with upstream's images and the ``kubectl minio`` plugin, which upstream removed in Operator 6.0.0.
+   This page describes upstream MinIO Operator's own upgrade paths up to Operator 5.0.15, with upstream's images and the ``kubectl minio`` plugin, which upstream removed in Operator 5.0.15.
    It is kept as history.
    The ``aursu/operator`` fork's |operator-upgrade-guide| covers replacing an upstream Operator v6.0.x, v7.0.x or v7.1.x.
 

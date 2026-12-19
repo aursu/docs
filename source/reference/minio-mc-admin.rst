@@ -50,6 +50,11 @@ The following table lists :mc:`mc admin` commands:
           :start-after: start-mc-admin-cluster-iam-desc
           :end-before: end-mc-admin-cluster-iam-desc
 
+   * - :mc:`mc admin config`
+     - .. include:: /reference/minio-mc-admin/mc-admin-config.rst
+          :start-after: start-mc-admin-config-desc
+          :end-before: end-mc-admin-config-desc
+
    * - :mc-cmd:`mc admin decommission`
      - .. include:: /reference/minio-mc-admin/mc-admin-decommission.rst
           :start-after: start-mc-admin-decommission-desc
@@ -153,12 +158,11 @@ deployment to the :program:`mc` configuration.
    :class: copyable
 
    bash +o history
-   mc config host add <ALIAS> <ENDPOINT> ACCESS_KEY SECRET_KEY
+   mc alias set <ALIAS> <ENDPOINT> ACCESS_KEY SECRET_KEY
    bash -o history
 
-Replace each argument with the required values. Specifying only the 
-``mc config host add`` command starts an input prompt for entering the
-required values.
+Replace each argument with the required values.
+If you omit the ``ACCESS_KEY`` and ``SECRET_KEY``, the command prompts you to enter those values in the CLI.
 
 Use the :mc-cmd:`mc admin info` command to test the connection to
 the newly added MinIO deployment:
