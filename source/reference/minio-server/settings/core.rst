@@ -323,6 +323,37 @@ Set to ``off`` to refuse :mc-cmd:`mc admin update` on this deployment and to dro
 
 Defaults to ``on``.
 
+Update Mirrors
+--------------
+
+*Optional*
+
+.. versionadded:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_UPDATE_MIRROR_URLS
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
+
+The mirrors :mc-cmd:`mc admin update` may update this deployment from, as HTTPS URL prefixes separated by commas, for example ``https://mirror.example.net/minio/``.
+
+The server accepts the mirror URL of :mc-cmd:`mc admin update` only if it lies under one of these prefixes: the same host and port, and a path at or below the prefix path.
+Each server checks the binary URL against its own list, so set the same value on every server.
+An entry must be an ``https`` URL without credentials, query or fragment, and without ``.`` or ``..`` path segments; one invalid entry makes the server refuse every mirror.
+A redirect of a mirror must also stay under one of the prefixes.
+The value is read as it is; an ``env://`` value is refused.
+
+Not set by default: the servers then update only from the fork's release feed, and a mirror URL is refused.
+
 Synchronous Boot
 ----------------
 

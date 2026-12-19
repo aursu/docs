@@ -43,7 +43,7 @@ For example, the following commands set two distinct Redis service endpoints as 
       
       
          export MINIO_NOTIFY_REDIS_ENABLE_SECONDARY="on"
-         export MINIO_NOTIFY_REDIS_REDIS_ADDRESS_SECONDARY="redis-endpoint2.example.net:9200"
+         export MINIO_NOTIFY_REDIS_ADDRESS_SECONDARY="redis-endpoint2.example.net:9200"
          export MINIO_NOTIFY_REDIS_KEY_SECONDARY="bucketevents"
          export MINIO_NOTIFY_REDIS_FORMAT_SECONDARY="namespace"
 
