@@ -29,7 +29,7 @@ There are two models for proxying requests to the MinIO Server API and the MinIO
       Create or configure a dedicated DNS name for the MinIO service.
 
       For the MinIO Server S3 API, proxy requests to the root of that domain.
-      For the MinIO Console Web GUI, proxy requests to the ``/minio`` subpath.
+      For the MinIO Console Web GUI, proxy requests to the ``/minio/ui`` subpath.
 
       For example, given the hostname ``minio.example.net``: 
       
@@ -118,7 +118,7 @@ There are two models for proxying requests to the MinIO Server API and the MinIO
 
       You must also set the following environment variables for the MinIO deployment:
 
-      - Set the :envvar:`MINIO_BROWSER_REDIRECT_URL` to the proxy host FQDN of the MinIO Console (``https://example.net/minio/ui``)
+      - Set the :envvar:`MINIO_BROWSER_REDIRECT_URL` to the proxy host FQDN of the MinIO Console (``https://minio.example.net/minio/ui``)
 
    .. tab-item:: Subdomain
 
@@ -224,3 +224,17 @@ There are two models for proxying requests to the MinIO Server API and the MinIO
       You must also set the following environment variables for the MinIO deployment:
 
       - Set the :envvar:`MINIO_BROWSER_REDIRECT_URL` to the proxy host FQDN of the MinIO Console (``https://console.example.net/``)
+
+Trust the Proxy
+---------------
+
+MinIO takes the client address from the ``X-Forwarded-For`` header only when the request comes from a trusted proxy.
+Set :envvar:`MINIO_API_TRUSTED_PROXIES` to the addresses of the NGINX hosts:
+
+.. code-block:: shell
+   :class: copyable
+
+   MINIO_API_TRUSTED_PROXIES="10.0.0.10,10.0.0.11"
+
+Otherwise MinIO sees the NGINX host as the client of every request: in the ``aws:SourceIp`` policy condition, the audit log, bucket notifications, and the login limits.
+The configurations above write the client address to ``X-Forwarded-For``, the header MinIO reads by default (:envvar:`MINIO_API_TRUSTED_PROXY_HEADER`).

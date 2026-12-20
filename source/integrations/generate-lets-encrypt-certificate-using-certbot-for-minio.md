@@ -1,16 +1,16 @@
 # Generate Let's Encrypt certificate using Certbot for MinIO
-[Let’s Encrypt](https://letsencrypt.org/) is a new free, automated, and open source, Certificate Authority.
+[Let’s Encrypt](https://letsencrypt.org/) is a free, automated, and open source Certificate Authority.
 
 [Certbot](https://certbot.eff.org/) is a console based certificate generation tool for Let's Encrypt.
 
-In this recipe, we will generate a Let's Encypt certificate using Certbot. This certificate will then be deployed for use in the MinIO server.
+In this recipe, we will generate a Let's Encrypt certificate using Certbot. This certificate will then be deployed for use in the MinIO server.
 
 ## 1. Prerequisites
 - Install MinIO Server from {doc}`here </index>`.
 - Install Certbot from [here](https://certbot.eff.org/)
 
 ## 2. Dependencies
-- Port 443 for https needs to be open and available at time of executing `certbot`.
+- Port 80 for http needs to be open and available at time of executing `certbot`: the standalone mode answers the HTTP-01 challenge on it.
 - Certbot needs root access while executing because only root is allowed to bind to any port below 1024.
 - We will be using our own domain ``myminio.com``  as an example in this recipe. Replace with your own domain under your setup.
 
@@ -21,7 +21,7 @@ Install Certbot by following the documentation at https://certbot.eff.org/
 
 ### Step 2: Generate Let's Encrypt cert
 ```sh
-# certbot certonly --standalone -d myminio.com --staple-ocsp -m test@yourdomain.io --agree-tos
+# certbot certonly --standalone -d myminio.com -m test@yourdomain.io --agree-tos
 ```
 
 ### Step 3: Verify Certificates
@@ -69,3 +69,19 @@ $ sudo docker run -p 443:443 -v /home/user/.minio:/root/.minio/ -v /home/user/da
 ```
 
 ### Step 7: Visit <https://myminio.com> in the browser.
+
+### Step 8: Renew the certificate
+
+Let's Encrypt certificates are valid for 90 days, and Let's Encrypt is shortening that period.
+The Certbot packages renew certificates on a schedule.
+Certbot runs the executables in `/etc/letsencrypt/renewal-hooks/deploy/` after each renewal; place there a script that copies the new files for MinIO:
+
+```sh
+#!/bin/sh
+cp /etc/letsencrypt/live/myminio.com/fullchain.pem /home/user/.minio/certs/public.crt
+cp /etc/letsencrypt/live/myminio.com/privkey.pem /home/user/.minio/certs/private.key
+chown user:user /home/user/.minio/certs/public.crt /home/user/.minio/certs/private.key
+```
+
+MinIO loads the new certificate when the files change, without a restart.
+A `SIGHUP` to the `minio` process also reloads it.

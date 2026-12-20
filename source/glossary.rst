@@ -8,12 +8,13 @@ Glossary
    :sorted:
 
    access keys
-     A MinIO deployment or tenant user account with limited account typically used with API calls.
-     Access Keys were previously referred to as "Service Accounts"
+     Credentials that belong to a user, typically used by applications for API calls.
+     An access key has the policies of its user; an optional policy of its own can only narrow them.
+     Access Keys were previously referred to as "Service Accounts".
 
    active-active
      A method of :term:`replication` that provides bidirectional mirroring of data.
-     With active-active configuration, changing the data at at any storage location also changes the data at the other storage location(s).
+     With active-active configuration, changing the data at any storage location also changes the data at the other storage location(s).
      
      See also: :term:`active-passive`.
 
@@ -40,8 +41,9 @@ Glossary
      MinIO combats bit rot with :term:`hashing` and :term:`erasure coding`.
 
    bit rot healing
-     Objects corrupted due to bit rot are automatically :term:`healed <healing>` during any ``GET`` or ``HEAD`` operation.
-     MinIO captures and heals corrupted objects on the fly with its :term:`hashing` implementation.
+     A ``GET`` request that reads a corrupt or missing shard queues the object for :term:`healing` in the background.
+     MinIO detects the corruption with its :term:`hashing` implementation.
+     A ``HEAD`` request reads only the object's metadata, so it can find damaged metadata but not damaged data.
 
    bucket
    buckets
@@ -80,12 +82,12 @@ Glossary
      Disk encryption can be used in conjunction with other encryption technologies to create a robust data security system.
 
    enclave
-     A description of an isolated area within a stateful Key Encryption Service (KES) server.
-     A KES server may have one enclave or multiple enclaves.
-     Each enclave within a KES server holds separate keys, policies, and administration identity.
-     An enclave cannot see or make use of any other enclave on the server.
+     An isolated area within a stateful key server, such as MinIO KMS.
+     Each enclave holds separate keys, policies, and administration identity, and cannot see or make use of any other enclave on the server.
+     MinIO selects an enclave with :envvar:`MINIO_KMS_ENCLAVE`.
 
-     For example, you might use multiple enclaves to hold completely separate key stores for multiple MinIO tenants within a single stateful KES server.
+     The Key Encryption Service (KES) server is stateless and has no enclaves of its own.
+     The ``--enclave`` option of the ``kes`` command line tool and the ``enclave`` setting of a KES keystore address an enclave on a stateful server.
 
    encryption at rest
      A method of encryption that stores an object in an encrypted state.
@@ -105,11 +107,11 @@ Glossary
 
    erasure set
      A group of drives within MinIO that support :term:`erasure coding`. 
-     MinIO divides the number of drives in a deployment's server pool into groups of 4 to 16 drives that make up each *erasure set*.
-     When writing objects, :term:`data` and :term:`parity` blocks write randomly to the drives in the erasure set.
+     MinIO divides the number of drives in a deployment's server pool into groups of 2 to 16 drives that make up each *erasure set*.
+     When writing objects, :term:`data` and :term:`parity` blocks write to the drives in the erasure set in an order derived from the object name.
 
    hashing
-     The use of an algorithm to create a unique, fixed-length string (a `value`) to identify a piece of data.
+     The use of an algorithm to create a unique, fixed-length string (a ``value``) to identify a piece of data.
    
    healing
      Restoration of data from partial loss due to bit rot, drive failure, or site failure.
@@ -130,7 +132,7 @@ Glossary
    IAM integration
      MinIO only allows access to data for authenticated users.
      MinIO provides a built-in identity management solution to create authorized credentials.
-     Optionally, MinIO users can authenticate with credentials from a 3rd party identify provider (IDP), including either OpenID or LDAP providers.
+     Optionally, MinIO users can authenticate with credentials from a 3rd party identity provider (IDP), including either OpenID or LDAP providers.
 
    JBOD 
      Initialism for "Just A Bunch of Drives".
@@ -181,8 +183,8 @@ Glossary
      Objects can be grouped into :term:`buckets`.
 
    Operator
-   Operator Console
-     The Graphical User Interface (GUI) to deploy and manage the MinIO :term:`tenants` in a distributed deployment environment.
+     The MinIO Operator, a Kubernetes operator that deploys and manages MinIO :term:`tenants`.
+     The Operator has no Graphical User Interface (GUI): the Operator Console was removed in Operator 6.0.
 
    parity
      The portion of blocks written for an object by MinIO to support data reconstruction due to missing or corrupt data blocks.
@@ -230,7 +232,8 @@ Glossary
    self signed certificates
      A self-signed certificate is one created by, issued by, and signed by the company or developer responsible for the content the certificate secures.
      Self-signed certificates are not issued by or signed by a publicly trusted, third-party Certificate Authority (CA).
-     These types of certificates do not expire or require periodic review, and they cannot be revoked.
+     They expire at the end of the validity period set when they were created, and no CA can revoke them.
+     Every client must be configured to trust them.
 
    server logs
      Records the ``minio server`` operations logged to the system console.
@@ -246,7 +249,6 @@ Glossary
 
    service account
      Renamed to :term:`access keys`.
-     A MinIO deployment or tenant user account with limited account typically used with API calls.
 
    shard
    shards
@@ -267,7 +269,7 @@ Glossary
    SNSD
    filesystem
      A system :term:`topology` that deploys MinIO on a single compute resource with a single drive.
-     This adds S3-type functionality to an otherwise standard filesystem. 
+     MinIO stores objects on the drive in its own format, as in any other topology: the files are not usable outside MinIO.
 
    SSE-C
      A method of :term:`encryption at rest` that encrypts an object at the time of writing with an encryption key included with the write request.
@@ -284,8 +286,8 @@ Glossary
      See also: :term:`SSE-S3`, :term:`SSE-C`, :term:`encryption at rest`, :term:`network encryption`.
 
    SSE-S3
-     A method of :term:`encryption at rest` that encrypts each object at the time of writing with a single key for all objects on a deployment.
-     A deployment uses a single external key to decrypt any object throughout the deployment.
+     A method of :term:`encryption at rest` that encrypts each object at the time of writing with its own key.
+     A single external key, the deployment's default key on the KMS, protects the object keys of the whole deployment.
 
      See also: :term:`SSE-KMS`, :term:`SSE-C`, :term:`encryption at rest`, :term:`network encryption`.
 
@@ -319,8 +321,8 @@ Glossary
 
    write quorum
      The minimum number of object shards MinIO must successfully write to an :ref:`erasure set <minio-ec-erasure-set>` for write operations.
-     See :ref:`minio-ec-basics` for more information
+     See :ref:`minio-ec-basics` for more information.
 
    WORM
      Write Once Read Many (WORM) is a data retention methodology that functions as part of object locking.
-     Many requests can retrieve can view a WORM-locked object (``read many``), but no write requests can change the object (``write once``).
+     Many requests can retrieve a WORM-locked object (``read many``), but no write request can change the object (``write once``).

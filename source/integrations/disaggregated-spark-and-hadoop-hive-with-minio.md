@@ -8,7 +8,7 @@ Kubernetes manages stateless Spark and Hive containers elastically on the comput
 
 All access to MinIO object storage is via S3/SQL SELECT API. In addition to the compute nodes, MinIO containers are also managed by Kubernetes as stateful containers with local storage (JBOD/JBOF) mapped as persistent local volumes. This architecture enables multi-tenant MinIO, allowing isolation of data between customers.
 
-MinIO also supports multi-cluster, multi-site federation similar to AWS regions and tiers. Using MinIO Information Lifecycle Management (ILM), you can configure data to be tiered between NVMe based hot storage, and HDD based warm storage. All data is encrypted with per-object key. Access Control and Identity Management between the tenants are managed by MinIO using OpenID Connect or Kerberos/LDAP/AD.
+MinIO also supports multi-cluster, multi-site federation similar to AWS regions and tiers. Using MinIO Information Lifecycle Management (ILM), you can configure data to be tiered between NVMe based hot storage, and HDD based warm storage. With server-side encryption, each object is encrypted with its own key. Access Control and Identity Management between the tenants are managed by MinIO using OpenID Connect or LDAP/Active Directory.
 
 ## **2. Prerequisites**
 
@@ -31,7 +31,7 @@ Navigate to **Services** -> **HDFS** -> **CONFIGS** -> **ADVANCED** as shown bel
 
 ![hdfs-configs](/images/integrations/spark/image2.png "hdfs advanced configs")
 
-Navigate to **Custom core-site** to configure MinIO parameters for `_s3a_` connector
+Navigate to **Custom core-site** to configure MinIO parameters for `s3a` connector
 
 ![s3a-config](/images/integrations/spark/image5.png "custom core-site")
 
@@ -40,7 +40,7 @@ sudo pip install yq
 alias kv-pairify='yq ".configuration[]" | jq ".[]" | jq -r ".name + \"=\" + .value"'
 ```
 
-Let's take for example a set of 12 compute nodes with an aggregate memory of _1.2TiB_, we need to do following settings for optimal results. Add the following optimal entries for _core-site.xml_ to configure _s3a_ with **MinIO**. Most important options here are
+Let's take for example a set of 12 compute nodes with an aggregate memory of _1.2TiB_, we need to do following settings for optimal results. Add the following optimal entries for _core-site.xml_ to configure `s3a` with **MinIO**. Most important options here are
 
 ```
 cat ${HADOOP_CONF_DIR}/core-site.xml | kv-pairify | grep "mapred"
@@ -108,7 +108,7 @@ Navigate to **Services** -> **Spark2** -> **CONFIGS** as shown below
 
 ![spark-config](/images/integrations/spark/image6.png "spark config")
 
-Navigate to “**Custom spark-defaults**” to configure MinIO parameters for `_s3a_` connector
+Navigate to “**Custom spark-defaults**” to configure MinIO parameters for `s3a` connector
 
 ![spark-config](/images/integrations/spark/image9.png "spark defaults")
 
@@ -135,7 +135,7 @@ spark.hadoop.fs.s3a.endpoint http://minio:9000
 spark.hadoop.fs.s3a.fast.upload.active.blocks 2048 # number of parallel uploads
 spark.hadoop.fs.s3a.fast.upload.buffer disk # use disk as the buffer for uploads
 spark.hadoop.fs.s3a.fast.upload true # turn on fast upload mode
-spark.hadoop.fs.s3a.impl org.apache.hadoop.spark.hadoop.fs.s3a.S3AFileSystem
+spark.hadoop.fs.s3a.impl org.apache.hadoop.fs.s3a.S3AFileSystem
 spark.hadoop.fs.s3a.max.total.tasks 2048 # maximum number of parallel tasks
 spark.hadoop.fs.s3a.multipart.size 512M # size of each multipart chunk
 spark.hadoop.fs.s3a.multipart.threshold 512M # size before using multipart uploads
@@ -154,7 +154,7 @@ Navigate to **Services** -> **Hive** -> **CONFIGS**-> **ADVANCED** as shown belo
 
 ![hive-config](/images/integrations/spark/image10.png "hive advanced config")
 
-Navigate to “**Custom hive-site**” to configure MinIO parameters for `_s3a_` connector
+Navigate to “**Custom hive-site**” to configure MinIO parameters for `s3a` connector
 
 ![hive-config](/images/integrations/spark/image11.png "hive advanced config")
 
@@ -200,7 +200,7 @@ su spark
 
 ```
 ./bin/spark-submit --class org.apache.spark.examples.SparkPi \
-    --master yarn-client \
+    --master yarn --deploy-mode client \
     --num-executors 1 \
     --driver-memory 512m \
     --executor-memory 512m \
@@ -234,17 +234,17 @@ su spark
 
 The following example uses _log4j.properties_ as the input file:
 
-#### **4.2.1 Upload the input file to HDFS:**
+#### **4.2.1 Upload the input file to MinIO:**
 
 ```
-hadoop fs -copyFromLocal /etc/hadoop/conf/log4j.properties
+hadoop fs -copyFromLocal /etc/hadoop/conf/log4j.properties \
           s3a://testbucket/testdata
 ```
 
 #### **4.2.2  Run the Spark shell:**
 
 ```
-./bin/spark-shell --master yarn-client --driver-memory 512m --executor-memory 512m
+./bin/spark-shell --master yarn --deploy-mode client --driver-memory 512m --executor-memory 512m
 ```
 
 The command should produce an output as shown below. (with additional status messages):

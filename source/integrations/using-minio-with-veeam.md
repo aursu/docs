@@ -26,7 +26,7 @@ mc mb myminio/veeambackup
 mc mb -l myminio/veeambackup
 ```
 
-> Object locking requires erasure coding enabled on the minio server. For more information see {doc}`/operations/concepts/erasure-coding`.
+> Every MinIO deployment supports object locking, a single-drive one included. Creating a bucket with object locking also enables versioning on it. For more information see {doc}`/operations/concepts/erasure-coding`.
 
 ### Add MinIO as an object store for Veeam
 

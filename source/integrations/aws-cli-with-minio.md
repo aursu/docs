@@ -16,8 +16,8 @@ Install AWS CLI from <https://aws.amazon.com/cli/>
 
 To configure AWS CLI, type `aws configure` and specify the MinIO key information.
 
-Access credentials shown in this example belong to the local sandbox of the Quickstart, `http://localhost:9000`.
-These credentials are open to public. Feel free to use this service for testing and development. Replace with your own MinIO keys in deployment.
+The example uses `minioadmin`, the root credentials of a local test server at `http://localhost:9000` started without `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD`.
+In a deployment, create an access key for the AWS CLI with `mc admin accesskey create` and use it instead of the root credentials.
 
 ```sh
 aws configure
@@ -27,7 +27,7 @@ Default region name [None]: us-east-1
 Default output format [None]: ENTER
 ```
 
-Additionally enable AWS Signature Version '4' for MinIO server.
+AWS CLI version 2 signs requests with AWS Signature Version 4 by default; the following command makes that explicit.
 
 ```sh
 aws configure set default.s3.signature_version s3v4
