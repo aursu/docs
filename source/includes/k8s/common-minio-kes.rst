@@ -80,7 +80,7 @@ Run this command in a separate Terminal or Shell:
    # You can validate the ports in use by running
    #  kubectl get svc/minio -n minio
 
-   kubectl port forward svc/minio 443:443 -n minio
+   kubectl port-forward svc/minio 443:443 -n minio
 
 The following commands in a new Terminal or Shell window:
 
@@ -96,9 +96,9 @@ See :ref:`mc-install` for instructions on installing ``mc`` on your local host.
    # Replace USERNAME and PASSWORD with a user on the tenant with administrative permissions
    # such as the root user
 
-   mc alias add k8s https://localhost:443 ROOTUSER ROOTPASSWORD
+   mc alias set k8s https://localhost:443 ROOTUSER ROOTPASSWORD
 
-   # Replace my-new-key with the name of the key you want to use for SSE-KMS
+   # Replace encrypted-bucket-key with the name of the key you want to use for SSE-KMS
    mc admin kms key create k8s encrypted-bucket-key
 
 .. end-kes-generate-key-desc
