@@ -79,6 +79,13 @@ Parameters
    Revoking the keys of another user requires the ``admin:RemoveServiceAccount`` permission.
    A user without it may name only themselves, and only when no policy of theirs denies that action.
 
+   .. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+      A user who may revoke only their own sessions gets ``403`` for any other user, whether or not that user exists.
+      The revoked sessions stop working on every server: each server is told, and a server that missed it drops them at its next IAM refresh.
+      MinIO reads the sessions from storage, so sessions the receiving server had not used since it started are revoked too; when it cannot read IAM storage it returns the error instead of ``204``.
+      Earlier releases dropped the sessions from the receiving server's memory only: the other servers accepted them until they expired or restarted.
+
    Mutually exclusive with :mc-cmd:`~mc admin accesskey sts-revoke --self`.
 
 .. mc-cmd:: --all

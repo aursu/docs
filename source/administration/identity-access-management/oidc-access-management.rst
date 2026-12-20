@@ -96,6 +96,13 @@ credentials with a JSON Web Token Claim flow is as follows:
 3. MinIO returns temporary credentials in the STS API response in the form of an
    access key, secret key, and session token. The credentials have 
    permissions matching those policies specified in the JWT claim.
+
+   .. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+      A session keeps the policies of the claim it was issued with, as in AWS STS.
+      A policy changed in the provider reaches a running session only when it is renewed.
+      Earlier releases authorized every session of a user by the policies of the user's latest login, so a later login widened or narrowed the sessions issued before it.
+      Access keys created by a session still follow the user's latest login.
    
 4. Applications use the temporary credentials returned by the STS endpoint to
    perform authenticated S3 operations on MinIO.

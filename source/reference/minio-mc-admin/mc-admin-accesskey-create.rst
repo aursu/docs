@@ -134,6 +134,10 @@ Parameters
 
    Mutually exclusive with :mc-cmd:`~mc admin accesskey create --expiry`.
 
+   .. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+      MinIO refuses an expiration outside that range with ``400``; earlier releases answered ``500``.
+
 .. mc-cmd:: --name
    :optional:
 
