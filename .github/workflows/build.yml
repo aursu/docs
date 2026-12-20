@@ -35,7 +35,7 @@ jobs:
         # longer has (404): refresh it first.
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends vim-nox jq
+          sudo apt-get install -y --no-install-recommends vim-nox jq asciidoc-base pandoc
 
       - name: Build
         run: ./build-pages.sh "$RUNNER_TEMP/site"

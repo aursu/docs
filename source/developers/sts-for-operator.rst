@@ -211,4 +211,4 @@ Reference
 
 - :aursu-git:`STS Examples by SDK <operator/tree/master/examples/kustomization/sts-example/sample-clients>`
 - :kube-docs:`Kubernetes documentation on Service Accounts <reference/access-authn-authz/service-accounts-admin/>`
-- :aursu-git:`MinIO STS API <operator/blob/master/docs/policybinding_crd.adoc>`
+- :ref:`PolicyBinding CRD reference <minio-operator-policybinding-crd>`

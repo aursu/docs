@@ -20,7 +20,7 @@ The MinIO Operator exists in its own namespace.
 Within the Operator's namespace, the ``minio-operator`` Deployment runs two Operator pods that deploy, manage, modify, and maintain tenants.
 One of the pods leads and does the work; the other takes over if the leader fails.
 
-See the MinIO Operator :aursu-git:`CRD Reference <operator/blob/master/docs/tenant_crd.adoc>` for complete documentation on the MinIO CRD.
+See the :ref:`MinIO Operator CRD Reference <minio-operator-crd>` for complete documentation on the MinIO CRD.
 
 .. _minio-operator-prerequisites:
 

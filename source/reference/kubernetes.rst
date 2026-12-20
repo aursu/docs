@@ -10,6 +10,7 @@ This page acts as an index for MinIO-specific Kubernetes references.
    :titlesonly:
 
    /reference/operator-crd
+   /reference/operator-policybinding-crd
    /reference/operator-annotations-status-events
    /reference/operator-environment-variables
    /reference/operator-chart-values
