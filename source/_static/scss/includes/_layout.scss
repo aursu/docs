@@ -37,13 +37,9 @@
     width: 100%;
 }
 
+// No maximum width: the page spans the window, and the main column takes all
+// the room the sidebar and the table of contents leave (fork docs note 54).
 :root {
-    &:not(.read-mode) {
-        .container {
-            max-width: $container-width;
-        }
-    }
-
     &.read-mode {
         .content {
             @include breakpoint-min(breakpoints(lg)) { 
