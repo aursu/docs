@@ -131,7 +131,7 @@ The command should return a unique ID for the created container.
    MinIO Object Storage Server
    Copyright: 2015-2026 MinIO, Inc.
    License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-   Version: RELEASE.2026-12-18T14-49-06Z.aursu.18 (go1.27.5 linux/amd64)
+   Version: RELEASE.2026-12-20T17-23-16Z.aursu.19 (go1.27.5 linux/amd64)
 
    API: http://10.0.2.100:9000  http://127.0.0.1:9000
       RootUser: myminioadmin
