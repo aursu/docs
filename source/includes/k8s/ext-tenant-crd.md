@@ -1,13 +1,12 @@
 
-
-# Operator CRD v2 Reference
+# minio.min.io/v2
 
 Package v2 - This page provides a quick automatically generated
-reference for the MinIO Operator `Operator CRD v2 Reference` CRD. For more
+reference for the MinIO Operator `minio.min.io/v2` CRD. For more
 complete documentation on the MinIO Operator CRD, see [MinIO Kubernetes
-Documentation](https://aursu.github.io/minio/operations/deployments/kubernetes.html).  
+Documentation](https://aursu.github.io/minio/index.html).  
 
-The `Operator CRD v2 Reference` API was released with the v4.0.0 MinIO Operator.
+The `minio.min.io/v2` API was released with the v4.0.0 MinIO Operator.
 The MinIO Operator automatically converts existing tenants using the
 `/v1` API to `/v2`.  
 
@@ -139,6 +138,61 @@ href="#customcertificates">CustomCertificates</a></em></p></td>
 <td style="text-align: left;"><p>Provides the output of the
 <code>client</code>, <code>minio</code>, and`minioCAs` custom TLS
 certificates manually added to the Operator.</p></td>
+</tr>
+</tbody>
+</table>
+
+## ConfigurationStatus
+
+ConfigurationStatus is the configuration (config.env) the Operator
+renders for the tenant’s servers (fork note 26)
+
+-   [TenantStatus](#tenantstatus)
+
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>applied</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Hash of the configuration in the pod templates</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>pending</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Hash of the configuration the tenant’s Secrets now give, when it
+differs from applied; set the Tenant annotation
+v1.min.io/apply-configuration to it to apply it</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>pendingSince</code></strong>
+<em><a
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>When the Operator first saw the pending configuration</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>message</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Why the Secrets give no configuration, or why none could be rendered:
+names and checks, never values</p></td>
 </tr>
 </tbody>
 </table>
@@ -360,7 +414,7 @@ service or offline
 ## KESConfig
 
 KESConfig (`kes`) defines the configuration of the [MinIO Key Encryption
-Service](https://github.com/minio/kes) (KES) StatefulSet deployed as
+Service](https://github.com/aursu/minio-kes) (KES) StatefulSet deployed as
 part of the MinIO Tenant. KES supports Server-Side Encryption of objects
 using an external Key Management Service (KMS).  
 
@@ -390,13 +444,16 @@ Defaults to <code>2</code>.</p></td>
 <td style="text-align: left;"><p><strong><code>image</code></strong>
 <em>string</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>The Docker image to use for deploying MinIO KES. Defaults to
+ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.1.<br />
 </p></td>
 </tr>
 <tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>imagePullPolicy</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#pullpolicy-v1-core">PullPolicy</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#pullpolicy-v1-core">PullPolicy</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>The pull policy for the MinIO Docker image. Specify one of the
@@ -428,7 +485,7 @@ the Tenant.<br />
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>kesSecret</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#localobjectreference-v1-core">LocalObjectReference</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#localobjectreference-v1-core">LocalObjectReference</a></em></p></td>
 <td style="text-align: left;"><p><strong>Required</strong><br />
 </p>
 <p>Specify a <a
@@ -437,7 +494,7 @@ opaque secret</a> which contains environment variables to use for
 setting up the MinIO KES service.<br />
 </p>
 <p>See the <a
-href="https://github.com/minio/operator/blob/master/examples/kes-secret.yaml">MinIO
+href="https://github.com/aursu/operator/blob/master/examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml">MinIO
 Operator <code>console-secret.yaml</code></a> for an example.</p></td>
 </tr>
 <tr class="even">
@@ -470,7 +527,7 @@ containing the TLS certificate.<br />
 </p></li>
 </ul>
 <p>See the <a
-href="https://aursu.github.io/minio/reference/operator-crd.html">MinIO
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
 Operator CRD</a> reference for examples and more complete documentation
 on configuring TLS for MinIO Tenants.</p></td>
 </tr>
@@ -533,7 +590,7 @@ annotations</p></td>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>resources</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#resourcerequirements-v1-core">ResourceRequirements</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#resourcerequirements-v1-core">ResourceRequirements</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Object specification for specifying CPU and memory <a
@@ -559,7 +616,7 @@ Pods to Nodes</a> for more information.</p></td>
 <td
 style="text-align: left;"><p><strong><code>tolerations</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#toleration-v1-core">Toleration</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#toleration-v1-core">Toleration</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -570,7 +627,7 @@ tolerations</a> to apply to MinIO KES pods.</p></td>
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>affinity</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#affinity-v1-core">Affinity</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#affinity-v1-core">Affinity</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Specify node affinity, pod affinity, and pod anti-affinity for the
@@ -581,7 +638,7 @@ KES pods.<br />
 <td
 style="text-align: left;"><p><strong><code>topologySpreadConstraints</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#topologyspreadconstraint-v1-core">TopologySpreadConstraint</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#topologyspreadconstraint-v1-core">TopologySpreadConstraint</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -602,7 +659,7 @@ KMS backend</p></td>
 <td
 style="text-align: left;"><p><strong><code>securityContext</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#podsecuritycontext-v1-core">PodSecurityContext</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podsecuritycontext-v1-core">PodSecurityContext</a></em></p></td>
 <td style="text-align: left;"><p>Specify the <a
 href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Security
 Context</a> of MinIO KES pods. The Operator supports only the following
@@ -627,7 +684,7 @@ pod security fields:<br />
 <td
 style="text-align: left;"><p><strong><code>containerSecurityContext</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#securitycontext-v1-core">SecurityContext</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#securitycontext-v1-core">SecurityContext</a></em></p></td>
 <td style="text-align: left;"><p>Specify the <a
 href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Security
 Context</a> of MinIO KES pods.</p></td>
@@ -635,7 +692,7 @@ Context</a> of MinIO KES pods.</p></td>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>env</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#envvar-v1-core">EnvVar</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#envvar-v1-core">EnvVar</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -733,8 +790,10 @@ resources for supporting object storage and retrieval requests. Each
 server pool is independent of all others and supports horizontal scaling
 of available storage resources in the MinIO Tenant.  
 
-See the [MinIO Operator CRD](https://aursu.github.io/minio/reference/operator-crd.html)
-reference for the `pools` object for examples and more complete documentation.  
+See the [MinIO Operator
+CRD](https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html)
+reference for the `pools` object for examples and more complete
+documentation.  
 
 -   [TenantSpec](#tenantspec)
 
@@ -788,7 +847,7 @@ pool. Specifically, the result of
 <td
 style="text-align: left;"><p><strong><code>volumeClaimTemplate</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#persistentvolumeclaim-v1-core">PersistentVolumeClaim</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#persistentvolumeclaim-v1-core">PersistentVolumeClaim</a></em></p></td>
 <td style="text-align: left;"><p><strong>Required</strong><br />
 </p>
 <p>Specify the configuration options for the MinIO Operator to use when
@@ -798,7 +857,7 @@ generating Persistent Volume Claims for the MinIO tenant.<br />
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>resources</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#resourcerequirements-v1-core">ResourceRequirements</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#resourcerequirements-v1-core">ResourceRequirements</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Object specification for specifying CPU and memory <a
@@ -823,7 +882,7 @@ Pods to Nodes</a> for more information.</p></td>
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>affinity</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#affinity-v1-core">Affinity</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#affinity-v1-core">Affinity</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Specify node affinity, pod affinity, and pod anti-affinity for pods
@@ -834,7 +893,7 @@ in the MinIO pool.<br />
 <td
 style="text-align: left;"><p><strong><code>tolerations</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#toleration-v1-core">Toleration</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#toleration-v1-core">Toleration</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -846,7 +905,7 @@ tolerations</a> to apply to pods deployed in the MinIO pool.</p></td>
 <td
 style="text-align: left;"><p><strong><code>topologySpreadConstraints</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#topologyspreadconstraint-v1-core">TopologySpreadConstraint</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#topologyspreadconstraint-v1-core">TopologySpreadConstraint</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -859,7 +918,7 @@ pool.</p></td>
 <td
 style="text-align: left;"><p><strong><code>securityContext</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#podsecuritycontext-v1-core">PodSecurityContext</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podsecuritycontext-v1-core">PodSecurityContext</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Specify the <a
@@ -884,7 +943,7 @@ following pod security fields:<br />
 <td
 style="text-align: left;"><p><strong><code>containerSecurityContext</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#securitycontext-v1-core">SecurityContext</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#securitycontext-v1-core">SecurityContext</a></em></p></td>
 <td style="text-align: left;"><p>Specify the <a
 href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Security
 Context</a> of containers in the pool. The Operator supports only the
@@ -929,6 +988,15 @@ style="text-align: left;"><p><strong><code>runtimeClassName</code></strong>
 RuntimeClassName, for more info <a
 href="https://kubernetes.io/docs/concepts/containers/runtime-class/">https://kubernetes.io/docs/concepts/containers/runtime-class/</a></p></td>
 </tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>terminationGracePeriodSeconds</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>If provided, each pod on the Statefulset will get the specified
+terminationGracePeriodSeconds.</p></td>
+</tr>
 </tbody>
 </table>
 
@@ -964,7 +1032,7 @@ PoolStatus keeps track of all the pools and their current state
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>state</code></strong>
 <em><a
-href="#poolstate">PoolState</a></em></p></td>
+href="#poolstate-string">PoolState</a></em></p></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -1014,6 +1082,96 @@ style="text-align: left;"><p><strong><code>annotations</code></strong>
 </p>
 <p>If provided, append these annotations to the MinIO statefulset /
 pods</p></td>
+</tr>
+</tbody>
+</table>
+
+## RestartPhase (string)
+
+RestartPhase is where an Operator-driven restart stands
+
+-   [RestartStatus](#restartstatus)
+
+## RestartStatus
+
+RestartStatus is the progress of an Operator-driven restart of a
+tenant’s pods
+
+-   [TenantStatus](#tenantstatus)
+
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>target</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Hash of the desired pod templates of all pools</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>class</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>How the pods get the change: Metadata, Sidecar, Template,
+ServersImage or Servers</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>phase</code></strong>
+<em><a
+href="#restartphase-string">RestartPhase</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Where the restart stands</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>podsUpdated</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Pods that run the target. Written also when zero, so that a restart
+that has not replaced a pod yet reads 0 of podsTotal.</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>podsTotal</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Pods of the tenant</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>blockedBy</code></strong>
+<em>string array</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Preconditions that hold the restart back</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>message</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Why the restart is blocked or failed: field names and check classes,
+never values</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>startedAt</code></strong>
+<em><a
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>When the Operator recorded this target</p></td>
 </tr>
 </tbody>
 </table>
@@ -1112,7 +1270,7 @@ attaches to each MinIO server pods in the `pool`.
 <td
 style="text-align: left;"><p><strong><code>containers</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#container-v1-core">Container</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#container-v1-core">Container</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -1122,7 +1280,7 @@ array</em></p></td>
 <td
 style="text-align: left;"><p><strong><code>volumeClaimTemplates</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#persistentvolumeclaim-v1-core">PersistentVolumeClaim</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#persistentvolumeclaim-v1-core">PersistentVolumeClaim</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -1137,7 +1295,7 @@ name.</p></td>
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>volumes</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#volume-v1-core">Volume</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#volume-v1-core">Volume</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -1148,7 +1306,7 @@ href="https://kubernetes.io/docs/concepts/storage/volumes">https://kubernetes.io
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>resources</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#resourcerequirements-v1-core">ResourceRequirements</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#resourcerequirements-v1-core">ResourceRequirements</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>sidecar’s Resource, initcontainer will use that if set.</p></td>
@@ -1162,7 +1320,7 @@ Tenant is a [Kubernetes
 object](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/)
 describing a MinIO Tenant.  
 
--   [TenantList](#tenantlist)
+-   TenantList
 
 <table>
 <colgroup>
@@ -1180,7 +1338,7 @@ describing a MinIO Tenant.
 <td
 style="text-align: left;"><p><strong><code>apiVersion</code></strong>
 <em>string</em></p></td>
-<td style="text-align: left;"><p><code>Operator CRD v2 Reference</code></p></td>
+<td style="text-align: left;"><p><code>minio.min.io/v2</code></p></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>kind</code></strong>
@@ -1190,7 +1348,7 @@ style="text-align: left;"><p><strong><code>apiVersion</code></strong>
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>metadata</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#objectmeta-v1-meta">ObjectMeta</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></p></td>
 <td style="text-align: left;"><p>Refer to Kubernetes API documentation
 for fields of <code>metadata</code>.</p></td>
 </tr>
@@ -1207,6 +1365,13 @@ href="#tenantspec">TenantSpec</a></em></p></td>
 <td style="text-align: left;"><p><strong>Required</strong><br />
 </p>
 <p>The root field for the MinIO Tenant object.</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>status</code></strong>
+<em><a
+href="#tenantstatus">TenantStatus</a></em></p></td>
+<td style="text-align: left;"><p>Status provides details of the state of
+the Tenant</p></td>
 </tr>
 </tbody>
 </table>
@@ -1288,7 +1453,7 @@ scheduler</a> to be used to schedule Tenant pods</p></td>
 TenantSpec (`spec`) defines the configuration of a MinIO Tenant
 object.  
 
-The following parameters are specific to the `Operator CRD v2 Reference` MinIO CRD
+The following parameters are specific to the `minio.min.io/v2` MinIO CRD
 API `spec` definition added as part of the MinIO Operator v4.0.0.  
 
 For more complete documentation on this object, see the [MinIO
@@ -1328,7 +1493,7 @@ least <strong>one</strong> element in the <code>pools</code>
 array.<br />
 </p>
 <p>See the <a
-href="https://aursu.github.io/minio/reference/operator-crd.html#tenant">MinIO
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
 Operator CRD</a> reference for the <code>pools</code> object for
 examples and more complete documentation.</p></td>
 </tr>
@@ -1336,13 +1501,17 @@ examples and more complete documentation.</p></td>
 <td style="text-align: left;"><p><strong><code>image</code></strong>
 <em>string</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>The Docker image to use when deploying <code>minio</code> server
+pods. Defaults to
+ghcr.io/aursu/minio:RELEASE.2026-12-18T14-49-06Z.aursu.18.<br />
 </p></td>
 </tr>
 <tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>imagePullSecret</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#localobjectreference-v1-core">LocalObjectReference</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#localobjectreference-v1-core">LocalObjectReference</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Specify the secret key to use for pulling images from a private
@@ -1353,7 +1522,7 @@ Docker repository.<br />
 <td
 style="text-align: left;"><p><strong><code>podManagementPolicy</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#podmanagementpolicytype-v1-apps">PodManagementPolicyType</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podmanagementpolicytype-v1-apps">PodManagementPolicyType</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Pod Management Policy for pod created by StatefulSet</p></td>
@@ -1361,7 +1530,7 @@ href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#podma
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>env</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#envvar-v1-core">EnvVar</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#envvar-v1-core">EnvVar</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -1400,7 +1569,7 @@ containing the TLS certificate.<br />
 </p></li>
 </ul>
 <p>See the <a
-href="https://aursu.github.io/minio/reference/operator-crd.html#tenantspec">MinIO
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
 Operator CRD</a> reference for examples and more complete documentation
 on configuring TLS for MinIO Tenants.</p></td>
 </tr>
@@ -1432,7 +1601,7 @@ containing the Certificate Authority.<br />
 </p></li>
 </ul>
 <p>See the <a
-href="https://aursu.github.io/minio/reference/operator-crd.html#tenantspec">MinIO
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
 Operator CRD</a> reference for examples and more complete documentation
 on configuring TLS for MinIO Tenants.</p></td>
 </tr>
@@ -1444,7 +1613,7 @@ href="#localcertificatereference">LocalCertificateReference</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Enables mTLS authentication between the MinIO Tenant pods and <a
-href="https://github.com/minio/kes">MinIO KES</a>.
+href="https://github.com/aursu/minio-kes">MinIO KES</a>.
 <strong>Required</strong> for enabling connectivity between the MinIO
 Tenant and MinIO KES.<br />
 </p>
@@ -1463,7 +1632,7 @@ the TLS certificate.<br />
 </ul>
 <p>The specified certificate <strong>must</strong> correspond to an
 identity on the KES server. See the <a
-href="https://github.com/minio/kes/wiki/Configuration#policy-configuration">KES
+href="https://aursu.github.io/minio/kes/tutorials/configuration/#policy-configuration">KES
 Wiki</a> for more information on KES identities.<br />
 </p>
 <p>If deploying KES with the MinIO Operator, include the hash of the
@@ -1472,7 +1641,7 @@ href="#kesconfig"><code>kes</code></a>
 object specification.<br />
 </p>
 <p>See the <a
-href="https://aursu.github.io/minio/reference/operator-crd.html#tenantspec">MinIO
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
 Operator CRD</a> reference for examples and more complete documentation
 on configuring TLS for MinIO Tenants.</p></td>
 </tr>
@@ -1564,7 +1733,7 @@ generation.<br />
 <strong>and</strong> <code>externalCertSecret</code> is omitted, the
 MinIO Tenant deploys <strong>without</strong> TLS enabled.</p>
 <p>See the <a
-href="https://aursu.github.io/minio/reference/operator-crd.html#tenantspec">MinIO
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
 Operator CRD</a> reference for examples and more complete documentation
 on configuring TLS for MinIO Tenants.</p></td>
 </tr>
@@ -1579,14 +1748,14 @@ fired.</p></td>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>liveness</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#probe-v1-core">Probe</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#probe-v1-core">Probe</a></em></p></td>
 <td style="text-align: left;"><p>Liveness Probe for container liveness.
 Container will be restarted if the probe fails.</p></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>readiness</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#probe-v1-core">Probe</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#probe-v1-core">Probe</a></em></p></td>
 <td style="text-align: left;"><p>Readiness Probe for container
 readiness. Container will be removed from service endpoints if the probe
 fails.</p></td>
@@ -1594,7 +1763,7 @@ fails.</p></td>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>startup</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#probe-v1-core">Probe</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#probe-v1-core">Probe</a></em></p></td>
 <td style="text-align: left;"><p>Startup Probe allows to configure a max
 grace period for a pod to start before getting traffic routed to
 it.</p></td>
@@ -1602,7 +1771,7 @@ it.</p></td>
 <tr class="odd">
 <td style="text-align: left;"><p><strong><code>lifecycle</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#lifecycle-v1-core">Lifecycle</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#lifecycle-v1-core">Lifecycle</a></em></p></td>
 <td style="text-align: left;"><p>Lifecycle hooks for container.</p></td>
 </tr>
 <tr class="even">
@@ -1633,7 +1802,7 @@ href="#kesconfig">KESConfig</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Directs the MinIO Operator to deploy the <a
-href="https://github.com/minio/kes">MinIO Key Encryption Service</a>
+href="https://github.com/aursu/minio-kes">MinIO Key Encryption Service</a>
 (KES) using the specified configuration. The MinIO KES supports
 performing server-side encryption of objects on the MiNIO Tenant.<br />
 </p></td>
@@ -1651,6 +1820,18 @@ the prometheus-operator.</p></td>
 </tr>
 <tr class="even">
 <td
+style="text-align: left;"><p><strong><code>prometheusOperatorScrapeMetricsPaths</code></strong>
+<em>string array</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>API end point(s) to scrape metrics from
+PrometheusOperatorScrapeMetricsPaths If PrometheusOperator: true and
+PrometheusOperatorScrapeMetricsPaths is empty, will add
+<code>/minio/v2/metrics/cluster</code> to the list of paths to scrape as
+default like before.</p></td>
+</tr>
+<tr class="odd">
+<td
 style="text-align: left;"><p><strong><code>serviceAccountName</code></strong>
 <em>string</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
@@ -1661,7 +1842,7 @@ Service Account</a> to use for running MinIO pods created as part of the
 Tenant.<br />
 </p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><p><strong><code>priorityClassName</code></strong>
 <em>string</em></p></td>
@@ -1674,11 +1855,11 @@ to other Pods in the cluster. This is applied to MinIO pods only.<br />
 href="https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass">Priority
 Class documentation</a> for more complete documentation.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>imagePullPolicy</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#pullpolicy-v1-core">PullPolicy</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#pullpolicy-v1-core">PullPolicy</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>The pull policy for the MinIO Docker image. Specify one of the
@@ -1695,7 +1876,7 @@ following:<br />
 <p>Refer Kubernetes documentation for details <a
 href="https://kubernetes.io/docs/concepts/containers/images#updating-images">https://kubernetes.io/docs/concepts/containers/images#updating-images</a></p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><p><strong><code>sideCars</code></strong>
 <em><a
 href="#sidecars">SideCars</a></em></p></td>
@@ -1704,7 +1885,7 @@ href="#sidecars">SideCars</a></em></p></td>
 <p>A list of containers to run as sidecars along every MinIO Pod
 deployed in the tenant.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>exposeServices</code></strong>
 <em><a
@@ -1715,7 +1896,7 @@ href="#exposeservices">ExposeServices</a></em></p></td>
 services.<br />
 </p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><p><strong><code>serviceMetadata</code></strong>
 <em><a
@@ -1725,7 +1906,7 @@ href="#servicemetadata">ServiceMetadata</a></em></p></td>
 <p>Specify custom labels and annotations to append to the MinIO service
 and/or Console service.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>poolsMetadata</code></strong>
 <em><a
@@ -1735,10 +1916,10 @@ href="#poolsmetadata">PoolsMetadata</a></em></p></td>
 <p>Specify custom labels and annotations to append to all pool
 statefulsets and pods.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><p><strong><code>users</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#localobjectreference-v1-core">LocalObjectReference</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#localobjectreference-v1-core">LocalObjectReference</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -1767,7 +1948,7 @@ policy by default. You can change the assigned policy after the Tenant
 starts.<br />
 </p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><p><strong><code>buckets</code></strong>
 <em><a
 href="#bucket">Bucket</a>
@@ -1777,7 +1958,7 @@ array</em></p></td>
 <p>Create buckets when creating a new tenant. Skip if bucket with given
 name already exists</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><p><strong><code>logging</code></strong>
 <em><a
 href="#logging">Logging</a></em></p></td>
@@ -1785,11 +1966,11 @@ href="#logging">Logging</a></em></p></td>
 </p>
 <p>Enable JSON, Anonymous logging for MinIO tenants.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>configuration</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#localobjectreference-v1-core">LocalObjectReference</a></em></p></td>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#localobjectreference-v1-core">LocalObjectReference</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Specify a secret that contains additional environment variable
@@ -1797,21 +1978,21 @@ configurations to be used for the MinIO pools. The secret is expected to
 have a key named config.env containing all exported environment
 variables for MinIO+</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><p><strong><code>initContainers</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#container-v1-core">Container</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#container-v1-core">Container</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Add custom initContainers to StatefulSet</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><p><strong><code>additionalVolumes</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#volume-v1-core">Volume</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#volume-v1-core">Volume</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
@@ -1819,17 +2000,195 @@ array</em></p></td>
 rules for the corresponding volumes and volume mounts. We will not test
 this rule, k8s will show the result.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><p><strong><code>additionalVolumeMounts</code></strong>
 <em><a
-href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#volumemount-v1-core">VolumeMount</a>
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#volumemount-v1-core">VolumeMount</a>
 array</em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>If provided, statefulset will add these volumes. You should set the
 rules for the corresponding volumes and volume mounts. We will not test
 this rule, k8s will show the result.</p></td>
+</tr>
+</tbody>
+</table>
+
+## TenantStatus
+
+TenantStatus is the status for a Tenant resource
+
+-   [Tenant](#tenant)
+
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>currentState</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p>The step of its work on the tenant that
+the Operator last reached, in words, for example
+<code>Provisioning MinIO Statefulset</code>,
+<code>Waiting for Tenant to be healthy</code> or
+<code>Updating MinIO Version</code>; <code>Initialized</code> once every
+step is done. The Operator writes it when it changes.</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>availableReplicas</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p>The available pods of the tenant’s
+pools: the sum of the available replicas of the pool StatefulSets. The
+Operator writes it together with <code>currentState</code>; the
+provisioning and waiting states write 0.</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>revision</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p>Not written by the Operator: it stays
+0. The Operator copies it into the <code>min.io/revision</code>
+annotation of the pool StatefulSets.</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>syncVersion</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p>The version of the Operator’s tenant
+upgrades applied to this tenant, <code>v6.0.0</code> at present. A
+tenant without it is taken as new and gets the current version; when it
+is lower, the Operator applies the newer upgrades. A tenant below
+<code>v5.0.0</code> is refused with an error.</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>certificates</code></strong>
+<em><a
+href="#certificatestatus">CertificateStatus</a></em></p></td>
+<td style="text-align: left;"><p>Keeps track of all the TLS certificates
+managed by the operator</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>pools</code></strong>
+<em><a
+href="#poolstatus">PoolStatus</a>
+array</em></p></td>
+<td style="text-align: left;"><p>All the pools get an individual
+status</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>writeQuorum</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Minimum number of disks that need to be online</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>drivesOnline</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Total number of drives online for the tenant</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>drivesOffline</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Total number of drives offline</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>drivesHealing</code></strong>
+<em>integer</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Drives with healing going on</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>healthStatus</code></strong>
+<em><a
+href="#healthstatus-string">HealthStatus</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Health State of the tenant</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>healthMessage</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Health Message regarding the State of the tenant</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>waitingOnReady</code></strong>
+<em><a
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>If set, we will wait until cleared for up a given time</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>usage</code></strong>
+<em><a
+href="#tenantusage">TenantUsage</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Information about tenant usage</p></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>provisionedUsers</code></strong>
+<em>boolean</em></p></td>
+<td style="text-align: left;"><p>True once the Operator has created the
+users of <code>spec.users</code>. While it is true the Operator creates
+no users: a user added to <code>spec.users</code> later is not
+created.</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>provisionedBuckets</code></strong>
+<em>boolean</em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>True once the Operator has created a bucket of
+<code>spec.buckets</code>. The Operator does not read it: on each pass
+over the tenant it creates the buckets of <code>spec.buckets</code> that
+do not exist.</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>restart</code></strong>
+<em><a
+href="#restartstatus">RestartStatus</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>Progress of an Operator-driven restart of the tenant’s pods</p></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><p><strong><code>configuration</code></strong>
+<em><a
+href="#configurationstatus">ConfigurationStatus</a></em></p></td>
+<td style="text-align: left;"><p><strong>Optional</strong><br />
+</p>
+<p>The configuration the Operator rendered for the servers, and a newer
+one that waits for confirmation</p></td>
 </tr>
 </tbody>
 </table>

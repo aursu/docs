@@ -6,12 +6,13 @@
 # Usage: ./build-pages.sh OUTPUT_DIR
 #
 # Needs: python3 with requirements.txt installed, node and npm, curl, git, jq,
-# csplit and ex (vim). Runs from the repository root. The steps follow the
-# Makefile's "mindocs" target:
+# csplit, ex (vim), asciidoc and pandoc. Runs from the repository root. The
+# steps follow the Makefile's "mindocs" target:
 #   1. source/conf.py from source/default-conf.py;
 #   2. the latest aursu/minio and aursu/minio-kes release tags, the Operator
 #      version, the metrics lists (from aursu/minio) and the SDK API pages,
-#      fetched as the upstream build does;
+#      fetched as the upstream build does; the chart values and the CRD
+#      references of that Operator release;
 #   3. the theme's CSS and JS (gulp);
 #   4. sphinx-build -b html.
 
@@ -40,13 +41,16 @@ latest_operator_tag() {
       | sed 's#.*refs/tags/##' | sort -V | tail -n 1
 }
 
+# The Operator release the site names (configure), for sync_content.
+OPERATOR_TAG=
+
 configure() {
    local minio kes operator k8s_floor
    cp source/default-conf.py source/conf.py
 
    minio=$(latest_tag aursu/minio)
    kes=$(latest_tag aursu/minio-kes)
-   operator=$(latest_operator_tag); operator=${operator#v}
+   OPERATOR_TAG=$(latest_operator_tag); operator=${OPERATOR_TAG#v}
    k8s_floor=$(curl --retry 10 -Ls "https://raw.githubusercontent.com/aursu/operator/v${operator}/testing/kind-config-floor.yaml" \
       | grep -F -m 1 'node:v' | awk -F: '{print $3}')
    log "aursu/minio ${minio}, KES ${kes}, Operator ${operator}, Kubernetes floor ${k8s_floor}"
@@ -60,6 +64,8 @@ sync_content() {
    rm -f xx[0-9][0-9]
    log "SDK API pages"
    ./sync-docs.sh
+   log "chart values and CRD references from aursu/operator ${OPERATOR_TAG}"
+   OPERATOR_TAG=${OPERATOR_TAG} ./sync-minio-operator-crd.sh
 }
 
 build_assets() {
