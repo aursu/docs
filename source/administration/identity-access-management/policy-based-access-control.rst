@@ -729,6 +729,19 @@ MinIO supports the following condition keys for all supported
    
    **Never** use these three keys to grant access by themselves.
 
+.. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+   A condition sees the value the server acts on, not the request's spelling of it:
+
+   - ``s3:object-lock-mode`` and ``s3:object-lock-legal-hold`` in upper case;
+   - ``s3:object-lock-remaining-retention-days`` also for retention set by header on ``PutObject``, ``CopyObject`` and multipart uploads;
+   - ``s3:versionid`` as the canonical version ID, also for each entry of ``DeleteObjects``;
+   - ``s3:x-amz-server-side-encryption`` as ``AES256`` for SSE-S3, and ``s3:x-amz-server-side-encryption-aws-kms-key-id`` as both the key's ID and its ARN, so a ``ForAllValues`` condition that names only one of them no longer holds;
+   - ``s3:x-amz-content-sha256`` for every Signature V4 request but ``POST`` uploads: ``UNSIGNED-PAYLOAD`` on a presigned request without the parameter, the hash of an empty payload on a header-signed request without the header.
+
+   An OpenID token's claims no longer replace these values, and its ``username`` claim no longer replaces ``aws:username``: use ``jwt:preferred_username`` or another ``jwt:*`` key.
+   Earlier releases compared the request's spelling, so another spelling of the same value passed a ``Deny``, for example ``compliance`` past a ``Deny`` on ``COMPLIANCE``.
+
 For additional keys supported by a specific S3 action, see the reference documentation for that action.
 
 MinIO Extended Condition Keys

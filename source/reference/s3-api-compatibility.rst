@@ -37,7 +37,7 @@ It refuses a request that carries a part the signature does not cover and that w
    * - A signed request, Signature V4 or V2, that sends an ``x-amz-*`` or ``x-minio-*`` header more than once, whether the signature lists it or not.
        User metadata (``x-amz-meta-*``, ``x-minio-meta-*``), ``x-amz-trailer`` and ``x-amz-object-attributes`` may repeat; ``x-amz-meta-snowball-*`` and ``x-amz-meta-minio-*`` are settings and may not.
      - ``400 AccessDenied``
-   * - A presigned Signature V2 URL with a query parameter that selects an API Signature V2 does not sign, such as ``lambdaArn`` (use Signature V4), with an ``x-minio-*`` header, with an ``x-amz-*``, ``x-minio-*`` or ``Content-Type`` query parameter not sent as the same signed header, or with a second ``Content-Type`` value.
+   * - A Signature V2 request, presigned or signed in the ``Authorization`` header, with a query parameter that selects an API Signature V2 does not sign (``accelerate``, ``attributes``, ``events``, ``lambdaArn``, ``object-lock``, ``policyStatus``, ``replication-check``, ``replication-metrics``, ``replication-reset``, ``replication-reset-status``, ``restore``: use Signature V4), with an ``x-minio-*`` header, with an ``x-amz-*``, ``x-minio-*`` or ``Content-Type`` query parameter not sent as the same signed header, or with a second ``Content-Type`` value.
      - ``400 AuthorizationQueryParametersError``, or ``400 AccessDenied`` for headers
 
 The SDKs that MinIO checked sign every ``x-amz-*`` header they send and are not affected: minio-go (used by :mc:`mc`, the Console and the Operator) and botocore (boto3, the AWS CLI).
@@ -59,6 +59,12 @@ A form that names SSE-C together with SSE-S3 or SSE-KMS is refused with ``400``.
 
    Unsigned ``x-minio-*`` headers, repeated headers, the Signature V2 limits and the ``POST`` policy limits above.
    Earlier releases took the identity of a presigned Signature V2 URL from the first ``AWSAccessKeyId`` in its query and checked the signature with the last, so any user could act as another user, root included.
+
+.. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+   The Signature V2 limits apply to Signature V2 in the ``Authorization`` header as well as to presigned URLs.
+   :mc:`mc` with ``--api S3v2`` cannot run :mc:`mc retention` or :mc:`mc legalhold`, which first read the bucket's ``?object-lock`` configuration, and boto3 or the AWS CLI on Signature V2 cannot call ``GetBucketPolicyStatus`` or ``GetObjectAttributes``: use Signature V4.
+   Earlier releases let a captured Signature V2 request be replayed within its 15-minute ``Date`` window with parts its signature does not cover, for example ``?object-lock`` to set a bucket's default retention.
 
 Object APIs
 -----------

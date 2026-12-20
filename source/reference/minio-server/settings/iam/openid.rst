@@ -76,6 +76,13 @@ Config URL
    :start-after: start-minio-openid-config-url
    :end-before: end-minio-openid-config-url
 
+.. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+   MinIO replaces the provider's key set (JWKS) on each fetch and fetches it again before it checks a token once the set is older than 5 minutes.
+   A key the provider removed stops working at the first login after that, on each server separately.
+   A set with a key that does not decode, without a ``keys`` array, or answered with a status other than ``200`` is refused, and the last good set stays in use; an empty ``keys`` array removes every key.
+   Earlier releases only added keys, so a removed key worked until the server restarted.
+
 Issuer
 ~~~~~~
 

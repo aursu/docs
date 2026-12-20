@@ -16,6 +16,12 @@ Clients must provide the same key to read the replica.
 By default the destination encrypts SSE-KMS objects with the same key name as the source.
 Set ``MINIO_KMS_REPLICATE_KEYID`` to ``off`` on the source to have the destination use its own default key instead.
 
+.. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+   The target applies a replicated change of a version's retention, legal hold or tags to the metadata only.
+   Earlier releases wrote the data again: an SSE-KMS version was stored unencrypted on the target, unless the target bucket had SSE-KMS as its default encryption, and the changes of an SSE-C version never arrived.
+   Such data stays unencrypted until the version is replicated again in full.
+
 .. end-replication-encrypted-objects
 
 .. start-replication-minio-only
@@ -95,6 +101,12 @@ Bucket replication requires specific permissions on the source and destination d
 
       - The ``"EnableReplicatingDataIntoBucket"`` statement grants permission for a remote target to synchronize data into *any* bucket in the MinIO deployment. 
         To restrict the policy to specific buckets, specify those buckets as an element in the ``Resource`` array similar to ``"arn:aws:s3:::bucketName/*"``.
+
+      .. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+         The headers a replication source sends with a version's time and ETag (``x-minio-source-*`` and the tagging, retention and legal-hold timestamps) need :policy-action:`s3:ReplicateObject`, :policy-action:`s3:ReplicateDelete` for deletes and :policy-action:`s3:ReplicateTags` for tags, as the policy above grants; without them a request is refused with ``403 AccessDenied``.
+         A time after the target's clock plus 15 minutes, or before 1970, is refused with ``400 InvalidArgument`` from any caller: keep the clocks of source and target within 15 minutes.
+         Upgrade the target as well: a version dated in the future no longer replicates to an upgraded target, and its status on the source stays ``FAILED`` until it is deleted by version ID.
 
       The following code creates a :ref:`MinIO-managed user <minio-users>` with the necessary policy. 
       Replace ``TARGET``  with the :ref:`alias <alias>` of the MinIO deployment on which you are configuring replication:

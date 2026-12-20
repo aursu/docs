@@ -387,6 +387,12 @@ The MinIO ``COMPLIANCE`` lock is functionally identical to the
 :s3-docs:`S3 COMPLIANCE mode
 <object-lock.html#object-lock-retention-modes>`.
 
+.. versionchanged:: RELEASE.2026-12-20T17-23-16Z.aursu.19
+
+   A write marked as a replica (``X-Amz-Replication-Status: REPLICA``, with :policy-action:`s3:ReplicateObject`) to a version under ``COMPLIANCE`` that has not expired, or under legal hold, is refused with ``400 InvalidRequest`` (``ObjectLocked``) unless it copies the version onto itself.
+   That copy changes the metadata only, cannot shorten ``COMPLIANCE`` or change it to another mode, and is refused with ``400 InvalidEncryptionParameters`` with an SSE-C key.
+   Earlier releases skipped the lock check for replica writes: any user with :policy-action:`s3:ReplicateObject`, which ``s3:*`` and ``readwrite`` include, could replace, unlock or delete a locked version, even under ``COMPLIANCE``.
+
 Keys Ending in ``/``
 ~~~~~~~~~~~~~~~~~~~~
 
