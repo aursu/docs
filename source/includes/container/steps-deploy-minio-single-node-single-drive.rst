@@ -128,22 +128,27 @@ The command should return a unique ID for the created container.
 
 .. code-block:: shell
 
-   Status:         1 Online, 0 Offline. 
-   API: http://10.0.2.100:9000  http://127.0.0.1:9000       
-   RootUser: myminioadmin 
-   RootPass: minio-secret-key-change-me 
-   Console: http://10.0.2.100:9001 http://127.0.0.1:9001    
-   RootUser: myminioadmin 
-   RootPass: minio-secret-key-change-me 
+   MinIO Object Storage Server
+   Copyright: 2015-2026 MinIO, Inc.
+   License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+   Version: RELEASE.2026-12-18T14-49-06Z.aursu.18 (go1.27.5 linux/amd64)
 
-   Command-line: https://docs.min.io/community/minio-object-store/reference/minio-mc.html
-      $ mc alias set myminio http://10.0.2.100:9000 myminioadmin minio-secret-key-change-me
+   API: http://10.0.2.100:9000  http://127.0.0.1:9000
+      RootUser: myminioadmin
+      RootPass: minio-secret-key-change-me
 
-   Documentation: https://docs.min.io/community/minio-object-store/operations/deployments/baremetal-deploy-minio-as-a-container.html
+   WebUI: http://10.0.2.100:9001 http://127.0.0.1:9001
+      RootUser: myminioadmin
+      RootPass: minio-secret-key-change-me
+
+   CLI: https://aursu.github.io/minio/reference/minio-mc.html#quickstart
+      $ mc alias set 'myminio' 'http://10.0.2.100:9000' 'myminioadmin' 'minio-secret-key-change-me'
+
+   Docs: https://aursu.github.io/minio/
 
 .. admonition:: Container Networks May Not Be Accessible Outside of the Host
 
-   The ``API`` and ``CONSOLE`` blocks may include the network interfaces for the container.
+   The ``API`` and ``WebUI`` blocks may include the network interfaces for the container.
    Clients outside of the container network cannot access the MinIO API or Console using these addresses.
 
    External access requires using a network address for the container host machine and assumes the host firewall allows access to the related ports (``9000`` and ``9001`` in the examples).

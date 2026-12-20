@@ -359,8 +359,13 @@ non-privileged users.
 ``GOVERNANCE`` locked objects enforce managed-immutability for locked objects,
 where users with the :policy-action:`s3:BypassGovernanceRetention` action can
 modify the locked object, change the retention duration, or lift the lock
-entirely. Bypassing ``GOVERNANCE`` retention also requires setting the 
+entirely. Bypassing ``GOVERNANCE`` retention also requires setting the
 ``x-amz-bypass-governance-retention:true`` header as part of the request.
+
+.. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+   A ``PutObject``, ``CopyObject`` or ``CreateMultipartUpload`` that names the ``versionId`` of a version under ``GOVERNANCE`` needs the bypass header and :policy-action:`s3:BypassGovernanceRetention`.
+   Earlier releases replaced such a version without them.
 
 The MinIO ``GOVERNANCE`` lock is functionally identical to the 
 :s3-docs:`S3 GOVERNANCE mode 
@@ -378,9 +383,25 @@ users, including the :ref:`MinIO root <minio-users-root>` user.
 You cannot change or remove the lock before the configured retention
 duration has passed.
 
-The MinIO ``COMPLIANCE`` lock is functionally identical to the 
-:s3-docs:`S3 COMPLIANCE mode 
+The MinIO ``COMPLIANCE`` lock is functionally identical to the
+:s3-docs:`S3 COMPLIANCE mode
 <object-lock.html#object-lock-retention-modes>`.
+
+Keys Ending in ``/``
+~~~~~~~~~~~~~~~~~~~~
+
+An object whose key ends in ``/``, such as a folder marker, has only the ``null`` version: a write replaces it instead of adding a version.
+While that version is locked, MinIO refuses a ``PutObject``, ``CopyObject``, ``POST`` upload or archive entry to the key with ``400 InvalidRequest`` (``ObjectLocked``), and neither ``DeleteObject`` nor ``DeleteObjects`` deletes it.
+A ``GOVERNANCE`` lock is refused like ``COMPLIANCE`` here, even with the bypass header; a user with :policy-action:`s3:BypassGovernanceRetention` can delete the object with the bypass header and then write it.
+
+One write is allowed, so that clients can create folders again: an empty object may replace an empty, locked one that is not on legal hold, if the new object gets a retention of the same mode or ``COMPLIANCE``, until the same date or later.
+A client that re-creates folders gets ``400`` where a marker is locked longer than the bucket's default retention gives the new one, for example after that default was shortened.
+
+A multipart upload to a key ending in ``/``, or to its stored name ending in ``__XLDIR__``, is refused as an invalid object name.
+
+.. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+   Earlier releases let a second write to such a key replace a locked object and drop its retention and legal hold, and let ``DeleteObjects`` delete it.
 
 .. _minio-object-locking-legalhold:
 

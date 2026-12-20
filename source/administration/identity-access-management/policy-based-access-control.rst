@@ -248,7 +248,7 @@ The remaining subsections document actions for more advanced S3 operations:
    MinIO refuses a force-delete that names a version (``400 InvalidArgument``) and a force-delete in a bucket with object locking enabled.
 
    :mc:`mc` releases before :aursu-git:`RELEASE.2026-12-15T01-27-25Z.aursu.9 <mc/releases/tag/RELEASE.2026-12-15T01-27-25Z.aursu.9>` refuse a policy file that lists ``s3:ForceDeleteObject`` (``unsupported action``) in the commands that take ``--policy``, such as :mc:`mc admin accesskey create`.
-   The ``mc`` bundled in the MinIO image of :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>` is such a release.
+   The ``mc`` bundled in the MinIO image of :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>` is such a release; the images from :aursu-git:`RELEASE.2026-12-17T22-36-52Z.aursu.17 <minio/releases/tag/RELEASE.2026-12-17T22-36-52Z.aursu.17>` on bundle ``RELEASE.2026-12-15T01-27-25Z.aursu.9``.
 
    .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
 
@@ -319,7 +319,15 @@ The remaining subsections document actions for more advanced S3 operations:
 .. policy-action:: s3:PutObjectFanOut
 
    MinIO extension for ``POST`` uploads that carry an ``x-minio-fanout-list`` form field.
-   MinIO checks this action, not :policy-action:`s3:PutObject`, for the form's key and for every key in the list.
+   Every entry of the list needs this action and :policy-action:`s3:PutObject` on its own key, and must meet the signed policy's ``Content-Type``, metadata and tagging conditions.
+   MinIO evaluates :policy-action:`s3:PutObject` with the entry's own tags as the request tags.
+   The form's own key is not written and needs only this action.
+   One refused entry refuses the whole form with ``403``, and nothing is written.
+   Policies that grant ``s3:*`` or ``readwrite`` are not affected; a policy that grants ``s3:PutObjectFanOut`` alone no longer allows fan-out uploads.
+
+   .. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+      Earlier releases checked only this action, so a fan-out upload wrote past a ``Deny`` on :policy-action:`s3:PutObject` and ignored the signed policy's conditions (CVE-2026-55801).
 
 .. policy-action:: s3:PutObjectTagging
 

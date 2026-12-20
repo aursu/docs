@@ -18,7 +18,23 @@ MinIO Console Settings
 
    The aursu/minio fork embeds the full Console again (see :ref:`minio-console`), and the settings on this page apply to it.
 
-This page covers settings that manage access and behavior for the MinIO Console. 
+This page covers settings that manage access and behavior for the MinIO Console.
+
+.. _minio-console-session-keys:
+
+Session Keys
+------------
+
+The Console encrypts its session cookies, and signs the ``state`` of an SSO login, with keys that MinIO derives from the :ref:`root credentials <minio-server-envvar-root>` and the deployment ID.
+Every node of a deployment derives the same keys.
+Rotating the root credentials ends every Console session and every pending SSO login.
+While the default credentials ``minioadmin`` / ``minioadmin`` are in use, anyone can forge Console sessions; the startup warning says so.
+
+.. versionchanged:: RELEASE.2026-12-18T14-49-06Z.aursu.18
+
+   Earlier releases derived the keys from the deployment ID and the OpenID client ID, which clients can learn, so a captured cookie could be decrypted and sessions and SSO state forged (CVE-2026-113466).
+   Sessions and pending SSO logins issued before the upgrade are refused, and users sign in again.
+   During a rolling restart old and new nodes derive different keys: restart every node, then sign in.
 
 .. include:: /includes/common-mc-admin-config.rst
    :start-after: start-minio-settings-defined
