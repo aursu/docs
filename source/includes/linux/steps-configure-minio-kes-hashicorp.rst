@@ -33,12 +33,15 @@
       You must start KES *before* starting MinIO. 
       The MinIO deployment requires access to KES as part of its startup.
 
-   You can use the :mc:`mc admin service restart` command to restart MinIO:
+   Restart the MinIO service on every host so that it reads the updated environment file:
 
    .. code-block:: shell
       :class: copyable
 
-      mc admin service restart ALIAS
+      systemctl restart minio
+
+   Do not use :mc:`mc admin service restart` for this step.
+   It restarts the server process with the environment it started with, so the new KES variables in the environment file do not take effect.
 
 #. Generate a New Encryption Key
 

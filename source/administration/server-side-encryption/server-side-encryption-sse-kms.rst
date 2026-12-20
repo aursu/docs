@@ -120,11 +120,11 @@ Set the following environment variables in the terminal or shell:
    * - ``KES_CLIENT_KEY``
      - The private key for an :kes-docs:`identity <concepts/#authorization>` on the KES server.
        The identity must grant access to at minimum the ``/v1/key/create``, ``/v1/key/generate``, and ``/v1/key/list`` :kes-docs:`API endpoints <concepts/server-api/>`. 
-       The ``root`` identity of a KES server has access to all operations on it.
+       The admin identity of a KES server (``admin.identity`` in its configuration) has access to all operations on it.
 
    * - ``KES_CLIENT_CERT``
      - The corresponding certificate for the :kes-docs:`identity <concepts/#authorization>` on the KES server.
-       The ``root`` identity of a KES server has access to all operations on it.
+       The admin identity of a KES server (``admin.identity`` in its configuration) has access to all operations on it.
 
 The following command creates a new |EK| through KES.
 

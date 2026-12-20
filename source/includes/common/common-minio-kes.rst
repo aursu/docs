@@ -126,7 +126,6 @@ See the tutorials for :ref:`minio-snsd`, :ref:`minio-snmd`, or :ref:`minio-mnmd`
 
 .. code-block:: shell
    :class: copyable
-   :substitutions:
 
    # Add these environment variables to the existing environment file
 
@@ -134,10 +133,10 @@ See the tutorials for :ref:`minio-snsd`, :ref:`minio-snmd`, or :ref:`minio-mnmd`
    MINIO_KMS_KES_API_KEY="kes:v1:ACTpAsNoaGf2Ow9o5gU8OmcaG6Af/VcZ1Mt7ysuKoBjv"
 
    # Allows validation of the KES Server Certificate (Self-Signed or Third-Party CA)
-   # Change this path to the location of the KES CA Path
-   MINIO_KMS_KES_CAPATH=|kescertpath|/kes-server.cert
+   # Change this path to the location of the KES server certificate or its CA on the MinIO host
+   MINIO_KMS_KES_CAPATH=/path/to/kes-server.cert
 
-   # Sets the default KMS key for the backend and SSE-KMS/SSE-S3 Operations)
+   # Sets the default KMS key for the backend and SSE-KMS/SSE-S3 operations
    MINIO_KMS_KES_KEY_NAME=minio-backend-default-key
 
 Replace ``HOSTNAME`` with the IP address or hostname of the KES server.
