@@ -140,9 +140,9 @@ The output resembles the following:
       "policies": [
        "testingGroupPolicy"
       ]
-    "authentication": builtin (myuser)
      }
-    ]
+    ],
+    "authentication": "builtin (myuser)"
    }
 
 

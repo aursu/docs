@@ -60,11 +60,11 @@ The :mc-cmd:`mc admin policy info` command accepts the following arguments:
 
    The name of the policy whose details you want to display. 
 
-.. mc-cmd:: --policy-file
+.. mc-cmd:: --policy-file, -f
    :optional:
 
-   Specifly the path of a file to write the contents of the specified policy JSON.
-   If the path already exists, the command overwrites the existing file with the contents of the specified file.
+   Specify the path of a file to write the contents of the specified policy JSON.
+   If the path already exists, the command overwrites the existing file with the policy.
       
 Global Flags
 ~~~~~~~~~~~~
@@ -93,11 +93,14 @@ Show information on a given policy and write the policy JSON content to /tmp/pol
 Output
 ~~~~~~
 
-The command returns output that resembles the following:
+The command returns output that resembles the following.
+With :mc-cmd:`~mc admin policy info --policy-file`, the file holds only the ``Policy`` document.
 
 .. code-block:: json
 
    {
+    "PolicyName": "writeonly",
+    "Policy": {
       "Version": "2012-10-17",
       "Statement": [
          {
@@ -110,4 +113,7 @@ The command returns output that resembles the following:
             ]
          }
       ]
+    },
+    "CreateDate": "2026-12-21T20:31:35.572Z",
+    "UpdateDate": "2026-12-21T20:31:35.572Z"
    }

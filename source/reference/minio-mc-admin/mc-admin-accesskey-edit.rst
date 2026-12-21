@@ -1,8 +1,8 @@
 .. _minio-mc-admin-accesskey-edit:
 
-================================
-``mc admin user accesskey edit``
-================================
+===========================
+``mc admin accesskey edit``
+===========================
 
 .. default-domain:: minio
 

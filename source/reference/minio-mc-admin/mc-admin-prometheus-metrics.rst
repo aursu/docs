@@ -78,7 +78,7 @@ Parameters
    :optional:
 
    To print :ref:`version 3 (v3) <minio-metrics-and-alerts>` metrics, include an ``--api-version v3`` parameter.
-   ``v3`` is the only accepted value.
+   Valid values are ``v2`` (the default) and ``v3``.
 
    Omit ``--api-version`` to print :ref:`version 2 (v2) <minio-metrics-v2>` metrics.
 

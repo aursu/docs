@@ -51,6 +51,10 @@ Table of Deprecated Commands
      - :mc-cmd:`mc ilm rule rm`
      - mc RELEASE.2022-12-24T15-21-38Z
 
+   * - ``mc policy``
+     - :mc:`mc anonymous`
+     - mc RELEASE.2022-10-01T07-56-14Z
+
    * - ``mc replicate diff``
      - :mc-cmd:`mc replicate backlog`
      - mc RELEASE.2023-07-18T21-05-38Z
@@ -91,6 +95,10 @@ Table of Deprecated Admin Commands
    * - ``mc admin bucket remote bandwidth``
      - :mc-cmd:`mc replicate status`
      - mc RELEASE.2023-02-16T19-20-11Z
+
+   * - ``mc admin bucket info``
+     - :mc:`mc stat`
+     - mc RELEASE.2022-12-13T00-23-28Z
 
    * - ``mc admin bucket quota``
      - :mc-cmd:`mc quota clear`, :mc-cmd:`mc quota info`, :mc-cmd:`mc quota set`
@@ -184,9 +192,9 @@ Table of Deprecated Admin Commands
      - :mc:`mc admin replicate update`
      - mc RELEASE.2023-01-11T03-14-16Z
 
-   * - ``mc admin replicate remove``
-     - :mc:`mc admin replicate rm`
-     - mc RELEASE.2023-01-11T03-14-16Z
+   * - ``mc admin subnet``
+     - :mc:`mc support`
+     - mc RELEASE.2022-02-13T23-26-13Z
 
    * - ``mc admin speedtest``
      - :mc:`mc support perf`
@@ -200,8 +208,20 @@ Table of Deprecated Admin Commands
      - :mc-cmd:`mc ilm tier update`
      - mc RELEASE.2022-12-24T15-21-38Z
 
+   * - ``mc admin tier info``
+     - :mc:`mc ilm tier info`
+     - mc RELEASE.2022-12-24T15-21-38Z
+
    * - ``mc admin tier ls``
      - :mc:`mc ilm tier ls`
+     - mc RELEASE.2022-12-24T15-21-38Z
+
+   * - ``mc admin tier rm``
+     - :mc:`mc ilm tier rm`
+     - mc RELEASE.2022-12-24T15-21-38Z
+
+   * - ``mc admin tier verify``
+     - :mc:`mc ilm tier check`
      - mc RELEASE.2022-12-24T15-21-38Z
 
    * - ``mc admin top``

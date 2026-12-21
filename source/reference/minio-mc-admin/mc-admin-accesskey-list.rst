@@ -40,11 +40,10 @@ The alias :mc:`mc admin accesskey list` has equivalent functionality to :mc:`mc 
    
       .. code-block:: shell
 
-            Access Key        | Expiry
-         5XF3ZHNZK6FBDWH9JMLX | 2023-06-24 07:00:00 +0000 UTC
-         F4V2BBUZSWY7UG96ED70 | 2023-12-24 18:00:00 +0000 UTC
-         FZVSEZ8NM9JRBEQZ7B8Q | no-expiry
-         HOXGL8ON3RG0IKYCHCUD | no-expiry
+         User: admin1
+           Access Keys:
+             5XF3ZHNZK6FBDWH9JMLX, expires: in 2 months, sts: false
+             FZVSEZ8NM9JRBEQZ7B8Q, expires: never, sts: false
 
 	 
    .. tab-item:: SYNTAX
@@ -59,6 +58,7 @@ The alias :mc:`mc admin accesskey list` has equivalent functionality to :mc:`mc 
                                           [USER]         \
                                           [--all]        \
                                           [--self]       \
+                                          [--svcacc-only] \
                                           [--temp-only]  \
                                           [--users-only]
 
@@ -87,31 +87,28 @@ Parameters
    List all users and any access keys or temporary STS keys associated with them.
    Requires admin privileges for the deployment.
 
-   This flag is mutually exclusive with the other flags available for this command.
+   Cannot be combined with :mc-cmd:`~mc admin accesskey ls --self` or ``USER`` (scope), but can be combined with one of ``--users-only``, ``--temp-only`` or ``--svcacc-only`` (filter).
 
 .. mc-cmd:: --svcacc-only
    :optional:
 
-   List temporary :ref:`Security Token Service (STS) keys <minio-security-token-service>` on the deployment.
+   List only service account access keys.
 
-   This flag is mutually exclusive with the other flags available for this command.
+   Cannot be combined with ``--users-only`` or ``--temp-only``; can be combined with ``--all``, ``--self`` or ``USER``.
 
 .. mc-cmd:: --self
    :optional:
 
    List access keys and STS keys for the currently authenticated user.
 
-   This flag is mutually exclusive with the other flags available for this command.
+   Cannot be combined with :mc-cmd:`~mc admin accesskey ls --all` or ``USER`` (scope), but can be combined with one of ``--users-only``, ``--temp-only`` or ``--svcacc-only`` (filter).
 
 .. mc-cmd:: --temp-only
    :optional:
 
-   List users with their access keys.
-   This returns only users that have associated access keys.
+   List only temporary :ref:`Security Token Service (STS) keys <minio-security-token-service>`.
 
-   This flag requires admin privileges for the user running the command.
-
-   This flag is mutually exclusive with the other flags available for this command.
+   Cannot be combined with ``--users-only`` or ``--svcacc-only``; can be combined with ``--all``, ``--self`` or ``USER``.
 
 .. mc-cmd:: --users-only
    :optional:

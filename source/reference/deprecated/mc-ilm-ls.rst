@@ -82,6 +82,7 @@ The output of the command might resemble the following:
 
          mc [GLOBALFLAGS] ilm ls                        \
                           [--expiry | --transition]     \
+                          ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

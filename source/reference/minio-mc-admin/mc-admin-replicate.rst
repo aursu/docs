@@ -178,11 +178,14 @@ Syntax
 
             mc [GLOBALFLAGS] admin replicate update                     \
                                         ALIAS                           \
-                                        --deployment-id [deploymentID]  \
-                                        --endpoint [newEndpoint]        \
-                                        --mode ["sync" | "async"]       \
-                                        --enable-ilm-expiry-replication \
-                                        --disable-ilm-expiry-replication
+                                        [--deployment-id deploymentID]  \
+                                        [--endpoint newEndpoint]        \
+                                        [--mode "sync" | "async"]       \
+                                        [--bucket-bandwidth value]      \
+                                        [--enable-ilm-expiry-replication | --disable-ilm-expiry-replication]
+
+         Give at least one of ``--endpoint``, ``--mode``, ``--bucket-bandwidth``, ``--enable-ilm-expiry-replication`` or ``--disable-ilm-expiry-replication``.
+         ``--deployment-id`` is required, except with the ILM expiry flags, which refuse it.
     
    .. mc-cmd:: ALIAS
       :required:
@@ -191,7 +194,7 @@ Syntax
 
    .. mc-cmd:: --bucket-bandwidth
 
-      Set default bandwidth limit for bucket in bits per second.
+      Set default bandwidth limit for bucket in bytes per second.
 
       Valid units include: 
    
@@ -213,9 +216,10 @@ Syntax
          mc admin replicate update myminio --deployment-id c1758167-4426-454f-9aae-5c3dfdf6df64 --bucket-bandwidth "2G"
 
    .. mc-cmd:: --deployment-id
-      :required:
+      :optional:
 
       The unique id of the deployment to change.
+      Required, except with :mc-cmd:`~mc admin replicate update --enable-ilm-expiry-replication` or :mc-cmd:`~mc admin replicate update --disable-ilm-expiry-replication`, which refuse it.
 
       The deployment ID can be found by running :mc-cmd:`mc admin replicate info ALIAS`
 
@@ -233,9 +237,10 @@ Syntax
       .. versionadded:: mc RELEASE.2023-12-02T02-03-28Z
 
       Start replication of ILM expiration rules between peer sites.
+      Mutually exclusive with :mc-cmd:`~mc admin replicate update --disable-ilm-expiry-replication`.
 
    .. mc-cmd:: --endpoint
-      :required:
+      :optional:
       
       The new endpoint or URL to associate with the peer site.
 

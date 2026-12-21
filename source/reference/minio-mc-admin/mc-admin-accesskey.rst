@@ -28,7 +28,7 @@ The :mc:`mc admin accesskey` command and its subcommands create and manage :ref:
 Each access key is linked to a :ref:`user identity <minio-authentication-and-identity-management>` and inherits the :ref:`policies <minio-policy>` attached to its parent user *or* those groups in which the parent user has membership.
 Each access key also supports an optional inline policy which further restricts access to a subset of actions and resources available to the parent user.
 
-:mc:`mc admin user svcacct` only supports creating access keys for :ref:`MinIO-managed <minio-users>` accounts.
+:mc:`mc admin accesskey` only supports creating access keys for :ref:`MinIO-managed <minio-users>` accounts.
 
 To create access keys for :ref:`Active Directory/LDAP-managed <minio-external-identity-management-ad-ldap>` accounts, use :mc:`mc idp ldap accesskey` and its subcommands.
 To manage access keys for :ref:`OpenID Connect-managed users <minio-external-identity-management-openid>`, use :mc:`mc idp openid accesskey` and its subcommands, or the :ref:`MinIO Console <minio-console>`.

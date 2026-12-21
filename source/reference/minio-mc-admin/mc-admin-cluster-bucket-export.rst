@@ -20,7 +20,7 @@ The :mc:`mc admin cluster bucket export` command exports bucket metadata for use
 .. end-mc-admin-cluster-bucket-export-desc
 
 You can use this command to manually back up the metadata for the specified MinIO bucket.
-The command always saves the output as ``cluster-metadata.zip``.
+The command saves the output as ``ALIAS-bucket-metadata.zip`` for all buckets, or as ``ALIAS/BUCKET-BUCKET-metadata.zip`` for a single bucket, in the current directory.
 
 If you specify only the deployment as the target, this command backs up all bucket metadata on the target deployment.
 

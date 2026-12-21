@@ -65,10 +65,13 @@ Syntax
 
    If the ``TARGET`` bucket or bucket prefix has an active healing scan, the command returns the status of that scan.
 
+   With only an ``ALIAS`` and no ``--recursive``, the command starts no scan: it prints the background heal status.
+
 .. mc-cmd:: --all-drives, -a
    :optional:
 
-   Select all drives and show verbose information.
+   Show all drives in the background heal status.
+   Takes effect only with :mc-cmd:`~mc admin heal --verbose` and an ``ALIAS`` without bucket.
 
 .. mc-cmd:: --force
    :optional:

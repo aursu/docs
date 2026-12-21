@@ -42,7 +42,8 @@ decommissioning a server pool.
 
 .. code-block:: shell
 
-   mc admin [GLOBALFLAGS] decommission start|status|cancel ALIAS TARGET
+   mc admin [GLOBALFLAGS] decommission start|cancel ALIAS TARGET
+   mc admin [GLOBALFLAGS] decommission status ALIAS [TARGET]
 
 Parameters
 ~~~~~~~~~~
@@ -64,11 +65,13 @@ Parameters
 
    - :guilabel:`Draining` - The pool is currently decommissioning.
 
-   - :guilabel:`Draining (Failed)` - The decommissioning process failed and
+   - :guilabel:`Draining(Failed)` - The decommissioning process failed and
      requires manually restart.
 
-   - :guilabel:`Draining (Cancelled)` - The decommissioning process was
+   - :guilabel:`Draining(Canceled)` - The decommissioning process was
      manually cancelled.
+
+   - :guilabel:`Complete` - The pool is decommissioned.
 
    If the command includes a :mc-cmd:`~mc admin decommission TARGET`, 
    the command output includes the rate of data migration *if*

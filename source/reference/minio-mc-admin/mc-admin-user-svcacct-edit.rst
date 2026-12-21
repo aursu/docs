@@ -52,7 +52,10 @@ The :mc-cmd:`mc admin user svcacct edit` command modifies the configuration of a
 
          mc [GLOBALFLAGS] admin user svcacct edit            \  
                                              [--secret-key]  \  
-                                             [--policy]      \  
+                                             [--policy]      \
+                                             [--name]        \
+                                             [--description] \
+                                             [--expiry]      \
                                              ALIAS           \  
                                              SERVICEACCOUNT 
 

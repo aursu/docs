@@ -54,17 +54,17 @@ ARN for use with :mc:`mc replicate add`:
 .. code-block:: shell
    :class: copyable
 
-   mc admin bucket remote add SOURCE/BUCKET DESTINATION/BUCKET
+   mc admin bucket remote add SOURCE/BUCKET DESTINATION/BUCKET --service "replication"
 
 - Replace :mc-cmd:`SOURCE <mc admin bucket remote add SOURCE>` with the
   :mc-cmd:`alias <mc alias>` of the MinIO deployment to use as the replication
-  target. Replace ``BUCKET`` with the full path of the bucket into which MinIO
-  replicates objects from the ``DESTINATION``.
+  source. Replace ``BUCKET`` with the full path of the bucket from which MinIO
+  replicates objects.
 
 - Replace :mc-cmd:`DESTINATION <mc admin bucket remote add DESTINATION>` with the
-  :mc-cmd:`alias <mc alias>` of the MinIO deployment to use as the
-  replication source. Replace ``BUCKET`` with the full path of the bucket from
-  which MinIO replicates objects into the ``SOURCE``.
+  URL of the remote deployment and bucket to use as the replication target.
+
+Current :program:`mc` releases only print ``Please use 'mc replicate add' instead``.
 
 Remove an Existing Replication Target
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

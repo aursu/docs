@@ -68,12 +68,14 @@ This command has an alias of ``mc admin scanner info``.
       .. code-block:: shell
          :class: copyable
 
-         mc admin scanner status ALIAS
+         mc admin scanner status                         \
                                 [--bucket <string>]     \
+                                [--in <path>]          \
                                 [--interval <value>]   \
                                 [--max-paths <value>]  \
                                 [-n <integer>]         \
-                                [--nodes <string>] 
+                                [--nodes <string>]     \
+                                [ALIAS]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -86,6 +88,7 @@ Parameters
    :required:
 
    The :ref:`alias <alias>` of the MinIO deployment for which to display :ref:`scanner <minio-concepts-scanner>` API operations.
+   Not needed with ``--in``, which replays a saved JSON file instead.
 
 .. mc-cmd:: --bucket
    :optional:

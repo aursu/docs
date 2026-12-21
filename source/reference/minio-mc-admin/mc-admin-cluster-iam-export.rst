@@ -19,7 +19,7 @@ The :mc:`mc admin cluster iam export` command exports :ref:`IAM <minio-authentic
 
 .. end-mc-admin-cluster-iam-export-desc
 
-The command saves the output as ``ALIAS-iam-metadata.zip``, where ``ALIAS`` is the :mc:`alias <mc admin cluster iam export ALIAS>` of the MinIO deployment.
+The command saves the output as ``ALIAS-iam-info.zip``, where ``ALIAS`` is the :mc:`alias <mc admin cluster iam export ALIAS>` of the MinIO deployment.
 
 .. tab-set::
 
@@ -58,7 +58,7 @@ Parameters
    The :ref:`alias <alias>` of the MinIO deployment to export IAM metadata for.
 
 
-.. mc-cmd:: --output, --o
+.. mc-cmd:: --output, -o
    :optional:
 
    Specify a custom file and path to use when exporting the IAM data.

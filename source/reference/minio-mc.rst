@@ -481,11 +481,11 @@ to the next variable. If all attempts fail, :mc-cmd:`mc` returns an error.
 The following list describes each possible file path location in the order
 :mc-cmd:`mc` checks them:
 
-#. ``HOME\.mc\config.json``
-#. ``USERPROFILE\.mc\config.json``
-#. ``HOMEDRIVE+HOMEPATH\.mc\config.json``
+#. ``HOME\mc\config.json``
+#. ``USERPROFILE\mc\config.json``
+#. ``HOMEDRIVE+HOMEPATH\mc\config.json``
 
-You can use the ``--config-dir``
+You can use the :option:`--config-dir <mc --config-dir>` flag or the :envvar:`MC_CONFIG_DIR` environment variable to use another configuration directory.
 
 .. _minio-mc-certificates:
 
@@ -538,32 +538,40 @@ For example, refer to the following examples for wildcard uses and their results
      - Match Result
 
    * - ``abc*``
-     - ab
+     - abc
      - Match
+
+   * - ``abc*``
+     - ab
+     - Not a match
 
    * - ``abc*``
      - abd
      - Not a match
-  
+
+   * - ``abc*c``
+     - abcdc
+     - Match
+
    * - ``abc*c``
      - abcd
-     - Match
+     - Not a match
 
    * - ``ab*??d``
-     - abxxc
+     - abxxd
      - Match
 
    * - ``ab*??d``
      - abxc
-     - Match
+     - Not a match
 
    * - ``ab??d``
-     - abxc
+     - abxxd
      - Match
 
    * - ``ab??d``
      - abc
-     - Match
+     - Not a match
 
    * - ``ab??d``
      - abcxdd
@@ -584,10 +592,10 @@ You can also define some of these options using :ref:`Environment Variables <min
    Installs auto-completion for :program:`mc` in the current user's shell: ``bash``, ``zsh`` or ``fish``.
    Not available on Windows.
 
-.. option:: --config-dir
+.. option:: --config-dir, -C
 
-   The path to a ``JSON`` formatted configuration file that
-   :program:`mc` uses for storing data. See :ref:`mc-configuration` for
+   The path to the configuration directory that holds the ``config.json``
+   file and the ``certs`` directory that :program:`mc` uses for storing data. See :ref:`mc-configuration` for
    more information on how :program:`mc` uses the configuration file.
 
    Alternatively, set the environment variable :envvar:`MC_CONFIG_DIR`.
@@ -626,6 +634,8 @@ You can also define some of these options using :ref:`Environment Variables <min
 
    Disable the pager functionality of the MinIO Client in the CLI.
    When used, output prints to raw ``STDOUT`` instead.
+
+   Alternatively, set the environment variable :envvar:`MC_DISABLE_PAGER`.
 
 .. option:: --insecure
 
@@ -671,7 +681,7 @@ You can also define some of these options using :ref:`Environment Variables <min
 
    Alternatively, set the environment variable :envvar:`MC_NO_COLOR`.
 
-.. option:: --quiet
+.. option:: --quiet, -q
 
    Disables the progress bar and the color theme.
    Commands still print their results.
@@ -698,6 +708,8 @@ You can also define some of these options using :ref:`Environment Variables <min
       mc alias set --resolve myminio.example.com:9000=192.168.188.118 'myminio' 'https://myminio.example.com:9000' 'miniouser' 'miniosecret'
 
    Repeat the flag multiple times to add additional custom DNS mappings.
+
+   Alternatively, set the environment variable :envvar:`MC_RESOLVE`.
 
 .. option:: --version, -v
 

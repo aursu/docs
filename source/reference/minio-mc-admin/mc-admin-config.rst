@@ -49,12 +49,14 @@ Syntax
 .. mc-cmd:: get
    :fullpath:
 
-   Gets a :ref:`configuration key <minio-server-configuration-settings>` on the MinIO deployment created using `mc admin config set`.
+   Gets the current value of a :ref:`configuration key <minio-server-configuration-settings>` on the MinIO deployment, including defaults.
+   Settings that come from server environment variables show as ``# MINIO_...`` comments.
 
 .. mc-cmd:: export
    :fullpath:
 
-   Exports any configuration settings created using `mc admin config set`.
+   Exports the current server configuration, including defaults.
+   Settings that come from server environment variables show as ``# MINIO_...`` comments.
 
 .. mc-cmd:: history
    :fullpath:
@@ -63,12 +65,12 @@ Syntax
 
    Configurations defined by environment variables do not show.
 
-   .. mc-cmd:: --count, n
+   .. mc-cmd:: --count, -n
       :optional:
 
       List only the last ``n`` entries. Defaults to ``10``.
 
-   .. mc-cmd:: --clear, c
+   .. mc-cmd:: --clear, -c
       :optional:
 
       Clear the whole configuration history.

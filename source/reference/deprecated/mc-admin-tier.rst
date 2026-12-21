@@ -39,6 +39,7 @@ Supported S3 Services
 :mc:`mc admin tier` supports *only* the following S3-compatible services
 as a remote target for object tiering:
 
+- MinIO (a remote MinIO deployment)
 - Amazon S3
 - Google Cloud Storage
 - Azure Blob Storage
@@ -102,9 +103,9 @@ Syntax
    
    .. important::
 
-      MinIO does not support removing remote storage tiers. Ensure the 
-      storage backend supports the intended workload *prior* to 
-      adding it as a remote tier target. 
+      Ensure the storage backend supports the intended workload *prior* to
+      adding it as a remote tier target.
+      Only an empty tier can be removed, with ``mc admin tier rm`` or :mc:`mc ilm tier rm`.
    
    The command has the following syntax:
 
@@ -127,8 +128,17 @@ Syntax
          :width: 100%
          :widths: 30 70
 
+         * - ``minio``
+           - Use a remote MinIO deployment as the storage backend for the new Tier.
+
+             Requires specifying the following additional options:
+
+             - :mc-cmd:`~mc admin tier add --endpoint`
+             - :mc-cmd:`~mc admin tier add --access-key`
+             - :mc-cmd:`~mc admin tier add --secret-key`
+
          * - ``s3``
-           - Use AWS S3 *or* a remote MinIO deployment as the storage
+           - Use AWS S3 or another S3-compatible service as the storage
              backend for the new Tier.
 
              Requires specifying the following additional options:
@@ -172,7 +182,7 @@ Syntax
    .. mc-cmd:: --endpoint
       
 
-      *Required*
+      *Required* for ``minio``, *optional* for ``s3`` and ``azure``, not used for ``gcs``.
       
       The URL endpoint for the cloud service provider. The URL endpoint
       *must* resolve to the provider specified to
@@ -268,8 +278,9 @@ Syntax
 
       - ``STANDARD``
       - ``REDUCED_REDUNDANCY``
+      - ``STANDARD_IA``
 
-      Defaults to ``S3_STANDARD`` if omitted. 
+      If omitted, MinIO sets no storage class and the remote service uses its default (``STANDARD`` on AWS S3).
 
       This option only applies if :mc-cmd:`~mc admin tier add TIER_TYPE` is 
       ``s3``. This option has no effect for any other value of ``TIER_TYPE``.
@@ -279,18 +290,16 @@ Syntax
 
       *Optional*
 
-      The S3 backend region for the specified 
+      The backend region for the specified 
       :mc-cmd:`~mc admin tier add TIER_TYPE`, such as ``us-west-1``.
 
-      This option only applies if :mc-cmd:`~mc admin tier add TIER_TYPE` is 
-      ``s3``. This option has no effect for any other value of ``TIER_TYPE``.
+      :program:`mc` passes it for ``minio``, ``s3``, ``azure`` and ``gcs`` tiers.
       
 .. mc-cmd:: edit
    :fullpath:
 
-   Modify or remove a remote storage tier from a MinIO cluster. Remote
-   storage tiers support transitioning objects using MinIO lifecycle
-   management rules.
+   Update the credentials of an existing remote storage tier on a MinIO cluster.
+   It does not remove a tier.
 
    The command has the following syntax:
 

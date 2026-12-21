@@ -37,8 +37,10 @@ The output of the command resembles the following:
       Drives: 4/4 OK 
       Pool: 1
    
-   Pools:
-      1st, Erasure sets: 1, Drives per erasure set: 4
+   ┌──────┬──────────────────────┬─────────────────────┬──────────────┐
+   │ Pool │ Drives Usage         │ Erasure stripe size │ Erasure sets │
+   │ 1st  │ 0.0% (total: 31 GiB) │ 4                   │ 1            │
+   └──────┴──────────────────────┴─────────────────────┴──────────────┘
    
    0 B Used, 3 Buckets, 0 Objects
    4 drives online, 0 drives offline, EC:1

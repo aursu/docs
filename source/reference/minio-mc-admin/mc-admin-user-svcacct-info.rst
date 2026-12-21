@@ -37,8 +37,9 @@ The description output includes the following details, as available:
 - Access Key
 - Parent user of the specified access key
 - Access key status (``on`` or ``off``)
+- Name
+- Description
 - Policy or policies
-- Comment
 - Expiration
 
 Use :mc-cmd:`~mc admin user svcacct info --policy` to view the attached policies.
@@ -122,7 +123,8 @@ The output resembles the following:
    AccessKey: myuserserviceaccount
    ParentUser: myuser
    Status: on
-   Comment: 
+   Name: 
+   Description: 
    Policy: implied
    Expiration: no-expiry
 

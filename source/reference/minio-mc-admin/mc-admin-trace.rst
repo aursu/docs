@@ -122,6 +122,7 @@ Syntax
 
    Valid call types include:
 
+   - ``batch-expiration``
    - ``batch-keyrotation``
    - ``batch-replication``
    - ``bootstrap``
@@ -269,20 +270,18 @@ Syntax
 
       * - Avg Size
         - Average size of client operation or call responses.
+          Where not zero, the average bytes received (``↑``) and sent (``↓``) show here.
+
+      * - Rate /min
+        - Bytes per minute of the client operation or call.
+          Where not zero, the received (``↑``) and sent (``↓``) rates show here.
 
       * - Errors
         - The number of client operations or calls that failed with an error.
 
-      * - RX Avg
-        - The average number of Bytes Received (RX) for the client operation or call.
-          This stat only displays if not zero (0). 
-
-      * - TX AVG
-        - The average number of Bytes Sent (TX) for the client operation or call.
-          This stat only displays if not zero (0). 
-
    Accumulate stats, such as name, count, duration, min time, max time, time to first byte, or errors.
-   Accumulates up to 15 stat entries.
+   Accumulates up to 20 stat entries.
+   The total RX and TX rates show above the table.
 
 .. mc-cmd:: --verbose
    

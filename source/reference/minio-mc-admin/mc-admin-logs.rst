@@ -40,7 +40,7 @@ Examples
 Show Logs for a Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following command displays the most recent ten server logs of any type for the alias ``minio1``.
+The following command displays the buffered server logs of any type for the alias ``minio1`` (up to 10,000 entries), then keeps streaming new entries until you cancel it.
 
 .. code-block:: shell
    :class: copyable
@@ -55,7 +55,7 @@ The following command shows the most recent five log entries for a ``node1`` on 
 .. code-block:: shell
    :class: copyable
 
-   mc admin logs --last 5 myminio node1
+   mc admin logs --last 5 minio1 node1
 
 Show Application Type Log Entires for a Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -93,9 +93,10 @@ Parameters
 
    Show only the most recent specified number of log entries.
 
-   If this flag is not included, up to the last 10 log entries show.
+   If this flag is not included, the server sends all buffered log entries, up to 10,000.
+   In both cases the command then keeps streaming new entries until you cancel it.
 
-.. mc-cmd:: --type, --type
+.. mc-cmd:: --type, -t
    :optional:
 
    List log entries of a specified type.
