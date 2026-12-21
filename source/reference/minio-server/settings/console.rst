@@ -100,8 +100,8 @@ Browser Redirect
 
          .. versionadded:: MinIO Server RELEASE.2023-09-16T01-01-47Z
 
-        Specify whether requests from a web browser automatically redirect to the Console address: ``on`` or ``off``.
-        Defaults to ``on``. Any other value, such as ``true``, turns the redirect off.
+         Specify whether requests from a web browser automatically redirect to the Console address: ``on`` or ``off``.
+         Defaults to ``on``. Any other value, such as ``true``, turns the redirect off.
 
    .. tab-item:: Configuration Setting
 
@@ -122,6 +122,9 @@ Browser Redirect URL
          Specify the full URL (``http://`` or ``https://``) under which browsers reach the MinIO Console, including any reverse-proxy path.
          MinIO redirects browser requests from the S3 port to this URL and serves the Console under its path.
          The Console's listen address is set by :mc-cmd:`~minio server --console-address`.
+
+         MinIO also prints this URL as the ``WebUI:`` address in its startup message, and builds the OpenID Connect callback from it as ``<URL>/oauth_callback``.
+         MinIO does not start if the value is not a valid ``http://`` or ``https://`` URL.
    
          If you want to host the MinIO Console exclusively from a reverse-proxy service, you must specify the hostname managed by that service.
    
@@ -179,8 +182,14 @@ Log Query URL
 
       .. envvar:: MINIO_LOG_QUERY_URL
 
-         Specify the URL of a PostgreSQL service to which MinIO writes :ref:`Audit logs <minio-logging-publish-audit-logs>`. 
-         The embedded MinIO Console provides a Log Search tool that allows querying the PostgreSQL service for collected logs.
+         Specify the URL of a log search service for the Console's Log Search tool.
+         The Console queries it over HTTP as ``GET <URL>/api/query?token=<TOKEN>&q=reqinfo``.
+         MinIO does not write logs to this URL: the service must collect them itself, for example from an :ref:`audit log webhook <minio-logging-publish-audit-logs>`.
+
+      .. envvar:: MINIO_LOG_QUERY_AUTH_TOKEN
+
+         The token the Console passes to the log search service as ``token``.
+         Takes effect only with :envvar:`MINIO_LOG_QUERY_URL`.
 
    .. tab-item:: Configuration Setting
 
@@ -369,6 +378,9 @@ Referrer Policy
 Configure MinIO Console to generate a `Referrer-Policy <https://www.w3.org/TR/referrer-policy/>`__ header in HTTP responses.
 Defaults to ``strict-origin-when-cross-origin``.
 
+Valid values are ``no-referrer``, ``no-referrer-when-downgrade``, ``origin``, ``origin-when-cross-origin``, ``same-origin``, ``strict-origin``, ``strict-origin-when-cross-origin`` and ``unsafe-url``.
+MinIO refuses any other value.
+
 .. tab-set::
 
    .. tab-item:: Environment Variable
@@ -461,6 +473,8 @@ Prometheus Auth Token
          .. code-block:: text
 
             eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwcm9tZXRoZXVzIiwic3ViIjoibWluaW8iLCJleHAiOjQ4NTAwMzg0MDJ9.GZCKR3d0FH2TCvNHSd39HaVfSuQVVV0s8glICBDmhT51V6CQ_hw8gTYlKHJmcpR8aHkqiJwCqcYJhaMmqwe00XY
+
+         Takes effect only with :envvar:`MINIO_PROMETHEUS_URL`.
 
          If you are using a standalone MinIO Console process, this variable corresponds with ``CONSOLE_PROMETHEUS_AUTH_TOKEN``.
 

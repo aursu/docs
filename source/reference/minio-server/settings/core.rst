@@ -125,6 +125,9 @@ Domain
 
          Enables Virtual Host-style requests to the MinIO deployment.
          Set the value to the Fully Qualified Domain Name (FQDN) for MinIO to accept incoming virtual host requests.
+         Separate several domains with commas, such as ``minio.example.net,s3.example.net``.
+
+         MinIO does not start if a value is not a valid domain name, or if one domain lies under another in the list, such as ``example.net,minio.example.net``.
 
          Omitting this setting directs MinIO to only accept the default path-style requests.
 
@@ -460,6 +463,11 @@ Data Compression
 The following section documents settings for enabling data compression for objects.
 See :ref:`minio-data-compression` for tutorials on using these configuration settings.
 
+MinIO compresses a new object when its extension matches :mc-conf:`~compression.extensions` **or** its ``Content-Type`` matches :mc-conf:`~compression.mime_types`.
+With both lists empty, MinIO compresses every object.
+The :ref:`excluded types <minio-data-compression-excluded-types>` are never compressed, whatever the lists say.
+An object uploaded with server-side encryption is compressed only with :mc-conf:`~compression.allow_encryption` set to ``on``.
+
 All of the settings in this section fall under the following top-level key:
 
 .. mc-conf:: compression
@@ -590,6 +598,7 @@ Comments
 *Optional*
 
 Specify a comment to associate with the data compression configuration.
+Every configuration subsystem has this ``comment`` key; it is not an environment variable.
 
 Erasure Stripe Size
 -------------------
