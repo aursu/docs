@@ -20,7 +20,8 @@
 
          The following example code sets the common configuration settings for an AD/LDAP provider.
          See :ref:`the AD/LDAP settings <minio-ldap-config-settings>` for the others, such as ``user_dn_attributes``.
-	      The minimum *required* settings are:
+
+         The minimum *required* settings are:
 
          - :mc-conf:`server_addr <identity_ldap.server_addr>`
          - :mc-conf:`lookup_bind_dn <identity_ldap.lookup_bind_dn>`
