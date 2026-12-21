@@ -84,8 +84,10 @@ Access to MinIO Cluster
    .. tab-item:: Kubernetes
       :sync: k8s
 
-      You must have access to the MinIO Operator Console web UI.
-      You can either expose the MinIO Operator Console service using your preferred Kubernetes routing component, or use temporary port forwarding to expose the Console service port on your local machine.
+      The Kubernetes procedure configures Keycloak with the Tenant's own Console or with :mc:`mc idp openid`.
+      Reach the Tenant Console through its ``TENANT_NAME-console`` service (port ``9443``, or ``9090`` without TLS), or install ``mc`` on a machine that can reach the Tenant's ``minio`` service and create an :mc:`alias <mc alias>` for it.
+      Use Ingress, a Load Balancer or ``kubectl port-forward`` to reach either service.
+      The MinIO Operator has no web UI since Operator 6.0.0.
 
    .. tab-item:: Baremetal
       :sync: baremetal

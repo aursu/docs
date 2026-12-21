@@ -54,8 +54,12 @@ Access to MinIO Cluster
    .. tab-item:: Kubernetes
       :sync: k8s
 
-      You must have access to the MinIO Operator Console web UI.
-      You can either expose the MinIO Operator Console service using your preferred Kubernetes routing component, or use temporary port forwarding to expose the Console service port on your local machine.
+      This procedure uses :mc:`mc` against the Tenant.
+      Install ``mc`` on a machine that can reach the Tenant's ``minio`` service, through Ingress, a Load Balancer or ``kubectl port-forward svc/minio 9000:443 -n TENANT_NAMESPACE`` (``9000:80`` for a Tenant without TLS), and create an :mc:`alias <mc alias>` for it.
+      See :ref:`mc-install` for downloading and installing ``mc``.
+
+      To set the AD/LDAP settings as environment variables instead, add them to the Tenant's configuration Secret, which ``spec.configuration`` names.
+      The MinIO Operator has no web UI since Operator 6.0.0.
 
    .. tab-item:: Baremetal
       :sync: baremetal
