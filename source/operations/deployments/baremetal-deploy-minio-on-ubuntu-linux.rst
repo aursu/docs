@@ -193,10 +193,10 @@ Place the certificates in a directory accessible by the ``minio-user`` user/grou
    :class: copyable
 
    mkdir -p /opt/minio/certs
-   chown -R minio-user:minio-user /opt/minio/certs
-
    cp private.key /opt/minio/certs
    cp public.crt /opt/minio/certs
+
+   chown -R minio-user:minio-user /opt/minio/certs
 
 
 MinIO verifies the certificates of the servers it connects to, such as other MinIO nodes, KES, identity providers, or replication and notification targets, against the OS/System's default list of trusted Certificate Authorities.
@@ -439,4 +439,5 @@ Following our checklists typically mitigates the risk of encountering those or s
 8. Next Steps
 ~~~~~~~~~~~~~
 
-TODO
+- Create :ref:`users <minio-users>` and :ref:`policies <minio-policy>` instead of using the root user for applications.
+- Enable :ref:`versioning <minio-bucket-versioning>` on the buckets that need it.

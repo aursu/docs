@@ -17,7 +17,8 @@
       :start-after: start-kes-configuration-minio-desc
       :end-before: end-kes-configuration-minio-desc
 
-   MinIO defaults to expecting this file at ``/etc/default/minio``.
+   The ``minio.service`` unit reads this file from ``/etc/default/minio`` (its ``EnvironmentFile``).
+   The ``minio`` binary itself reads an environment file only when :envvar:`MINIO_CONFIG_ENV_FILE` names one.
    If you modified your deployment to use a different location for the environment file, modify the file at that location.
 
 #. Start MinIO

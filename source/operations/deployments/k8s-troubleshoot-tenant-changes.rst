@@ -422,21 +422,20 @@ The OpenID Provider and Restarts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Symptom
-   After a restart, S3 works for the root user only.
-   IAM users, service accounts, and the MinIO Console are refused, and the server log shows ``Waiting for OpenID to be initialized``.
+   After a restart while the OpenID provider, such as Keycloak, is unreachable, SSO logins fail: ``AssumeRoleWithWebIdentity`` answers 503 ``STSIAMNotInitialized``.
+   The server log repeats ``Waiting for OpenID to be initialized``.
 
 Cause
-   A server that starts while the OpenID provider, such as Keycloak, is unreachable waits for the provider to initialize its identity management.
-   Running servers do not need the provider except for SSO logins.
+   A server that starts while the provider does not answer comes up without OpenID and retries it in the background.
+   The root user, built-in IAM users, service accounts, the MinIO Console, and credentials issued through OpenID earlier keep working; only new OpenID logins wait for the provider.
+   A provider that accepts the connection but never finishes its answer is different: the first attempt waits for it, and identity management waits with it.
 
 Fix
-   Bring the provider back: the servers recover within seconds.
-   Restart MinIO only while the provider is reachable, and if it runs in the same cluster, bring it up first.
-
-   To restart MinIO while the provider is down, set ``MINIO_IDENTITY_OPENID_ENABLE=off`` in ``spec.env``.
-   Every server restarts once without OpenID: the root user, the built-in IAM users, and the MinIO Console work, and SSO is off.
-   Expect credentials that come from OpenID identities, such as STS credentials and service accounts of SSO users, to be refused while OpenID is off.
+   Bring the provider back: the servers pick it up within seconds, without a restart.
+   If the provider hangs instead of refusing connections, set ``MINIO_IDENTITY_OPENID_ENABLE=off`` in ``spec.env``: every server restarts once without OpenID, and SSO is off.
    When the provider is back, restore the previous value or remove the entry, and every server restarts once again.
+
+   MinIO images before :aursu-git:`RELEASE.2026-12-08T14-23-01Z.aursu.10 <minio/releases/tag/RELEASE.2026-12-08T14-23-01Z.aursu.10>` waited for the provider before serving any user but root.
 
 The ``operator`` Service Is Left After an Upgrade
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

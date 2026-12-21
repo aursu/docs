@@ -24,11 +24,11 @@ You can use either the MinIO Tenant Console or the MinIO :mc:`mc` CLI to enable 
       For clients external to the Kubernetes cluster, specify the hostname of the service exposed by Ingress, Load Balancer, or similar Kubernetes network control component.
 
       Once logged in, create a new Bucket and name it to your preference.
-      Select the Gear :octicon:`gear` icon to open the management view.
+      Select the bucket in the list to open its summary.
 
       Select the pencil :octicon:`pencil` icon next to the :guilabel:`Encryption` field to open the modal for configuring a bucket default SSE scheme.
 
-      Select :guilabel:`SSE-KMS`, then enter the name of the key created in the previous step.
+      Select :guilabel:`SSE-KMS`, then select the key created in the previous step in :guilabel:`KMS Key ID`.
 
       Once you save your changes, try to upload a file to the bucket. 
       When viewing that file in the object browser, note that in the sidebar the metadata includes the SSE encryption scheme and information on the key used to encrypt that object.

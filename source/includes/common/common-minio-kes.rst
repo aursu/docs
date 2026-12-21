@@ -49,7 +49,7 @@ Replace ``HOSTNAME`` with the IP address or hostname of the KES server.
 If the MinIO server host machines cannot resolve or reach the specified ``HOSTNAME``, the deployment may return errors or fail to start.
 
 - If using a single KES server host, specify the IP or hostname of that host
-- If using multiple KES server hosts, specify a comma-separated list of IPs or hostnames of each host
+- If using multiple KES server hosts, give a comma-separated list of complete endpoints, such as ``https://kes-1.example.net:7373,https://kes-2.example.net:7373``, or an expansion such as ``https://kes-{1...2}.example.net:7373``
 
 MinIO uses the :envvar:`MINIO_KMS_KES_KEY_NAME` key for the following cryptographic operations:
 

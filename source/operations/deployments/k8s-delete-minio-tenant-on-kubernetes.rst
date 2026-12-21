@@ -61,7 +61,7 @@ Procedure
 
    .. tab-item:: Helm
 
-      You can delete a Helm-installed namespace by using the ``helm uninstall`` command:
+      You can delete a Helm-installed Tenant by using the ``helm uninstall`` command. It does not delete the namespace:
 
       .. code-block:: shell
 

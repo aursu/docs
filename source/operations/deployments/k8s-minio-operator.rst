@@ -52,8 +52,9 @@ Kubernetes TLS Certificate API
 
 The MinIO Operator manages TLS Certificate Signing Requests (CSR) using the Kubernetes ``certificates.k8s.io`` :kube-docs:`TLS certificate management API <tasks/tls/managing-tls-in-a-cluster/>` to create signed TLS certificates in the following circumstances:
 
-- When ``autoCert`` is enabled, for MinIO and for KES.
-- For the :ref:`STS service <minio-security-token-service>`, which is enabled unless the :envvar:`OPERATOR_STS_ENABLED` environment variable is set to a value other than ``on``.
+- For MinIO, when ``spec.requestAutoCert`` is enabled (the default).
+- For KES, whenever KES has no ``spec.kes.externalCertSecret``, whatever ``spec.requestAutoCert`` says.
+- For the :ref:`STS service <minio-security-token-service>`, unless the :envvar:`OPERATOR_STS_ENABLED` or ``OPERATOR_STS_AUTO_TLS_ENABLED`` environment variable is set to a value other than ``on``.
 
 The MinIO Operator reads certificates inside secrets named ``operator-ca-tls`` (or starting with ``operator-ca-tls``) in its own namespace to trust private certificate authorities, such as when using cert-manager.
 

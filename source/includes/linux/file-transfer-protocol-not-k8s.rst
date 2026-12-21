@@ -23,6 +23,10 @@
             MinIO uses its default TLS keys for FTP only if the MinIO server itself runs with TLS.
             For more information, see the :ref:`TLS on MinIO documentation <minio-tls>`.
 
+            With TLS keys alone, MinIO still accepts plain FTP connections without TLS.
+            Add ``--ftp="force-tls=true"`` to refuse them, and connect with an FTPS client such as ``lftp``.
+            The ``ftp`` client in the examples below does not use TLS.
+
       .. tab-item:: SFTP/FTP
          :sync: sftp
 

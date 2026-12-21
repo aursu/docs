@@ -30,4 +30,15 @@ Upgrade a MinIO Deployment
      Older releases removed the session policy of such a key, and the upgrade does not restore it.
    - Before rolling back to an older release, clear :mc-conf:`issuer <identity_openid.issuer>` if you set it.
 
+.. important::
+
+   For deployments upgrading from a MinIO release older than :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>`, read the upgrade notes of that release before starting this procedure:
+
+   - Audit logs written by earlier releases may hold a long-lived internode token.
+     If such logs reached readers beyond the cluster's administrators, rotate the root credentials and delete or restrict the old records.
+   - Custom policies need :policy-action:`s3:ForceDeleteObject` where users should keep ``mc rm --force --purge``.
+   - Upgrade every server before you drain or rebalance a pool.
+   - A container of the release image started without root credentials stops instead of using ``minioadmin``.
+   - After a decommission completes, restart without the drained pool before you switch its servers off.
+
 .. include:: /includes/linux/steps-upgrade-minio-deployment.rst

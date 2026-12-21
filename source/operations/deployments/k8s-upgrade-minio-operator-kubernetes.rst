@@ -23,7 +23,7 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
      Plan a maintenance window for each Tenant.
 
    A Tenant that does not set ``spec.image`` runs the Operator's default MinIO image and moves to the new release's default image in the same upgrade.
-   From ``v7.1.1-aursu.8``, the Operator patches that image into every pod at once, and only the MinIO containers restart.
+   From ``v7.1.1-aursu.8``, the Operator patches that image into every pod at once, and only the MinIO and sidecar containers restart; the pods are not deleted.
    For ``v7.1.1-aursu.17`` that is :aursu-git:`RELEASE.2026-12-20T17-23-16Z.aursu.19 <minio/releases/tag/RELEASE.2026-12-20T17-23-16Z.aursu.19>`, a security release: live OpenID sessions keep the policy they were issued with, and replication targets need the same release, with clocks within 15 minutes of the sources'.
    Read "MinIO aursu.19" in the |operator-upgrade-guide| before the upgrade, and "MinIO aursu.18" as well if the Tenant runs aursu.17 or earlier: with aursu.18, Console users sign in again, and requests a proxy changes after signing may be refused.
    A Tenant that moves to it from a MinIO release older than :aursu-git:`RELEASE.2026-12-11T23-52-10Z.aursu.14 <minio/releases/tag/RELEASE.2026-12-11T23-52-10Z.aursu.14>` needs the steps in :ref:`minio-k8s-upgrade-minio-tenant`.
@@ -188,7 +188,7 @@ Upgrade MinIO Operator to |operator-version-stable|
                :class: copyable
 
                NAME            NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
-               operator        minio-operator  1               2023-11-01 15:49:54.539724775 -0400 EDT deployed        operator-5.0.x v5.0.x   
+               operator        minio-operator  1               2023-11-01 15:49:54.539724775 -0400 EDT deployed        operator-7.1.1-aursu.16 v7.1.1-aursu.16
 
          #. Download the Helm charts
 

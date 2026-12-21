@@ -67,7 +67,7 @@ The repository at https://operator.min.io serves upstream's charts, which use up
 .. important::
 
    If you use Helm to deploy a MinIO Tenant, you must use Helm to manage or upgrade that deployment.
-   Do not use ``kubectl krew``, Kustomize, or similar methods to manage or upgrade the MinIO Tenant.
+   Do not use Kustomize or similar methods to manage or upgrade the MinIO Tenant.
 
 This procedure is not exhaustive of all possible configuration options available in the :ref:`Tenant Chart <minio-tenant-chart-values>`.
 It provides a baseline from which you can modify and tailor the Tenant to your requirements.
@@ -154,12 +154,12 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          * - ``tenant.certificate.externalCertSecret``
            - Enable TLS for multiple hostnames via Server Name Indication (SNI).
          
-             Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` or ``cert-manager``.
+             Specify one or more Kubernetes secrets of type ``kubernetes.io/tls``, ``cert-manager.io/v1`` or ``Opaque`` (keys ``public.crt`` and ``private.key``).
 
          * - ``tenant.certificate.externalCaCertSecret``
            - Trust TLS certificates signed by unknown, third-party, or internal Certificate Authorities (CA), such as those of a KES server, an identity provider, or a replication target.
          
-             Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` containing the full chain of CA certificates for a given authority.
+             Specify one or more Kubernetes secrets of type ``Opaque`` (key ``public.crt``), ``kubernetes.io/tls`` (key ``tls.crt``) or ``cert-manager.io/v1`` (key ``ca.crt``) containing the full chain of CA certificates for a given authority.
 
    #. Configure MinIO Environment Variables
 
@@ -307,14 +307,14 @@ The :ref:`procedure above <deploy-tenant-helm-repo>` keeps your settings in a se
 
       * - ``tenant.certificate.certConfig``
         - Controls the settings for :ref:`automatic TLS <minio-tls>`.
-          Requires ``spec.requestAutoCert: true``
+          Requires ``tenant.certificate.requestAutoCert: true``
 
       * - ``tenant.certificate.externalCertSecret``
-        - Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` or ``cert-manager``.
+        - Specify one or more Kubernetes secrets of type ``kubernetes.io/tls``, ``cert-manager.io/v1`` or ``Opaque`` (keys ``public.crt`` and ``private.key``).
           MinIO uses these certificates for performing TLS handshakes based on hostname (Server Name Indication).
 
       * - ``tenant.certificate.externalCaCertSecret``
-        - Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` with the Certificate Authority (CA) chains which the Tenant must trust for its own TLS connections, such as to a KES server, an identity provider, or a replication target.
+        - Specify one or more Kubernetes secrets of type ``Opaque`` (key ``public.crt``), ``kubernetes.io/tls`` (key ``tls.crt``) or ``cert-manager.io/v1`` (key ``ca.crt``) with the Certificate Authority (CA) chains which the Tenant must trust for its own TLS connections, such as to a KES server, an identity provider, or a replication target.
 
 #. Configure MinIO Environment Variables
 

@@ -50,7 +50,7 @@ To replace an upstream MinIO Operator, follow the fork's |operator-upgrade-guide
 .. important::
 
    If you use Helm charts to install the Operator, you must use Helm to manage that installation.
-   Do not use ``kubectl krew``, Kustomize, or similar methods to update or manage the MinIO Operator installation.
+   Do not use Kustomize or similar methods to update or manage the MinIO Operator installation.
 
 #. Download the Helm charts
 

@@ -85,7 +85,8 @@ For all other container runtimes, follow the documentation for that runtime and 
       The command binds ports ``9000`` and ``9001`` to the MinIO S3 API and Web Console respectively.
 
       The local drive ``~/minio/data`` is mounted to the ``/data`` folder on the container.
-      You can modify the :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` variables to change the root login as needed.
+      Set your own values for :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD`.
+      The container does not start without root credentials, given as these variables or as the files named by ``MINIO_ROOT_USER_FILE`` and ``MINIO_ROOT_PASSWORD_FILE``.
 
       For multi-drive deployments, bind each local drive or folder it's on sequentially-numbered path on the remote.
       You can then modify the :mc:`minio server` startup to specify those paths:
@@ -133,7 +134,8 @@ For all other container runtimes, follow the documentation for that runtime and 
       The command binds ports ``9000`` and ``9001`` to the MinIO S3 API and Web Console respectively.
 
       The local drive ``~/minio/data`` is mounted to the ``/data`` folder on the container.
-      You can modify the :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` variables to change the root login as needed.
+      Set your own values for :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD`.
+      The container does not start without root credentials, given as these variables or as the files named by ``MINIO_ROOT_USER_FILE`` and ``MINIO_ROOT_PASSWORD_FILE``.
 
       For multi-drive deployments, bind each local drive or folder it's on sequentially-numbered path on the remote.
       You can then modify the :mc:`minio server` startup to specify those paths:

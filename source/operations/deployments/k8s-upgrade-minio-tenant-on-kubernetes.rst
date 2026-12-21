@@ -40,6 +40,16 @@ See :ref:`minio-k8s-operator-tenant-changes` for what each change costs, and :re
      Older releases removed the session policy of such a key, and the upgrade does not restore it.
    - Before rolling back to an older MinIO Image, remove :envvar:`MINIO_IDENTITY_OPENID_ISSUER` and clear :mc-conf:`issuer <identity_openid.issuer>` if you set them.
 
+.. important::
+
+   For Tenants upgrading from a MinIO Image older than :aursu-git:`RELEASE.2026-12-14T23-54-00Z.aursu.16 <minio/releases/tag/RELEASE.2026-12-14T23-54-00Z.aursu.16>`, read the upgrade notes of that release before starting this procedure:
+
+   - Audit logs written by earlier releases may hold a long-lived internode token.
+     If such logs reached readers beyond the cluster's administrators, rotate the root credentials and delete or restrict the old records.
+   - Custom policies need :policy-action:`s3:ForceDeleteObject` where users should keep ``mc rm --force --purge``.
+   - Upgrade every MinIO server before you decommission or rebalance a pool.
+   - After a decommission completes, restart without the drained pool before you switch its servers off.
+
 .. _minio-upgrade-tenant-plugin:
 .. _minio-upgrade-tenant-kustomize:
 
@@ -181,7 +191,7 @@ If you deployed the Tenant using Kustomize, use the :ref:`minio-upgrade-tenant-k
 
 
       NAME            NAMESPACE         REVISION        UPDATED                                 STATUS          CHART           APP VERSION
-      CHART_NAME      TENANT_NAMESPACE  1               2023-11-01 15:49:58.810412732 -0400 EDT deployed        tenant-5.0.x   v5.0.x
+      CHART_NAME      TENANT_NAMESPACE  1               2023-11-01 15:49:58.810412732 -0400 EDT deployed        tenant-7.1.1-aursu.16 v7.1.1-aursu.16
 
 #. Download the Helm charts
 
@@ -204,7 +214,7 @@ If you deployed the Tenant using Kustomize, use the :ref:`minio-upgrade-tenant-k
    .. code-block:: shell
       :class: copyable
 
-      helm upgrade -n minio-tenant \
+      helm upgrade -n TENANT_NAMESPACE \
         CHART_NAME ./operator/helm/tenant -f values.yaml
 
    The command results should return success with a bump in the ``REVISION`` value.

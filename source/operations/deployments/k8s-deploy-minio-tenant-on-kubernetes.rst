@@ -32,7 +32,7 @@ You can select a different base or pre-built template from the :aursu-git:`repos
 .. important::
 
    If you use Kustomize to deploy a MinIO Tenant, you must use Kustomize to manage or upgrade that deployment.
-   Do not use ``kubectl krew``, a Helm Chart, or similar methods to manage or upgrade the MinIO Tenant.
+   Do not use a Helm Chart or similar methods to manage or upgrade the MinIO Tenant.
 
 This procedure is not exhaustive of all possible configuration options available in the :ref:`Tenant CRD <minio-operator-crd>`.
 It provides a baseline from which you can modify and tailor the Tenant to your requirements.
@@ -45,8 +45,9 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
 
       .. code-block:: shell
          :class: copyable
+         :substitutions:
 
-         kubectl kustomize https://github.com/aursu/operator/examples/kustomization/base/ > tenant-base.yaml
+         kubectl kustomize "https://github.com/aursu/operator/examples/kustomization/base/?ref=v|operator-version-stable|" > tenant-base.yaml
 
       The command creates a single YAML file with multiple objects separated by the ``---`` line.
       Open the file in your preferred editor.
@@ -115,12 +116,12 @@ It provides a baseline from which you can modify and tailor the Tenant to your r
          * - ``spec.externalCertSecret``
            - Enable TLS for multiple hostnames via Server Name Indication (SNI)
          
-             Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` or ``cert-manager``.
+             Specify one or more Kubernetes secrets of type ``kubernetes.io/tls``, ``cert-manager.io/v1`` or ``Opaque`` (keys ``public.crt`` and ``private.key``).
 
          * - ``spec.externalCaCertSecret``
            - Trust TLS certificates signed by unknown, third-party, or internal Certificate Authorities (CA), such as those of a KES server, an identity provider, or a replication target.
          
-             Specify one or more Kubernetes secrets of type ``kubernetes.io/tls`` containing the full chain of CA certificates for a given authority.
+             Specify one or more Kubernetes secrets of type ``Opaque`` (key ``public.crt``), ``kubernetes.io/tls`` (key ``tls.crt``) or ``cert-manager.io/v1`` (key ``ca.crt``) containing the full chain of CA certificates for a given authority.
 
    #. Configure MinIO Environment Variables
 
@@ -216,8 +217,8 @@ For Kubernetes services which use a custom ``kubectl`` analog, you can substitut
 .. code-block:: shell
 
    NAME                               TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
-   minio                              LoadBalancer   10.97.114.60     <pending>     443:30979/TCP    2d3h
-   TENANT-NAME-console                LoadBalancer   10.106.103.247   <pending>     9443:32095/TCP   2d3h
+   minio                              ClusterIP      10.97.114.60     <none>        443/TCP          2d3h
+   TENANT-NAME-console                ClusterIP      10.106.103.247   <none>        9443/TCP         2d3h
    TENANT-NAME-hl                     ClusterIP      None             <none>        9000/TCP         2d3h
 
 - The ``minio`` service corresponds to the MinIO Tenant service. 
@@ -231,8 +232,9 @@ The remaining services support Tenant operations and are not intended for consum
 By default each service is visible only within the Kubernetes cluster. 
 Applications deployed inside the cluster can access the services using the ``CLUSTER-IP``. 
 
-Applications external to the Kubernetes cluster can access the services using the ``EXTERNAL-IP``. 
-This value is only populated for Kubernetes clusters configured for Ingress or a similar network access service. 
+With ``spec.exposeServices`` set for ``minio`` or ``console``, that service is of type ``LoadBalancer``.
+Applications external to the Kubernetes cluster can then access it using the ``EXTERNAL-IP``, which the cluster's load balancer provider fills in.
+An Ingress exposes the ``ClusterIP`` services instead.
 Kubernetes provides multiple options for configuring external access to services. 
 
 See the Kubernetes documentation on :kube-docs:`Publishing Services (ServiceTypes) <concepts/services-networking/service/#publishing-services-service-types>` and :kube-docs:`Ingress <concepts/services-networking/ingress/>` for more complete information on configuring external access to services.

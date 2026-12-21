@@ -23,10 +23,9 @@ end-play-s3-alias
 
 myminio-alias
 
-The following example uses the default ``myminio`` alias. The ``myminio``
-alias points to a local ``minio`` server running on port ``9000``. See 
-<installation instructions> for more information on installing and running
-a local ``minio`` server instance.
+The following example uses a ``myminio`` alias, which ``mc`` does not create:
+set it with :mc:`mc alias set` for your MinIO deployment, for example
+``mc alias set myminio http://localhost:9000 ACCESS_KEY SECRET_KEY``.
 
 See :mc:`mc alias` for more information on aliases.
 
