@@ -25,13 +25,13 @@ Install and Configure ``mc``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This procedure uses :mc:`mc` for performing operations on the MinIO cluster.
-Install :mc:`mc` on a machine with network access to both source and destination
-clusters. See the ``mc`` :ref:`Installation Quickstart <mc-install>` for
+Install :mc:`mc` on a machine with network access to the source MinIO cluster;
+the MinIO servers themselves connect to the remote storage. See the ``mc`` :ref:`Installation Quickstart <mc-install>` for
 instructions on downloading and installing ``mc``.
 
 Use the :mc:`mc alias set` command to create an alias for the source MinIO cluster.
-Alias creation requires specifying an access key for a user on the source and
-destination clusters. The specified users must have :ref:`permissions
+Alias creation requires specifying an access key for a user on the source
+cluster. The specified user must have :ref:`permissions
 <minio-lifecycle-management-transition-to-s3-permissions>` for configuring and
 applying transition operations.
 
@@ -184,12 +184,12 @@ The example above uses the following arguments:
      - The optional bucket prefix within which MinIO transitions objects.
 
        MinIO stores all transitioned objects in the specified ``BUCKET`` under a
-       unique per-deployment prefix value. Omit this argument to use only that
-       value for isolating and organizing data within the remote storage.
+       unique per-deployment prefix value. Omit this argument only if
+       the remote bucket holds no other data.
 
-       MinIO recommends specifying this optional prefix for remote storage tiers
-       which contain other data, including transitioned objects from other MinIO
-       deployments. This prefix should provide a clear reference back to the
+       MinIO refuses a tier whose bucket and prefix already hold objects: for a
+       remote bucket that contains other data, including transitioned objects from
+       other MinIO deployments, specify a prefix that is still empty. This prefix should provide a clear reference back to the
        source MinIO deployment to facilitate ease of operations related to
        diagnostics, maintenance, or disaster recovery.
 

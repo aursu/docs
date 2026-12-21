@@ -20,7 +20,7 @@ The procedure on this page configures automatic server-side bucket replication b
 
 - To configure replication between arbitrary S3-compatible services, use :mc:`mc mirror`.
 
-- To configure one-way "active-active" replication between two MinIO deployments, see :ref:`minio-bucket-replication-serverside-twoway`.
+- To configure two-way "active-active" replication between two MinIO deployments, see :ref:`minio-bucket-replication-serverside-twoway`.
 
 - To configure one-way "active-passive" replication between MinIO deployments, see :ref:`minio-bucket-replication-serverside-oneway`.
 
@@ -128,7 +128,7 @@ This procedure assumes each alias corresponds to a user with the :ref:`necessary
 
 .. versionchanged:: RELEASE.2022-12-24T15-21-38Z
 
-   :mc:`mc replicate add` automatically creates the necessary replication targets, removing the need for using the deprecated ``mc admin remote bucket add`` command.
+   :mc:`mc replicate add` automatically creates the necessary replication targets, removing the need for using the deprecated ``mc admin bucket remote add`` command.
    This procedure only documents the procedure as of that release.
 
 .. _minio-bucket-replication-multi-site-minio-cli-create-replication-rules:

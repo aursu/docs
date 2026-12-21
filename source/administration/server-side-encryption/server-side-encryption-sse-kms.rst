@@ -139,15 +139,15 @@ Specify a unique key name to prevent collision with existing keys.
 2) Configure MinIO for SSE-KMS Object Encryption
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       
-Specify the following environment variables in the shell or terminal on each
-MinIO server host in the deployment:
+Add the following environment variables to the MinIO environment file on each
+MinIO server host in the deployment, such as ``/etc/default/minio``:
 
 .. code-block:: shell
    :class: copyable
 
-   export MINIO_KMS_KES_ENDPOINT=https://kes.example.net:7373
-   export MINIO_KMS_KES_API_KEY=<API-key-identity-string-from-KES> # Replace with the key string for your credentials
-   export MINIO_KMS_KES_KEY_NAME=my-minio-sse-kms-key
+   MINIO_KMS_KES_ENDPOINT=https://kes.example.net:7373
+   MINIO_KMS_KES_API_KEY=<API-key-identity-string-from-KES> # Replace with the key string for your credentials
+   MINIO_KMS_KES_KEY_NAME=my-minio-sse-kms-key
 
 .. note::
    
@@ -185,15 +185,15 @@ MinIO server host in the deployment:
 3) Restart the MinIO Deployment to Enable SSE-KMS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You must restart the MinIO deployment to apply the configuration changes. 
-Use the :mc-cmd:`mc admin service restart` command to restart the deployment.
+You must restart the MinIO deployment to apply the configuration changes.
+Restart the MinIO service on every host, for example:
 
 .. code-block:: shell
    :class: copyable
 
-   mc admin service restart ALIAS
+   systemctl restart minio
 
-Replace ``ALIAS`` with the :ref:`alias <alias>` of the deployment to restart.
+Do not use :mc-cmd:`mc admin service restart` for this step: it restarts the server with the environment it started with, so the new variables do not take effect.
 
 4) Configure Automatic Bucket Encryption
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -170,7 +170,7 @@ For existing site replication configurations, you can enable or disable the beha
 MinIO deployments in a site replication configuration do *not* replicate the creation or modification of the following items:
 
 - :ref:`Bucket notifications <minio-bucket-notifications>`
-- :ref:`Lifecycle management (ILM) configurations <minio-lifecycle-management>`
+- :ref:`Lifecycle management (ILM) <minio-lifecycle-management>` transition rules, and expiration rules unless ILM expiry replication is enabled (see above)
 - :ref:`Site configuration settings <minio-mc-admin-config>`
 
 .. end-mc-admin-replicate-what-does-not-replicate

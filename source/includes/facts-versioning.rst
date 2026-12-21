@@ -3,8 +3,9 @@
 Directs |command| to operate only on the object version(s) that
 existed at specified point-in-time.
 
-- To rewind to a specific date in the past, specify the date as an
-  ISO8601-formatted timestamp. For example: ``--rewind "2020.03.24T10:00"``.
+- To rewind to a specific date in the past, specify the date as ``YYYY.MM.DD``,
+  ``YYYY.MM.DDTHH:MM``, ``YYYY.MM.DDTHH:MM:SS`` or an RFC 3339 timestamp.
+  For example: ``--rewind "2020.03.24T10:00"`` or ``--rewind "2020-03-24T10:00:00Z"``.
 
 - To rewind a duration in time, specify the duration as a string in
   ``#d#h#m#s`` format. For example: ``--rewind "1d2h3m4s"``.

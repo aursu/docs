@@ -126,9 +126,8 @@ if one or both clusters were down before the replication event synchronized.
 For replicating the deletion of a specific object version, MinIO marks the
 object version as ``PENDING`` until replication completes. Once the remote
 target deletes that object version, MinIO deletes the object on the source.
-While this process ensures near-synchronized version deletion, it may result
-in listing operations returning the object version after the initial
-delete operation. MinIO uses the ``X-Minio-Replication-Delete-Status`` for
+Listing operations no longer return the object version once it is marked
+``PENDING``. MinIO uses the ``X-Minio-Replication-Delete-Status`` for
 tracking delete version replication status.
 
 MinIO only replicates explicit client-driven delete operations. MinIO does *not*

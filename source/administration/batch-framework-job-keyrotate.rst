@@ -42,6 +42,12 @@ Required Fields
      * - ``key:`` 
        - Only for use with the ``sse-kms`` type. 
          The name of the KMS key to re-encrypt the objects with.
+     * - ``context:``
+       - Optional, only for use with the ``sse-kms`` type.
+         The KMS context for the new key, as base64-encoded JSON.
+
+  ``type:``, ``key:`` and ``context:`` go under ``keyrotate.encryption``.
+  The job also needs ``apiVersion: v1`` and ``bucket:`` (with an optional ``prefix:``) under ``keyrotate``; the filters go under ``keyrotate.flags.filter``.
    
 Optional Fields
 ~~~~~~~~~~~~~~~
@@ -69,13 +75,16 @@ For **flag based filters**
      - A date in ``YYYY-MM-DDTHH:MM:SSZ`` :rfc:`RFC3339 <3339>`  date and time format.
   
        Keys rotate only for objects created after the date.
+
+       .. warning::
+
+          In MinIO RELEASE.2026-12-20T17-23-16Z.aursu.19, ``createdAfter`` and ``createdBefore`` work the other way round in ``keyrotate`` jobs:
+          ``createdAfter`` selects objects created *before* the date, and ``createdBefore`` objects created *after* it.
+          Check the objects a job rotates before relying on these filters.
    * - ``createdBefore:`` 
      - A date in ``YYYY-MM-DDTHH:MM:SSZ`` :rfc:`RFC3339 <3339>`  date and time format.
        
        Keys rotate only for objects created prior to the date.
-   * - ``context:``
-     - Only for use with the ``sse-kms`` type.
-       The KMS context for the new key, as base64-encoded JSON.  
    * - ``tags:``
      - Rotate keys only for objects with tags that match the specified ``key:`` and ``value:``.  
    * - ``metadata:``
@@ -119,6 +128,7 @@ Sample YAML Description File for a ``keyrotate`` Job Type
 
 Use :mc:`mc batch generate` to create a basic ``keyrotate`` batch job for further customization.
 The generated template uses ``"7d"`` for ``newerThan`` and ``olderThan`` and ``kmskey`` for the key-id filter; MinIO accepts both.
+The sample below uses the equivalent ``"168h"`` and ``kmskeyid``.
 Replace its placeholder values, such as ``"date"``, before you start the job.
 
 .. literalinclude:: /includes/code/keyrotate.yaml

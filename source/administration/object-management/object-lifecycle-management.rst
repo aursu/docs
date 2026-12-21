@@ -22,7 +22,7 @@ For object expiry, MinIO automatically deletes the object.
 
 MinIO derives it's behavior and syntax from :s3-docs:`S3 lifecycle <object-lifecycle-mgmt.html>` for compatibility in migrating workloads and lifecycle rules from S3 to MinIO.
 For example, you can export S3 lifecycle management rules and import them into MinIO or vice-versa. 
-MinIO uses JSON to describe lifecycle management rules and may require conversion to or from XML as part of importing S3 lifecycle rules. 
+The MinIO lifecycle S3 API uses XML, as AWS S3 does; :mc:`mc ilm rule import` and :mc:`mc ilm rule export` use JSON, so importing S3 lifecycle rules with :mc:`mc` may require conversion to or from XML.
 
 .. _minio-lifecycle-management-tiering:
 
@@ -116,9 +116,9 @@ MinIO has several default behaviors for versioned buckets:
 
   To expire noncurrent object versions, specify the :mc-cmd:`~mc ilm rule add --noncurrent-expire-days` option when creating the expiration rule. 
 
-- MinIO does not expire ``DeleteMarkers`` *even if* no other versions of that object exist.
+- A rule with :mc-cmd:`~mc ilm rule add --expire-days` also removes a delete marker that has no other versions of its object, once the marker is older than the given days.
 
-  To expire delete markers when there are no remaining versions for that object, specify the :mc-cmd:`~mc ilm rule add --expire-delete-marker` option when creating the expiration rule.
+  To remove such delete markers at once, create a rule with :mc-cmd:`~mc ilm rule add --expire-delete-marker`; it cannot be combined with ``--expire-days`` or ``--expire-date`` in the same rule.
 
 - To expire *all* versions of an object that does *not* have a delete marker after a specified period of days, use the :mc-cmd:`~mc ilm rule add --expire-all-object-versions` flag with the :mc-cmd:`~mc ilm rule add --expire-days` flag. 
   This permits the permanent deletion of the object after the specified number of days pass.

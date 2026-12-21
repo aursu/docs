@@ -36,7 +36,7 @@ The MinIO Batch Framework supports the following job types:
      - Description
 
    * - :ref:`replicate <minio-batch-framework-replicate-job>`
-     - Perform a one-time replication procedure from one MinIO location to another MinIO location.
+     - Perform a one-time replication procedure from one MinIO location to another MinIO or S3-compatible location, or from an S3-compatible location to MinIO.
 
    * - :ref:`keyrotate <minio-batch-framework-keyrotate-job>`
      - Perform a one-time process to cycle the :ref:`sse-s3 or sse-kms <minio-sse-data-encryption>` cryptographic keys on objects.
@@ -94,7 +94,7 @@ The user executing the batch job must have the following permissions.
 You can alternatively restrict users from accessing these functions by blocking or limiting access to these actions:
 
 ``admin:ListBatchJobs``
-  Grants the user the ability to see batch jobs currently in process.
+  Grants the user the ability to list batch jobs (:mc:`mc batch list`) and see their status (:mc:`mc batch status`).
 
 ``admin:DescribeBatchJob``
   Grants the user the ability to see the definition details of batch job currently in process.

@@ -86,20 +86,21 @@ You can use this screen configure MinIO to push notification events to the one o
 
 Select the :guilabel:`Add Event Destination +` button to add a new event target to the deployment.
 
-You can select an existing notification target from the list to view its details or delete the target.
+You can delete an existing notification target from the list.
 
 .. _minio-console-encryption:
 
 Encryption
 ----------
 
-The :guilabel:`Encryption` setting provides an interface for listing, creating, and deleting keys for use with :ref:`MinIO Server-Side Encryption <minio-sse>`.
+The :guilabel:`Encryption` setting provides an interface for listing keys, creating keys and checking a key's status for use with :ref:`MinIO Server-Side Encryption <minio-sse>`.
+Neither the Console nor the MinIO admin API deletes keys.
 
 You can use keys created or listed in this view for object encryption operations, including setting a :ref:`bucket-level default key <minio-console-buckets>`.
 
 .. important::
 
-   Deleting a key prevents MinIO from decrypting any objects protected with that key.
+   Deleting a key on the KMS prevents MinIO from decrypting any objects protected with that key.
    If no backups of that key exist, deleting a key renders objects permanently unreadable.
    See :ref:`minio-encryption-sse-secure-erasure-locking` for more information.
 

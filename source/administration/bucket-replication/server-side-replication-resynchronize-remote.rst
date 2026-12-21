@@ -93,9 +93,9 @@ Resynchronize Objects after Data Loss
 This procedure uses an existing :ref:`MinIO replication configuration <minio-bucket-replication-serverside>` to restore missing data to one of the MinIO deployments participating in that configuration. Specifically, a  healthy MinIO deployment (the ``SOURCE``) synchronizes it's existing data to the unhealthy MinIO deployment (the ``TARGET``).
 
 This procedure assumes an existing :ref:`alias <alias>` for the ``SOURCE`` that has the :ref:`necessary permissions <minio-bucket-replication-serverside-twoway-permissions>` for configuring replication.
-The user also needs :policy-action:`s3:ResetBucketReplicationState` on the bucket: :mc-cmd:`mc replicate resync start` and :mc-cmd:`mc replicate resync status` require it, and the replication policy linked above does not include it.
+The user also needs :policy-action:`s3:ResetBucketReplicationState` on the bucket: :mc-cmd:`mc replicate resync start` and :mc-cmd:`mc replicate resync status` require it. The replication policy linked above includes it.
 
-You can repeat this procedure for each bucket that requires resynchronization. You can have no more than one replication job running per bucket.
+You can repeat this procedure for each bucket that requires resynchronization. You can have no more than one resynchronization running per bucket and remote target, and no more than 10 across the deployment.
 
 1) List the Configured Replication Targets on the Healthy Source
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -185,7 +185,7 @@ The output resembles the following:
 
 .. code-block:: shell
 
-   mc replicate resync status /data
+   mc replicate resync status SOURCE/data
    Resync status summary:
    ● arn:minio:replication::6593d572-4dc3-4bb9-8d90-7f79cc612f01:data                                           
       Status: Ongoing

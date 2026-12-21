@@ -62,8 +62,9 @@ MinIO supports **Transport Layer Security** (TLS) versions 1.2 and 1.3 encryptin
 TLS replaces the previously used Secure Socket Layer (SSL) method that has since been deprecated.
 The TLS standard, maintained by the Internet Engineering Task Force (IETF), provides the standards used by internet communications to support encryption, authentication, and data integrity.
 
-The process of authenticating a user and verifying access to objects is known as the `TLS Handshake`.
-Once authenticated, TLS provides the cipher to encrypt and then decrypt the transfer of information from the server to the requesting client.
+In the `TLS Handshake`, the client verifies the server's certificate (and the server the client's, if configured) and both agree on a cipher.
+TLS then uses the cipher to encrypt and then decrypt the transfer of information between the server and the client.
+MinIO authenticates users and checks their access to objects separately, from the signed requests and the user's policies.
 
 MinIO supports several methods of :ref:`Server-Side Encryption <minio-encryption-overview>`.
 
@@ -125,8 +126,8 @@ You can configure replication at either the :ref:`bucket level <minio-bucket-rep
 - Site level replication functions as two-way, active-active replication to keep multiple data locations (such as different geographic data centers) in sync with one another.
 
 Besides replication, MinIO provides a mirroring service.
-:mc:`mc mirror` copies only the actual object to any other S3 compatible data store, including other MinIO stores.
-However, versions and metadata do not back up with the :mc:`mc mirror` command.
+:mc:`mc mirror` copies the current version of each object, with its user metadata, to any other S3 compatible data store, including other MinIO stores.
+Object versions do not back up with the :mc:`mc mirror` command; use bucket or site replication for those.
 
 .. include:: /includes/common-admonitions.rst
    :start-after: start-exclusive-drive-access

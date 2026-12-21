@@ -46,6 +46,9 @@ Versioned Objects
 The user or service account must have the :policy-action:`s3:DeleteObject` action permission for the bucket and object.
 An explicit ``Deny`` for :policy-action:`s3:DeleteObjectVersion` blocks deleting a specific version.
 
+A force-delete (``mc rm --force --purge``, header ``x-minio-force-delete``) also needs :policy-action:`s3:ForceDeleteObject` on the object and ``<object>/*``.
+MinIO refuses a force-delete that names a version, and in a bucket with object locking enabled.
+
 Delete operations on the current version
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -137,9 +140,9 @@ With :ref:`bucket replication <minio-bucket-replication>`, MinIO supports replic
 MinIO synchronizes deleting specific object versions *and* new  :s3-docs:`delete markers <delete-marker-replication.html>`. 
 Delete operation replication uses the same :ref:`replication process <minio-replication-process>` as all other replication operations. 
 
-MinIO requires *explicitly enabling* versioned deletes and delete marker replication. 
-Use the :mc-cmd:`mc replicate add --replicate` field to specify either ``delete`` and ``delete-marker`` or both to enable versioned deletes and delete marker replication, respectively. 
-To enable both, specify both strings using a comma separator: ``delete,delete-marker``.
+:mc:`mc replicate add` enables versioned deletes and delete marker replication by default (``--replicate`` defaults to ``delete-marker,delete,existing-objects,metadata-sync``).
+Use the :mc-cmd:`mc replicate add --replicate` field to choose the components: leave out ``delete`` or ``delete-marker`` to disable versioned deletes or delete marker replication, respectively.
+A replication configuration set through the S3 API must enable them explicitly.
 
 For delete marker replication, MinIO begins the replication process after a delete operation creates the delete marker. 
 MinIO uses the ``X-Minio-Replication-DeleteMarker-Status`` metadata field for tracking  delete marker replication status. 
