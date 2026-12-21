@@ -31,25 +31,7 @@ The :mc:`mc ilm tier remove` command has equivalent functionality to :mc:`mc ilm
 Required Permissions
 ~~~~~~~~~~~~~~~~~~~~
 
-MinIO requires the following permissions scoped to to the bucket or buckets 
-for which you are creating lifecycle management rules.
-
-- :policy-action:`s3:PutLifecycleConfiguration`
-- :policy-action:`s3:GetLifecycleConfiguration`
-
-MinIO also requires the following administrative permissions on the cluster
-in which you are creating remote tiers for object transition lifecycle
-management rules:
-
-- :policy-action:`admin:SetTier`
-- :policy-action:`admin:ListTier`
-
-For example, the following policy provides permission for configuring object
-transition lifecycle management rules on any bucket in the cluster:.
-
-.. literalinclude:: /extra/examples/LifecycleManagementAdmin.json
-   :language: json
-   :class: copyable
+:mc:`mc ilm tier rm` requires the :policy-action:`admin:SetTier` administrative permission.
 
 Syntax
 ------
@@ -111,8 +93,3 @@ S3 Compatibility
 .. include:: /includes/common-minio-mc.rst
    :start-after: start-minio-mc-s3-compatibility
    :end-before: end-minio-mc-s3-compatibility
-
-Required Permissions
---------------------
-
-For permissions required to remove a tier, refer to the :ref:`required permissions <minio-mc-ilm-tier-permissions>` on the parent command.

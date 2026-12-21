@@ -14,7 +14,7 @@
 
 .. versionchanged:: RELEASE.2022-12-24T15-21-38Z
 
-   ``mc ilm rule rm`` replaces ``mc ilm add``.
+   ``mc ilm rule add`` replaces ``mc ilm add``.
 
 
 Syntax
@@ -43,7 +43,7 @@ The command supports adding both :ref:`Transition (Tiering) <minio-lifecycle-man
 
          mc ilm rule add --transition-days 30 --transition-tier "COLDTIER" myminio/mydata
          
-         mc ilm rule add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER" 
+         mc ilm rule add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER" myminio/mydata
 
       The configured rules have the following effect:
 
@@ -210,7 +210,7 @@ Parameters
    :optional:
 
    The number of days an object has been non-current (i.e. replaced by a newer version of that same object) after which MinIO marks the object version as eligible for transition. 
-   MinIO transitions the object to the configured remote tier specified to the :mc-cmd:`~mc ilm rule add --transition-tier` once the system host datetime passes that calendar date.
+   MinIO transitions the object to the configured remote tier specified to the :mc-cmd:`~mc ilm rule add --noncurrent-transition-tier` once that many days have passed.
 
    This option has no effect on non-versioned buckets. 
    Requires specifying :mc-cmd:`~mc ilm rule add --noncurrent-transition-tier`.
@@ -392,7 +392,7 @@ This command looks at the contents with the ``doc/`` prefix in the ``mybucket`` 
 
 - Current objects in the prefix older than 90 days move to the ``MINIOTIER-1`` storage tier.
 - Non-current objects in the prefix older than 45 days move to the ``MINIOTIER-2`` storage tier.
-- Both ``MINIOTIER-1`` and ``MINIOTIER-2`` have already been created with :mc:`mc admin tier add`.
+- Both ``MINIOTIER-1`` and ``MINIOTIER-2`` have already been created with :mc:`mc ilm tier add`.
 
 Expire All Objects at a Prefix, Retain Current Object Versions Longer Than Non-Current Object Versions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -412,7 +412,7 @@ This command looks at the contents with the ``doc/`` prefix in the ``mybucket`` 
 Transition noncurrent versions in the prefix ``/doc`` with a size greater the 1MiB
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use the :mc:`mc ilm rule add` command with :mc-cmd:`~mc ilm rule add --prefix`, :mc-cmd:`~mc ilm rule add --size-gt`, and :mc-cmd:`~mc ilm rule add --noncurrent-expire-days` to expire current and non-current versions of an object at different times.
+Use the :mc:`mc ilm rule add` command with :mc-cmd:`~mc ilm rule add --prefix`, :mc-cmd:`~mc ilm rule add --size-gt`, the transition days and the noncurrent transition days to move current and non-current versions of objects larger than 1MiB to a remote tier.
 
 .. code-block:: shell
    :class: copyable

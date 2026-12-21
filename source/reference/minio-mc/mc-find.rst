@@ -132,9 +132,9 @@ Parameters
 .. mc-cmd:: --newer-than
    :optional:
 
-   Mirror object(s) newer than the specified number of days.  
-   Specify a string in ``#d#hh#mm#ss`` format. 
-   For example: ``--older-than 1d2hh3mm4ss``
+   Find object(s) newer than the specified time limit.
+   Specify a duration such as ``1d2h3m4s`` (units ``d``, ``h``, ``m``, ``s``).
+   For example: ``--newer-than 1d2h3m4s``
 
    .. versionchanged:: RELEASE.2025-02-04T04-57-50Z
       The datetime may also be specified in absolute time of ``YYYY-MM-DD HH:MM:SS TMZ`` format.
@@ -143,9 +143,9 @@ Parameters
 .. mc-cmd:: --older-than
    :optional:
 
-   Mirror object(s) older than the specified time limit. Specify a
-   string in ``#d#hh#mm#ss`` format. 
-   For example: ``--older-than 1d2hh3mm4ss``
+   Find object(s) older than the specified time limit.
+   Specify a duration such as ``1d2h3m4s`` (units ``d``, ``h``, ``m``, ``s``).
+   For example: ``--older-than 1d2h3m4s``
 
    .. versionchanged:: RELEASE.2025-02-04T04-57-50Z
       The datetime may also be specified in absolute time of ``YYYY-MM-DD HH:MM:SS TMZ`` format.
@@ -168,7 +168,7 @@ Parameters
    :optional:
 
    Returns objects or the contents of directories whose names match
-   the specified PCRE regex pattern.
+   the specified regular expression in Go (RE2) syntax.
 
 .. mc-cmd:: --tags
    :optional:
@@ -178,10 +178,10 @@ Parameters
    **For use with MinIO deployments only.**
 
    Return objects with a tag that matches a specified `RE2 RegEx pattern <https://github.com/google/re2/wiki/Syntax>`__.
-   Use the format ``--tag="KEY=regexValue"``.
+   Use the format ``--tags="KEY=regexValue"``.
 
    You can pass a key with an empty value.
-   In that case, ``mc find`` matches objects that do not have the metadata key or where the metadata key's value is empty.
+   In that case, ``mc find`` matches objects that do not have the tag or where the tag's value is empty.
 
    You can use the flag multiple times to match objects for additional tags.
    To return, an object must have matching values for all tags.
@@ -318,7 +318,7 @@ Find Objects with Matching Metadata
 
 - Replace ``BUCKET`` with the bucket or prefix to search.
 
-You can add additional ``--tags="metadata=value"`` flags to match.
+You can add additional ``--metadata="key=value"`` flags to match.
 Matching objects must match all included metadata fields.
 
 Behavior
@@ -384,6 +384,9 @@ The following keywords are supported for both filesystem and S3 service targets:
 - ``{dir}`` - Substitutes to dirname of the path.
 - ``{size}`` - Substitutes to object size of the path.
 - ``{time}`` - Substitutes to object modified time of the path.
+- ``{version}`` - Substitutes to the version ID of the object.
+
+Each keyword also has a quoted form, such as ``{"base"}``, which quotes the substituted value.
 
 The following keyword is supported only for S3 service targets:
 

@@ -42,7 +42,7 @@ You can use :mc:`mc alias export` to create the necessary JSON for import.
 
       .. code-block:: shell
 
-         mc [GLOBALFLAGS] alias import ALIAS PATH|STDIN
+         mc [GLOBALFLAGS] alias import ALIAS [PATH]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -57,16 +57,11 @@ Parameters
    The name of the alias to assign to the imported configuration.
 
 .. mc-cmd:: PATH
-   :required:
+   :optional:
 
    The full path to the JSON object representing the alias configuration to import.
 
-   Mutually exclusive with the :mc-cmd:`~mc alias import STDIN` parameter.
-
-.. mc-cmd:: STDIN
-   :required:
-
-   Directs the command to use the Standard Input (STDIN) as the source of the JSON object for import.
+   Omit to read the JSON object from the Standard Input (STDIN).
 
    Mutually exclusive with the :mc-cmd:`~mc alias import PATH` parameter.
 

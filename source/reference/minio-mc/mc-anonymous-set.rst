@@ -72,7 +72,7 @@ Parameters
    *Required* Name of the policy to assign to the specified ``ALIAS``.
    Specify one of the following values:
 
-   - ``none`` - Disable anonymous access to the ``ALIAS``.
+   - ``private`` or ``none`` - Disable anonymous access to the ``ALIAS``.
    - ``download`` - Enable download-only access to the ``ALIAS``.
    - ``upload`` - Enable upload-only access to the ``ALIAS``.
    - ``public`` - Enable download and upload access to the ``ALIAS``.

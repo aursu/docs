@@ -19,7 +19,7 @@ Description
 
 .. start-mc-ilm-tier-desc
 
-The :mc:`mc ilm tier` command and its subcommands configure a remote supported S3-compatible service for MinIO :ref:`Lifecycle Management: Object Transition ("Tiering") <minio-lifecycle-management-expiration>`. 
+The :mc:`mc ilm tier` command and its subcommands configure a remote supported S3-compatible service for MinIO :ref:`Lifecycle Management: Object Transition ("Tiering") <minio-lifecycle-management-tiering>`. 
 
 .. end-mc-ilm-tier-desc
 

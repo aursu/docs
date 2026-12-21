@@ -102,10 +102,10 @@ List Event Notifications on a Bucket
       .. code-block:: shell
          :class: copyable
 
-         mc event ls ALIAS ARN
+         mc event ls ALIAS [ARN]
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of the MinIO
-        deployment on which to add the bucket notification event. For example:
+        deployment and the bucket whose notifications to list. For example:
 
         ``myminio/mydata``
 

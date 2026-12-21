@@ -52,7 +52,7 @@ The :mc:`mc idp ldap policy entities` command displays a list of mappings for a 
          mc [GLOBALFLAGS] idp ldap policy entities                       \
                                           ALIAS                          \
                                           [--group `value`, -g `value`]  \
-                                          [--policy value]               \
+                                          [--policy `value`, -p `value`] \
                                           [--user `value`, -u `value`]
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment to configure for AD/LDAP integration.
@@ -82,7 +82,7 @@ Parameters
 .. mc-cmd:: --group
    :optional:
 
-   Returns a list of users and policies associated with the specified group.
+   Returns the policies associated with the specified group.
    Repeat the flag to return a list for multiple groups.
 
 .. mc-cmd:: --policy
@@ -94,8 +94,7 @@ Parameters
 .. mc-cmd:: --user
    :optional:
 
-   Returns a list of groups to which the user belongs and the policies associated with each group.
-   The output includes only groups assigned to policies.
+   Returns the policies attached to the user and, for a user in groups with policies, those group memberships and the user's effective policies.
 
    Repeat the flag to return a list for multiple users.
 

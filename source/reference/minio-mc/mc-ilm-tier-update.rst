@@ -25,12 +25,6 @@ The :mc:`mc ilm tier update` command modifies an existing configured remote tier
 
 .. end-mc-ilm-tier-update-desc
 
-.. admonition:: Use ``mc admin`` on MinIO Deployments Only
-   :class: note
-
-   .. include:: /includes/facts-mc-admin.rst
-      :start-after: start-minio-only
-      :end-before: end-minio-only
 
 Supported S3 Services
 ~~~~~~~~~~~~~~~~~~~~~
@@ -45,25 +39,7 @@ Supported S3 Services
 Required Permissions
 ~~~~~~~~~~~~~~~~~~~~
 
-MinIO requires the following permissions scoped to to the bucket or buckets 
-for which you are creating lifecycle management rules.
-
-- :policy-action:`s3:PutLifecycleConfiguration`
-- :policy-action:`s3:GetLifecycleConfiguration`
-
-MinIO also requires the following administrative permissions on the cluster
-in which you are creating remote tiers for object transition lifecycle
-management rules:
-
-- :policy-action:`admin:SetTier`
-- :policy-action:`admin:ListTier`
-
-For example, the following policy provides permission for configuring object
-transition lifecycle management rules on any bucket in the cluster:.
-
-.. literalinclude:: /extra/examples/LifecycleManagementAdmin.json
-   :language: json
-   :class: copyable
+:mc:`mc ilm tier update` requires the :policy-action:`admin:SetTier` administrative permission.
 
 Transition Permissions
 ++++++++++++++++++++++
@@ -167,15 +143,15 @@ The command accepts the following arguments:
 
    Use the access permission for the locally configured :iam-docs:`AWS Role <id_roles.html>`.
 
-   This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``s3`` or ``minio``.
-   This option has no effect for any other value of ``TIER_TYPE``.
+   This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``s3``.
+   A ``minio`` tier needs an access key and secret key.
 
 .. mc-cmd:: --account-key
    :optional:
       
    The account key for a user on a remote Azure tier.
 
-   **Required** for Azure tier types.
+   For Azure tiers, update either the account key or the service principal settings.
    
    Use this option to rotate the credentials for the :mc-cmd:`~mc ilm tier add --account-name` associated to the remote tier.
 
@@ -199,8 +175,6 @@ The command accepts the following arguments:
 
    Client ID of the Azure service principal account.
 
-   Requires :mc-cmd:`~mc ilm tier update --az-sp-client-secret`.
-
    This option only applies to remote storage tiers with :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``azure``. 
    This option has no effect for any other type of login.
 
@@ -210,8 +184,6 @@ The command accepts the following arguments:
    .. versionadded:: mc RELEASE.2024-07-03T20-17-25Z 
 
    The secret for the Azure service principal account.
-
-   Requires :mc-cmd:`~mc ilm tier update --az-sp-client-id`.
 
    This option only applies to remote storage tiers with :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``azure``. 
    This option has no effect for any other type of login.
@@ -285,8 +257,3 @@ S3 Compatibility
 .. include:: /includes/common-minio-mc.rst
    :start-after: start-minio-mc-s3-compatibility
    :end-before: end-minio-mc-s3-compatibility
-
-Required Permissions
---------------------
-
-For permissions required to modify a tier, refer to the :ref:`required permissions <minio-mc-ilm-tier-permissions>` on the parent command.

@@ -69,7 +69,7 @@ Parameters
 
    .. code-block:: shell
             
-      mc anonymous get public myminio/mybucket
+      mc anonymous get myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

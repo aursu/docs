@@ -72,7 +72,7 @@ Parameters
 
    .. code-block:: none
 
-         mc idp ldap accesskey ls minio
+         mc idp ldap accesskey info minio KEY
 
 .. mc-cmd:: KEY
    :required:

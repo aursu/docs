@@ -43,7 +43,7 @@ The :mc:`mc batch list` command outputs a list of the batch jobs currently in pr
          :class: copyable
 
          mc [GLOBALFLAGS] batch list TARGET           \
-                                     --type "string"
+                                     [--type "string"]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -86,14 +86,14 @@ The following command lists the ``replicate``` type job(s) on the deployment at 
 
 - Replace ``replicate`` with the job type to output.
   
-  Currently, :mc:`mc batch` only supports the ``replicate`` job type.
+  :mc:`mc batch` supports the ``replicate``, ``keyrotate`` and ``expire`` job types.
 
 The output of the above command is similar to the following:
 
 .. code-block:: shell
 
-   ID                      TYPE            USER            STARTED
-   E24HH4nNMcgY5taynaPfxu  replicate       minioadmin      1 minute ago
+   ID                      TYPE            USER            STARTED         STATUS
+   E24HH4nNMcgY5taynaPfxu  replicate       minioadmin      1 minute ago    in-progress
  
 S3 Compatibility
 ~~~~~~~~~~~~~~~~

@@ -17,7 +17,7 @@ Description
 
 .. start-mc-ilm-tier-check-desc
 
-The :mc:`mc ilm tier check` command displays the configuration for remote tier on a deployment. 
+The :mc:`mc ilm tier check` command checks a remote tier on a deployment: MinIO verifies its configuration and that it can reach the remote storage. 
 
 .. end-mc-ilm-tier-check-desc
 
@@ -30,7 +30,7 @@ The command has the following syntax:
 
    .. tab-item:: EXAMPLE
 
-      The following example displays the configuration for an existing remote tier called ``WARM-TIER`` on the ``myminio`` deployment.
+      The following example checks an existing remote tier called ``WARM-TIER`` on the ``myminio`` deployment.
       
       .. code-block:: shell
          :class: copyable
@@ -83,7 +83,7 @@ Example
 Display the Configuration for an Existing Tier
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following example displays the configuration of the tier ``WARM-TIER`` on the ``myminio`` deployment.
+The following example checks the tier ``WARM-TIER`` on the ``myminio`` deployment.
 
 .. code-block:: shell
    :class: copyable

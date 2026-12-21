@@ -42,6 +42,11 @@ The :mc-cmd:`mc idp ldap` command has the following subcommands:
    * - Subcommand
      - Description
 
+   * - :mc:`mc idp ldap accesskey` subcommands
+     - .. include:: /reference/minio-mc/mc-idp-ldap-accesskey.rst
+          :start-after: start-mc-idp-ldap-accesskey-desc
+          :end-before: end-mc-idp-ldap-accesskey-desc
+
    * - :mc-cmd:`mc idp ldap add`
      - .. include:: /reference/minio-mc/mc-idp-ldap-add.rst
           :start-after: start-mc-idp-ldap-add-desc

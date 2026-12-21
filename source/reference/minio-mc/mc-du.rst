@@ -94,7 +94,8 @@ Parameters
 .. mc-cmd:: --depth, d
    :optional:
 
-   Print the total for all folders N or fewer levels below the path specified in the command. Default is 0, for the specified path only.
+   Print the totals down to N levels, counting the specified path as the first: ``--depth 2`` prints the path and the folders one level below it.
+   Defaults to ``1``, the specified path only.
 
 .. mc-cmd:: --recursive, r
    :optional:

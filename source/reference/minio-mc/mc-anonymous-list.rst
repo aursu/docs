@@ -66,7 +66,7 @@ Parameters
 
    .. code-block:: shell
             
-      mc anonymous list public myminio/mybucket
+      mc anonymous list myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

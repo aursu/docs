@@ -52,8 +52,8 @@ tier, while the temporary copy becomes ``HEAD`` for that object.
 
          mc [GLOBALFLAGS] ilm restore         \
                           [--days "int" ]     \
-                          [--recursive]       \
-                          [--vid "string"]    \
+                          [--recursive, -r]   \
+                          [--version-id, --vid "string"] \
                           [--versions]        \
                           [--enc-c "string"]  \
                           ALIAS
@@ -94,7 +94,8 @@ Parameters
 .. mc-cmd:: --versions                       
    :optional:
 
-   Restores all versions of the object on the remote tier.
+   Restores all versions of the objects on the remote tier.
+   Takes effect only with ``--recursive``; without it the command restores the single named object.
 
 .. mc-cmd:: --version-id, vid  
    :optional:

@@ -43,6 +43,11 @@ The :mc-cmd:`mc idp ldap accesskey` command has the following subcommands:
           :start-after: start-mc-idp-ldap-accesskey-create-desc
           :end-before: end-mc-idp-ldap-accesskey-create-desc
 
+   * - :mc:`mc idp ldap accesskey create-with-login`
+     - .. include:: /reference/minio-mc/mc-idp-ldap-accesskey-create-with-login.rst
+          :start-after: start-mc-idp-ldap-accesskey-create-with-login-desc
+          :end-before: end-mc-idp-ldap-accesskey-create-with-login-desc
+
    * - :mc-cmd:`mc idp ldap accesskey disable`
      - .. include:: /reference/minio-mc/mc-idp-ldap-accesskey-disable.rst
           :start-after: start-mc-idp-ldap-accesskey-disable-desc
@@ -82,6 +87,7 @@ The :mc-cmd:`mc idp ldap accesskey` command has the following subcommands:
    :titlesonly:
    :hidden:
 
+   /reference/minio-mc/mc-idp-ldap-accesskey-create
    /reference/minio-mc/mc-idp-ldap-accesskey-disable
    /reference/minio-mc/mc-idp-ldap-accesskey-edit
    /reference/minio-mc/mc-idp-ldap-accesskey-enable

@@ -93,13 +93,17 @@ Parameters
 
 .. mc-cmd:: ACCESSKEY
    
-   *Required*
+   *Optional*
+
+   If omitted, :mc:`mc alias set` asks for it (or reads it from STDIN). Leave it empty for anonymous access.
 
    The access key for authenticating to the S3 service.
 
 .. mc-cmd:: SECRETKEY
 
-   *Required*
+   *Optional*
+
+   If omitted, :mc:`mc alias set` asks for it (or reads it from STDIN). Leave it empty for anonymous access.
 
    The secret key for authenticating to the S3 service.
 

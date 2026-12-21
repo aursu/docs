@@ -70,7 +70,7 @@ Parameters
 
    .. code-block:: none
 
-         mc idp openid accesskey ls minio
+         mc idp openid accesskey info minio KEY
 
 .. mc-cmd:: KEY
    :required:

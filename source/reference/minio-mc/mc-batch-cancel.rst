@@ -30,7 +30,7 @@ To find the job ID, use :mc-cmd:`mc batch list`.
 
    .. tab-item:: EXAMPLE
 
-      The following command outputs the job definition for the job identified as ``KwSysDpxcBU9FNhGkn2dCf``.
+      The following command cancels the running job identified as ``KwSysDpxcBU9FNhGkn2dCf``.
 
       .. code-block:: shell
          :class: copyable
