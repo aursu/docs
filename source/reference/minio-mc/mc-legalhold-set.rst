@@ -52,11 +52,14 @@ documentation on creating buckets with object locking enabled.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] legalhold set  \
-                          [--recursive]  \
-                          [--rewind]     \
-                          [--version-id] \
+         mc [GLOBALFLAGS] legalhold set \
+                          [--recursive]             \
+                          [--versions]              \
+                          [--rewind "string"]       \
+                          [--version-id "string"]   \
                           ALIAS
+
+         ``--version-id`` cannot be combined with ``--recursive``, ``--versions`` or ``--rewind``.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

@@ -11,6 +11,10 @@
 .. mc:: mc support register
 .. mc:: mc license register
 
+.. note::
+
+   ``mc support register`` is deprecated: it only prints that :mc:`mc license register` replaces it, and stops.
+
 .. important:: 
 
    ``mc license register`` requires :ref:`MinIO Client <minio-client>` version ``RELEASE.2023-11-20T16-30-59Z`` or later.
@@ -74,7 +78,7 @@ Parameters
 
    API key of the account on SUBNET.
 
-   Corresponds with the ``MC_SUBNET_API_KEY`` environment variable.
+   Corresponds with the ``_MC_SUBNET_API_KEY`` environment variable.
 
    To find the API key:
 
@@ -100,6 +104,7 @@ Parameters
    :optional:
 
    Specify a name other than the alias to associate to the MinIO deployment in SUBNET.
+   Not allowed with ``--airgap``.
 
    Use ``--name <value>`` replacing ``<value>`` with the name you want to use for the deployment on SUBNET.
 
@@ -175,21 +180,6 @@ Register a MinIO deployment at alias ``minio3`` on SUBNET that does not have dir
       mc license update minio3 <path-to-file>
 
    Replace ``<path-to-file>`` with the path to the file you downloaded from SUBNET.
-
-Syntax
-------
-      
-The command has the following syntax:
-
-.. code-block:: shell
-
-   mc [GLOBALFLAGS] license register       \
-                            ALIAS          \
-                            [--name value] \
-                            [--airgap]
-
-
-
 
 Global Flags
 ~~~~~~~~~~~~

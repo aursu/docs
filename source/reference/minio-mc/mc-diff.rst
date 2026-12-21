@@ -18,8 +18,8 @@ Syntax
 .. start-mc-diff-desc
 
 The :mc:`mc diff` mc computes the differences between two filesystem directories
-or MinIO buckets. :mc:`mc diff` lists only those objects which are missing or
-which differ in size. :mc:`mc diff` does **not** compare the contents of
+or MinIO buckets. :mc:`mc diff` lists the objects which are missing or which differ in size,
+type or modification time. :mc:`mc diff` does **not** compare the contents of
 objects.
 
 .. end-mc-diff-desc
@@ -108,9 +108,9 @@ Output Legend
 
 .. code-block:: none
    
-   FIRST < SECOND - object exists only in FIRST 
-   FIRST > SECOND - object exists only in SECOND 
-   FIRST ! SECOND - Newer object exists in FIRST
+   < FIRST-URL  - object exists only in FIRST
+   > SECOND-URL - object exists only in SECOND
+   ! SECOND-URL - object differs in size, type or modification time
 
 S3 Compatibility
 ~~~~~~~~~~~~~~~~

@@ -89,11 +89,11 @@ Syntax
                          [--access-key value^]        \
                          [--secret-key value^]        \
                          [--use-aws-role^]            \
-                         [--aws-role-arn^]            \
-                         [--aws-web-identity-file^]   \
-                         [--az-sp-tenant-id^]      \
-                         [--az-sp-client-id^]      \
-                         [--az-sp-client-secret^]  \
+                         [--aws-role-arn value^]      \
+                         [--aws-web-identity-file value^] \
+                         [--az-sp-tenant-id value^]   \
+                         [--az-sp-client-id value^]   \
+                         [--az-sp-client-secret value^] \
                          [--account-name value^]      \
                          [--account-key value^]       \
                          [--credentials-file value^]  \
@@ -176,7 +176,7 @@ The command accepts the following arguments:
    The URL endpoint for the S3 or MinIO storage. 
    The URL endpoint **must** resolve to the provider specified to :mc-cmd:`~mc ilm tier add TIER_TYPE`. 
 
-   Required for ``s3`` or ``minio`` tier types, optional for ``azure``.
+   Required for ``minio`` tier types, optional for ``s3`` and ``azure``.
    This option has no effect for any other value of ``TIER_TYPE``.
 
 .. mc-cmd:: --access-key
@@ -249,39 +249,9 @@ The command accepts the following arguments:
    MinIO tiering behavior depends on the remote storage returning objects immediately (milliseconds to seconds) upon request.
    MinIO therefore *cannot* support remote storage which requires rehydration, wait periods, or manual intervention.
    
-   Select the tab corresponding to the ``TIER_TYPE`` for a list of supported values for each tier:
-
-   .. tab-set::
-
-      .. tab-item:: minio
-
-         - ``STANDARD`` *Recommended*
-         - ``REDUCED``
-
-         For more information, see :ref:`Erasure Coding storage class <minio-ec-storage-class>`.
-
-      .. tab-item:: s3
-
-         - ``STANDARD``
-         - ``STANDARD-IA``
-         - ``ONEZONE-IA``
-
-         For more information, see :s3-docs:`Using Amazon S3 storage classes <storage-class-intro.html>`.
-
-      .. tab-item:: gcs
-
-         - ``STANDARD``
-         - ``NEARLINE``
-         - ``COLDLINE``
-
-         For more information, see :gcs-docs:`GCS storage class <storage-classes>`.
-
-      .. tab-item:: azure 
-         
-         - ``Hot``
-         - ``Cool``
-
-         For more information, see :azure-docs:`Hot, cool, and archive access tiers for blob data <storage/blobs/access-tiers-overview>`.
+   :program:`mc` passes a storage class for ``s3`` tiers only, one of ``STANDARD``, ``REDUCED_REDUNDANCY`` or ``STANDARD_IA``;
+   it refuses other values. For other tier types the option has no effect.
+   For more information, see :s3-docs:`Using Amazon S3 storage classes <storage-class-intro.html>`.
 
    If omitted, objects use the default storage class defined for the remote bucket.
 
@@ -290,15 +260,15 @@ The command accepts the following arguments:
 
    The S3 backend region for the specified :mc-cmd:`~mc ilm tier add TIER_TYPE`, such as ``us-west-1``.
 
-   This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``s3`` or ``minio``. 
-   This option has no effect for any other value of ``TIER_TYPE``.
+   :program:`mc` passes it for ``s3``, ``minio``, ``azure`` and ``gcs`` tiers.
       
 .. mc-cmd:: --use-aws-role
    :optional:
 
    Use the access permission for the locally configured :iam-docs:`AWS Role <id_roles.html>`.
 
-   This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``s3`` or ``minio``.
+   This option only applies if :mc-cmd:`~mc ilm tier add TIER_TYPE` is ``s3``.
+   A ``minio`` tier needs an access key and secret key.
    This option has no effect for any other value of ``TIER_TYPE``.
 
 .. mc-cmd:: --aws-role-arn

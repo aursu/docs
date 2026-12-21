@@ -44,6 +44,7 @@ The :mc:`mc idp ldap accesskey create` allows you to add LDAP access key pairs.
 
          mc [GLOBALFLAGS] idp ldap accesskey create                   \
                                           ALIAS                       \
+                                          [USER]                      \
                                           [--access-key <value>]      \
                                           [--secret-key <value>]      \
                                           [--policy <value>]          \
@@ -53,6 +54,7 @@ The :mc:`mc idp ldap accesskey create` allows you to add LDAP access key pairs.
                                           [--expiry-duration <value>]
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment configured for AD/LDAP integration.
+      - Optionally, replace ``USER`` with the AD/LDAP login name (not the distinguished name) of another user to create the access key for.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -79,14 +81,14 @@ Parameters
    An access key to use for the account.
    The access key cannot contain the characters ``=`` (equal sign) or ``,`` (comma).
 
-   Requires :mc-cmd:`~mc idp ldap accesskey create --secret-key`
+   If omitted, :program:`mc` generates it.
 
 .. mc-cmd:: --secret-key
    :optional:
 
    A secret to use for the account.
 
-   Requires :mc-cmd:`~mc idp ldap accesskey create --access-key`
+   If omitted, :program:`mc` generates it.
 
 .. mc-cmd:: --policy
    :optional:
@@ -110,10 +112,16 @@ Parameters
    :optional:
 
    Length of time for which the access key remains valid.
-   Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+   Valid time units are "s", "m", "h", "d" and "w" (also "ns", "us", "ms").
    For example, ``720h`` expires the credentials after 30 days.
 
-   :program:`mc` ignores a value it cannot parse, such as ``7d``, and creates the access key without an expiration.
+   :program:`mc` refuses a value it cannot parse, or one that is zero or negative.
+
+   .. versionchanged:: mc RELEASE.2026-12-21T10-46-56Z.aursu.10
+
+      Earlier releases, including the ``mc`` in the MinIO image up to RELEASE.2026-12-20T17-23-16Z.aursu.19, accept no ``d`` or ``w`` and ignore a value they cannot parse:
+      ``7d`` then creates the access key without an expiration.
+
    The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey create --expiry`.
@@ -135,8 +143,7 @@ Parameters
 
       Use :mc-cmd:`mc idp ldap accesskey create-with-login` to access the functionality previously provided by this parameter.
 
-   Prompts the user to log in using the LDAP credentials to use to generate the access key.
-   Specify the URL of the LDAP-configured MinIO Server to use for the login prompt.
+   A hidden switch that takes no value: it only prints that :mc-cmd:`mc idp ldap accesskey create-with-login` replaces it, and stops.
 
    Requires an interactive terminal.
 
@@ -201,13 +208,14 @@ Create a new access-key and prompt to login as the user
 
 The following command creates a new access key pair.
 The MinIO Client will first ask you to log in as the user the access key is for on the MinIO site configured for LDAP at ``minio.example.com``.
+This is :mc:`mc idp ldap accesskey create-with-login`; ``mc idp ldap accesskey create --login`` no longer does it.
 
 The command outputs a randomly generated access key and secret key.
 
 .. code-block:: shell
    :class: copyable
 
-   mc idp ldap accesskey create minio --login minio.example.com
+   mc idp ldap accesskey create-with-login https://minio.example.com
 
 Create a new access-key pair that expires after a date
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

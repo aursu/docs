@@ -57,10 +57,6 @@ The :mc:`mc event remove` command has equivalent functionality to :mc:`mc event 
          :end-before: end-minio-syntax
 
 
-.. code-block:: shell
-
-   mc [GLOBALFLAGS] event remove [FLAGS] ALIAS ARN
-
 Parameters
 ~~~~~~~~~~
 
@@ -75,7 +71,9 @@ Parameters
       mc event rm myminio/mybucket
 
 .. mc-cmd:: ARN
-   :required:
+   :optional:
+
+   Omit only together with :mc-cmd:`~mc event rm --force`, to remove all notifications on the bucket.
 
    The :aws-docs:`Amazon Resource Name (ARN) <IAM/latest/UserGuide/reference-arns.html>` of the notification target.
 
@@ -104,17 +102,26 @@ Parameters
       :widths: 50 50
       :width: 100%
    
-      * - Output of ``mv event ls``
+      * - Output of ``mc event ls``
         - Event type to use
    
-      * - ``s3:objectAccessed``
+      * - ``s3:ObjectAccessed:*``
         - ``get``
    
-      * - ``s3:objectCreated``
+      * - ``s3:ObjectCreated:*``
         - ``put``
    
-      * - ``s3:objectRemoved``
+      * - ``s3:ObjectRemoved:*``
         - ``delete``
+
+      * - ``s3:Replication:*``
+        - ``replica``
+
+      * - ``s3:ObjectTransition:*``, ``s3:ObjectRestore:*``
+        - ``ilm``
+
+      * - ``s3:Scanner:*``
+        - ``scanner``
    
    For example, if the ``mc event ls`` returns the following:
 
@@ -134,7 +141,8 @@ Parameters
 .. mc-cmd:: --force
    :optional:
 
-   Removes all events on the :mc-cmd:`~mc event rm ALIAS` bucket with the :mc-cmd:`~mc event rm ARN` notification target.
+   Removes all notifications on the :mc-cmd:`~mc event rm ALIAS` bucket, for every target.
+   Use it without an :mc-cmd:`~mc event rm ARN`: with an ARN, the command removes the :mc-cmd:`~mc event rm --event` types (default ``put,delete,get``) and ignores ``--force``.
 
 .. mc-cmd:: --prefix
    :optional:
@@ -173,7 +181,7 @@ Remove Event Notifications from a Bucket
 
    .. tab-item:: Example
 
-      The following command removes all event notification triggers on a bucket.
+      The following command removes the ``put``, ``delete`` and ``get`` notifications of a target on a bucket.
       The command assumes the MinIO deployment has at least one configured
       :ref:`bucket notification target <minio-bucket-notifications>`:
 
@@ -190,7 +198,7 @@ Remove Event Notifications from a Bucket
          mc event rm ALIAS ARN
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of the MinIO
-        deployment on which to add the bucket notification event. For example:
+        deployment and the bucket. For example:
 
         ``myminio/mydata``
 

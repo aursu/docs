@@ -32,7 +32,7 @@ See :ref:`job types <minio-batch-job-types>` for the supported jobs you can gene
 
    .. tab-item:: EXAMPLE
 
-      The following command creates a basic YAML file for a replicate job on the ``mybucket`` bucket of the ``myminio`` alias.
+      The following command prints a basic YAML template for a replicate job to STDOUT; redirect it to a file to edit it.
 
       .. code-block:: shell
          :class: copyable
@@ -79,6 +79,7 @@ Parameters
    - :ref:`minio-mc-batch-generate-replicate-job`
    - :ref:`minio-mc-batch-generate-keyrotate-job`
    - :ref:`minio-mc-batch-generate-expire-job` (Added ``mc.RELEASE.2023-12-02T11-24-10Z``)
+   - ``list`` - print the job types the deployment supports
 
 Global Flags
 ~~~~~~~~~~~~
@@ -104,7 +105,7 @@ The following command generates a YAML blueprint for a replicate type batch job 
 
 - Replace ``replicate`` with the type of job to generate a yaml file for.
  
-  :mc:``mc batch`` supports the ``replicate`` and ``keyrotate`` job types. 
+  :mc:`mc batch` supports the ``replicate``, ``keyrotate`` and ``expire`` job types. 
 
 
 S3 Compatibility

@@ -121,7 +121,7 @@ Parameters
    :optional:
 
    Length of time for which the accesskey remains valid.
-   Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+   Valid time units are "s", "m", "h", "d" and "w" (also "ns", "us", "ms").
 
    The following expires the credentials after 30 days:
 
@@ -129,7 +129,13 @@ Parameters
 
       --expiry-duration 720h
 
-   :program:`mc` ignores a value it cannot parse, such as ``7d``, and creates the access key without an expiration.
+   :program:`mc` refuses a value it cannot parse, or one that is zero or negative.
+
+   .. versionchanged:: mc RELEASE.2026-12-21T10-46-56Z.aursu.10
+
+      Earlier releases, including the ``mc`` in the MinIO image up to RELEASE.2026-12-20T17-23-16Z.aursu.19, accept no ``d`` or ``w`` and ignore a value they cannot parse:
+      ``7d`` then creates the access key without an expiration.
+
    The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc admin accesskey create --expiry`.

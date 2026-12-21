@@ -66,7 +66,7 @@ Parameters
 
    .. code-block:: none
 
-         mc idp openid accesskey disable minio
+         mc idp openid accesskey disable minio KEY
 
 .. mc-cmd:: KEY
    :required:

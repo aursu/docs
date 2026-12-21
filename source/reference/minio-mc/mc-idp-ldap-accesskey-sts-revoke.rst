@@ -90,9 +90,8 @@ Parameters
 
    .. note::
 
-      The released :program:`mc` sends ``USER`` to MinIO as written, without looking it up in the directory.
-      Specify the distinguished name exactly as MinIO stores it, as :mc:`mc idp ldap accesskey ls` shows it.
-      A short username or a differently written distinguished name matches no access key, and the command still reports success.
+      From :program:`mc` RELEASE.2026-12-21T10-46-56Z.aursu.10, MinIO resolves ``USER``, a login name or a distinguished name, to the distinguished name it stores.
+      Earlier releases, including the ``mc`` in the MinIO image up to RELEASE.2026-12-20T17-23-16Z.aursu.19, send ``USER`` as written: there, give the distinguished name exactly as :mc:`mc idp ldap accesskey ls` shows it, since any other value matches no session and the command still reports success.
 
 .. mc-cmd:: --all
    :optional:

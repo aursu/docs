@@ -26,12 +26,8 @@ For example, the command returns the following information for an unregistered d
 
 .. code-block:: shell
 
-   You are using GNU AFFERO GENERAL PUBLIC LICENSE Version 3 (https://www.gnu.org/licenses/agpl-3.0.txt)
-
-   If you are building proprietary applications, you may want to choose the commercial license 
-   included as part of the Standard and Enterprise subscription plans. (https://min.io/signup?ref=mc)
-
-   Applications must otherwise comply with all the GNU AGPLv3 License & Trademark obligations.
+   License: GNU AGPL v3 <https://www.gnu.org/licenses/agpl-3.0.txt>
+   If you are distributing or hosting MinIO along with your proprietary application as combined works, you may require a commercial license included in the Standard and Enterprise subscription plans. (https://min.io/signup?ref=mc)
 
 Use :mc-cmd:`mc license register` to associate your deployment with your SUBNET account.
 
@@ -70,7 +66,8 @@ Parameters
 .. mc-cmd:: --airgap
    :optional:
 
-   Use in environments where the client machine running the :ref:`minio client <minio-client>` does not have network access to SUBNET (for example, airgapped, firewalled, or similar configuration) to display instructions for how to register the deployment with SUBNET.
+   Use in environments where the client machine running the :ref:`minio client <minio-client>` does not have network access to SUBNET (for example, airgapped, firewalled, or similar configuration): the command then skips the SUBNET connectivity check.
+   The output is the same: the stored license, or the AGPLv3 notice.
    
    If the deployment is airgapped, but the local device has network access, you do not need to use the ``--airgap`` flag.
 

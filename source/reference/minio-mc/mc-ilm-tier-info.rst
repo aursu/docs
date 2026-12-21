@@ -24,25 +24,7 @@ The :mc:`mc ilm tier info` command outputs statistics about a tier or all tiers 
 Required Permissions
 ~~~~~~~~~~~~~~~~~~~~
 
-MinIO requires the following permissions scoped to to the bucket or buckets 
-for which you are creating lifecycle management rules.
-
-- :policy-action:`s3:PutLifecycleConfiguration`
-- :policy-action:`s3:GetLifecycleConfiguration`
-
-MinIO also requires the following administrative permissions on the cluster
-in which you are creating remote tiers for object transition lifecycle
-management rules:
-
-- :policy-action:`admin:SetTier`
-- :policy-action:`admin:ListTier`
-
-For example, the following policy provides permission for configuring object
-transition lifecycle management rules on any bucket in the cluster:.
-
-.. literalinclude:: /extra/examples/LifecycleManagementAdmin.json
-   :language: json
-   :class: copyable
+:mc:`mc ilm tier info` requires the :policy-action:`admin:ListTier` administrative permission.
 
 Syntax
 ------
@@ -53,7 +35,7 @@ The command has the following syntax:
 
    .. tab-item:: EXAMPLE
 
-      The following example outputs the configuration for an existing remote tier called ``WARM-TIER`` on the ``myminio`` deployment.
+      The following example outputs the statistics of an existing remote tier called ``WARM-TIER`` on the ``myminio`` deployment.
       
       .. code-block:: shell
          :class: copyable
@@ -68,7 +50,9 @@ The command has the following syntax:
       .. code-block:: shell
          :class: copyable
 
-         mc ilm tier info TARGET TIER_NAME 
+         mc ilm tier info TARGET [TIER_NAME]
+
+      ``--json`` cannot be combined with ``TIER_NAME``.
 
 Parameters
 ~~~~~~~~~~
@@ -126,8 +110,3 @@ S3 Compatibility
 .. include:: /includes/common-minio-mc.rst
    :start-after: start-minio-mc-s3-compatibility
    :end-before: end-minio-mc-s3-compatibility
-
-Required Permissions
---------------------
-
-For permissions required to review a tier, refer to the :ref:`required permissions <minio-mc-ilm-tier-permissions>` on the parent command.

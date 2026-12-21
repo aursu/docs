@@ -51,11 +51,14 @@ object locking enabled.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] legalhold info  \
-                          [--recursive]   \
-                          [--rewind]      \
-                          [--version-id]  \
+         mc [GLOBALFLAGS] legalhold info \
+                          [--recursive]             \
+                          [--versions]              \
+                          [--rewind "string"]       \
+                          [--version-id "string"]   \
                           ALIAS
+
+         ``--version-id`` cannot be combined with ``--recursive``, ``--versions`` or ``--rewind``.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -68,7 +71,7 @@ Parameters
    :required:
 
    The MinIO :ref:`alias <alias>` and path to the object or
-   objects on which to enable the legal hold. For example:
+   objects whose legal hold status to show. For example:
 
    .. code-block:: shell
       

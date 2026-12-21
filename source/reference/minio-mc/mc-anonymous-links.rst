@@ -67,7 +67,7 @@ Parameters
 
    .. code-block:: shell
             
-      mc anonymous links public [FLAGS] myminio/mybucket
+      mc anonymous links myminio/mybucket
 
 .. mc-cmd:: --recursive
    

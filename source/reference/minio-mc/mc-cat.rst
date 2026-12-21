@@ -104,8 +104,8 @@ Parameters
    :optional:
 
    Specify an integer that is the number of bytes from which the command offsets the output.
-
-   Mutually exclusive with the :mc-cmd:`~mc cat --part-number` flag.
+   It cannot be negative.
+   Mutually exclusive with the :mc-cmd:`~mc cat --part-number`, :mc-cmd:`~mc cat --tail` and :mc-cmd:`~mc cat --zip` flags.
 
 .. mc-cmd:: --part-number
    :optional:
@@ -125,9 +125,9 @@ Parameters
 .. mc-cmd:: --tail
    :optional:
 
-   Specify an integer that is the number of bytes from which the command trims the output.
-
-   Mutually exclusive with the :mc-cmd:`~mc cat --part-number` flag.
+   Specify an integer number of bytes: the command outputs the last that many bytes of the file or object.
+   It cannot be negative.
+   Mutually exclusive with the :mc-cmd:`~mc cat --part-number`, :mc-cmd:`~mc cat --offset` and :mc-cmd:`~mc cat --zip` flags.
 
 .. mc-cmd:: --version-id, vid
    :optional:
@@ -139,7 +139,8 @@ Parameters
 .. mc-cmd:: --zip
    :optional:
 
-   Extracts the contents from a zip file on the source to the remote.
+   Outputs the named entry of a zip file on a MinIO server (``ALIAS/BUCKET/archive.zip/path/in/zip``) to STDOUT.
+   Cannot be combined with :mc-cmd:`~mc cat --offset` or :mc-cmd:`~mc cat --tail`.
    Requires a MinIO deployment as the source ``ALIAS``.
 
 Global Flags

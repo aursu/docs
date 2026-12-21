@@ -30,7 +30,7 @@ To run the batch job again after completion, you must start it again.
 
    .. tab-item:: EXAMPLE
 
-      The following command creates a basic YAML file for a replicate job on the ``mybucket`` bucket of the ``myminio`` alias.
+      The following command starts the batch job defined in ``replicate.yaml`` on the ``myminio`` alias.
 
       .. code-block:: shell
          :class: copyable
@@ -76,7 +76,7 @@ Parameters
    :required:
    
    A YAML-defined batch job.
-   The job may have as many tasks as desired; there is no predefined limit.
+   One file defines one job.
    
 Global Flags
 ~~~~~~~~~~~~

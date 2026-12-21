@@ -57,6 +57,7 @@ tool.
                           [--rewind "string"]      \
                           [--version-id "string"]  \
                           [--enc-c "string"]       \
+                          [--zip]                  \
                           ALIAS [ALIAS ...]
 
       .. include:: /includes/common-minio-mc.rst
@@ -119,6 +120,11 @@ Parameters
       :start-after: start-version-id-desc
       :end-before: end-version-id-desc
 
+.. mc-cmd:: --zip
+   :optional:
+
+   Reads the named entry of a zip file on a MinIO server (``ALIAS/BUCKET/archive.zip/path/in/zip``).
+
 
 Global Flags
 ~~~~~~~~~~~~
@@ -174,8 +180,8 @@ object at a specific point-in-time in the past:
 View Partial Contents of an Object with Specific Version
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc-cmd:`mc head --version-id` to return the first 10 lines of the
-object at a specific point-in-time in the past:
+Use :mc-cmd:`mc head --version-id` to return the first 10 lines of a
+specific version of an object:
 
 .. code-block:: shell
    :class: copyable
@@ -188,9 +194,8 @@ object at a specific point-in-time in the past:
 - Replace :mc-cmd:`PATH <mc head ALIAS>` with the path to the object on the
   S3-compatible host.
 
-- Replace :mc-cmd:`VERSION <mc head --version-id>` with the version of the object.
-  For example, specify ``30d`` to return the version of the object 30 days prior
-  to the current date.
+- Replace :mc-cmd:`VERSION <mc head --version-id>` with the version ID of the object, as :mc:`mc ls --versions <mc ls>` shows it.
+  To read the object as it was at a point in time, use :mc-cmd:`mc head --rewind` instead.
 
 .. include:: /includes/facts-versioning.rst
    :start-after: start-versioning-admonition

@@ -19,7 +19,7 @@
 
 .. versionchanged:: RELEASE.2023-05-26T23-31-54Z
 
-   ``mc ilm rule ls --json`` output includes the policy modification time in ``updateAt``.
+   ``mc ilm rule ls --json`` output includes the policy modification time in ``updatedAt``.
    
 Syntax
 ------
@@ -86,7 +86,8 @@ The :mc:`mc ilm rule list` command has equivalent functionality to :mc:`mc ilm r
 
          mc [GLOBALFLAGS] ilm rule ls     \
                           [--expiry]      \
-                          [--transition]
+                          [--transition]  \
+                          ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -159,7 +160,7 @@ Use :mc:`mc ilm rule ls` with :option::`--json <mc.--json>` to show the time the
 
 - Replace ``PATH`` with the path to the bucket on the S3-compatible host.
 
-The ``updateAt`` property in the JSON output contains the date and time the policy was updated.
+The ``updatedAt`` property in the JSON output contains the date and time the policy was updated.
 
 The output resembles the following:
 

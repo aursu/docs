@@ -92,6 +92,9 @@ Parameters
    - ``put``
    - ``get``
    - ``delete``
+   - ``replica``
+   - ``ilm``
+   - ``scanner``
 
    Specify multiple value using a comma ``,`` delimiter.
    Do not add any whitespace between values.
@@ -99,11 +102,6 @@ Parameters
    If not specified, defaults to ``put,delete,get``.
 
    See :ref:`mc-event-supported-events` for a detailed list of S3 events associated to each of the supported values.
-
-.. mc-cmd:: ignore-existing, p
-   :optional:
-
-   Directs MinIO to ignore the specified event triggers if a matching trigger already exists.
 
 .. mc-cmd:: --prefix
    :optional:
@@ -206,10 +204,13 @@ corresponding :ref:`S3 events <minio-bucket-notifications-event-types>`:
        | :data:`s3:ObjectAccessed:Get`
        | :data:`s3:ObjectAccessed:GetRetention`
        | :data:`s3:ObjectAccessed:GetLegalHold`
+       | ``s3:ObjectAccessed:Attributes``
 
    * - ``delete``
      - | :data:`s3:ObjectRemoved:Delete`
        | :data:`s3:ObjectRemoved:DeleteMarkerCreated`
+       | ``s3:ObjectRemoved:DeleteAllVersions``
+       | ``s3:ObjectRemoved:NoOP``
 
    * - ``replica``
      - | :data:`s3:Replication:OperationCompletedReplication`

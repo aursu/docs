@@ -52,10 +52,13 @@ the object(s)
          :class: copyable
 
          mc [GLOBALFLAGS] legalhold clear \
-                          [--recursive]   \
-                          [--rewind]      \
-                          [--version-id]  \
+                          [--recursive]             \
+                          [--versions]              \
+                          [--rewind "string"]       \
+                          [--version-id "string"]   \
                           ALIAS
+
+         ``--version-id`` cannot be combined with ``--recursive``, ``--versions`` or ``--rewind``.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

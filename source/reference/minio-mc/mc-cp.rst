@@ -56,13 +56,15 @@ similar results to the ``cp`` commandline tool.
 
          mc [GLOBALFLAGS] cp                                                        \
                           [--attr "string"]                                         \
+                          [--checksum "string"]                                     \
                           [--disable-multipart]                                     \
                           [--enc-kms "string"]                                      \
                           [--enc-s3 "string"]                                       \
                           [--enc-c "string"]                                        \
-                          [--legal-hold "on"]                                       \
+                          [--legal-hold "on|off"]                                   \
                           [--limit-download string]                                 \
                           [--limit-upload string]                                   \
+                          [--max-workers int]                                       \
                           [--md5]                                                   \
                           [--newer-than "string"]                                   \
                           [--older-than "string"]                                   \
@@ -112,7 +114,7 @@ Parameters
       mc cp ~/mydata/object.txt myminio/mybucket/object.txt
    
    If you specify a directory or bucket to :mc-cmd:`~mc cp SOURCE`, you must also specify :mc-cmd:`~mc cp --recursive` to recursively copy the contents of that directory or bucket. 
-   If you omit the ``--recursive`` argument, :mc:`~mc cp` only copies objects in the top level of the specified directory or bucket.
+   A directory or bucket needs the ``--recursive`` argument: without it, :mc:`~mc cp` stops with an error.
 
 .. mc-cmd:: TARGET
    :required:
@@ -150,9 +152,11 @@ Parameters
    Add a checksum to an uploaded object. 
    
    Valid values are: 
+
    - ``MD5``
    - ``CRC32``
    - ``CRC32C``
+   - ``CRC64NVME``
    - ``SHA1``
    - ``SHA256``
 
@@ -174,7 +178,7 @@ Parameters
 
    Enables indefinite :ref:`legal hold <minio-object-locking-legalhold>` object locking on the copied objects.
 
-   Specify ``on``.
+   Specify ``on`` or ``off``.
 
 .. include:: /includes/linux/minio-client.rst
    :start-after: start-mc-limit-flags-desc
@@ -193,8 +197,8 @@ Parameters
    :optional:
 
    Copy object(s) newer than the specified number of days.  
-   Specify a string in ``#d#hh#mm#ss`` format. 
-   For example: ``--older-than 1d2hh3mm4ss``
+   Specify a duration such as ``1d2h3m4s`` (units ``d``, ``h``, ``m``, ``s``).
+   For example: ``--newer-than 1d2h3m4s``
 
    Defaults to ``0`` (all objects).
 
@@ -202,15 +206,16 @@ Parameters
    :optional:
 
    Copy object(s) older than the specified time limit. 
-   Specify a string in ``#d#hh#mm#ss`` format. 
-   For example: ``--older-than 1d2hh3mm4ss``
+   Specify a duration such as ``1d2h3m4s`` (units ``d``, ``h``, ``m``, ``s``).
+   For example: ``--older-than 1d2h3m4s``
       
    Defaults to ``0`` (all objects).
 
 .. mc-cmd:: --preserve, a
    :optional:
 
-   Preserve file system attributes and bucket policy rules of the :mc-cmd:`~mc cp SOURCE` directories, buckets, and objects on the :mc-cmd:`~mc cp TARGET` bucket(s).
+   Preserve file system attributes (mode, ownership, timestamps) and object metadata of the :mc-cmd:`~mc cp SOURCE` on the :mc-cmd:`~mc cp TARGET`.
+   Not available on Windows.
 
 
 .. mc-cmd:: --recursive, r
@@ -386,7 +391,7 @@ Copy Point-In-Time Version of Object
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use :mc-cmd:`mc cp --rewind` to copy an object as it existed at a 
-specific point in time. This command only applies to S3-to-S3 copy.
+specific point in time. The source must be an S3-compatible service.
 
 .. code-block:: shell
    :class: copyable
@@ -418,8 +423,8 @@ specific point in time. This command only applies to S3-to-S3 copy.
 Copy Specific Version of Object
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc-cmd:`mc cp --version-id` to copy a specific version of an object. This
-command only applies to S3-to-S3 copy.
+Use :mc-cmd:`mc cp --version-id` to copy a specific version of an object. The
+source must be an S3-compatible service.
 
 .. code-block:: shell
    :class: copyable
@@ -450,7 +455,7 @@ Add a ``content-type`` Value
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use :mc-cmd:`mc cp --attr` to add a ``content-type`` value.
-This command only applies to S3-to-S3 copy.
+The target must be an S3-compatible service.
 
 .. code-block:: shell
    :class: copyable
@@ -479,8 +484,8 @@ The following example sets a ``content-type`` of ``application/json``:
 Behavior
 --------
 
-:mc:`mc cp` verifies all copy operations to object storage using MD5SUM
-checksums. 
+:mc:`mc cp` adds an MD5 checksum to copy operations to object storage only with
+:mc-cmd:`~mc cp --md5` or ``--checksum MD5``, or when the target bucket has object locking enabled.
 
 S3 Compatibility
 ~~~~~~~~~~~~~~~~
