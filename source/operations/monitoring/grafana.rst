@@ -35,7 +35,8 @@ MinIO provides several official Grafana Dashboards you can download from the Gra
 
 1. :ref:`MinIO Server metrics <minio-server-grafana-metrics>`
 2. :ref:`MinIO Bucket metrics <minio-buckets-grafana-metrics>`
-3. :ref:`MinIO Replication metrics <minio-replication-grafana-metrics>`
+3. :ref:`MinIO Node metrics <minio-node-grafana-metrics>`
+4. :ref:`MinIO Replication metrics <minio-replication-grafana-metrics>`
 
 To track changes to the Grafana dashboard, introspect the JSON files for the `server <https://github.com/aursu/minio/blob/master/docs/metrics/prometheus/grafana/minio-dashboard.json>`__ or `bucket <https://github.com/aursu/minio/blob/master/docs/metrics/prometheus/grafana/bucket/minio-bucket.json>`__ dashboards in the MinIO Server GitHub repository.
 

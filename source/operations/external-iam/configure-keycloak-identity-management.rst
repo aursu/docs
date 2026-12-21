@@ -189,7 +189,7 @@ You can validate the functionality by using the Admin REST API with the MinIO cl
          "lastName": "",
          "attributes": {
             "policy": [
-               "readWrite"
+               "readwrite"
             ]
          },
          "disableableCredentialTypes": [],

@@ -49,7 +49,7 @@ runtime configuration settings.
       and associated configuration settings using :ref:`environment variables
       <minio-server-envvar-logging-regular>`.
 
-      The following example code sets *all* environment variables related to
+      The following example code sets the common environment variables related to
       configuring a log HTTP webhook endpoint. The minimum *required* variables
       are:
 
@@ -80,7 +80,7 @@ runtime configuration settings.
 
         If the specified ``<IDENTIFIER>`` matches an existing log endpoint,
         the new settings *override* any existing settings for that endpoint.
-        Use :mc-cmd:`mc admin config get logger_webhook <mc admin config get>`
+        Use ``mc admin config get ALIAS logger_webhook``
         to review the currently configured log HTTP webhook endpoints.
 
       - Replace ``https://webhook-1.example.net`` with the URL of the HTTP
@@ -131,10 +131,10 @@ runtime configuration settings.
 
       MinIO supports adding or updating log HTTP webhook endpoints on a MinIO
       deployment using the :mc-cmd:`mc admin config set` command and the
-      :mc-conf:`logger_webhook` configuration key. You must restart the
-      MinIO deployment to apply any new or updated configuration settings.
+      :mc-conf:`logger_webhook` configuration key. The settings apply
+      without a restart.
 
-      The following example code sets *all* settings related to configuring
+      The following example code sets the common settings related to configuring
       a log HTTP webhook endpoint. The minimum *required* setting is 
       :mc-conf:`logger_webhook endpoint <logger_webhook.endpoint>`:
 
@@ -151,7 +151,7 @@ runtime configuration settings.
 
         If the specified ``<IDENTIFIER>`` matches an existing log endpoint,
         the new settings *override* any existing settings for that endpoint.
-        Use :mc-cmd:`mc admin config get logger_webhook <mc admin config get>`
+        Use ``mc admin config get ALIAS logger_webhook``
         to review the currently configured log HTTP webhook endpoints.
 
       - Replace ``https://webhook-1.example.net`` with the URL of the HTTP
@@ -201,7 +201,7 @@ settings:
       associated configuration settings using :ref:`environment variables
       <minio-server-envvar-logging-audit>`.
 
-      The following example code sets *all* environment variables related to
+      The following example code sets the common environment variables related to
       configuring a audit log HTTP webhook endpoint. The minimum *required*
       variables are:
 
@@ -236,7 +236,7 @@ settings:
 
         If the specified ``<IDENTIFIER>`` matches an existing log endpoint,
         the new settings *override* any existing settings for that endpoint.
-        Use :mc-cmd:`mc admin config get audit_webhook <mc admin config get>`
+        Use ``mc admin config get ALIAS audit_webhook``
         to review the currently configured audit log HTTP webhook endpoints.
 
       - Replace ``https://webhook-1.example.net`` with the URL of the HTTP
@@ -292,10 +292,10 @@ settings:
 
       MinIO supports adding or updating audit log HTTP webhook endpoints on a
       MinIO deployment using the :mc-cmd:`mc admin config set` command and the
-      :mc-conf:`audit_webhook` configuration key. You must restart the MinIO
-      deployment to apply any new or updated configuration settings.
+      :mc-conf:`audit_webhook` configuration key. The settings apply without
+      a restart.
 
-      The following example code sets *all* settings related to configuring
+      The following example code sets the common settings related to configuring
       a audit log HTTP webhook endpoint. The minimum *required* setting is 
       :mc-conf:`audit_webhook endpoint <audit_webhook.endpoint>`:
 
@@ -314,7 +314,7 @@ settings:
 
         If the specified ``<IDENTIFIER>`` matches an existing log endpoint,
         the new settings *override* any existing settings for that endpoint.
-        Use :mc-cmd:`mc admin config get audit_webhook <mc admin config get>`
+        Use ``mc admin config get ALIAS audit_webhook``
         to review the currently configured audit log HTTP webhook endpoints.
 
       - Replace ``https://webhook-1.example.net`` with the URL of the HTTP
@@ -367,6 +367,10 @@ MinIO audit logs resemble the following JSON document:
   and :ref:`erasure set <minio-ec-erasure-set>` on which the object
   operation was performed: ``name=OBJECT,pool=N,set=N``.
 
+- Secrets in request headers and query parameters are replaced with
+  ``*REDACTED*``: request signatures, session and bearer tokens, SSE-C keys,
+  and the secrets of presigned URLs and STS requests.
+
 .. code-block:: json
 
    {
@@ -399,7 +403,7 @@ MinIO audit logs resemble the following JSON document:
       },
       "requestHeader": {
          "Accept-Encoding": "zstd,gzip",
-         "Authorization": "AWS4-HMAC-SHA256 Credential=minioadmin/20240229/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=ccb3acdc1763509a88a7e4a3d7fe431ef0ee5ca3f66ccb430d5a09326e87e893",
+         "Authorization": "AWS4-HMAC-SHA256 Credential=minioadmin/20240229/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=*REDACTED*",
          "Content-Length": "267",
          "Content-Type": "application/octet-stream",
          "User-Agent": "MinIO (linux; amd64) minio-go/v7.0.67 mc/RELEASE.2024-02-24T01-33-20Z",

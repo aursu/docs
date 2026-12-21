@@ -34,7 +34,7 @@ The ability of MinIO to restore a damaged object relates directly to the followi
   In this scenario, MinIO splits an object into 5 data shards and create 3 parity shards.
   MinIO distributes these eight shards across the drives in the erasure set.
   No one drive contains only parity shards or only data shards.
-  Instead, MinIO writes shards for each object in a randomized way to distribute reads evenly across drives.
+  Instead, MinIO rotates the shards of each object across the drives by a hash of the object name, which distributes reads evenly across drives.
 
   When MinIO needs to provide the object, it looks for the data shards for the object.
   If any of the data shards are missing or damaged, MinIO uses one or more of the parity shards to restore the object.
@@ -52,12 +52,13 @@ MinIO has a robust system for healing objects.
 Healing during ``GET`` requests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MinIO automatically checks the consistency of an object's data shards each time you request an object with a ``GET`` or ``HEAD`` operation.
+MinIO automatically checks the consistency of an object's data shards each time you request an object with a ``GET`` operation.
+A ``HEAD`` operation reads only the object's metadata.
 For versioned buckets, MinIO also checks for consistency during ``PUT`` operation.
 
 If all of the data shards are found intact, MinIO serves the object from the data shards without inspecting the corresponding parity shards.
 
-If the object has missing or damaged data shards, MinIO uses the available parity shards to heal the object before serving it as part of the operation.
+If the object has missing or damaged data shards, MinIO rebuilds them in memory from the available parity shards to serve the object, and heals the shards on the drives in the background.
 There **must** be an intact parity shard available for each lost or damaged data shard, otherwise the object cannot be recovered.
 If any parity shards are lost or damaged, MinIO restores the parity shard, provided there are sufficient other parity shards to serve the object.
 

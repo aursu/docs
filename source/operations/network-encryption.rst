@@ -67,7 +67,7 @@ cert-manager Certificate Management
    For instructions for deploying the MinIO Operator and tenants using cert-manager, refer to the :ref:`cert-manager page <minio-certmanager>`.
 
 Manual Certificate Management
-   The Tenant CRD spec ``spec.externalCertSecret`` supports specifying either ``opaque`` or ``kubernetes.io/tls`` type :kube-docs:`secrets <concepts/configuration/secret/#secret-types>` containing the ``private.key`` and ``public.crt`` to use for TLS.
+   The Tenant CRD spec ``spec.externalCertSecret`` supports ``Opaque`` :kube-docs:`secrets <concepts/configuration/secret/#secret-types>` containing ``private.key`` and ``public.crt``, and ``kubernetes.io/tls`` or ``cert-manager.io/v1`` secrets containing ``tls.key`` and ``tls.crt``, to use for TLS.
 
    You can specify multiple certificates to support Tenants which have multiple assigned hostnames.
 
@@ -110,7 +110,8 @@ Third-Party Certificate Authorities
 The MinIO Kubernetes Operator can automatically attach third-party Certificate Authorities when :ref:`deploying <minio-k8s-deploy-minio-tenant-security>` or :ref:`modifying <minio-k8s-modify-minio-tenant-security>` a MinIO Tenant.
 
 You can add, update, or remove CAs from the tenant at any time.
-You must restart the MinIO Tenant for the changes to the configured CAs to apply.
+Adding or removing a CA secret changes the Tenant's pods, and the Operator restarts them.
+After changing the contents of a CA secret already in use, restart the MinIO Tenant for the change to apply.
 
 The Operator places the specified CAs on each MinIO Server pod such that all pods have a consistent set of trusted CAs. 
 MinIO trusts them for its own TLS connections to other services, such as KES, identity providers, or replication and notification targets.
@@ -177,7 +178,7 @@ The root path for this folder depends on whether you use the default certificate
 
    .. tab-item:: Custom Certificate Path
 
-      The following example assumes the MinIO Server was started with ``--certs dir /opt/minio/certs``:
+      The following example assumes the MinIO Server was started with ``--certs-dir /opt/minio/certs``:
 
       .. code-block:: shell
 
@@ -209,7 +210,7 @@ The root path for this folder depends on whether you use the default certificate
 
    .. tab-item:: Custom Certificate Path
 
-      The following example assumes the MinIO Server was started with ``--certs dir /opt/minio/certs``:
+      The following example assumes the MinIO Server was started with ``--certs-dir /opt/minio/certs``:
 
       .. code-block:: shell
 

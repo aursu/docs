@@ -184,5 +184,5 @@ These sources can range from the small current spike during a power outage to a 
 The resulting "bit rot" can cause subtle errors or corruption on the data medium without triggering monitoring tools or hardware.
 
 MinIO’s optimized implementation of the :minio-git:`HighwayHash algorithm <highwayhash/blob/master/README.md>` ensures that it captures and heals corrupted objects on the fly. 
-Integrity is ensured from end to end by computing a hash on READ and verifying it on WRITE from the application, across the network, and to the memory or drive. 
+Integrity is ensured from end to end by computing a hash on WRITE and verifying it on READ from the application, across the network, and to the memory or drive. 
 The implementation is designed for speed and can achieve hashing speeds over 10 GB/sec on a single core on Intel CPUs.

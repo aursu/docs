@@ -145,8 +145,8 @@ This procedure provides instructions for configuring and enabling Server-Side En
 Specifically, this procedure assumes the following:
 
 - An existing production-grade KMS target
-- One or more KES servers connected to the KMS target
-- One or more hosts for a new or existing MinIO deployment
+- On baremetal: one or more KES servers connected to the KMS target, and one or more hosts for a new or existing MinIO deployment
+- On Kubernetes: the MinIO Operator deploys and manages the KES servers from the Tenant's ``spec.kes``
 
 .. tab-set::
    

@@ -256,7 +256,8 @@ You can execute queries here to analyze the collected metrics.
 
    .. tab-item:: Examples
 
-      The following query examples return metrics collected by Prometheus every five minutes for a scrape job named ``minio-job``:
+      The following query examples return metrics collected by Prometheus every five minutes for a scrape job named ``minio-job-node``.
+      The ``minio_node_drive_*`` metrics come from the node endpoint, so they need the scrape configuration that :mc-cmd:`mc admin prometheus generate ALIAS node <mc admin prometheus generate>` prints:
 
       .. code-block:: shell
          :class: copyable
@@ -347,7 +348,7 @@ You can modify or otherwise use these examples as guidance in building your own 
          severity: warn
        annotations:
          summary: "Node down in MinIO deployment"
-         description: "Node(s) in cluster {{ $labels.instance }} offline for more than 5 minutes"
+         description: "Node(s) in cluster {{ $labels.instance }} offline for more than 10 minutes"
 
      - alert: DisksOffline
        expr: avg_over_time(minio_cluster_drive_offline_total{job="minio-job"}[5m]) > 0
@@ -356,7 +357,7 @@ You can modify or otherwise use these examples as guidance in building your own 
          severity: warn
        annotations:
          summary: "Disks down in MinIO deployment"
-         description: "Disks(s) in cluster {{ $labels.instance }} offline for more than 5 minutes"
+         description: "Disk(s) in cluster {{ $labels.instance }} offline for more than 10 minutes"
 
 In the Prometheus configuration, specify the path to the alert file in the ``rule_files`` key:
 
