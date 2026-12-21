@@ -13,15 +13,6 @@ Deploy a MinIO Tenant
 
 This procedure documents deploying a MinIO Tenant using the MinIO Operator.
 
-.. screenshot temporarily removed
-
-   .. image:: /images/k8s/operator-dashboard.png
-   :align: center
-   :width: 70%
-   :class: no-scaled-link
-   :alt: MinIO Operator Console
-
-
 Deploying Single-Node topologies requires additional configurations not covered in this documentation.
 You can alternatively use a simple Kubernetes YAML object to describe a Single-Node topology for local testing and evaluation as necessary.
 MinIO does not recommend nor support single-node deployment topologies for production environments.
