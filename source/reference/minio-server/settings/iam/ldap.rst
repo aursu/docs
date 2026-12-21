@@ -91,12 +91,7 @@ Server Address
       :sync: envvar
 
       .. envvar:: MINIO_IDENTITY_LDAP_SERVER_ADDR
-      
-      
-         .. include:: /includes/common-minio-external-auth.rst
-            :start-after: start-minio-ad-ldap-server-addr
-            :end-before: end-minio-ad-ldap-server-addr
-      
+
    .. tab-item:: Configuration Setting
       :sync: config
 
@@ -227,18 +222,17 @@ Enabled
 
    .. tab-item:: Environment Variable
 
-      This setting does not have an environment variable option.
-      Use the configuration setting instead.
+      ``MINIO_IDENTITY_LDAP_ENABLE``
 
    .. tab-item:: Configuration Setting
       :selected:
 
-      .. mc-conf:: identity_ldap enabled
+      .. mc-conf:: identity_ldap enable
          :delimiter: " "
 
-Set to ``false`` to disable the AD/LDAP configuration.
+Set to ``off`` to disable the AD/LDAP configuration.
 
-If ``false``, applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider.
+If ``off``, applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider.
 
 Defaults to ``true`` or "enabled".
 
@@ -396,7 +390,7 @@ Comment
    .. tab-item:: Configuration Setting
       :sync: config
 
-      .. mc-conf:: identity_ldap identity_ldap comment
+      .. mc-conf:: identity_ldap comment
          :delimiter: " "
 
 .. include:: /includes/common-minio-external-auth.rst

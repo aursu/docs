@@ -48,7 +48,7 @@ The examples here represent the minimum required settings.
 
       .. code-block:: shell
 
-         mc admin config set identity_plugin                  \
+         mc admin config set myminio identity_plugin                  \
             url="https://external-auth.example.net:8080/auth" \
             role_policy="consoleAdmin"                        \
             [ARGUMENT=VALUE] ... 

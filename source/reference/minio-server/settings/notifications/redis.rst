@@ -52,13 +52,13 @@ For example, the following commands set two distinct Redis service endpoints as 
 
       .. code-block:: shell
 
-         mc admin config set notify_redis:primary              \ 
-            address="redis-endpoint.example.net:9200"  \
-            key="bucketevents"                                 \
-            format="namespace"                                 \
-            [ARGUMENT="VALUE"] ...                             \
+         mc admin config set myminio notify_redis:primary \
+            address="redis-endpoint.example.net:9200" \
+            key="bucketevents" \
+            format="namespace" \
+            [ARGUMENT="VALUE"] ...
    
-         mc admin config set notify_redis:secondary            \
+         mc admin config set myminio notify_redis:secondary            \
             address="redis-endpoint2.example.net:9200" \
             key="bucketevents"                                 \
             format="namespace"                                 \
@@ -108,11 +108,11 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_redis \ 
+         mc admin config set myminio notify_redis \
             address="ENDPOINT" \
             key="<string>" \
             format="<string>" \
-            [ARGUMENT="VALUE"] ... \
+            [ARGUMENT="VALUE"] ...
 
 Address
 ~~~~~~~
@@ -182,13 +182,12 @@ Specify the format of event data written to the Redis service endpoint.
 MinIO supports the following values:
 
 ``namespace``
-   For each bucket event, MinIO creates a JSON document with the bucket and object name from the event as the document ID and the actual event as part of the document body. 
-   Additional updates to that object modify the existing index entry for that object. 
-   Similarly, deleting the object also deletes the corresponding index entry.
+   MinIO keeps a Redis hash under the key, with one field per object (``BUCKET/OBJECT``) holding the latest event as JSON.
+   Additional updates to that object replace the field; deleting the object deletes the field.
    
 ``access``
-   For each bucket event, MinIO creates a JSON document with the event details and appends it to the key with a Redis-generated random ID. 
-   Additional updates to an object result in new index entries, and existing entries remain unmodified.
+   MinIO appends each event as JSON to a Redis list under the key (``RPUSH``).
+   Existing entries remain unmodified.
 
 Password
 ~~~~~~~~

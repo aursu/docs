@@ -47,19 +47,19 @@ For example, the following commands set two distinct MQTT service endpoints as `
 
       .. code-block:: shell
 
-         mc admin config set notify_mqtt:primary \ 
+         mc admin config set myminio notify_mqtt:primary \
             broker="tcp://endpoint:port" \
             topic="minio/bucket-name/events/" \
             username="username" \
             password="password" \
-            [ARGUMENT="VALUE"] ... \
+            [ARGUMENT="VALUE"] ...
    
-         mc admin config set notify_mqtt:secondary \
+         mc admin config set myminio notify_mqtt:secondary \
             broker="tcp://endpoint:port" \
             topic="minio/bucket-name/events/" \
             username="username" \
             password="password" \
-            [ARGUMENT="VALUE"] ... \
+            [ARGUMENT="VALUE"] ...
 
 With these settings, :envvar:`MINIO_NOTIFY_MQTT_ENABLE_PRIMARY <MINIO_NOTIFY_MQTT_ENABLE>` indicates the environment variable is associated to an MQTT service endpoint with an ID of ``PRIMARY``.
 
@@ -102,12 +102,12 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_mqtt \ 
+         mc admin config set myminio notify_mqtt \
             broker="tcp://endpoint:port" \
             topic="minio/bucket-name/events/" \
             username="username" \
             password="password" \
-            [ARGUMENT="VALUE"] ... \
+            [ARGUMENT="VALUE"] ...
 
 Broker
 ~~~~~~
@@ -222,6 +222,7 @@ Quality of Service
          :delimiter: " "
 
 Specify the Quality of Service priority for the published events. 
+Set ``1`` or ``2`` when you set a queue directory.
 
 Defaults to ``0``.
 
@@ -249,7 +250,8 @@ supports the following units of time measurement:
 - ``s`` - seconds, "60s"
 - ``m`` - minutes, "60m"
 - ``h`` - hours, "24h"
-- ``d`` - days, "7d"
+
+The ``d`` unit is not accepted. ``0s`` means 10 seconds.
 
 Reconnect Interval
 ~~~~~~~~~~~~~~~~~~
@@ -296,6 +298,7 @@ Queue Directory
          :delimiter: " "
 
 Specify the directory path to enable MinIO's persistent event store for undelivered messages, such as ``/opt/minio/events``.
+A queue directory requires a Quality of Service of ``1`` or ``2``.
 
 MinIO stores undelivered events in the specified store while the MQTT server/broker is offline and replays the stored events when connectivity resumes.
 

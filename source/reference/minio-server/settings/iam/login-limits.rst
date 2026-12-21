@@ -11,7 +11,7 @@ Login Limit Settings
    :depth: 2
 
 This page documents the limits MinIO puts on failed logins, against password guessing.
-MinIO applies a change made with :mc:`mc admin config set` without a restart.
+MinIO applies a change to ``identity_builtin`` made with :mc:`mc admin config set` without a restart; a change to ``identity_ldap`` needs a restart.
 
 .. include:: /includes/common-mc-admin-config.rst
    :start-after: start-minio-settings-defined

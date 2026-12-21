@@ -37,7 +37,7 @@ Root User
 
       .. warning::
    
-         If :envvar:`MINIO_ROOT_USER` is unset, :mc:`minio` defaults to ``minioadmin``.
+         If :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` are unset, the :mc:`minio` binary defaults to ``minioadmin``; the MinIO container image does not start.
    
          **NEVER** use the default credentials in production environments.
          MinIO strongly recommends specifying a unique, long, and random :envvar:`MINIO_ROOT_USER` value for all environments.
@@ -62,7 +62,7 @@ Root Password
 
       .. warning::
 
-         If :envvar:`MINIO_ROOT_PASSWORD` is unset, :mc:`minio` defaults to ``minioadmin``.
+         If :envvar:`MINIO_ROOT_USER` and :envvar:`MINIO_ROOT_PASSWORD` are unset, the :mc:`minio` binary defaults to ``minioadmin``; the MinIO container image does not start.
 
          **NEVER** use the default credentials in production environments.
          MinIO strongly recommends specifying a unique, long, and random :envvar:`MINIO_ROOT_PASSWORD` value for all environments.

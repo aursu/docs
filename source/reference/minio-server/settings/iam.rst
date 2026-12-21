@@ -17,7 +17,7 @@ There is a page of settings for each of the IAM methods MinIO supports.
 - :ref:`OpenID <minio-server-envvar-external-identity-management-openid>`
 - :ref:`Login Limits <minio-server-envvar-login-limits>` for MinIO and Active Directory / LDAP users
 - :ref:`MinIO Identity Management Plugin <minio-server-envvar-external-identity-management-plugin>`
-- :ref:`MinIO Access Management Plugin <minio-server-envvar-external-identity-management-plugin>`
+- :ref:`MinIO Access Management Plugin <minio-server-envvar-external-access-management-plugin>`
 - :ref:`TLS Client Certificates <minio-server-envvar-identity-tls>`
 
 .. toctree::

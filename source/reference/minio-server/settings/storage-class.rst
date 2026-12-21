@@ -118,7 +118,7 @@ Reduced Redundancy Storage Class
       .. mc-conf:: storage_class rrs
          :delimiter: " "
 
-The :ref:`parity level <minio-ec-parity>` for objects written with the ``REDUCED`` storage class.
+The :ref:`parity level <minio-ec-parity>` for objects written with the ``REDUCED_REDUNDANCY`` storage class.
 
 MinIO references the ``x-amz-storage-class`` header in request metadata for determining which storage class to assign an object. 
 The specific syntax or method for setting headers depends on your preferred method for interfacing with the MinIO server.
@@ -161,14 +161,13 @@ Comment
    .. tab-item:: Environment Variable
       :sync: envvar
 
-      .. envvar:: MINIO_STORAGE_CLASS_COMMENT
+      This setting does not have an environment variable option.
 
    .. tab-item:: Configuration Setting
       :sync: config
 
-      .. include:: /includes/common-mc-admin-config.rst
-         :start-after: start-minio-settings-no-config-option
-         :end-before: end-minio-settings-no-config-option
+      .. mc-conf:: storage_class comment
+         :delimiter: " "
 
 Adds a comment to the storage class settings.
 

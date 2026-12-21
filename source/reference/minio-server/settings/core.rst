@@ -454,18 +454,6 @@ Whether the scanner keeps the pauses set by :envvar:`MINIO_SCANNER_SPEED`.
 
 Defaults to ``on``.
 
-Batch Replication
------------------
-
-.. tab-set::
-
-   .. tab-item:: Configuration Setting
-
-      .. include:: /includes/common-mc-admin-config.rst
-         :start-after: start-minio-settings-no-config-option
-         :end-before: end-minio-settings-no-config-option
-
-
 Data Compression
 ----------------
 
@@ -596,7 +584,8 @@ Comments
    .. tab-item:: Configuration Setting
       :selected:
 
-      .. envvar:: compression comment
+      .. mc-conf:: compression comment
+         :delimiter: " "
 
 *Optional*
 

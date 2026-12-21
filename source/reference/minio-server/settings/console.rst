@@ -100,8 +100,8 @@ Browser Redirect
 
          .. versionadded:: MinIO Server RELEASE.2023-09-16T01-01-47Z
 
-        Specify whether requests from a web browser automatically redirect to the Console address.
-        Defaults to ``true``.
+        Specify whether requests from a web browser automatically redirect to the Console address: ``on`` or ``off``.
+        Defaults to ``on``. Any other value, such as ``true``, turns the redirect off.
 
    .. tab-item:: Configuration Setting
 
@@ -119,14 +119,14 @@ Browser Redirect URL
 
       .. envvar:: MINIO_BROWSER_REDIRECT_URL
 
-         Specify the Fully Qualified Domain Name (FQDN) the MinIO Console listens for incoming connections on.
+         Specify the full URL (``http://`` or ``https://``) under which browsers reach the MinIO Console, including any reverse-proxy path.
+         MinIO redirects browser requests from the S3 port to this URL and serves the Console under its path.
+         The Console's listen address is set by :mc-cmd:`~minio server --console-address`.
    
          If you want to host the MinIO Console exclusively from a reverse-proxy service, you must specify the hostname managed by that service.
    
          For example, consider a reverse proxy configured to route ``https://example.net/minio/`` to the MinIO Console.
-         You must set this environment variable to match that hostname for the Console to both listen and respond to requests using that hostname.
-
-         If you omit this variable, the Console listens and responds to all IP addresses or hostnames associated to the host machine on which the MinIO Server runs.
+         Set this environment variable to ``https://example.net/minio/`` in that case.
 
    .. tab-item:: Configuration Setting
 
@@ -217,7 +217,7 @@ Defaults to ``default-src 'self' 'unsafe-eval' 'unsafe-inline'; script-src 'self
          .. code-block:: shell
             :class: copyable
 		 
-            mc admin config set browser \
+            mc admin config set myminio browser \
                csp_policy="default-src 'self' 'unsafe-eval' 'unsafe-inline';" \
                [ARGUMENT=VALUE ...]
 
@@ -284,7 +284,7 @@ Other HSTS settings are optional.
          .. code-block:: shell
             :class: copyable
 
-            mc admin config set browser \
+            mc admin config set myminio browser \
                hsts_seconds="31536000" \
                [ARGUMENT=VALUE ...]
 
@@ -297,7 +297,7 @@ Other HSTS settings are optional.
          .. code-block:: shell
             :class: copyable
 
-            mc admin config set browser \
+            mc admin config set myminio browser \
                hsts_include_subdomains="on" \
                hsts_seconds="31536000" \
                [ARGUMENT=VALUE ...]
@@ -311,7 +311,7 @@ Other HSTS settings are optional.
          .. code-block:: shell
             :class: copyable
 
-            mc admin config set browser \
+            mc admin config set myminio browser \
                hsts_preload="on" \
                hsts_seconds="31536000" \
                [ARGUMENT=VALUE ...]
@@ -389,7 +389,7 @@ Defaults to ``strict-origin-when-cross-origin``.
 
          .. code-block:: shell
 
-            mc admin config set browser \
+            mc admin config set myminio browser \
                referrer_policy="strict-origin-when-cross-origin" \
                [ARGUMENT=VALUE ...]
 
@@ -454,9 +454,9 @@ Prometheus Auth Token
 
       .. envvar:: MINIO_PROMETHEUS_AUTH_TOKEN
 
-         Specify the :prometheus-docs:`basic auth token <guides/basic-auth/>` the Console should use to connect to a Prometheus service.
+         Specify the bearer token the Console should use to connect to a Prometheus service (sent as ``Authorization: Bearer TOKEN``).
 
-         For example, a basic auth token you might use could resemble the following:
+         For example, a token you might use could resemble the following:
 
          .. code-block:: text
 

@@ -57,14 +57,14 @@ The following commands set two distinct MySQL service endpoints as ``PRIMARY`` a
 
       .. code-block:: shell
 
-         mc admin config set notify_mysql:primary \ 
-            dsn_string="username:password@tcp(mysql.example.com:3306)/miniodb"
+         mc admin config set myminio notify_mysql:primary \
+            dsn_string="username:password@tcp(mysql.example.com:3306)/miniodb" \
             table="minioevents" \
             format="namespace" \
             [ARGUMENT=VALUE ...]
    
-         mc admin config set notify_mysql:secondary \
-            dsn_string="username:password@tcp(mysql.example.com:3306)/miniodb"
+         mc admin config set myminio notify_mysql:secondary \
+            dsn_string="username:password@tcp(mysql.example.com:3306)/miniodb" \
             table="minioevents" \
             format="namespace" \
             [ARGUMENT=VALUE ...]
@@ -113,11 +113,11 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_mysql \ 
-           dsn_string="username:password@tcp(mysql.example.com:3306)/miniodb"
+         mc admin config set myminio notify_mysql \
+           dsn_string="username:password@tcp(mysql.example.com:3306)/miniodb" \
            table="minioevents" \
            format="namespace" \
-           [ARGUMENT="VALUE"] ... \
+           [ARGUMENT="VALUE"] ...
 
 
 Data Source Name (DSN) String
@@ -197,8 +197,8 @@ MinIO supports the following values:
    Similarly, deleting the object also deletes the corresponding table entry.
    
 ``access``
-   For each bucket event, MinIO creates a JSON document with the event details and appends it to the table with a MySQL-generated random ID. 
-   Additional updates to an object result in new index entries,    and existing entries remain unmodified.
+   For each bucket event, MinIO appends a row with the event time (``event_time``) and the event as JSON (``event_data``).
+   Existing rows remain unmodified.
       
 Max Open Connections
 ~~~~~~~~~~~~~~~~~~~~

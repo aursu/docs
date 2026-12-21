@@ -47,7 +47,7 @@ Examples
       .. code-block:: shell
          :class: copyable
 
-         mc admin config set identity_openid                                               \
+         mc admin config set myminio identity_openid                                               \
            config_url="https://openid-provider.example.net/.well-known/openid-configuration" \
            [ARGUMENT="VALUE"] ... 
 
@@ -114,21 +114,18 @@ Enabled
 
    .. tab-item:: Environment Variable
 
-      This setting does not have an environment variable option.
-      Use the Configuration Setting instead.
+      ``MINIO_IDENTITY_OPENID_ENABLE`` (``MINIO_IDENTITY_OPENID_ENABLE_<NAME>`` for a named provider)
 
    .. tab-item:: Configuration Setting
       :selected:
 
-      .. mc-conf:: identity_openid enabled
+      .. mc-conf:: identity_openid enable
          :delimiter: " "
 
 
-Set to ``false`` to disable the OpenID configuration.
+Set to ``off`` to disable the OpenID configuration.
 
-Applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider if set to ``false``.
-
-Defaults to ``true`` or "enabled".
+Applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider if set to ``off``.
 
 Client ID
 ~~~~~~~~~
@@ -226,8 +223,8 @@ Claim Prefix
 
 *Optional*
 
-This setting is deprecated and has been removed as of :minio-release:`RELEASE.2024-07-13T01-46-15Z`.
-Use :envvar:`MINIO_IDENTITY_OPENID_CLAIM_NAME` instead.
+This setting is deprecated: include the prefix in :envvar:`MINIO_IDENTITY_OPENID_CLAIM_NAME` instead.
+MinIO still reads it and prepends it to the claim name.
 
 .. tab-set::
 
@@ -339,8 +336,8 @@ Redirect URI
 
 *Optional*
 
-This setting is deprecated and has been removed as of :minio-release:`RELEASE.2024-07-13T01-46-15Z`.
-Use :envvar:`MINIO_BROWSER_REDIRECT_URL` instead.
+This setting is deprecated: use :envvar:`MINIO_BROWSER_REDIRECT_URL` instead.
+If it is still set, it overrides the Console's login callback URL.
 
 .. tab-set:: 
 

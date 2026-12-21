@@ -51,14 +51,14 @@ For example, the following commands set two distinct PostgreSQL service endpoint
 
       .. code-block:: shell
    
-         mc admin config set notify_postgres:primary \ 
-            connection_string="host=postgresql.example.com port=5432..."
+         mc admin config set myminio notify_postgres:primary \
+            connection_string="host=postgresql.example.com port=5432..." \
             table="minioevents" \
             format="namespace" \
             [ARGUMENT=VALUE ...]
    
-         mc admin config set notify_postgres:secondary \
-            connection_string="host=postgresql.example.com port=5432..."
+         mc admin config set myminio notify_postgres:secondary \
+            connection_string="host=postgresql.example.com port=5432..." \
             table="minioevents" \
             format="namespace" \
             [ARGUMENT=VALUE ...]
@@ -109,11 +109,11 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_postgres                            \ 
+         mc admin config set myminio notify_postgres \
            connection_string="host=postgresql.example.com port=5432..." \
-           table="minioevents"                                          \
-           format="namespace"                                           \
-           [ARGUMENT="VALUE"] ... 
+           table="minioevents" \
+           format="namespace" \
+           [ARGUMENT="VALUE"] ...
 
 Connection String
 ~~~~~~~~~~~~~~~~~
@@ -137,7 +137,7 @@ Specify the `URI connection string <https://www.postgresql.org/docs/current/libp
 MinIO supports ``key=value`` format for the PostgreSQL connection string. 
 For example:
 
-``"host=https://postgresql.example.com port=5432 ..."``
+``"host=postgresql.example.com port=5432 ..."``
 
 For more complete documentation on supported PostgreSQL connection string parameters, see the `PostgreSQL Connection Strings documentation <https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING>`__.
 
@@ -192,8 +192,8 @@ MinIO supports the following values:
    Similarly, deleting the object also deletes the corresponding table entry.
    
 ``access``
-   For each bucket event, MinIO creates a JSON document with the event details and appends it to the table with a PostgreSQL-generated random ID. 
-   Additional updates to an object result in new index entries,    and existing entries remain unmodified.
+   For each bucket event, MinIO appends a row with the event time (``event_time``) and the event as JSON (``event_data``).
+   Existing rows remain unmodified.
 
 Max Open Connections
 ~~~~~~~~~~~~~~~~~~~~

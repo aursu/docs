@@ -402,8 +402,8 @@ The command accepts the following arguments:
 
 .. note::
 
-   You can define any of the ``minio`` parameters above by setting them in the :envvar:`MINIO_OPTS` environment variable.
-   This variable takes as its value a single string that contains any of the above parameters and their values that you want to set when starting the MinIO Server.
+   The ``minio`` binary does not read :envvar:`MINIO_OPTS` itself.
+   The ``minio.service`` unit passes it on the command line (``minio server $MINIO_OPTS ...``), so in that unit's environment file it can hold any of the parameters above.
 
 Settings
 --------

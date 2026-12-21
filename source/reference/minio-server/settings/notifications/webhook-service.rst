@@ -41,7 +41,7 @@ For example, the following commands set two distinct Webhook service endpoints a
          export MINIO_NOTIFY_WEBHOOK_ENDPOINT_PRIMARY="https://webhook1.example.net"
       
          export MINIO_NOTIFY_WEBHOOK_ENABLE_SECONDARY="on"
-         export MINIO_NOTIFY_WEBHOOK_ENDPOINT_SECONDARY="https://webhook1.example.net"
+         export MINIO_NOTIFY_WEBHOOK_ENDPOINT_SECONDARY="https://webhook2.example.net"
 
    .. tab-item:: Configuration Settings
       :sync: config
@@ -120,7 +120,7 @@ Specify the URL for the webhook service.
 Auth Token
 ~~~~~~~~~~
 
-*Required*
+*Optional*
 
 .. tab-set::
 
@@ -132,8 +132,8 @@ Auth Token
       An authentication token of the appropriate type for the endpoint.
       Omit for endpoints which do not require authentication.
    
-      To allow for a variety of token types, MinIO creates the request authentication header using the value *exactly as specified*.
-      Depending on the endpoint, you may need to include additional information.
+      MinIO sends a token of one word as ``Authorization: Bearer TOKEN``, and a value of two words (``SCHEME TOKEN``) as given.
+      A value of three or more words is not sent.
    
       For example, for a Bearer token, prepend ``Bearer``:
    
@@ -161,8 +161,8 @@ Auth Token
          An authentication token of the appropriate type for the endpoint.
          Omit for endpoints which do not require authentication.
    
-         To allow for a variety of token types, MinIO creates the request authentication header using the value *exactly as specified*.
-         Depending on the endpoint, you may need to include additional information.
+         MinIO sends a token of one word as ``Authorization: Bearer TOKEN``, and a value of two words (``SCHEME TOKEN``) as given.
+         A value of three or more words is not sent.
    
          For example, for a Bearer token, prepend ``Bearer``:
    
@@ -193,6 +193,8 @@ Queue Directory
 ~~~~~~~~~~~~~~~
 
 *Optional*
+
+The path must be absolute.
 
 .. tab-set::
 
@@ -237,6 +239,8 @@ Client Certificate
 
 *Optional*
 
+Set together with the client key: MinIO refuses one without the other.
+
 .. tab-set::
 
    .. tab-item:: Environment Variable
@@ -256,6 +260,8 @@ Client Key
 ~~~~~~~~~~
 
 *Optional*
+
+Set together with the client certificate: MinIO refuses one without the other.
 
 .. tab-set::
 
