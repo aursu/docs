@@ -46,7 +46,8 @@ The :mc:`mc tag list` command lists all tags from a bucket or object.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] tag set                   \
+         mc [GLOBALFLAGS] tag list                  \
+                          [--recursive]             \
                           [--rewind "string"]       \
                           [--versions]              \
                           [--version-id "string"]*  \

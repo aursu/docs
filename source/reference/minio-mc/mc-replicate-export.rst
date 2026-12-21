@@ -42,7 +42,7 @@ MinIO bucket to ``STDOUT``.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] export ALIAS
+         mc [GLOBALFLAGS] replicate export ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

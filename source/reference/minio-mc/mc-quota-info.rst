@@ -55,14 +55,14 @@ Syntax
 .. mc-cmd:: TARGET
    :required:
 
-   The full path to the bucket for which the command creates the quota. 
+   The full path to the bucket whose quota the command shows. 
    Specify the :mc-cmd:`alias <mc alias>` of the MinIO deployment as a prefix to the path. 
    For example:
 
    .. code-block:: shell
       :class: copyable
 
-      mc quota myminio/mybucket
+      mc quota info myminio/mybucket
 
 Global Flags
 ~~~~~~~~~~~~

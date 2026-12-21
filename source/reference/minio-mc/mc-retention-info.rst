@@ -21,15 +21,15 @@ Syntax
 
 .. start-mc-retention-info-desc
 
-The :mc:`mc retention info` command configures the :ref:`Write-Once Read-Many (WORM)
-locking <minio-object-locking>` settings for an object or object(s) in a bucket.
-You can also set the default object lock settings for a bucket, where all
-objects without explicit object lock settings inherit the bucket default.
+The :mc:`mc retention info` command shows the :ref:`Write-Once Read-Many (WORM)
+locking <minio-object-locking>` retention settings of an object or object(s) in a bucket,
+or the default object lock settings of a bucket.
+It is read-only: use :mc:`mc retention set` to change the settings.
 
 .. end-mc-retention-info-desc
 
-To lock an object under :ref:`legal hold <minio-object-locking-legalhold>`, 
-use :mc:`mc legalhold set`.
+To show the :ref:`legal hold <minio-object-locking-legalhold>` status of an object, 
+use :mc:`mc legalhold info`.
 
 :mc:`mc retention info` *requires* that the specified bucket has object locking
 enabled. You can **only** enable object locking at bucket creation. See
@@ -103,8 +103,9 @@ Parameters
    Returns the default object lock settings for the bucket specified
    to :mc-cmd:`~mc retention info ALIAS`.
 
-   If specifying :mc-cmd:`~mc retention info --default`, 
-   :mc:`mc retention info` ignores all other flags.
+   :mc-cmd:`~mc retention info --default` cannot be combined with
+   ``--version-id``, ``--rewind``, ``--versions`` or ``--recursive``:
+   :mc:`mc retention info` refuses the command.
 
 .. mc-cmd:: --recursive, r
    :optional:

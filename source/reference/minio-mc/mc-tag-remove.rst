@@ -47,9 +47,11 @@ The :mc:`mc tag remove` command removes all tags from a bucket or object.
          :class: copyable
 
          mc [GLOBALFLAGS] tag remove                \
+                          [--recursive]             \
                           [--rewind "string"]       \
                           [--versions]              \
                           [--version-id "string"]*  \
+                          ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

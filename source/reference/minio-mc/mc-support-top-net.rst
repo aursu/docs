@@ -45,6 +45,7 @@ The :mc:`mc support top net` command displays realtime network metrics.
 
          mc [GLOBALFLAGS] support top net                \
                                       [--interval value]  \
+                                      [-n value]          \
                                       TARGET
 
       .. include:: /includes/common-minio-mc.rst
@@ -65,6 +66,14 @@ Parameters
    The interval in seconds between metric requests.
 
    By default, the command requests metrics every second.
+
+.. mc-cmd:: -n
+   :optional:
+
+   The number of requests to run before exiting.
+   Use ``0`` for endless.
+
+   If not specified, the command does not automatically exit.
 
 Global Flags
 ~~~~~~~~~~~~

@@ -175,7 +175,7 @@ Parameters
    :optional:
 
    Remove object(s) newer than the specified number of days. Specify
-   a string in ``#d#hh#mm#ss`` format. For example: ``--newer-than 1d2hh3mm4ss``
+   a string in ``#d#h#m#s`` format. For example: ``--newer-than 1d2h3m4s``
 
    Defaults to ``0`` (all objects).
 
@@ -187,6 +187,9 @@ Parameters
 
    This option has no effect on buckets without 
    :ref:`versioning <minio-bucket-versioning>` enabled.
+
+   Requires :mc-cmd:`~mc rm --versions` and :mc-cmd:`~mc rm --recursive`,
+   which in turn require :mc-cmd:`~mc rm --force`.
 
 .. mc-cmd:: --older-than
    :optional:
@@ -381,7 +384,7 @@ object.
   :mc-cmd:`mc rm --versions`
 
 - To remove all non-current versions of an object from a bucket, use
-  :mc-cmd:`mc rm --non-current`
+  :mc-cmd:`mc rm --non-current` together with ``--versions --recursive --force``
 
 .. versionchanged:: mc RELEASE.2023-03-20T17-17-53Z
 

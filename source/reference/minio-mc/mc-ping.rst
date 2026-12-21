@@ -35,11 +35,11 @@ The :mc:`mc ping` command performs a liveness check on a specified target.
 
       .. code-block:: shell
 
-         1: http://localhost:9000 min=213.00ms   max=213.00ms   average=213.00ms   errors=0   roundtrip=213.00ms
-         2: http://localhost:9000 min=67.15ms    max=213.00ms   average=140.07ms   errors=0   roundtrip=67.15ms 
-         3: http://localhost:9000 min=67.15ms    max=213.00ms   average=115.85ms   errors=0   roundtrip=67.41ms 
-         4: http://localhost:9000 min=61.26ms    max=213.00ms   average=102.20ms   errors=0   roundtrip=61.26ms 
-         5: http://localhost:9000 min=61.26ms    max=213.00ms   average=95.03ms    errors=0   roundtrip=66.36ms 
+         1: http://localhost:9000   status=ok  time=0.43ms
+         2: http://localhost:9000   status=ok  time=0.38ms
+         ...
+
+      On exit the command prints a summary table with the minimum, average and maximum time, the errors and the count per endpoint.
 
    .. tab-item:: SYNTAX
 
@@ -53,7 +53,9 @@ The :mc:`mc ping` command performs a liveness check on a specified target.
                           [--count, -c value]        \
                           [--error-count, -e value]  \
                           [--interval, -i value]     \
-                          [--distributed, -a value]
+                          [--distributed, -a]        \
+                          [--exit, -x]               \
+                          [--node value]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -77,7 +79,7 @@ Parameters
 .. mc-cmd:: --error-count
    :optional:
    
-   Specify a number of errors to receive before exiting.
+   Specify a number of consecutive errors to receive before exiting.
 
    For example, to stop the ping process after receiving five errors, use
 

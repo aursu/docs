@@ -42,7 +42,7 @@ MinIO bucket from ``STDIN``.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] import ALIAS
+         mc [GLOBALFLAGS] replicate import ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

@@ -27,7 +27,7 @@ The :mc:`mc support top drive` command displays current drive statistics.
 
    .. tab-item:: EXAMPLE
 
-      The following command displays the current in-progress S3 API calls on the :term:`alias` ``myminio``.
+      The following command displays real-time drive metrics on the :term:`alias` ``myminio``.
 
       .. code-block:: shell
          :class: copyable

@@ -98,8 +98,9 @@ Parameters
    Clears the default object lock settings for the bucket specified
    to :mc-cmd:`~mc retention clear ALIAS`.
    
-   If specifying :mc-cmd:`~mc retention clear --default`, 
-   :mc:`mc retention clear` ignores all other flags.
+   :mc-cmd:`~mc retention clear --default` cannot be combined with
+   ``--version-id``, ``--rewind``, ``--versions`` or ``--recursive``:
+   :mc:`mc retention clear` refuses the command.
 
 .. mc-cmd:: --recursive, r
    :optional:
@@ -197,4 +198,4 @@ S3 Compatibility
 
 .. include:: /includes/common-minio-mc.rst
    :start-after: start-minio-mc-s3-compatibility
-   :end-before: end-minio-mc-s3-compatibilit
+   :end-before: end-minio-mc-s3-compatibility

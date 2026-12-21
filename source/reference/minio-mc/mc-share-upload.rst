@@ -21,7 +21,8 @@ temporary URL expires after a configurable time limit.
 
 .. end-mc-share-upload-desc
 
-Applications can perform a ``PUT`` to upload an object using the URL. 
+Applications can perform a ``POST`` to upload an object using the URL.
+:mc:`mc share upload` prints a ``curl`` command that does so.
 
 For more information on shareable object URLs, see the Amazon S3 
 documentation on :aws-docs:`Pre-Signed URLs 
@@ -106,7 +107,8 @@ Parameters
    ``12h34m56s`` for an expiry of 12 hours, 34 minutes, and 56 seconds
    after URL generation.
 
-   Defaults to ``168h`` or 168 hours (7 days).
+   Defaults to ``168h`` or 168 hours (7 days), which is also the maximum.
+   The minimum is ``1s``. The ``d`` unit is not accepted.
 
 .. mc-cmd:: --recursive, r
    
@@ -157,8 +159,8 @@ Generate a URL to Upload Object(s)
         object on the MinIO deployment.
 
       - Replace :mc-cmd:`DURATION <mc share upload --expire>` with the duration
-        after which the URL expires. For example, to set a 30 day expiry, 
-        specify ``30d``.
+        after which the URL expires. For example, to set a 5 day expiry, 
+        specify ``120h``. The maximum is ``168h``.
 
    .. tab-item:: Upload Multiple Objects
 
@@ -180,8 +182,8 @@ Generate a URL to Upload Object(s)
         bucket or bucket prefix on the MinIO deployment.
 
       - Replace :mc-cmd:`DURATION <mc share upload --expire>` with the duration
-        after which the URL expires. For example, to set a 30 day expiry, 
-        specify ``30d``.
+        after which the URL expires. For example, to set a 5 day expiry, 
+        specify ``120h``. The maximum is ``168h``.
 
       The command returns a CURL command for uploading an object to the
       specified bucket prefix. 

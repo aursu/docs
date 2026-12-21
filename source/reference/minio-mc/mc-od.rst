@@ -15,8 +15,8 @@ Syntax
 
 .. start-mc-od-desc
 
-The :mc:`mc od` command copies a local file to a remote location in a specified number of parts and part sizes.
-The command outputs the time it took to upload the file. 
+The :mc:`mc od` command measures a single-stream transfer in a specified number of parts and part sizes: an upload from a local file, a download to one, or a copy between two locations.
+The command outputs the time it took. For a download, ``size=`` cannot be given.
 
 .. end-mc-od-desc
 
@@ -39,12 +39,15 @@ Use the :mc:`mc od` to mimic the functionality of the Linux ``dd`` command.
       .. code-block:: json
 
          {
-           "source": "home/user/file.zip"
-           "target": "myminio/mybucket/file.zip"
-           "partSize": 41943040
-           "totalSize": 209715200
-           "parts": 5
-           "elapsed": "314ms"
+           "status": "success",
+           "type": "FStoS3",
+           "source": "home/user/file.zip",
+           "target": "myminio/mybucket/file.zip",
+           "partSize": 41943040,
+           "totalSize": 209715200,
+           "parts": 5,
+           "skip": 0,
+           "elapsed": 314
          }
 
    .. tab-item:: SYNTAX

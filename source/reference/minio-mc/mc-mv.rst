@@ -55,7 +55,9 @@ similar results to the ``mv`` commandline tool.
          [--older-than "string"]     \
          [--preserve]                \
          [--recursive]               \
-         [--storage-class "string"]  \
+         [--storage-class, --sc "string"] \
+         [--checksum "string"]      \
+         [--tags "string"]          \
          SOURCE [SOURCE...]          \
          TARGET
 
@@ -87,7 +89,7 @@ Parameters
       mc mv ~/mydata/object.txt myminio/mybucket/object.txt
    
    Specify multiple ``SOURCE`` paths to move multiple objects to the
-   specified :mc-cmd:`~mc mv TARGET`. :mc:`mc rm` treats the
+   specified :mc-cmd:`~mc mv TARGET`. :mc:`mc mv` treats the
    *last* specified alias or filesystem path as the ``TARGET``. For example:
 
    .. code-block:: shell
@@ -163,17 +165,17 @@ Parameters
 .. mc-cmd:: --newer-than
    :optional:
 
-   Remove object(s) newer than the specified number of days.  Specify
-   a string in ``##d#hh#mm#ss`` format. For example: 
-   ``--newer-than 1d2hh3mm4ss``.
+   Move object(s) newer than the specified time limit.  Specify
+   a string in ``#d#h#m#s`` format. For example: 
+   ``--newer-than 1d2h3m4s``.
 
    Defaults to ``0`` (all objects).
 
 .. mc-cmd:: --older-than
    :optional:
 
-   Remove object(s) older than the specified time limit. Specify a
-   string in ``#d#hh#mm#ss`` format. For example: ``--older-than 1d2hh3mm4ss``.
+   Move object(s) older than the specified time limit. Specify a
+   string in ``#d#h#m#s`` format. For example: ``--older-than 1d2h3m4s``.
       
    Defaults to ``0`` (all objects).
 
@@ -263,7 +265,7 @@ attributes on file(s).
 
 - Replace :mc-cmd:`PATH <mc mv TARGET>` with the destination bucket.
 
-- Replace :mc-cmd:`ATTRIBUTES <mc mv --attr>` with one or more comma-separated
+- Replace :mc-cmd:`ATTRIBUTES <mc mv --attr>` with one or more semicolon-separated
   key-value pairs ``KEY=VALUE``. Each pair represents one attribute key and
   value.
 
@@ -311,9 +313,6 @@ the storage class on the destination S3-compatible host.
 
 - Replace :mc-cmd:`PATH <mc mv TARGET>` with the destination bucket.
 
-- Replace :mc-cmd:`ATTRIBUTES <mc mv --attr>` with one or more comma-separated
-  key-value pairs ``KEY=VALUE``. Each pair represents one attribute key and
-  value.
 
    mc mv --storage-class REDUCED_REDUNDANCY myobject.txt myminio/mybucket
 
@@ -342,8 +341,7 @@ treats the ``TARGET`` path as a prefix for objects on the ``SOURCE``.
 Checksum Verification
 ~~~~~~~~~~~~~~~~~~~~~
 
-:mc:`mc mv` verifies all move operations to object storage using MD5SUM
-checksums. 
+:mc:`mc mv` adds an MD5 checksum only with ``--checksum MD5``, or when the target bucket has object locking enabled.
 
 MinIO Trims Empty Prefixes on Object Removal
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

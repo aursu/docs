@@ -41,9 +41,9 @@ The status also lists the remote target path or location.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] replicate status TARGET
-                                    [--limit-upload value]
-                                    [--limit-download value]
+         mc [GLOBALFLAGS] replicate status  \
+                          [--nodes, -n]     \
+                          TARGET
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -63,54 +63,11 @@ Parameters
 
       mc replicate status myminio/mybucket
 
-.. mc-cmd:: --limit-download
-   :optional:
-
-   Limit download rates to no more than a specified rate in KiB/s, MiB/s, or GiB/s.
-   Valid units include: 
-   
-   - ``B`` for bytes
-   - ``K`` for kilobytes
-   - ``G`` for gigabytes
-   - ``T`` for terabytes
-   - ``Ki`` for kibibytes
-   - ``Gi`` for gibibytes
-   - ``Ti`` for tebibytes
-
-   For example, to limit download rates to no more than 1 GiB/s, use the following:
-
-   .. code-block::
-
-      --limit-download 1G
-
-   If not specified, MinIO uses an unlimited download rate.
-
-.. mc-cmd:: --limit-upload
-   :optional:
-
-   Limit upload rates to no more than the specified rate in KiB/s, MiB/s, or GiB/s.
-   Valid units include: 
-   
-   - ``B`` for bytes
-   - ``K`` for kilobytes
-   - ``G`` for gigabytes
-   - ``T`` for terabytes
-   - ``Ki`` for kibibytes
-   - ``Gi`` for gibibytes
-   - ``Ti`` for tebibytes
-
-   For example, to limit upload rates to no more than 1 GiB/s, use the following:
-
-   .. code-block::
-
-      --limit-upload 1G
-
-   If not specified, MinIO uses an unlimited upload rate.
-
 .. mc-cmd:: --backlog, b
    :optional:
 
-   Show the most recent failures of ``all`` nodes or of the named node.
+   Accepted but not used: :program:`mc` RELEASE.2026-12-21T10-46-56Z.aursu.10 does not read it.
+   To see recent failures, use :mc:`mc replicate backlog`.
 
 .. mc-cmd:: --nodes, n
    :optional:

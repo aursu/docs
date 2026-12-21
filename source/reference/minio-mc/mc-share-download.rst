@@ -112,12 +112,16 @@ Parameters
       
    Required if any ``ALIAS`` specifies a path to a bucket or bucket prefix.
 
+   Cannot be combined with :mc-cmd:`~mc share download --version-id`.
+
 .. mc-cmd:: --version-id, vid
    :optional:
 
    .. include:: /includes/facts-versioning.rst
       :start-after: start-version-id-desc
       :end-before: end-version-id-desc
+
+   Cannot be combined with :mc-cmd:`~mc share download --recursive`.
 
 Global Flags
 ~~~~~~~~~~~~

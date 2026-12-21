@@ -49,14 +49,14 @@ Syntax
 .. code-block:: shell
    :class: copyable
 
-   mc quota clear TARGET [ARGUMENTS]
+   mc quota clear TARGET
 
 :mc-cmd:`mc quota clear` supports the following arguments:
 
 .. mc-cmd:: TARGET
    :required:
 
-   The full path to the bucket for which the command creates the quota. 
+   The full path to the bucket whose quota the command removes. 
    Specify the :mc-cmd:`alias <mc alias>` of the MinIO deployment as a prefix to the path. 
    For example:
 

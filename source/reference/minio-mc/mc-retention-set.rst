@@ -120,7 +120,7 @@ Parameters
 
    .. code-block:: shell
 
-      mc retention set myminio/mybucket/object.txt MODE VALIDITY
+      mc retention set MODE VALIDITY myminio/mybucket/object.txt
 
    - If the ``ALIAS`` specifies a bucket or bucket prefix, include
      :mc-cmd:`~mc retention set --recursive` to apply the object lock
@@ -148,12 +148,13 @@ Parameters
    Any objects created in the bucket inherit the default object lock settings
    unless explicitly overriden using :mc:`mc retention set`.
    
-   If specifying :mc-cmd:`~mc retention set --default`, 
-   :mc:`mc retention set` ignores all other flags.
+   :mc-cmd:`~mc retention set --default` cannot be combined with
+   ``--version-id``, ``--rewind``, ``--versions``, ``--recursive`` or ``--bypass``:
+   :mc:`mc retention set` refuses the command.
 
 .. mc-cmd:: --recursive
    :optional:
-   :alias: --r
+   :alias: -r
 
    Recursively applies the object lock settings to all objects in the
    specified :mc-cmd:`~mc retention set ALIAS` path.
@@ -270,7 +271,7 @@ Set Object Lock Configuration for Versioned Object
 
       Use :mc:`mc retention set` with
       :mc-cmd:`~mc retention set --versions` to apply the retention
-      settings to a specific object version:
+      settings to all versions of an object:
 
       .. code-block:: shell
          :class: copyable
@@ -317,16 +318,12 @@ all versions of an object:
       object, include the ``--version-id`` argument:
       
       - :mc-cmd:`mc retention set --version-id`
-      - :mc-cmd:`mc retention set --version-id`
-      - :mc-cmd:`mc retention set --version-id`
 
    .. tab-item:: All Object Versions
 
       To direct :mc:`mc retention set` to operate on *all* versions of an object, 
       include the ``--versions`` argument:
 
-      - :mc-cmd:`mc retention set --versions`
-      - :mc-cmd:`mc retention set --versions`
       - :mc-cmd:`mc retention set --versions`
 
 Interaction with Legal Holds
@@ -340,7 +337,7 @@ legal hold locks.
 The legal hold lock *overrides* any retention locking, such that an object under
 legal hold remains locked *even if* the retention period expires. Setting,
 modifying, or clearing retention settings for an object under legal hold has no
-effect until the legal hold either expires or is explicitly disabled.
+effect until the legal hold is explicitly disabled.
 
 For more information on object legal holds, see :mc:`mc legalhold`.
 

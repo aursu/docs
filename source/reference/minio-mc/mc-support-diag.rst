@@ -65,7 +65,8 @@ MinIO recommends that you run the health diagnostics when first provisioning the
 Use the :mc-cmd:`mc support diag` command to trigger the diagnostic test.
 For clusters registered with SUBNET, the command uploads the results as part of SUBNET Health reports. 
 
-For airgapped or firewalled environments, or other environments that prevent direct network access from the deployment, you can save the report locally with the :mc-cmd:`~mc support diag --airgap` flag.
+If the deployment has no SUBNET credentials, :mc:`mc support diag` saves the report locally as ``<alias>-health_<timestamp>.json.gz`` in the current directory, without :mc-cmd:`~mc support diag --airgap`, and never contacts SUBNET.
+For a registered deployment in an airgapped or firewalled environment, :mc-cmd:`~mc support diag --airgap` saves the report locally in the same way.
 After saving, you can then upload the results of the test to SUBNET manually.
 
 
@@ -122,11 +123,11 @@ Generate a diagnostic report for a MinIO deployment at alias ``minio2`` and save
 
    mc support diag minio2 --airgap
 
-#. Run the command to download the ``.gzip`` file
+#. Run the command to save the ``.json.gz`` file
 #. Login to https://subnet.min.io and select the :guilabel:`Deployments` section
 #. Select the deployment for the report
 #. Select the :guilabel:`Upload` button
-#. Drag and drop the file or browse to the ``.gzip`` file location to upload it
+#. Drag and drop the file or browse to the ``.json.gz`` file location to upload it
 
 Upload Data to SUBNET with Strict Anonymization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -152,6 +153,8 @@ The command has the following syntax:
                             [--anonymize=<string>] \
                             [--api-key string]
 
+``--airgap`` and ``--api-key`` are SUBNET flags and are hidden from the :program:`mc` help.
+
 
 Parameters
 ~~~~~~~~~~
@@ -172,6 +175,8 @@ Parameters
    For instructions, see the :ref:`airgap example <minio-support-diagnostics-airgap>`.
 
    If the deployment is airgapped, but the local device where you are using the :ref:`minio client <minio-client>` has network access, you do not need to use the ``--airgap`` flag.
+
+   A deployment without SUBNET credentials always gets a local report; the flag is not needed there.
 
 .. mc-cmd:: --anonymize
 
