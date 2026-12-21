@@ -135,6 +135,7 @@ Parameters
 
       Earlier releases, including the ``mc`` in the MinIO image up to RELEASE.2026-12-20T17-23-16Z.aursu.19, accept no ``d`` or ``w`` and ignore a value they cannot parse:
       ``7d`` then creates the access key without an expiration.
+
    The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc admin accesskey create --expiry`.

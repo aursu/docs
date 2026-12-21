@@ -108,6 +108,7 @@ Parameters
 
       Earlier releases, including the ``mc`` in the MinIO image up to RELEASE.2026-12-20T17-23-16Z.aursu.19, accept no ``d`` or ``w`` and ignore a value they cannot parse:
       ``7d`` then leaves the expiration unchanged and reports that no property is edited.
+
    The expiration must lie between 15 minutes and 365 days from now; MinIO refuses other values.
 
    Mutually exclusive with :mc-cmd:`~mc idp ldap accesskey edit --expiry`.
