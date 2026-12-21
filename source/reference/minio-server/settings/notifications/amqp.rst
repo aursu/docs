@@ -53,11 +53,11 @@ For example, the following commands set two distinct AMQP service endpoints as `
 
       .. code-block:: shell
 
-         mc admin config set notify_amqp:primary \ 
-            url="user:password@amqp://amqp-endpoint.example.net:5672" [ARGUMENT=VALUE ...]
+         mc admin config set myminio notify_amqp:primary \
+            url="amqp://user:password@amqp-endpoint.example.net:5672" [ARGUMENT=VALUE ...]
 
-         mc admin config set notify_amqp:secondary \
-            url="user:password@amqp://amqp-endpoint.example.net:5672" [ARGUMENT=VALUE ...]
+         mc admin config set myminio notify_amqp:secondary \
+            url="amqp://user:password@amqp-endpoint.example.net:5672" [ARGUMENT=VALUE ...]
 
       Notice that for configuration settings, the unique identifier appends to ``amqp`` only, not to each individual argument.
 
@@ -94,9 +94,9 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_amqp \ 
+         mc admin config set myminio notify_amqp \
            url="amqp://user:password@endpoint:port" \
-           [ARGUMENT="VALUE"] ... 
+           [ARGUMENT="VALUE"] ...
 
 URL
 ~~~

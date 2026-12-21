@@ -99,13 +99,16 @@ For all other container runtimes, follow the documentation for that runtime and 
             -p 9000:9000 \
             -p 9001:9001 \
             --name minio \
-            -v /mnt/drive-1:/mnt/drive-1 \
-            -v /mnt/drive-2:/mnt/drive-2 \
-            -v /mnt/drive-3:/mnt/drive-3 \
-            -v /mnt/drive-4:/mnt/drive-4 \
+            -v ~/minio/data-1:/mnt/drive-1 \
+            -v ~/minio/data-2:/mnt/drive-2 \
+            -v ~/minio/data-3:/mnt/drive-3 \
+            -v ~/minio/data-4:/mnt/drive-4 \
             -e "MINIO_ROOT_USER=ROOTNAME" \
             -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-            ghcr.io/aursu/minio server http://localhost:9000/mnt/drive-{1...4} --console-address ":9001"
+            ghcr.io/aursu/minio server /mnt/drive-{1...4} --console-address ":9001"
+
+      Give the drives as paths, not as ``http://localhost:9000/...``:
+      in a container MinIO refuses to resolve ``localhost`` and waits without starting.
 
       For Windows hosts, specify the local folder path using Windows filesystem semantics ``C:\minio\:/data``.
 
@@ -144,13 +147,16 @@ For all other container runtimes, follow the documentation for that runtime and 
             -p 9000:9000 \
             -p 9001:9001 \
             --name minio \
-            -v /mnt/drive-1:/mnt/drive-1 \
-            -v /mnt/drive-2:/mnt/drive-2 \
-            -v /mnt/drive-3:/mnt/drive-3 \
-            -v /mnt/drive-4:/mnt/drive-4 \
+            -v ~/minio/data-1:/mnt/drive-1 \
+            -v ~/minio/data-2:/mnt/drive-2 \
+            -v ~/minio/data-3:/mnt/drive-3 \
+            -v ~/minio/data-4:/mnt/drive-4 \
             -e "MINIO_ROOT_USER=ROOTNAME" \
             -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-            ghcr.io/aursu/minio server http://localhost:9000/mnt/drive-{1...4} --console-address ":9001"
+            ghcr.io/aursu/minio server /mnt/drive-{1...4} --console-address ":9001"
+
+      Give the drives as paths, not as ``http://localhost:9000/...``:
+      in a container MinIO refuses to resolve ``localhost`` and waits without starting.
 
       For Windows hosts, specify the local folder path using Windows filesystem semantics ``C:\minio\:/data``.
 

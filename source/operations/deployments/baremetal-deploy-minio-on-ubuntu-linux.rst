@@ -176,7 +176,7 @@ For example, the following command sets ``minio-user:minio-user`` as the user-gr
 .. code-block:: shell
    :class: copyable
 
-   chown -R minio-user:minio-user /mnt/drives-{1...16}
+   chown -R minio-user:minio-user /mnt/drives-{1..16}
 
 4. Enable TLS Connectivity
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

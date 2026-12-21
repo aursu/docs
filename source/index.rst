@@ -105,6 +105,9 @@ Quickstart
       - A new namespace ``minio-dev``, and
       - A MinIO pod using a drive or volume on the Worker Node for serving data
 
+      Change the root credentials ``MINIO_ROOT_USER`` and ``MINIO_ROOT_PASSWORD`` in the file before applying it:
+      the MinIO container image does not start without them.
+
       Use ``kubectl port-forward`` to access the Pod, or create a service for the pod for which you can configure Ingress, Load Balancing, or similar Kubernetes-level networking.
 
 .. toctree::

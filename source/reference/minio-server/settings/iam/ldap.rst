@@ -61,21 +61,19 @@ Examples
          
       The following settings are required when defining LDAP using :mc:`mc admin config set`:
 
-      - ``enabled``
       - ``server_addr``
       - ``lookup_bind_dn``
-      - ``lookup_bind_dn_password``
+      - ``lookup_bind_password``
       - ``user_dn_search_base_dn``
       - ``user_dn_search_filter``
 
       .. code-block:: shell
          :class: copyable
 
-         mc admin config set identity_ldap                        \
-            enabled="true"                                        \
-            server_addr="ad-ldap.example.net/"                    \
+         mc admin config set myminio identity_ldap                \
+            server_addr="ad-ldap.example.net:636"                 \
             lookup_bind_dn="cn=miniolookupuser,dc=example,dc=net" \
-            lookup_bind_dn_password="userpassword"                \
+            lookup_bind_password="userpassword"                   \
             user_dn_search_base_dn="dc=example,dc=net"            \
             user_dn_search_filter="(&(objectCategory=user)(sAMAccountName=%s))"
 

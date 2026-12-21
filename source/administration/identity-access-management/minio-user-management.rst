@@ -99,8 +99,9 @@ credentials.
   the minimal set of actions and resources required to perform their assigned
   workloads. 
 
-If these variables are unset, :mc:`minio` defaults to ``minioadmin`` and
-``minioadmin`` as the access key and secret key respectively. MinIO *strongly
+If these variables are unset, the :mc:`minio` binary defaults to ``minioadmin`` and
+``minioadmin`` as the access key and secret key respectively. The MinIO container
+image does not start without root credentials. MinIO *strongly
 discourages* use of the default credentials regardless of deployment
 environment.
 

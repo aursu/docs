@@ -146,7 +146,7 @@ Root Access
    .. tab-item:: Configuration Setting
       :sync: config
   
-      .. mc-conf:: api root-access
+      .. mc-conf:: api root_access
          :delimiter: " "
 
 .. versionadded:: MinIO Server RELEASE.2023-05-04T21-44-30Z

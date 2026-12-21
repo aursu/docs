@@ -7,7 +7,7 @@ existed at specified point-in-time.
   ISO8601-formatted timestamp. For example: ``--rewind "2020.03.24T10:00"``.
 
 - To rewind a duration in time, specify the duration as a string in
-  ``#d#hh#mm#ss`` format. For example: ``--rewind "1d2hh3mm4ss"``.
+  ``#d#h#m#s`` format. For example: ``--rewind "1d2h3m4s"``.
 
 |rewind| requires that the specified |alias| be an S3-compatible service
 that supports :ref:`minio-bucket-versioning`. For MinIO deployments, use

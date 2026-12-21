@@ -93,6 +93,7 @@ Resynchronize Objects after Data Loss
 This procedure uses an existing :ref:`MinIO replication configuration <minio-bucket-replication-serverside>` to restore missing data to one of the MinIO deployments participating in that configuration. Specifically, a  healthy MinIO deployment (the ``SOURCE``) synchronizes it's existing data to the unhealthy MinIO deployment (the ``TARGET``).
 
 This procedure assumes an existing :ref:`alias <alias>` for the ``SOURCE`` that has the :ref:`necessary permissions <minio-bucket-replication-serverside-twoway-permissions>` for configuring replication.
+The user also needs :policy-action:`s3:ResetBucketReplicationState` on the bucket: :mc-cmd:`mc replicate resync start` and :mc-cmd:`mc replicate resync status` require it, and the replication policy linked above does not include it.
 
 You can repeat this procedure for each bucket that requires resynchronization. You can have no more than one replication job running per bucket.
 

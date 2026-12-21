@@ -54,14 +54,14 @@ Examples
 
       .. code-block:: shell
 
-         mc admin config set notify_elasticsearch:primary \ 
-            url="user:password@https://elasticsearch-endpoint.example.net:9200" \
+         mc admin config set myminio notify_elasticsearch:primary \
+            url="https://user:password@elasticsearch-endpoint.example.net:9200" \
             index="bucketevents" \
             format="namespace" \
             [ARGUMENT=VALUE ...]
 
-         mc admin config set notify_elasticsearch:secondary \
-            url="user:password@https://elasticsearch-endpoint.example.net:9200" \
+         mc admin config set myminio notify_elasticsearch:secondary \
+            url="https://user:password@elasticsearch-endpoint.example.net:9200" \
             index="bucketevents" \
             format="namespace" \
             [ARGUMENT=VALUE ...]
@@ -111,9 +111,10 @@ Enable
          .. code-block:: shell
             :class: copyable
       
-            mc admin config set notify_elasticsearch \ 
+            mc admin config set myminio notify_elasticsearch \
               url="https://user:password@elasticsearch.example.com:9200" \
-              [ARGUMENT="VALUE"] ... \
+              index="bucketevents" \
+              [ARGUMENT="VALUE"] ...
 
 URL
 ~~~

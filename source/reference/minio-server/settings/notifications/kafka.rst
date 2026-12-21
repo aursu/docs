@@ -41,22 +41,22 @@ For example, the following commands set two distinct Kafka service endpoints as 
          :class: copyable
       
          export MINIO_NOTIFY_KAFKA_ENABLE_PRIMARY="on"
-         export MINIO_NOTIFY_KAFKA_BROKERS_PRIMARY="https://kafka1.example.net:9200, https://kafka2.example.net:9200"
+         export MINIO_NOTIFY_KAFKA_BROKERS_PRIMARY="kafka1.example.net:9092,kafka2.example.net:9092"
       
          export MINIO_NOTIFY_KAFKA_ENABLE_SECONDARY="on"
-         export MINIO_NOTIFY_KAFKA_BROKERS_SECONDARY="https://kafka1.example.net:9200, https://kafka2.example.net:9200"
+         export MINIO_NOTIFY_KAFKA_BROKERS_SECONDARY="kafka1.example.net:9092,kafka2.example.net:9092"
 
    .. tab-item:: Configuration Setting
       :sync: config
 
       .. code-block:: shell
 
-         mc admin config set notify_kafka:primary \ 
-            brokers="https://kafka1.example.net:9200, https://kafka2.example.net:9200"
+         mc admin config set myminio notify_kafka:primary \
+            brokers="kafka1.example.net:9092,kafka2.example.net:9092" \
             [ARGUMENT=VALUE ...]
 
-         mc admin config set notify_kafka:secondary \
-            brokers="https://kafka1.example.net:9200, https://kafka2.example.net:9200"
+         mc admin config set myminio notify_kafka:secondary \
+            brokers="kafka1.example.net:9092,kafka2.example.net:9092" \
             [ARGUMENT=VALUE ...]
 
       Notice that for configuration settings, the unique identifier appends to ``notify_kafka`` only, not to each individual argument.
@@ -94,9 +94,9 @@ Enable
       .. code-block:: shell
          :class: copyable
 
-         mc admin config set notify_kafka \ 
-           brokers="https://kafka1.example.net:9200, https://kafka2.example.net:9200"
-           [ARGUMENT="VALUE"] ... \
+         mc admin config set myminio notify_kafka \
+           brokers="kafka1.example.net:9092,kafka2.example.net:9092" \
+           [ARGUMENT="VALUE"] ...
 
 Brokers
 ~~~~~~~
