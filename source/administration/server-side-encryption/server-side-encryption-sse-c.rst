@@ -142,13 +142,13 @@ arguments for enabling SSE-C encryption:
 MinIO supports the following AWS S3 headers for copying an SSE-C encrypted
 object to another S3-compatible service:
 
-- ``X-Amz-Copy-Source-Server-Side-Encryption-Algorithm`` set to ``AES256``
+- ``X-Amz-Copy-Source-Server-Side-Encryption-Customer-Algorithm`` set to ``AES256``
 
-- ``X-Amz-Copy-Source-Server-Side-Encryption-Key`` set to the encryption key 
+- ``X-Amz-Copy-Source-Server-Side-Encryption-Customer-Key`` set to the encryption key 
   value. The copy operation will fail if the specified key does not match
   the key used to SSE-C encrypt the object.
 
-- ``X-Amz-Copy-Source-Server-Side-Encryption-Key-MD5`` set to the 128-bit MD5
+- ``X-Amz-Copy-Source-Server-Side-Encryption-Customer-Key-MD5`` set to the 128-bit MD5
   digest of the encryption key.
 
 The MinIO :mc:`mc` commandline tool S3-compatible SDKs include specific syntax

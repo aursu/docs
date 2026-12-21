@@ -113,10 +113,10 @@ For example, the following settings define two distinct server logs webhook endp
       .. code-block:: shell
          :class: copyable
 
-         mc admin config set logger_webhook:primary \
+         mc admin config set myminio logger_webhook:primary \
             endpoint="http://webhook-01.example.net" [ARGUMENTS=VALUE ...]
 
-         mc admin config set logger_webhook:secondary \
+         mc admin config set myminio logger_webhook:secondary \
             endpoint="http://webhook-02.example.net" [ARGUMENTS=VALUE ...]
 
 Settings
@@ -485,7 +485,7 @@ For example, the following commands set two distinct audit log webhook endpoints
          .. code-block:: shell
             :class: copyable
       
-            mc admin config set audit_webhook \
+            mc admin config set myminio audit_webhook \
                endpoint="http://webhook.example.net" [ARGUMENTS=VALUE ...]
       
          You can specify multiple HTTP webhook targets by appending 
@@ -496,11 +496,11 @@ For example, the following commands set two distinct audit log webhook endpoints
          .. code-block:: shell
             :class: copyable
       
-            mc admin config set audit_webhook:primary \
+            mc admin config set myminio audit_webhook:primary \
                endpoint="http://webhook-01.example.net" [ARGUMENTS=VALUE ...]
       
       
-            mc admin config set audit_webhook:secondary \
+            mc admin config set myminio audit_webhook:secondary \
                endpoint="http://webhook-02.example.net" [ARGUMENTS=VALUE ...]
 
 Settings
@@ -820,8 +820,8 @@ The following section documents environment variables for configuring MinIO to p
    .. code-block:: shell
       :class: copyable
 
-      mc admin config set audit_kafka \
-         brokers="https://kafka-endpoint.example.net:9092" [ARGUMENTS=VALUE ...]
+      mc admin config set myminio audit_kafka \
+         brokers="kafka-endpoint.example.net:9092" [ARGUMENTS=VALUE ...]
 
 
 Settings
@@ -870,7 +870,9 @@ A comma-separated list of Kafka broker addresses:
 
 .. code-block:: shell
 
-   brokers="https://kafka-1.example.net:9092,https://kafka-2.example.net:9092"
+   brokers="kafka-1.example.net:9092,kafka-2.example.net:9092"
+
+Give each broker as ``host:port``, without a scheme and without spaces after the commas.
 
 At least one broker must be online and reachable by the MinIO server to initialize and send audit log events.
 MinIO checks each specified broker in order of specification.
@@ -1069,7 +1071,8 @@ TLS  Client Auth
 
       Requires specifying :mc-conf:`~audit_kafka.client_tls_cert` and :mc-conf:`~audit_kafka.client_tls_key`.
 
-Set to ``"on"`` to direct MinIO to use mTLS to authenticate against the Kafka brokers.
+The TLS client authentication type, as an integer from ``0`` to ``4`` (Go's ``tls.ClientAuthType``).
+Defaults to ``0``. A value such as ``"on"`` is refused.
 
 Client TLS Certificate
 ++++++++++++++++++++++

@@ -532,9 +532,9 @@ Versioning and Retention
 
       s3:x-amz-server-side-encryption   
       s3:x-amz-server-side-encryption-customer-algorithm   
-      s3:x-amz-object-lock-remaining-retention-days   
-      s3:x-amz-object-lock-retain-until-date   
-      s3:x-amz-object-lock-mode   
+      s3:object-lock-remaining-retention-days   
+      s3:object-lock-retain-until-date   
+      s3:object-lock-mode   
       s3:versionid   
 
 .. policy-action:: s3:GetObjectRetention

@@ -203,11 +203,11 @@ You can test this workflow using the following sequence of HTTP calls and the ``
 
       from minio import Minio
 
-      client = MinIO(
+      client = Minio(
          "|MINIO_S3_URL|",
          access_key = "ACCESS_KEY",
          secret_key = "SECRET_KEY",
-         session_token = "SESSION_TOKEN"
+         session_token = "SESSION_TOKEN",
          secure = True
       )
 
@@ -277,7 +277,7 @@ The command takes all supported :ref:`OpenID Configuration Settings <minio-open-
       client_id=MINIO_CLIENT \
       client_secret=MINIO_CLIENT_SECRET \
       config_url="https://|KEYCLOAK_URL|/realms/REALM/.well-known/openid-configuration" \
-      display_name="SSO_IDENTIFIER"
+      display_name="SSO_IDENTIFIER" \
       scopes="openid,email,preferred_username" \
       redirect_uri_dynamic="on"
 

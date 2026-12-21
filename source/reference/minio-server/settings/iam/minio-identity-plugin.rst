@@ -114,14 +114,10 @@ Enable
    .. tab-item:: Configuration Setting
       :selected:
 
-      .. mc-conf:: identity_plugin enabled
-         :delimiter: " "
+      This setting does not have a configuration key: ``identity_plugin`` refuses ``enable`` and ``enabled``.
 
-Set to ``false`` to disable the identity provider configuration.
-
-Applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider if set to ``false``.
-
-Defaults to ``true`` or "enabled".
+The identity plugin is enabled whenever ``url`` is set.
+To disable it, remove the configuration with ``mc admin config reset ALIAS identity_plugin``.
 
 Token
 ~~~~~

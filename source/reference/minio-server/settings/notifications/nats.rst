@@ -61,14 +61,14 @@ For example, the following commands set two distinct NATS service endpoints as `
 
       .. code-block:: shell
    
-         mc admin config set notify_nats:primary \ 
+         mc admin config set myminio notify_nats:primary \
             address="nats-endpoint.example.com:4222" \
-            subject="minioevents" \ 
+            subject="minioevents" \
             [ARGUMENT=VALUE ...]
    
-         mc admin config set notify_nats:secondary \
+         mc admin config set myminio notify_nats:secondary \
             address="nats-endpoint.example.com:4222" \
-            subject="minioevents" \ 
+            subject="minioevents" \
             [ARGUMENT=VALUE ...]
 
 Settings
@@ -104,10 +104,10 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_nats \ 
+         mc admin config set myminio notify_nats \
            address="nats-endpoint.example.com:4222" \
            subject="minioevents" \
-           [ARGUMENT="VALUE"] ... \
+           [ARGUMENT="VALUE"] ...
 
 Address
 ~~~~~~~
@@ -303,13 +303,10 @@ Ping Interval
       .. mc-conf:: notify_nats ping_interval
          :delimiter: " "
 
-Specify the duration interval for client pings to the NATS server. 
-MinIO supports the following time units:
+The interval for client pings to the NATS server.
 
-- ``s`` - seconds, ``"60s"``
-- ``m`` - minutes, ``"5m"``
-- ``h`` - hours, ``"1h"``
-- ``d`` - days, ``"1d"``
+In MinIO RELEASE.2026-12-20T17-23-16Z.aursu.19 the value must be a plain integer: a unit such as ``"60s"`` is refused.
+The value is read but not applied to the NATS connection, so it has no effect.
 
 Jetstream
 ~~~~~~~~~

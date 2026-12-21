@@ -77,7 +77,7 @@ The following commands use :mc:`mc idp ldap policy attach` to associate an exist
    mc idp ldap policy attach myminio consoleAdmin \
      --user='cn=sisko,cn=users,dc=example,dc=com'
    
-   mc idp ldap policy attach myminio readwrite,diagnostics \
+   mc idp ldap policy attach myminio readwrite diagnostics \
      --user='cn=dax,cn=users,dc=example,dc=com'
 
 - MinIO would assign an authenticated user with DN matching 

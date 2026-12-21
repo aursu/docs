@@ -37,11 +37,11 @@ For example, the following commands set two distinct NSQ service endpoints as ``
          :class: copyable
       
          export MINIO_NOTIFY_NSQ_ENABLE_PRIMARY="on"
-         export MINIO_NOTIFY_NSQ_NSQD_ADDRESS_PRIMARY="https://user:password@nsq-endpoint.example.net:9200"
+         export MINIO_NOTIFY_NSQ_NSQD_ADDRESS_PRIMARY="nsq-endpoint.example.net:4150"
          export MINIO_NOTIFY_NSQ_TOPIC_PRIMARY="bucketevents"
       
          export MINIO_NOTIFY_NSQ_ENABLE_SECONDARY="on"
-         export MINIO_NOTIFY_NSQ_NSQD_ADDRESS_SECONDARY="https://user:password@nsq-endpoint.example.net:9200"
+         export MINIO_NOTIFY_NSQ_NSQD_ADDRESS_SECONDARY="nsq-endpoint.example.net:4150"
          export MINIO_NOTIFY_NSQ_TOPIC_SECONDARY="bucketevents"
 
    .. tab-item:: Configuration Settings
@@ -49,15 +49,15 @@ For example, the following commands set two distinct NSQ service endpoints as ``
 
       .. code-block:: shell
 
-         mc admin config set notify_nsq:primary \ 
+         mc admin config set myminio notify_nsq:primary \
             nsqd_address="ENDPOINT" \
             topic="<string>" \
-            [ARGUMENT="VALUE"] ... \
+            [ARGUMENT="VALUE"] ...
    
-         mc admin config set notify_nsq:secondary \
+         mc admin config set myminio notify_nsq:secondary \
             nsqd_address="ENDPOINT" \
             topic="<string>" \
-            [ARGUMENT="VALUE"] ... \
+            [ARGUMENT="VALUE"] ...
 
 Settings
 --------
@@ -94,9 +94,9 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_nsq                          \ 
-            nsqd_address="https://nsq-endpoint.example.net:4150" \
-            topic="<string>"                                     \
+         mc admin config set myminio notify_nsq \
+            nsqd_address="nsq-endpoint.example.net:4150" \
+            topic="<string>" \
             [ARGUMENT="VALUE"] ...
 
 NSQ Daemon Server Address
@@ -120,7 +120,9 @@ NSQ Daemon Server Address
 Specify the NSQ server address where the NSQ Daemon runs. 
 For example:
 
-``https://nsq-endpoint.example.net:4150``
+``nsq-endpoint.example.net:4150``
+
+Give the address as ``host:port``, without a scheme or credentials.
 
 .. include:: /includes/linux/minio-server.rst
    :start-after: start-notify-target-online-desc

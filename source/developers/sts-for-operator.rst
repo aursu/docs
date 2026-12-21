@@ -108,7 +108,7 @@ Procedure
    .. code-block:: shell
       :class: copyable
 
-      kubectl apply -k path/to/yaml/file.yaml
+      kubectl apply -f path/to/yaml/file.yaml
 
 5. Use an SDK that supports the ``AssumeRoleWithWebIdentity`` like behavior to send a call from your application to the deployment
 

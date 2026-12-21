@@ -48,12 +48,12 @@ For example, the following commands set two distinct Webhook service endpoints a
 
       .. code-block:: shell
    
-         mc admin config set notify_webhook:primary \ 
-            endpoint="https://webhook1.example.net"
+         mc admin config set myminio notify_webhook:primary \
+            endpoint="https://webhook1.example.net" \
             [ARGUMENT=VALUE ...]
    
-         mc admin config set notify_webhook:secondary \
-            endpoint="https://webhook2.example.net
+         mc admin config set myminio notify_webhook:secondary \
+            endpoint="https://webhook2.example.net" \
             [ARGUMENT=VALUE ...]
 
 Settings
@@ -89,9 +89,9 @@ Enable
       .. code-block:: shell
          :class: copyable
    
-         mc admin config set notify_webhook \ 
-           endpoint="https://webhook.example.net"
-           [ARGUMENT="VALUE"] ... \
+         mc admin config set myminio notify_webhook \
+           endpoint="https://webhook.example.net" \
+           [ARGUMENT="VALUE"] ...
 
 Endpoint
 ~~~~~~~~
@@ -170,7 +170,7 @@ Auth Token
             :class: copyable
    
                mc admin config set myminio notify_webhook   \
-   	       endpoint="https://webhook-1.example.net"  \
+                  endpoint="https://webhook-1.example.net"  \
                   auth_token="Bearer 1a2b3c4f5e"
    
          Modify the value according to the endpoint requirements.

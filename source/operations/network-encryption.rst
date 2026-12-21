@@ -183,7 +183,8 @@ The root path for this folder depends on whether you use the default certificate
 
          mv myCA.crt /opt/minio/certs/CAs/
 
-For a self-signed certificate, the Certificate Authority is typically the private key used to sign the cert.
+For a self-signed certificate, place the certificate itself (its ``public.crt``) in the ``CAs`` directory.
+Never place a private key in the ``CAs`` directory: MinIO reads only certificates from it.
 
 For certificates signed by an internal, private, or other non-global Certificate Authority, use the same CA that signed the cert.
 A non-global CA must include the full chain of trust from the intermediate certificate to the root.

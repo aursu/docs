@@ -152,7 +152,7 @@ For the **source deployment**
          | Defaults to ``auto``.
 
      * - ``credentials:`` 
-       - | The ``accesskey:`` and ``secretKey:`` or the ``sessionToken:`` that grants access to the object(s).
+       - | The ``accessKey:`` and ``secretKey:`` that grant access to the object(s), with ``sessionToken:`` for temporary (STS) credentials.
          | Only specify for the deployment that is not the :ref:`local <minio-batch-local>` deployment. 
 
      * - ``snowball``
@@ -214,7 +214,7 @@ For the **target deployment**
 
 
      * - ``credentials:`` 
-       - The ``accesskey`` and ``secretKey`` or the ``sessionToken`` that grants access to the object(s).
+       - The ``accessKey`` and ``secretKey`` that grant access to the object(s), with ``sessionToken`` for temporary (STS) credentials.
     
 For **filters**
 

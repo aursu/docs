@@ -137,10 +137,10 @@ You can configure a new NSQ service endpoint using either environment variables
         :mc-cmd:`mc admin config get notify_nsq <mc admin config get>` to
         review the currently configured NSQ endpoints on the MinIO deployment.
 
-      - Replace ``ENDPOINT`` with the URL of the NSQ service endpoint.
+      - Replace ``ENDPOINT`` with the ``host:port`` address of the NSQ daemon.
         For example:
 
-        ``NSQ://user:password@hostname:port``
+        ``nsq-service.example.net:4150``
 
       See :ref:`NSQ Bucket Notification Configuration Settings
       <minio-server-config-bucket-notification-nsq>` for complete 

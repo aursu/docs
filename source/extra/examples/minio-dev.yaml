@@ -28,6 +28,11 @@ spec:
     - -c
     args: 
     - minio server /data --console-address :9001
+    env: # The MinIO container image does not start without root credentials. Use your own values.
+    - name: MINIO_ROOT_USER
+      value: ROOTNAME
+    - name: MINIO_ROOT_PASSWORD
+      value: CHANGEME123
     volumeMounts:
     - mountPath: /data
       name: localvolume # Corresponds to the `spec.volumes` Persistent Volume

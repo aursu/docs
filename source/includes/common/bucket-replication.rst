@@ -7,7 +7,8 @@ Use the :mc:`mc replicate add` command to add a new replication rule to each Min
 
    mc replicate add ALIAS/BUCKET \
       --remote-bucket 'https://USER:PASSWORD@HOSTNAME:PORT/BUCKET' \
-      --replicate "delete,delete-marker,existing-objects"
+      --replicate "delete,delete-marker,existing-objects" \
+      --priority 1
 
 - Replace ``ALIAS`` with the :ref:`alias <alias>` of the origin MinIO deployment.
 
@@ -27,6 +28,10 @@ Use the :mc:`mc replicate add` command to add a new replication rule to each Min
   
   See :mc-cmd:`mc replicate add --replicate` for more complete documentation. 
   Omit any field to disable replication of that component.
+
+- ``--priority`` must differ for each rule on the same bucket.
+  Without it every rule gets priority ``0``, so a second rule on the bucket (for a second remote site) is refused:
+  use ``--priority 1`` for the first remote, ``--priority 2`` for the second, and so on.
 
 Specify any other supported optional arguments for :mc:`mc replicate add`.
 

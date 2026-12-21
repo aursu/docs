@@ -120,8 +120,10 @@ Create a new site to replace the failed deployment, then synchronize the data fr
 
 #. Deploy a new MinIO site.
 #. Set up IAM and users as needed.
-#. On the site with data, create a new ``remote target`` using the :mc-cmd:`mc admin bucket remote add` command and record the ARN from the output.
-#. From the site with the data, use the :mc-cmd:`mc replicate resync start` command with the ARN from the previous command to rebuild the bucket on the new site.
+#. On the site with data, add a replication rule to the new site with :mc:`mc replicate add`, which also creates the remote target.
+   Record the rule's ARN from the output of :mc:`mc replicate ls`.
+   (``mc admin bucket remote add`` is removed and only prints a pointer to :mc:`mc replicate add`.)
+#. From the site with the data, use the :mc-cmd:`mc replicate resync start` command with ``--remote-bucket ARN`` to rebuild the bucket on the new site.
 #. Wait for re-synchronization to complete (use :mc-cmd:`mc replicate resync status` to check).
 #. Set up bucket replication rule(s) from the new MinIO site to the existing target bucket(s).
 #. `(Optional)` Delete the bucket replication rules from the target deployment(s) to restore an active-passive replication scenario.

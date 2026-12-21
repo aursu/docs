@@ -68,14 +68,15 @@
 
    This parameter corresponds with the :envvar:`MINIO_IDENTITY_LDAP_COMMENT` environment variable.
 
-.. mc-cmd:: enabled
+.. mc-cmd:: enable
    :optional:
 
-   Set to ``false`` to disable the AD/LDAP configuration.
+   Set to ``off`` to disable the AD/LDAP configuration.
+   The key is ``enable``: a key named ``enabled`` is not read and leaves AD/LDAP enabled.
 
-   If ``false``, applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider.
+   If ``off``, applications cannot generate STS credentials or otherwise authenticate to MinIO using the configured provider.
 
-   Defaults to ``true`` or "enabled".
+   AD/LDAP is enabled whenever ``server_addr`` is set.
 
 .. mc-cmd:: group_search_base_dn
    :optional:
