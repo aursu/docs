@@ -29,7 +29,7 @@ The plaintext OEK resides in RAM during cryptographic operations.
 
 .. mc-cmd:: --enc-kms
 
-   Encrypt or decrypt objects using server-side :ref:`SSE-KMS encryption <minio-sse>` with client-managed keys.
+   Encrypt or decrypt objects using server-side :ref:`SSE-KMS encryption <minio-sse>` with keys held by the KMS.
    
    The parameter accepts a key-value pair formatted as ``KEY=VALUE``
 
@@ -111,15 +111,12 @@ The plaintext OEK resides in RAM during cryptographic operations.
           Raw Base64 encoding **rejects** ``=``-padded keys.
           Omit the padding or use a Base64 encoder that supports RAW formatting.
 
-   - ``KEY`` - the full path to the object as ``alias/bucket/path/object``.
-   - ``VALUE`` - the 32-byte RAW Base64-encoded data key to use for encrypting object(s).
-
    For example:
 
    .. code-block:: shell
 
-      # RawBase64-Encoded string "mybucket32byteencryptionkeyssec"
-      --enc-c "myminio/mybucket/prefix/object.obj=bXlidWNrZXQzMmJ5dGVlbmNyeXB0aW9ua2V5c3NlYwo"
+      # RawBase64-Encoded 32-byte string "mybucket32byteencryptionkeyssec!"
+      --enc-c "myminio/mybucket/prefix/object.obj=bXlidWNrZXQzMmJ5dGVlbmNyeXB0aW9ua2V5c3NlYyE"
 
    You can specify multiple encryption keys by repeating the parameter.
 

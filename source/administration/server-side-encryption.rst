@@ -34,7 +34,7 @@ MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryptio
       For buckets without automatic SSE-KMS encryption, clients can specify an |EK| as part of the write operation instead.
 
       MinIO encrypts backend data as part of enabling server-side encryption.
-      You cannot disable SSE-KMS encryption once enabled.
+      You can remove a bucket's default encryption (:mc:`mc encrypt clear`), but not the KMS configuration once enabled: MinIO needs it to read its encrypted backend data.
 
       SSE-KMS provides more granular and customizable encryption compared to SSE-S3 and SSE-C and is recommended over the other supported encryption methods.
 
@@ -60,7 +60,7 @@ MinIO SSE is feature and API compatible with :s3-docs:`AWS Server-Side Encryptio
       SSE encryption as part of the write operation instead.
 
       MinIO encrypts backend data as part of enabling server-side encryption.
-      You cannot disable SSE-S3 encryption once enabled.
+      You can remove a bucket's default encryption (:mc:`mc encrypt clear`), but not the KMS configuration once enabled: MinIO needs it to read its encrypted backend data.
 
       For a tutorial on enabling SSE-s3 in a local (non-production) MinIO
       Deployment, see :ref:`minio-encryption-sse-s3-quickstart`. For

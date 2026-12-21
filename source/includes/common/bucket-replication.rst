@@ -27,7 +27,8 @@ Use the :mc:`mc replicate add` command to add a new replication rule to each Min
   - :ref:`Replication of existing Objects <minio-replication-behavior-existing-objects>`
   
   See :mc-cmd:`mc replicate add --replicate` for more complete documentation. 
-  Omit any field to disable replication of that component.
+  Omit ``delete``, ``delete-marker`` or ``existing-objects`` to disable replication of that component.
+  Metadata synchronization (``metadata-sync``) stays enabled even when omitted.
 
 - ``--priority`` must differ for each rule on the same bucket.
   Without it every rule gets priority ``0``, so a second rule on the bucket (for a second remote site) is refused:

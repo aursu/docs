@@ -210,8 +210,8 @@ MinIO applies lifecycle management rules on :ref:`versioned and unversioned buck
 You can specify transition or lifecycle rules that handle the latest object versions, non-current object versions, or both.
 
 MinIO lifecycle management is built for behavior and syntax compatibility with :s3-docs:`AWS S3 Lifecycle Management <object-lifecycle-mgmt.html>`. 
-MinIO uses JSON to describe lifecycle management rules.
-Conversion to or from XML may be required for importing rules created on S3 or similar compatible platforms. 
+The MinIO lifecycle S3 API uses XML, as AWS S3 does; :mc:`mc ilm rule import` and :mc:`mc ilm rule export` use JSON.
+Conversion to or from XML may be required for importing rules created on S3 or similar compatible platforms with :mc:`mc`. 
 
 See :ref:`minio-lifecycle-management` for more complete documentation.
 

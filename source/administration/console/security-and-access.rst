@@ -43,8 +43,8 @@ For deployments using an external identity manager such as Active Directory or a
    You can set a custom policy for the access key that further restricts the permissions granted to users authenticating with that key.
    Select :guilabel:`Restrict beyond user policy` to open the policy editor and modify as necessary.
 
-   Ensure you have saved the access key password to a secure location before selecting :guilabel:`Create` to create the access key.
-   You cannot retrieve or reset the password value after creating the access key.
+   After you select :guilabel:`Create`, the Console shows the access key and secret key once, to copy or download.
+   You cannot retrieve the secret key after closing that window, and the Console cannot change it; :mc:`mc admin accesskey edit` with ``--secret-key`` can.
 
    To rotate credentials for an application, create a new access key and delete the old one once the application updates to using the new credentials.
 

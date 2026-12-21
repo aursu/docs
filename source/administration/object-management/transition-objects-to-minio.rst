@@ -22,13 +22,13 @@ Install and Configure ``mc``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This procedure uses :mc:`mc` for performing operations on the MinIO cluster.
-Install :mc:`mc` on a machine with network access to both source and destination
-clusters. See the ``mc`` :ref:`Installation Quickstart <mc-install>` for
+Install :mc:`mc` on a machine with network access to the source MinIO cluster;
+the MinIO servers themselves connect to the remote storage. See the ``mc`` :ref:`Installation Quickstart <mc-install>` for
 instructions on downloading and installing ``mc``.
 
 Use the :mc:`mc alias set` command to create an alias for the source MinIO cluster.
-Alias creation requires specifying an access key for a user on the source and
-destination clusters. The specified users must have :ref:`permissions
+Alias creation requires specifying an access key for a user on the source
+cluster. The specified user must have :ref:`permissions
 <minio-lifecycle-management-transition-to-minio-permissions>` for configuring and
 applying transition operations.
 
@@ -148,7 +148,7 @@ The example above uses the following arguments:
    * - Argument
      - Description
    
-   * - :mc-cmd:`ALIAS <mc ilm tier add TARGET>`
+   * - :mc-cmd:`TARGET <mc ilm tier add TARGET>`
      - The :mc:`alias <mc alias>` of the MinIO deployment on which to configure
        the MinIO remote tier.
    
@@ -171,19 +171,19 @@ The example above uses the following arguments:
      - The corresponding secret key for the specified ``ACCESS_KEY``.
 
    * - :mc-cmd:`BUCKET <mc ilm tier add --bucket>`
-     - The name of the bucket on the remote MinIO deployment to which the ``SOURCE``
+     - The name of the bucket on the remote MinIO deployment to which the ``TARGET``
        transitions objects.
 
    * - :mc-cmd:`PREFIX <mc ilm tier add --prefix>`
      - The optional bucket prefix within which MinIO transitions objects.
 
        MinIO stores all transitioned objects in the specified ``BUCKET`` under a
-       unique per-deployment prefix value. Omit this argument to use only that
-       value for isolating and organizing data within the remote storage.
+       unique per-deployment prefix value. Omit this argument only if
+       the remote bucket holds no other data.
 
-       MinIO recommends specifying this optional prefix for remote storage tiers
-       which contain other data, including transitioned objects from other MinIO
-       deployments. This prefix should provide a clear reference back to the
+       MinIO refuses a tier whose bucket and prefix already hold objects: for a
+       remote bucket that contains other data, including transitioned objects from
+       other MinIO deployments, specify a prefix that is still empty. This prefix should provide a clear reference back to the
        source MinIO deployment to facilitate ease of operations related to
        diagnostics, maintenance, or disaster recovery.
 
@@ -191,7 +191,7 @@ The example above uses the following arguments:
      - The MinIO region of the specified ``BUCKET``.
 
        MinIO deployments typically do not require setting a region as part of setup.
-       Only include this option if you explicitly set the ``MINIO_SITE_REGION`` configuration setting for the deployment.
+       MinIO RELEASE.2026-12-20T17-23-16Z.aursu.19 stores this value but does not use it for a MinIO tier: it finds the region of the remote bucket itself.
 
 :mc:`mc ilm tier add` does not pass a storage class for a MinIO tier.
 The remote deployment writes transitioned objects with its default storage class (``STANDARD``).

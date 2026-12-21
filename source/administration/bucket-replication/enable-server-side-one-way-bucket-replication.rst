@@ -77,13 +77,12 @@ Click to expand any of the following:
    For example, you can configure a bucket to replicate data to two or more remote MinIO deployments, where one deployment is a 1:1 copy (replication of all operations including deletions) and another is a full historical record (replication of only non-destructive write operations).
 
    This procedure documents one-way replication to a single remote MinIO deployment. 
-   You can repeat this tutorial to replicate a single bucket to multiple remote targets.
+   You can repeat this tutorial to replicate a single bucket to multiple remote targets; give each rule on the bucket its own ``--priority``.
 
 Procedure
 ---------
 
 - :ref:`Configure One-Way Bucket Replication Using the Command Line <minio-bucket-replication-one-way-minio-cli-procedure>`
-   - :ref:`Create a Replication Remote Target <minio-bucket-replication-one-way-minio-cli-create-remote-targets>`
    - :ref:`Create a New Bucket Replication Rule <minio-bucket-replication-one-way-minio-cli-create-replication-rules>`
    - :ref:`Validate the Replication Configuration <minio-bucket-replication-one-way-minio-cli-verify-replication-config>` 
 
@@ -100,7 +99,7 @@ This procedure assumes each alias corresponds to a user with the :ref:`necessary
 
 .. versionchanged:: RELEASE.2022-12-24T15-21-38Z
 
-   :mc:`mc replicate add` automatically creates the necessary replication targets, removing the need for using the deprecated ``mc admin remote bucket add`` command.
+   :mc:`mc replicate add` automatically creates the necessary replication targets, removing the need for using the deprecated ``mc admin bucket remote add`` command.
    This procedure only documents the procedure as of that release.
 
 .. _minio-bucket-replication-one-way-minio-cli-create-remote-targets:

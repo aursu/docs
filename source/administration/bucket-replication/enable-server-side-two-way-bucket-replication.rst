@@ -114,7 +114,6 @@ Procedure
 ---------
 
 - :ref:`Configure Two-Way Bucket Replication Using the Command Line <minio-bucket-replication-two-way-minio-cli-procedure>`
-   - :ref:`Create Replication Remote Targets <minio-bucket-replication-two-way-minio-cli-create-remote-targets>`
    - :ref:`Create a New Bucket Replication Rule on Each Deployment <minio-bucket-replication-two-way-minio-cli-create-replication-rules>`
    - :ref:`Validate the Replication Configuration <minio-bucket-replication-two-way-minio-cli-verify-replication-config>` 
 
@@ -129,7 +128,7 @@ This procedure assumes you have already defined an alias for each deployment as 
 
 .. versionchanged:: RELEASE.2022-12-24T15-21-38Z
 
-   :mc:`mc replicate add` automatically creates the necessary replication targets, removing the need for using the deprecated ``mc admin remote bucket add`` command.
+   :mc:`mc replicate add` automatically creates the necessary replication targets, removing the need for using the deprecated ``mc admin bucket remote add`` command.
    This procedure only documents the procedure as of that release.
 
 .. _minio-bucket-replication-two-way-minio-cli-create-remote-targets:

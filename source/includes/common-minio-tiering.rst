@@ -51,7 +51,7 @@ The example above specifies the following arguments:
        creation time. Specify the number of days as an integer,
        e.g. ``90`` for 90 days.
        
-       Omit this value to ignore noncurrent object versions.
+       Omit this value, and ``--noncurrent-transition-tier`` with it, to ignore noncurrent object versions.
 
        This option has no effect on non-versioned buckets.
 

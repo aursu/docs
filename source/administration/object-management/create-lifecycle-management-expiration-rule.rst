@@ -23,14 +23,13 @@ Install and Configure ``mc``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This procedure uses :mc:`mc` for performing operations on the MinIO cluster.
-Install :mc:`mc` on a machine with network access to both source and destination
-clusters. See the ``mc`` :ref:`Installation Quickstart <mc-install>` for
+Install :mc:`mc` on a machine with network access to the MinIO cluster.
+See the ``mc`` :ref:`Installation Quickstart <mc-install>` for
 instructions on downloading and installing ``mc``.
 
-Use the :mc:`mc alias set` command to create an alias for the source MinIO cluster
-and the destination S3-compatible service. Alias creation requires specifying an
-access key for a user on the source and destination clusters. The specified
-users must have :ref:`permissions
+Use the :mc:`mc alias set` command to create an alias for the MinIO cluster.
+Alias creation requires specifying an access key for a user on the cluster. The specified
+user must have :ref:`permissions
 <minio-lifecycle-management-create-expiry-rule-permissions>` for configuring
 and applying expiry operations.
 
@@ -45,15 +44,8 @@ for which you are creating lifecycle management rules.
 - :policy-action:`s3:PutLifecycleConfiguration`
 - :policy-action:`s3:GetLifecycleConfiguration`
 
-MinIO also requires the following administrative permissions on the cluster
-in which you are creating remote tiers for object transition lifecycle
-management rules:
-
-- :policy-action:`admin:SetTier`
-- :policy-action:`admin:ListTier`
-
-For example, the following policy provides permission for configuring object
-transition lifecycle management rules on any bucket in the cluster:.
+Expiration rules need no tier permissions.
+For example, the following policy, written for transition rules, also covers configuring expiration rules on any bucket in the cluster:
 
 .. literalinclude:: /extra/examples/LifecycleManagementAdmin.json
    :language: json

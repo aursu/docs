@@ -239,6 +239,10 @@ For **filters**
      - A date in ``YYYY-MM-DDTHH:MM:SSZ`` :rfc:`RFC3339 <3339>`  date and time format.
        
        Only objects created prior to the date replicate.
+   * - ``tags:``
+     - Replicate only objects with tags that match the specified ``key:`` and ``value:``.
+   * - ``metadata:``
+     - Replicate only objects with metadata that match the specified ``key:`` and ``value:``.
 
 For **notifications**
 

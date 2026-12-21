@@ -23,7 +23,8 @@
                 "s3:GetBucketVersioning",
                 "s3:GetObjectRetention",
                 "s3:GetObjectLegalHold",
-                "s3:PutReplicationConfiguration"
+                "s3:PutReplicationConfiguration",
+                "s3:ResetBucketReplicationState"
             ],
             "Resource": [
                 "arn:aws:s3:::*"
