@@ -134,7 +134,6 @@ Bucket APIs
 - :s3-api:`GetBucketVersioning <API_GetBucketVersioning.html>`
 - :s3-api:`HeadBucket <API_HeadBucket.html>`
 - :s3-api:`ListBuckets <API_ListBuckets.html>`
-- :s3-api:`ListDirectoryBuckets <API_ListDirectoryBuckets.html>`
 - :s3-api:`PutBucketEncryption <API_PutBucketEncryption.html>`
 - :s3-api:`PutBucketTagging <API_PutBucketTagging.html>`
 - :s3-api:`PutBucketVersioning <API_PutBucketVersioning.html>`

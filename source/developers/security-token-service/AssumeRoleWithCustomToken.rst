@@ -50,7 +50,8 @@ This endpoint supports the following query parameters:
      - string
      - *Required*
 
-       Specify the JSON Token to present to the external identity manager.
+       Specify the token to present to the external identity manager.
+       MinIO passes it on unchanged, as the ``token`` query parameter of its request to the identity plugin.
        MinIO expects the identity manager to parse the token and determine whether to authenticate client requests using that token.
 
    * - ``Version``

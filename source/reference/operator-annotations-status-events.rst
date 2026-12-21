@@ -71,7 +71,7 @@ It reads them back to follow a restart and to find its own objects, so leave the
      - Value
 
    * - ``v1.min.io/restart-target`` (annotation)
-     - Pool StatefulSets, and the pods brought to the target
+     - Pool StatefulSets (annotation), and the pre-pull pods (label)
      - The target of the restart: a hash of the desired pod templates of all pools, as ``status.restart.target`` shows it.
 
    * - ``v1.min.io/restart-patched`` (annotation)

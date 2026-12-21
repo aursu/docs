@@ -188,7 +188,8 @@ Glossary
 
    parity
      The portion of blocks written for an object by MinIO to support data reconstruction due to missing or corrupt data blocks.
-     The number of parity blocks indicates the number of drives in the :term:`erasure set` that a deployment can lose while still retaining read and write operations.
+     The number of parity blocks indicates the number of drives in the :term:`erasure set` that a deployment can lose while still retaining read operations.
+     Writes need one more drive when parity is half of the erasure set: they survive the loss of parity minus one drives.
 
    prefix
      Prefixes organize the :term:`objects` in a :term:`bucket` by assigning the same string of characters to objects that should share a similar hierarchy or structure.
@@ -267,7 +268,6 @@ Glossary
 
    single-node single-drive
    SNSD
-   filesystem
      A system :term:`topology` that deploys MinIO on a single compute resource with a single drive.
      MinIO stores objects on the drive in its own format, as in any other topology: the files are not usable outside MinIO.
 

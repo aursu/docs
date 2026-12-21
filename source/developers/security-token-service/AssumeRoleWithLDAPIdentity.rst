@@ -34,7 +34,7 @@ The ``AssumeRoleWithLDAPIdentity`` endpoint has the following form:
 
    POST https://minio.example.net?Action=AssumeRoleWithLDAPIdentity[&ARGS]
 
-The following example uses all supported arguments. Replace the
+The following example uses the common arguments. Replace the
 ``minio.example.net`` hostname with the appropriate URL for your MinIO 
 cluster:
 
@@ -44,7 +44,8 @@ cluster:
    &LDAPUsername=USERNAME
    &LDAPPassword=PASSWORD
    &Version=2011-06-15
-   &Policy={}
+   &DurationSeconds=3600
+   &Policy=URL-ENCODED-POLICY
 
 Request Query Parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -139,10 +140,6 @@ The following example is similar to the response returned by the MinIO STS
    <?xml version="1.0" encoding="UTF-8"?>
    <AssumeRoleWithLDAPIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
    <AssumeRoleWithLDAPIdentityResult>
-      <AssumedRoleUser>
-         <Arn/>
-         <AssumeRoleId/>
-      </AssumedRoleUser>
       <Credentials>
          <AccessKeyId>Y4RJU1RNFGK48LGO9I2S</AccessKeyId>
          <SecretAccessKey>sYLRKS1Z7hSjluf6gEbb9066hnx315wHTiACPAjg</SecretAccessKey>
@@ -150,7 +147,9 @@ The following example is similar to the response returned by the MinIO STS
          <SessionToken>eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NLZXkiOiJZNFJKVTFSTkZHSzQ4TEdPOUkyUyIsImF1ZCI6IlBvRWdYUDZ1Vk80NUlzRU5SbmdEWGo1QXU1WWEiLCJhenAiOiJQb0VnWFA2dVZPNDVJc0VOUm5nRFhqNUF1NVlhIiwiZXhwIjoxNTQxODExMDcxLCJpYXQiOjE1NDE4MDc0NzEsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0Ojk0NDMvb2F1dGgyL3Rva2VuIiwianRpIjoiYTBiMjc2MjktZWUxYS00M2JmLTg3MzktZjMzNzRhNGNkYmMwIn0.ewHqKVFTaP-j_kgZrcOEKroNUjk10GEp8bqQjxBbYVovV0nHO985VnRESFbcT6XMDDKHZiWqN2vi_ETX_u3Q-w</SessionToken>
       </Credentials>
    </AssumeRoleWithLDAPIdentityResult>
-   <ResponseMetadata/>
+   <ResponseMetadata>
+      <RequestId>18F34F82D9F0EB24</RequestId>
+   </ResponseMetadata>
    </AssumeRoleWithLDAPIdentityResponse>
 
 Error Elements

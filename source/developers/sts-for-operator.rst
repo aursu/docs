@@ -40,7 +40,7 @@ How STS Authorization Works in Kubernetes
 -----------------------------------------
 
 An application can use an ``AssumeRoleWithWebIdentity`` call including a :kube-docs:`Kubernetes Service Account's <reference/access-authn-authz/service-accounts-admin/>` :abbr:`JWT (JSON Web Token)` to send a request for temporary credentials to the MinIO Operator.
-When linked to a pod, such as through a deployment's ``.spec.spec.serviceAccountName`` field, Kubernetes mounts a :abbr:`JWT (JSON Web Token)` for the service account from a well-known location, such as ``/var/run/secrets/kubernetes.io/serviceaccount/token``.
+When linked to a pod, such as through a deployment's ``.spec.template.spec.serviceAccountName`` field, Kubernetes can mount a :abbr:`JWT (JSON Web Token)` for the service account. The Operator's STS accepts a projected token issued for the audience ``sts.min.io``, not the default token in ``/var/run/secrets/kubernetes.io/serviceaccount/token``.
 The Pod can access those service accounts from that location.
 
 The Operator checks the validity of the request, retrieves policies for the application, obtains credentials from the tenant, and then passes the credentials back the application.
@@ -53,7 +53,7 @@ The application uses the issued credentials to work with the object storage on t
 
 The complete process includes the following steps:
 
-1. An application sends an ``AssumeRoleWithWebidentity`` :ref:`API request <minio-sts-assumerolewithwebidentity>` to the MinIO Operator containing the tenant namespace and a service account to use.
+1. An application sends an ``AssumeRoleWithWebIdentity`` :ref:`API request <minio-sts-assumerolewithwebidentity>` to the MinIO Operator containing the tenant namespace and a service account to use.
 2. The MinIO Operator uses the Kubernetes API to check that the JSON Web Token (JWT) associated with the :ref:`service account <minio-operator-sts-service-account>` in the application's request is valid.
 3. The Kubernetes API returns the results of its validity check.
 4. The MinIO Operator checks for :ref:`Policy Bindings <minio-operator-sts-policy-binding>` that matches the application.
@@ -143,7 +143,7 @@ Procedure
    Send the request to the Operator STS endpoint for the Tenant's namespace, ``https://sts.minio-operator.svc.cluster.local:4223/sts/<tenant-namespace>``.
    Replace ``minio-operator`` with the namespace of the Operator.
 
-   The following MinIO SDKs support ``AssumeRoleRoleWithWebIdentity``:
+   The following MinIO SDKs support ``AssumeRoleWithWebIdentity``:
 
    - :ref:`Golang <go-sdk>`
    - :ref:`Java <java-sdk>`
@@ -162,7 +162,7 @@ Service Account
 ~~~~~~~~~~~~~~~
 
 A Service Account is a :kube-docs:`Kubernetes resource type <reference/access-authn-authz/service-accounts-admin/>` that allows an external application to interact with the Kubernetes deployment.
-When linked to a pod, such as through a deployment's ``.spec.spec.serviceAccountName`` field, Kubernetes mounts a :abbr:`JWT (JSON Web Token)` for the service account from a well-known location, such as ``/var/run/secrets/kubernetes.io/serviceaccount/token``.
+When linked to a pod, such as through a deployment's ``.spec.template.spec.serviceAccountName`` field, Kubernetes can mount a :abbr:`JWT (JSON Web Token)` for the service account. The Operator's STS accepts a projected token issued for the audience ``sts.min.io``, not the default token in ``/var/run/secrets/kubernetes.io/serviceaccount/token``.
 
 The following yaml creates a service account called ``stsclient-sa`` for the ``sts-client`` namespace.
 

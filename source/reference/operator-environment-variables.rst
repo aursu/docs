@@ -14,7 +14,7 @@ Configure these variables in the ``minio-operator`` container.
 Setting Environment Variables in Kubernetes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To set these environment variables, modify the operator container's yaml at ``.spec.env`` or use the following ``kubectl`` command syntax:
+To set these environment variables, modify the operator container's ``env`` in the Deployment (``.spec.template.spec.containers[*].env``; the container is ``minio-operator`` with Kustomize and ``operator`` with Helm, where ``operator.env`` sets them) or use the following ``kubectl`` command syntax:
 
 .. code-block:: shell
    :class: copyable
@@ -127,4 +127,5 @@ Available MinIO Operator Environment Variables
 
    The name of that ``Prometheus`` resource.
 
-   When not specified, the Operator uses every ``Prometheus`` resource in :envvar:`PROMETHEUS_NAMESPACE`.
+   When not specified, the Operator uses the single ``Prometheus`` or ``PrometheusAgent`` resource in :envvar:`PROMETHEUS_NAMESPACE`.
+   If there is more than one, set this variable: otherwise the Operator reports an error and configures none.

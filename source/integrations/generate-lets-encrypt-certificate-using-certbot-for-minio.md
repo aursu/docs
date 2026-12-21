@@ -60,15 +60,18 @@ sudo setcap 'cap_net_bind_service=+ep' ./minio
 Now, you can start MinIO Server on port "443".
 
 ```sh
-$ ./minio server --address ":443" /mnt/data
+$ ./minio server --address ":443" --console-address ":9001" /mnt/data
 ```
 
 If you are using dockerized version of MinIO then you would need to
 ```sh
-$ sudo docker run -p 443:443 -e MINIO_ROOT_USER=ROOTNAME -e MINIO_ROOT_PASSWORD=CHANGEME123 -v /home/user/.minio:/root/.minio/ -v /home/user/data:/data ghcr.io/aursu/minio server --address ":443" /data
+$ sudo docker run -p 443:443 -p 9001:9001 -e MINIO_ROOT_USER=ROOTNAME -e MINIO_ROOT_PASSWORD=CHANGEME123 -v /home/user/.minio:/root/.minio/ -v /home/user/data:/data ghcr.io/aursu/minio server --address ":443" --console-address ":9001" /data
 ```
 
 ### Step 7: Visit <https://myminio.com> in the browser.
+
+The browser is redirected to the Console on port 9001, so that port must be reachable too.
+Without `--console-address`, MinIO picks a random Console port.
 
 ### Step 8: Renew the certificate
 
