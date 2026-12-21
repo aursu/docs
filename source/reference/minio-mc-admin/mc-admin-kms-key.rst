@@ -46,7 +46,7 @@ Syntax
    .. code-block:: shell
       :class: copyable
 
-      mc admin kms key create TARGET [KEY_NAME]
+      mc admin kms key create TARGET KEY_NAME
 
    The command accepts the following arguments:
 

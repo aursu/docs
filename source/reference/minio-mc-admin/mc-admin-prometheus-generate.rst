@@ -55,8 +55,9 @@ Existing deployments can continue to use :ref:`metrics version 2 <minio-metrics-
          mc [GLOBALFLAGS] admin prometheus generate                                        \
                                            ALIAS                                           \
                                            [TYPE]                                          \
-                                           [--api-version v3]                              \
-                                           [--bucket <bucket name>]
+                                           [--api-version v2|v3]                           \
+                                           [--bucket <bucket name>]                        \
+                                           [--public]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -75,7 +76,7 @@ Parameters
    :optional:
 
    To generate a scrape configuration for :ref:`v3 metrics <minio-metrics-and-alerts>`, include  an ``--api-version v3`` parameter.
-   ``v3`` is the only accepted value.
+   Valid values are ``v2`` (the default) and ``v3``.
 
    Omit ``--api-version`` to generate a :ref:`v2 metrics <minio-metrics-v2>` configuration.
 
@@ -221,7 +222,7 @@ The output resembles the following:
      metrics_path: /minio/metrics/v3/bucket/replication/mybucket
      scheme: https
      static_configs:
-     - targets: [`localhost:9000`]
+     - targets: ['localhost:9000']
 
 Generate a v3 config for bucket API metrics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -245,7 +246,7 @@ The output resembles the following:
      metrics_path: /minio/metrics/v3/bucket/api/mybucket
      scheme: https
      static_configs:
-     - targets: [`localhost:9000`]
+     - targets: ['localhost:9000']
 
 
 Generate a default metrics v2 config
@@ -267,7 +268,7 @@ The output resembles the following:
    scrape_configs:
    - job_name: minio-job
      bearer_token: [auth token]
-     metrics_path: /minio/v2/metrics
+     metrics_path: /minio/v2/metrics/cluster
      scheme: http
      static_configs:
      - targets: ['localhost:9000']

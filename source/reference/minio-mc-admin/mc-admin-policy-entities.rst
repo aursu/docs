@@ -73,7 +73,7 @@ The :mc-cmd:`mc admin policy entities` command accepts the following arguments:
 .. mc-cmd:: TARGET
    :required:
 
-   The :mc-cmd:`alias <mc alias>` of a configured MinIO deployment on which to add the new policy.
+   The :mc-cmd:`alias <mc alias>` of a configured MinIO deployment for which to list policy associations.
 
 .. mc-cmd:: --group
    :optional:

@@ -4,7 +4,8 @@
    :class: note
 
    Upstream ``mc`` runs the ``mc support`` commands only for deployments registered with |subnet|.
-   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` runs the diagnostics without registration; the commands that talk to SUBNET appear only when SUBNET credentials are configured.
+   ``aursu/mc`` from ``RELEASE.2026-11-30T20-44-49Z.aursu.2`` runs the diagnostics without registration: ``diag``, ``perf``, ``inspect`` and ``profile`` upload to SUBNET only when SUBNET credentials are configured and otherwise keep the report local.
+   The commands that only talk to SUBNET (:mc:`mc license`, ``mc support callhome``, ``proxy`` and ``upload``) are always hidden from the help and from shell completion; they still run when typed.
 
 .. end-minio-only
 

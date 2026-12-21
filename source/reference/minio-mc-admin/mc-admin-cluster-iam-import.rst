@@ -25,7 +25,7 @@ You can use this command to manually restore IAM metadata settings for a MinIO d
 
    The command outputs the results of the import, including the following:
 
-   - count of individual entities imported by entity type
+   - lists of the entities added, skipped, removed or failed, by entity type
 
    - list of policies imported by entity type they imported to
 

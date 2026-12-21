@@ -26,10 +26,12 @@ The description output includes the following details, as available:
 
 - Access Key
 - Parent user of the specified access key
-- Access key status (``on`` or ``off``)
-- Policy or policies
-- Comment
-- Expiration
+- Access key status (``enabled`` or ``disabled``)
+- Policy (``embedded`` or ``implied``)
+- Name and description
+- Expiration (``NONE`` or a relative time)
+- Whether the key is an STS key
+- Provider, and provider-specific information if any
 
 .. tab-set::
 
@@ -102,12 +104,15 @@ The output resembles the following:
 
 .. code-block:: shell
 
-   AccessKey: myuserserviceaccount
-   ParentUser: myuser
-   Status: on
-   Comment: 
+   Access Key: myuserserviceaccount
+   Parent User: myuser
+   Status: enabled
    Policy: implied
-   Expiration: no-expiry
+   Name: 
+   Description: 
+   Expiration: NONE
+   STS: false
+   Provider: builtin
 
 Behavior
 --------

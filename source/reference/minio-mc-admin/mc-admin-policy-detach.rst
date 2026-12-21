@@ -77,6 +77,7 @@ The :mc-cmd:`mc admin policy detach` command accepts the following arguments:
 
    MinIO deployments include the following :ref:`built-in policies <minio-policy-built-in>` by default:
 
+   - :userpolicy:`consoleAdmin`
    - :userpolicy:`readonly` 
    - :userpolicy:`readwrite`
    - :userpolicy:`diagnostics`

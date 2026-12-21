@@ -83,9 +83,9 @@ Syntax
             :class: copyable
  
             mc [GLOBALFLAGS] admin idp ldap policy attach     \
+                                            ALIAS             \
                                             POLICYNAME        \
                                             [POLICY2] ...     \
-                                            ALIAS             \
                                             [--user=`USER`]   \
                                             [--group=`GROUP`]
 
@@ -133,9 +133,9 @@ Syntax
             :class: copyable
  
             mc [GLOBALFLAGS] admin idp ldap policy detach     \
+                                            ALIAS             \
                                             POLICYNAME        \
                                             [POLICY2] ...     \
-                                            ALIAS             \
                                             [--user=`USER`]   \
                                             [--group=`GROUP`]
 

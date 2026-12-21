@@ -37,11 +37,11 @@ rule on a MinIO bucket.
       .. code-block:: shell
          :class: copyable
 
-         mc ilm edit --id "c79ntj94b0t6rukh6lr0" --expiry-days 90  mydata/myminio
+         mc ilm edit --id "c79ntj94b0t6rukh6lr0" --expiry-days 90 myminio/mydata
          
-         mc ilm edit --id "c79nu2p4b0t6qko19rgg" --expired-object-delete-marker mydata/myminio
+         mc ilm edit --id "c79nu2p4b0t6qko19rgg" --expired-object-delete-marker myminio/mydata
 
-         mc ilm edit --id "c79n19dn10dnab109fg1" --transition-days 30 --tier "COLDTIER"
+         mc ilm edit --id "c79n19dn10dnab109fg1" --transition-days 30 --tier "COLDTIER" myminio/mydata
          
       The command modifies the specified rules as follows:
 
@@ -64,7 +64,7 @@ rule on a MinIO bucket.
                           [--enable]                                                                                           \
                           [--disable]                                                                                          \
                           [--expiry-days "string" | --expired-object-delete-marker]                                            \
-                          [--transition-days "string"] --tier "string"                                                \
+                          [--transition-days "string" --tier "string"]                                                \
                           [--noncurrentversion-expiration-days "string"]                                                       \
                           [--noncurrentversion-transition-days "string" --noncurrentversion-tier "string"] \
                           [--tags]                                                                                             \
@@ -114,7 +114,7 @@ Parameters
 
    .. code-block:: none
 
-      mc ilm edit --prefix "meetingnotes/" myminio/mydata/ --expiry-days "90"
+      mc ilm edit --id "RULE_ID" --prefix "meetingnotes/" myminio/mydata/ --expiry-days "90"
 
    The command modifies a rule that expires objects in the ``mydata`` bucket of the ``myminio`` ALIAS after 90 days for any object with the ``meetingnotes/`` prefix.
 
@@ -124,13 +124,7 @@ Parameters
    The number of days to retain an object after being created. MinIO
    marks the object for deletion after the specified number of days pass.
 
-   Exercise caution when using this option, as its behavior can result in
-   immediate expiration of uploaded objects. Any objects created *after* 
-   the specified expiration date are automatically eligible for expiration. 
-   Similarly, specifying a calendar date that is *prior* to the current 
-   system host datetime marks all objects covered by the rule for deletion. 
-   Consider immediately removing any ILM rule using this option once the
-   specified calendar date has passed.
+   Specify a positive whole number of days.
 
    For versioned buckets, the expiry rule applies only to the *current*
    object version. Use the 
@@ -187,9 +181,9 @@ Parameters
    The number of days an object has been non-current (i.e. replaced
    by a newer version of that same object) after which MinIO marks the object
    version as eligible for transition. MinIO transitions the object to the
-   configured remote storage tier specified to the 
-   :mc-cmd:`~mc ilm edit --tier` once the system host datetime
-   passes that calendar date.
+   configured remote storage tier specified to
+   :mc-cmd:`~mc ilm edit --noncurrentversion-tier` once that number of
+   days has passed.
 
    This option has no effect on non-versioned buckets. Requires specifying
    :mc-cmd:`~mc ilm edit --noncurrentversion-tier`.

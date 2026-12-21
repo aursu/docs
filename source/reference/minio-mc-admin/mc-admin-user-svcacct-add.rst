@@ -63,7 +63,9 @@ The :mc-cmd:`mc admin user svcacct add` command adds a new access key to an exis
                                              [--access-key]  \
                                              [--secret-key]  \
                                              [--policy]      \
-                                             [--comment]     \
+                                             [--name]        \
+                                             [--description] \
+                                             [--expiry]      \
                                              ALIAS           \
                                              USER
 					
@@ -106,8 +108,8 @@ Parameters
       Originally added in version RELEASE.2023-01-28T20-29-38Z.
 
 
-   This option has been removed.
-   Use ``--description`` or ``--name`` instead.
+   Hidden and deprecated: :program:`mc` still accepts it and uses its value as the description when ``--description`` is not given.
+   Use ``--description`` instead.
 
 .. mc-cmd:: --description
    :optional:

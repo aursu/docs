@@ -42,7 +42,7 @@ The command supports adding both :ref:`Transition (Tiering) <minio-lifecycle-man
 
          mc ilm add --transition-days 30 --transition-tier "COLDTIER" myminio/mydata
          
-         mc ilm add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER" 
+         mc ilm add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER" myminio/mydata
 
       The configured rules have the following effect:
 
@@ -62,7 +62,7 @@ The command supports adding both :ref:`Transition (Tiering) <minio-lifecycle-man
          mc [GLOBALFLAGS] ilm add                                    \
                           [--prefix string]                          \
                           [--tags string]                            \
-                          --expire-days "integer"                    \
+                          [--expire-days "integer"]                  \
                           [--expire-delete-marker]                   \
                           [--transition-days "string"]               \
                           [--transition-tier "string"]               \
@@ -113,7 +113,7 @@ Parameters
    - :mc-cmd:`~mc ilm add --expire-delete-marker`
 
 .. mc-cmd:: --expire-days
-   :required:   
+   :optional:
 
    The number of days to retain an object after being created. 
    MinIO marks the object for deletion after the specified number of days pass. 
@@ -191,7 +191,7 @@ Parameters
    :optional:
 
    The number of days an object has been non-current (i.e. replaced by a newer version of that same object) after which MinIO marks the object version as eligible for transition. 
-   MinIO transitions the object to the configured remote tier specified to the :mc-cmd:`~mc ilm add --transition-tier` once the system host datetime passes that calendar date.
+   MinIO transitions the object version to the remote tier specified to :mc-cmd:`~mc ilm add --noncurrent-transition-tier` once that number of days has passed.
 
    This option has no effect on non-versioned buckets. 
    Requires specifying :mc-cmd:`~mc ilm add --noncurrent-transition-tier`.
@@ -281,7 +281,7 @@ Use the :mc:`mc ilm add` with :mc-cmd:`~mc ilm add --prefix` and :mc-cmd:`~mc il
 .. code-block:: shell
    :class: copyable
 
-   mc ilm add --prefix "doc/" --transition-days "90" --trasition-tier "MINIOTIER-1"                  \
+   mc ilm add --prefix "doc/" --transition-days "90" --transition-tier "MINIOTIER-1"                  \
           --noncurrent-transition-days "45" --noncurrent-transition-tier "MINIOTIER-2"  \
           myminio/mybucket/
 
