@@ -61,6 +61,7 @@ After enabling site replication, identity and access management (IAM) settings s
       #. Policies
       #. User accounts (for local users)
       #. Groups
+      #. Policy mapping for groups
       #. Access Keys
          
          Access Keys for ``root`` do not sync.
@@ -79,6 +80,7 @@ After enabling site replication, identity and access management (IAM) settings s
 
       #. Policies
       #. Groups
+      #. Policy mapping for groups
       #. Access Keys associated to LDAP accounts with a valid :ref:`MinIO Policy <minio-policy>`. ``root`` access keys do not sync.
       #. Policy mapping for synced user accounts
       #. Policy mapping for :ref:`Security Token Service (STS) users <minio-security-token-service>`
@@ -140,6 +142,7 @@ For ``GET/HEAD`` requests that do *not* include a unique version ID, the proxy r
 This may result in retrieval of a non-current version of an object, such as if the responding peer site is also experiencing replication lag.
 
 MinIO does not proxy ``LIST``, ``DELETE``, and ``PUT`` operations.
+The exception is a multipart upload in progress: requests carrying its ``uploadId`` go to the site that started the upload.
 
 Prerequisites
 -------------
@@ -391,7 +394,7 @@ Use :mc-cmd:`mc admin replicate rm`:
 
 - Replace ``ALIAS`` with the :ref:`alias <alias>` of any peer site in the replication configuration.
 
-- Replace ``PEER_TO_REMOVE`` with the alias of the peer site to remove.
+- Replace ``PEER_TO_REMOVE`` with the site name of the peer to remove, as :mc-cmd:`mc admin replicate info` shows it (by default the alias used when the site was added).
 
 All healthy peers in the site replication configuration update to remove the specified peer automatically.
 

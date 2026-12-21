@@ -13,8 +13,10 @@ Healthcheck API
 MinIO exposes unauthenticated endpoints for probing node uptime and cluster
 :ref:`high availability <minio-ec-parity>` for simple healthchecks. These
 endpoints return an HTTP status code indicating whether the underlying
-resource is healthy or satisfies read/write quorum. MinIO exposes no other data
-through these endpoints.
+resource is healthy or satisfies read/write quorum. The response has no body;
+some endpoints add headers such as ``X-Minio-Write-Quorum``,
+``X-Minio-Read-Quorum``, ``X-Minio-Storage-Class-Defaults`` and
+``X-Minio-Healing-Drives``.
 
 Node Liveness
 -------------
@@ -112,9 +114,10 @@ if the specified MinIO server is taken down for maintenance:
 
    curl -I https://minio.example.net:9000/minio/health/cluster?maintenance=true
 
-Replace ``https://minio.example.net:9000`` with the DNS hostname of a node
-in the MinIO cluster to check. For clusters using a load balancer to manage
-incoming connections, specify the hostname for the load balancer.
+Replace ``https://minio.example.net:9000`` with the DNS hostname of the node
+you plan to take down. The check leaves out the drives of the node that
+answers the request, so send it to that node directly, not through a load
+balancer.
 
 A response code of ``200 OK`` indicates that the MinIO cluster has
 sufficient MinIO servers online to meet write quorum. A response code of

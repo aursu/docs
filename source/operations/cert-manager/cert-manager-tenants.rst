@@ -14,9 +14,9 @@ The following procedures create and apply the resources necessary to use cert-ma
 
 .. note::
 
-   The procedures use ``tenant-1`` as the name of the tenant.
+   The procedures use ``tenant-1`` as the namespace of the tenant and ``myminio`` as the tenant's name (``metadata.name``).
    
-   Replace the string ``tenant-1`` throughout the procedures to reflect the name of your tenant.
+   Replace ``tenant-1`` and ``myminio`` throughout the procedures to reflect your tenant's namespace and name.
 
 Prerequisites
 -------------
@@ -120,7 +120,7 @@ The certificate must be valid for the following DNS domains:
 - ``minio.<namespace>.svc.<cluster domain>``
 - ``*.<tenant-name>-hl.<namespace>.svc.<cluster domain>``
 - ``*.<namespace>.svc.<cluster domain>``
-- ``*.<tenant-name>.minio.<namespace>.svc.<cluster domain>'``
+- ``*.<tenant-name>.minio.<namespace>.svc.<cluster domain>``
 
 .. important::
 
@@ -165,7 +165,7 @@ The certificate must be valid for the following DNS domains:
           - "minio.tenant-1"
           - "minio.tenant-1.svc"
           - 'minio.tenant-1.svc.cluster.local'
-          - '*.minio.tenant-1.svc.cluster.local'
+          - '*.tenant-1.svc.cluster.local'
           - '*.myminio-hl.tenant-1.svc.cluster.local'
           - '*.myminio.minio.tenant-1.svc.cluster.local'
         secretName: myminio-tls

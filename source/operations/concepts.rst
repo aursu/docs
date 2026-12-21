@@ -130,7 +130,8 @@ There are several options to manage your MinIO deployments and clusters:
 How do I manage object distribution across a MinIO deployment?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MinIO optimizes storage of objects across available pools by writing new objects (that is, objects with no existing versions) to the server pool with the most free space compared total amount of free space on all available server pools.
+MinIO optimizes storage of objects across available pools by writing new objects (that is, objects with no existing versions) to a server pool chosen at random, weighted by each pool's free space compared to the total free space on all available server pools.
+Pools whose fullest drive is above 85% usage take new objects only when every pool is.
 MinIO does not perform the costly action of rebalancing objects from older pools to newer pools.
 Instead, new objects typically route to the new pool as it has the most free space.
 As that pool fills, new write operations eventually balance out across all pools in the deployment.
@@ -182,7 +183,8 @@ Some common reasons for bit rot include:
 - accidental overwrites
 
 MinIO uses a hashing algorithm to confirm the integrity of an object.
-This algorithm automatically applies at the time of any ``GET`` and ``HEAD`` operations for an object.
+This algorithm automatically applies at the time of any ``GET`` operation for an object.
+A ``HEAD`` operation reads only the object's metadata and checks that it is consistent across drives.
 For objects in a versioned bucket, a ``PUT`` operation can also trigger healing if MinIO identifies version inconsistencies.
 If an object becomes corrupted by bit rot, MinIO can automatically :ref:`heal <minio-concepts-healing>` the object depending on the availability of parity shards for the object.
 
@@ -219,8 +221,8 @@ MinIO Writes Data Protection at the Object Level with Parity
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A MinIO deployment with multiple drives divides the available drives into data drives and parity drives.
-MinIO Erasure Coding adds additional hashing information about the contents of an object to the parity drives when writing an object.
-MinIO uses the parity information to confirm the integrity of an object and, if necessary, to restore a lost, missing, or corrupted object shard on a given drive or set of drives.
+When writing an object, MinIO Erasure Coding computes parity shards from the object's data shards, and stores a hash with every data and parity shard.
+MinIO uses the hashes to detect a corrupted shard, and the parity shards to restore a lost, missing, or corrupted shard on a given drive or set of drives.
 
 MinIO can tolerate losing up to the total number of drives equal to the number of parity devices available in the erasure set while still providing full access to an object.
 

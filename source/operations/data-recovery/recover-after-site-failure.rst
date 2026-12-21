@@ -58,7 +58,7 @@ This procedure assumes a *total loss* of one or more peer sites versus replicati
 
    - Replace ``HEALTHY_PEER`` with the :ref:`alias <alias>` of any healthy peer in the replication configuration
 
-   - Replace ``UNHEALTHY_PEER`` with the alias of the unhealthy peer site
+   - Replace ``UNHEALTHY_PEER`` with the site name of the unhealthy peer, as :mc-cmd:`mc admin replicate info` shows it (by default the alias used when the site was added)
 
    All healthy peers in the site replication configuration update to remove the unhealthy peer automatically.
    You can use the :mc-cmd:`mc admin replicate info` command to verify the new site replication configuration.

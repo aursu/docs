@@ -34,7 +34,8 @@ MinIO supports the following |KMS| as the central key store:
 - :kes-docs:`Fortanix SDKMS <integrations/fortanix-sdkms/>`
 - :kes-docs:`Thales Digital Identity and Security (formerly Gemalto) <integrations/thales-ciphertrust/>`
 
-MinIO SSE requires enabling :ref:`minio-tls`. 
+MinIO refuses SSE-C requests without :ref:`minio-tls`, and the connection to the KMS uses TLS.
+MinIO strongly recommends TLS for SSE-KMS and SSE-S3 clients as well.
 
 Supported Encryption Types
 --------------------------
@@ -57,7 +58,7 @@ supports the following encryption strategies:
       an |EK| as part of the write operation instead.
 
       MinIO encrypts backend data as part of enabling server-side encryption.
-      You cannot disable SSE-KMS encryption once enabled.
+      You can remove a bucket's default encryption (:mc:`mc encrypt clear`), but not the KMS configuration once enabled: MinIO needs it to read its encrypted backend data.
 
       SSE-KMS provides more granular and customizable encryption compared to
       SSE-S3 and SSE-C and is recommended over the other supported encryption
@@ -76,7 +77,7 @@ supports the following encryption strategies:
       SSE encryption as part of the write operation instead.
 
       MinIO encrypts backend data as part of enabling server-side encryption.
-      You cannot disable SSE-KMS encryption once enabled.
+      You can remove a bucket's default encryption (:mc:`mc encrypt clear`), but not the KMS configuration once enabled: MinIO needs it to read its encrypted backend data.
 
       For a tutorial on enabling SSE-s3 in a local (non-production) MinIO Deployment, see :ref:`minio-encryption-sse-s3-quickstart`.
 
@@ -84,7 +85,7 @@ supports the following encryption strategies:
       :sync: sse-c
 
       Clients specify an |EK| as part of the write operation for an object.
-      MinIO uses the specified |EK| to perform SSE-S3. 
+      MinIO uses the specified key to perform SSE-C.
 
       SSE-C does not support bucket-default encryption settings and requires
       clients perform all key management operations.

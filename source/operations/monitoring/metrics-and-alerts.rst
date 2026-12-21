@@ -29,7 +29,8 @@ Version 3 Endpoints
 -------------------
 
 For metrics version 3, all metrics are available under the base ``/minio/metrics/v3`` endpoint.
-You can scrape the base endpoint to collect all metrics in a single operation, or append an optional path to return a specific category.
+You can scrape the base endpoint to collect all metrics except the per-bucket ones in a single operation, or append an optional path to return a specific category.
+Per-bucket metrics need the bucket name at the end of the path, for example ``/minio/metrics/v3/bucket/api/mybucket``.
 
 .. important:: 
 
@@ -63,7 +64,7 @@ MinIO provides the following scraping endpoints, relative to the base URL:
    * - API
      - ``/api/requests``
        
-       ``/bucket/api``
+       ``/bucket/api/<BUCKET>``
 
    * - Audit
      - ``/audit``
@@ -96,7 +97,7 @@ MinIO provides the following scraping endpoints, relative to the base URL:
    * - Replication
      - ``/replication``
        
-       ``/bucket/replication``
+       ``/bucket/replication/<BUCKET>``
 
    * - Scanner
      - ``/scanner``
@@ -119,6 +120,8 @@ To enable historical data visualization in MinIO Console, set the following envi
 
 - Set :envvar:`MINIO_PROMETHEUS_URL` to the URL of the Prometheus service
 - Set :envvar:`MINIO_PROMETHEUS_JOB_ID` to the unique job ID assigned to the collected metrics
+
+The MinIO Console's dashboard queries metrics version 2 names, so Prometheus must also scrape ``/minio/v2/metrics/cluster`` for it.
 
 .. _minio-metrics-and-alerts-available-metrics:
 

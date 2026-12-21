@@ -194,7 +194,8 @@ The following table provides general guidelines for allocating memory for use by
 
 .. important::
 
-   Starting with :minio-release:`RELEASE.2024-01-28T22-35-53Z`, MinIO preallocates 2GiB of memory per node in distributed setups and 1GiB of memory for a single-node setup.
+   Starting with :minio-release:`RELEASE.2024-01-28T22-35-53Z`, MinIO keeps a pool of I/O buffers of up to 2048 buffers of 1 MiB (2 MiB capacity) per node in distributed setups and 1024 in a single-node setup, at most half of the available memory.
+   The buffers are allocated as needed, not at startup.
 
 .. _minio-hardware-checklist-storage:
 

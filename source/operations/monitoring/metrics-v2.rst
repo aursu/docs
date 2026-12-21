@@ -17,11 +17,12 @@ You can use any scraping tool to pull metrics data from MinIO for further analys
 Version 2 Endpoints
 -------------------
 
-Metrics version 2 provides metrics organized into three categories:
+Metrics version 2 provides metrics organized into four categories:
 
 - :ref:`Cluster Metrics <minio-available-cluster-metrics>`
 - :ref:`Bucket Metrics <minio-available-bucket-metrics>`
 - :ref:`Resource Metrics <minio-available-resource-metrics>`
+- Node metrics, at ``/minio/v2/metrics/node`` on each node
 
 Each v2 endpoint returns all metrics for its category.
 For example, scraping the following endpoint returns all cluster metrics:
@@ -40,7 +41,7 @@ For more flexible scraping and a wider range of metrics, use :ref:`metrics versi
 MinIO Grafana dashboard
 -----------------------
 
-MinIO publishes two :ref:`Grafana Dashboards <minio-grafana>` for visualizing v2 metrics.
+MinIO publishes :ref:`Grafana Dashboards <minio-grafana>` for server, bucket, node and replication v2 metrics.
 For more complete documentation on configuring a Prometheus-compatible data source for Grafana, see the :prometheus-docs:`Prometheus documentation on Grafana Support <visualization/grafana/>`.
 
 
