@@ -135,7 +135,6 @@ Prerequisites
         The Operator uses the Tenant's TLS private key as the SFTP host key.
         Without TLS, the Tenant has no private key, and the MinIO server exits at startup.
       - Enable an SFTP port (8022) for the server.
-      - A port to use for the SFTP commands and a range of ports to allow the SFTP server to request to use for the data transfer.
 
    .. tab-item:: Baremetal
       :sync: baremetal
@@ -196,7 +195,9 @@ Start or restart the MinIO Server and specify the path to the trusted certificat
 .. code-block:: shell
    :class: copyable 
 
-   minio server {path-to-server} --sftp="trusted-user-ca-key=/path/to/.ssh/ca_user_key.pub" {...other flags}
+   minio server {path-to-server} --sftp="ssh-private-key=/path/to/.ssh/id_ed25519" --sftp="trusted-user-ca-key=/path/to/.ssh/ca_user_key.pub" {...other flags}
+
+``ssh-private-key`` is required whenever ``--sftp`` is used: without it the server does not start.
 
 When connecting to the MinIO Server with SFTP, the client verifies the MinIO Server's host key (the ``ssh-private-key``), as with any SSH server.
 The client then passes its own certificate to the MinIO Server.

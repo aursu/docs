@@ -36,7 +36,7 @@ The ``AssumeRoleWithWebIdentity`` endpoint has the following form:
 
    POST https://minio.example.net?Action=AssumeRoleWithWebIdentity[&ARGS]
 
-The following example uses all supported arguments. Replace the
+The following example uses the common arguments. Replace the
 ``minio.example.net`` hostname with the appropriate URL for your MinIO 
 cluster:
 
@@ -46,7 +46,7 @@ cluster:
    &WebIdentityToken=TOKEN
    &Version=2011-06-15
    &DurationSeconds=86000
-   &Policy={}
+   &Policy=URL-ENCODED-POLICY
 
 .. _minio-assumerolewithwebidentity-query-parameters:
 
@@ -71,6 +71,13 @@ This endpoint supports the following query parameters:
        Specify the JSON Web Token (JWT) returned by the 
        :ref:`configured OpenID IDentity Provider 
        <minio-external-identity-management-openid-configure>`. 
+
+   * - ``WebIdentityAccessToken``
+     - string
+     - *Optional*
+
+       The access token from the identity provider.
+       Required when the provider is configured with ``claim_userinfo`` on: MinIO then reads the user's claims from the provider's UserInfo endpoint.
 
    * - ``Version``
      - string
