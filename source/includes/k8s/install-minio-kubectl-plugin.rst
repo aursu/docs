@@ -1,3 +1,9 @@
+.. note::
+
+   The ``kubectl minio`` plugin was removed in MinIO Operator 6.0.0; the fork does not build it.
+   This procedure upgrades to Operator 4.5.8 and needs the plugin of that release, which the manual download below installs.
+   Krew installs the plugin's last release instead.
+
 You can install the MinIO plugin using either the Kubernetes Krew plugin manager or manually by downloading and installing the plugin binary to your local host:
 
 .. tab-set::
@@ -34,7 +40,7 @@ You can install the MinIO plugin using either the Kubernetes Krew plugin manager
          :substitutions:
          :class: copyable
 
-         curl https://github.com/minio/operator/releases/download/v5.0.14/kubectl-minio_5.0.14_linux_amd64 -o kubectl-minio
+         curl https://github.com/minio/operator/releases/download/v4.5.8/kubectl-minio_4.5.8_linux_amd64 -o kubectl-minio
          chmod +x kubectl-minio
          mv kubectl-minio /usr/local/bin/
 
@@ -47,7 +53,7 @@ You can install the MinIO plugin using either the Kubernetes Krew plugin manager
 
          kubectl minio version
 
-      The output should display the Operator version as 5.0.14.
+      The output should display the Operator version as 4.5.8.
 
    .. tab-item:: Manual (Windows)
 
@@ -60,7 +66,7 @@ You can install the MinIO plugin using either the Kubernetes Krew plugin manager
          :substitutions:
          :class: copyable
 
-         Invoke-WebRequest -Uri "https://github.com/minio/operator/releases/download/v5.0.14/kubectl-minio_5.0.14_windows_amd64.exe" -OutFile "C:\kubectl-plugins\kubectl-minio.exe"
+         Invoke-WebRequest -Uri "https://github.com/minio/operator/releases/download/v4.5.8/kubectl-minio_4.5.8_windows_amd64.exe" -OutFile "C:\kubectl-plugins\kubectl-minio.exe"
 
       Ensure the path to the plugin folder is included in the Windows PATH.
 
@@ -71,4 +77,4 @@ You can install the MinIO plugin using either the Kubernetes Krew plugin manager
 
          kubectl minio version
 
-      The output should display the Operator version as 5.0.14.
+      The output should display the Operator version as 4.5.8.

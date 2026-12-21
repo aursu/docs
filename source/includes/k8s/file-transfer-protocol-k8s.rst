@@ -21,12 +21,15 @@
             features:
                enableSFTP: true
 
-      Kubectl restarts MinIO to apply the change.
+      The MinIO Operator checks the new configuration and restarts the Tenant's MinIO pods to apply the change.
 
-      You may also set ``enableSFTP`` in your `Helm chart <https://github.com/aursu/operator/blob/8385948929bc95648d1be82d96f829c810519674/helm/tenant/values.yaml>`__ or `Kustomize configuration <https://github.com/aursu/operator/blob/8385948929bc95648d1be82d96f829c810519674/examples/kustomization/base/tenant.yaml>`__ to enable SFTP for newly created Tenants.
+      You may also set ``enableSFTP`` in your `Helm chart <https://github.com/aursu/operator/blob/master/helm/tenant/values.yaml>`__ or `Kustomize configuration <https://github.com/aursu/operator/blob/master/examples/kustomization/base/tenant.yaml>`__ to enable SFTP for newly created Tenants.
 	 
 
 #. If needed, configure ingress for the SFTP port according to your local policies.
+
+   The Operator adds the SFTP port ``8022`` only to the Tenant's headless Service ``TENANT-NAME-hl``, not to the ``minio`` Service that ``exposeServices`` changes.
+   To reach SFTP from outside the cluster, forward or expose that port, for example ``kubectl port-forward svc/my-tenant-hl 8022:8022 -n my-tenant-ns``.
 
 #. Validate the configuration
 
@@ -60,19 +63,3 @@
             Connected to localhost.
             sftp> ls runner/
             chunkdocs  testdir
-
-The following ``kubectl get`` command uses `yq <https://github.com/mikefarah/yq/#install>`__ to display the value of ``enableSFTP``, indicating whether SFTP is enabled:
-
-.. code-block:: console
-   :class: copyable
-
-   kubectl get tenants/my-tenant -n my-tenant-ns -o yaml | yq '.spec.features'
-
-Replace ``my-tenant`` and ``my-tenant-ns`` with the desired Tenant and namespace.
-
-If SFTP is enabled, the output resembles the following:
-
-.. code-block:: console
-
-   enableSFTP: true
-

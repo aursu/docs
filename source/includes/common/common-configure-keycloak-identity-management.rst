@@ -314,7 +314,7 @@ The command takes all supported :ref:`OpenID Configuration Settings <minio-open-
 
 .. start-configure-keycloak-minio-envvar
 
-Set the following :ref:`environment variables <minio-server-envvar-external-identity-management-openid>` prior to starting the container using the ``-e ENVVAR=VALUE`` flag.
+Set the following :ref:`environment variables <minio-server-envvar-external-identity-management-openid>` before starting MinIO: in the environment file of each server, such as ``/etc/default/minio``, or with the ``-e ENVVAR=VALUE`` flag for a container.
 
 The following example code sets the minimum required environment variables related to configuring Keycloak as an external identity management provider. 
 

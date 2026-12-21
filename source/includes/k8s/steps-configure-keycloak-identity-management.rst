@@ -62,6 +62,11 @@
             :start-after: start-configure-keycloak-minio-cli
             :end-before: end-configure-keycloak-minio-cli
 
+   If MinIO reaches Keycloak through the in-cluster Service name while users sign in through another Keycloak hostname, the tokens carry an issuer that differs from the one in the discovery document MinIO reads.
+   MinIO then refuses those tokens.
+   Set :mc-conf:`issuer <identity_openid.issuer>` to the issuer in the tokens, for example ``mc idp openid update ALIAS PRIMARY_IAM issuer="https://keycloak.example.net/realms/REALM"``.
+   The Tenant Console form has no issuer field.
+
    Restart the MinIO deployment for the changes to apply.
    If you configured Keycloak from the Tenant Console, select :guilabel:`Restart` in the notice the Console displays.
 
@@ -69,8 +74,8 @@
 
    If you attempt to log in with the Console, you should now see an (SSO) button using the configured :guilabel:`Display Name`.
 
-   Specify a configured user and attempt to log in.
-   MinIO should automatically redirect you to the Keycloak login entry.
+   Select the SSO button: the Console redirects you to the Keycloak login page.
+   Log in there with a configured Keycloak user.
    Upon successful authentication, Keycloak should redirect you back to the MinIO Console using either the originating Console URL *or* the :guilabel:`Redirect URI` if configured.
 
    The Console session lasts as long as the Keycloak access token, at least 15 minutes: with Keycloak's default of 5 minutes, users sign in again every 15 minutes.

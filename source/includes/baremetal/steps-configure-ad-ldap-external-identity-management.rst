@@ -18,7 +18,8 @@
 
          For distributed deployments, the :mc:`mc idp ldap` command applies the configuration to all nodes in the deployment. 
 
-         The following example code sets *all* configuration settings related to configuring an AD/LDAP provider for external identity management.
+         The following example code sets the common configuration settings for an AD/LDAP provider.
+         See :ref:`the AD/LDAP settings <minio-ldap-config-settings>` for the others, such as ``user_dn_attributes``.
 	      The minimum *required* settings are:
 
          - :mc-conf:`server_addr <identity_ldap.server_addr>`
@@ -36,7 +37,7 @@
               lookup_bind_password="xxxxxxxx"                                      \
               user_dn_search_base_dn="DC=example,DC=net"                           \
               user_dn_search_filter="(&(objectCategory=user)(sAMAccountName=%s))"  \
-              group_search_filter= "(&(objectClass=group)(member=%d))"             \
+              group_search_filter="(&(objectClass=group)(member=%d))"             \
               group_search_base_dn="ou=MinIO Users,dc=example,dc=net"              \
               tls_skip_verify="off"                                                \
               server_insecure=off                                                  \
@@ -63,7 +64,7 @@
 	      For distributed deployments, specify these settings across all nodes in the deployment using the *same* values.
 	      Any differences in server configurations between nodes will result in startup or configuration failures.
 
-         The following example code sets *all* environment variables related to configuring an AD/LDAP provider for external identity management. The minimum *required* variable are:
+         The following example code sets the common environment variables for an AD/LDAP provider; :ref:`the AD/LDAP settings <minio-ldap-config-settings>` lists the others. The minimum *required* variables are:
 
          - :envvar:`MINIO_IDENTITY_LDAP_SERVER_ADDR`
          - :envvar:`MINIO_IDENTITY_LDAP_LOOKUP_BIND_DN`
@@ -140,15 +141,15 @@
       &LDAPUsername=USERNAME
       &LDAPPassword=PASSWORD
       &Version=2011-06-15
-      &Policy={}
 
    - Replace the ``LDAPUsername`` with the username of the AD/LDAP user.
 
    - Replace the ``LDAPPassword`` with the password of the AD/LDAP user.
 
-   - Replace the ``Policy`` with an inline URL-encoded JSON :ref:`policy <minio-policy>` that further restricts the permissions associated to the temporary credentials. 
+   - Optionally, add ``&Policy=`` with an inline URL-encoded JSON :ref:`policy <minio-policy>` that further restricts the permissions associated to the temporary credentials.
+     The policy must carry ``"Version": "2012-10-17"``: an empty policy such as ``{}`` is refused.
 
-     Omit to use the  :ref:`policy whose name matches <minio-external-identity-management-ad-ldap-access-control>` the Distinguished Name (DN) of the AD/LDAP user. 
+     Omit it to use the :ref:`policies attached <minio-external-identity-management-ad-ldap-access-control>` to the Distinguished Name (DN) of the AD/LDAP user or of the user's groups (:mc:`mc idp ldap policy attach`).
 
    The API response consists of an XML document containing the access key, secret key, session token, and expiration date.
    Applications can use the access key and secret key to access and perform operations on MinIO.

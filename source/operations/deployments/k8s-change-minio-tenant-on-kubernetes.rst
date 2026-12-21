@@ -45,7 +45,9 @@ Change them the way you manage the Tenant:
       .. code-block:: shell
          :class: copyable
 
-         helm upgrade TENANT-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
+         helm upgrade RELEASE-NAME ./operator/helm/tenant -f values.yaml -n TENANT-NAMESPACE
+
+      Replace ``RELEASE-NAME`` with the Helm release name of the Tenant (``helm list -n TENANT-NAMESPACE``); it can differ from the Tenant name.
 
       The command above assumes the Tenant chart of the ``aursu/operator`` repository, cloned at the release tag of the installed Operator (see :ref:`deploy-tenant-helm`).
 

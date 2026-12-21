@@ -181,10 +181,10 @@ Place the certificates in a directory accessible by the ``minio-user`` user/grou
    :class: copyable
 
    mkdir -p /opt/minio/certs
-   chown -R minio-user:minio-user /opt/minio/certs
-
    cp private.key /opt/minio/certs
    cp public.crt /opt/minio/certs
+
+   chown -R minio-user:minio-user /opt/minio/certs
 
 For local testing or development environments, you can use the MinIO :minio-git:`certgen <certgen>` to mint self-signed certificates.
 For example, the following command generates a self-signed certificate with a set of IP and DNS Subject Alternate Names (SANs) associated to the MinIO Server hosts:
@@ -425,4 +425,5 @@ Following our checklists typically mitigates the risk of encountering those or s
 8. Next Steps
 ~~~~~~~~~~~~~
 
-TODO
+- Create :ref:`users <minio-users>` and :ref:`policies <minio-policy>` instead of using the root user for applications.
+- Enable :ref:`versioning <minio-bucket-versioning>` on the buckets that need it.

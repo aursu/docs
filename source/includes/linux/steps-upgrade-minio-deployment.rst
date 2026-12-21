@@ -54,7 +54,8 @@ Update ``systemctl``-Managed MinIO Deployments
 
 Use these steps to upgrade a MinIO deployment where the MinIO server process is managed by ``systemctl``, such as those created by the :ref:`deployment procedure <deploy-minio-distributed-baremetal>`.
 
-This procedure assumes you have the :envvar:`MINIO_CONFIG_ENV_FILE` variable set on all MinIO nodes.
+A restart with :mc:`mc admin service restart` keeps the environment the servers started with.
+If you also changed ``/etc/default/minio``, restart with ``systemctl restart minio`` on every node instead, so the service reads the file again.
 
 1. Update the MinIO Binary on Each Node
 

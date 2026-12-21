@@ -142,8 +142,8 @@ Decommissioning is Resumable
 MinIO resumes decommissioning if interrupted by transient issues such as
 deployment restarts or network failures.
 
-For manually cancelled or failed decommissioning attempts, MinIO 
-resumes only after you manually re-initiate the decommissioning operation.
+A manually cancelled decommission does not resume: start it again with :mc-cmd:`mc admin decommission start`.
+A failed decommission resumes when the servers restart, about 3 minutes after startup; while the servers keep running, start it again by hand.
 
 The pool remains in the decommissioning state *regardless* of the interruption.
 A pool can *never* return to active status after decommissioning begins.
@@ -167,8 +167,9 @@ This avoids creating empty metadata on the remaining server pool(s) for objects 
 Starting with :minio-release:`RELEASE.2023-06-23T20-26-00Z`, decommissioning also ignores object versions which have expired based on the configured :ref:`lifecycle rules <minio-lifecycle-management-expiration>` for the parent bucket.
 Starting with :minio-release:`RELEASE.2023-06-29T05-12-28Z`, you can monitor ignored delete markers and expired objects during the decommission process with :mc-cmd:`mc admin trace --call decommission <mc admin trace --call>`.
 
-Once the decommissioning process completes, you can safely shut down that pool.
-Since the only remaining data was scheduled for deletion *or* was only a ``DeleteMarker``, you can safely clear or destroy those drives as per your internal procedures.
+Once the decommissioning process completes, remove the pool from the deployment configuration and restart the remaining servers *before* you shut down the drained pool's servers.
+Until that restart, the servers still lock objects on the drained pool: with its servers off, lifecycle "expire all versions", batch expiry and a further decommission or rebalance wait for that pool and fail.
+After the restart, the only remaining data on the drained pool was scheduled for deletion *or* was only a ``DeleteMarker``, and you can safely clear or destroy those drives as per your internal procedures.
 
 Behavior
 --------
@@ -371,6 +372,8 @@ to restart the MinIO service:
 Once the deployment is online, use :mc:`mc admin info` to confirm the
 uptime of all remaining servers in the deployment.
 
+Only now shut down the servers of the decommissioned pool.
+
 .. important::
 
    Restart the remaining servers without the decommissioned pool before you switch off its servers.
@@ -557,6 +560,8 @@ Issue the following commands on each node **simultaneously** in the deployment t
    :end-before: end-nondisruptive-upgrade-desc
 
 Once the deployment is online, use :mc:`mc admin info` to confirm the uptime of all remaining servers in the deployment.
+
+Only now shut down the servers of the decommissioned pools.
 
 .. important::
 

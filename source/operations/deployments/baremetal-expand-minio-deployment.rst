@@ -168,6 +168,7 @@ MinIO calculates the probability of a write operation to each of the pools as:
 
 In addition to the free space calculation, if a write option (with parity) would bring a drive
 usage above 99% or a known free inode count below 1000, MinIO does not write to the pool.
+New objects also prefer pools whose fullest drive in the target erasure set is below 85% usage; the other pools take new objects only when every pool is above 85%.
 
 If desired, you can manually initiate a rebalance procedure with :mc:`mc admin rebalance`.
 For more about how rebalancing works, see :ref:`managing objects across a deployment <minio-rebalance>`.

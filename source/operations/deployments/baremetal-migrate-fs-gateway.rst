@@ -31,7 +31,7 @@ This document outlines the steps required to successfully launch and migrate to 
 .. important:: 
 
    Standalone/file system mode continues to work on any release up to and including MinIO Server `RELEASE.2022-10-24T18-35-07Z <https://github.com/minio/minio/releases/tag/RELEASE.2022-10-24T18-35-07Z>`__.
-   To continue using a standalone deployment, install that MinIO Server release with MinIO Client `RELEASE.2022-10-29T10-09-23Z <https://github.com/minio/mc/releases/tag/RELEASE.2022-10-29T10-09-23Z>`__ or any `earlier release <https://github.com/aursu/minio/releases>`__ with its corresponding MinIO Client. Note that the version of the MinIO Client should be newer and as close as possible to the version of the MinIO server.
+   To continue using a standalone deployment, install that MinIO Server release with MinIO Client `RELEASE.2022-10-29T10-09-23Z <https://github.com/minio/mc/releases/tag/RELEASE.2022-10-29T10-09-23Z>`__ or any `earlier release <https://github.com/minio/minio/releases>`__ with its corresponding MinIO Client. Note that the version of the MinIO Client should be newer and as close as possible to the version of the MinIO server.
 
    Filesystem mode deployments must be on at least `RELEASE.2022-06-25T15-50-16Z <https://github.com/minio/minio/releases/tag/RELEASE.2022-06-25T15-50-16Z>`__  to use the MinIO Client import and export commands.
    Filesystem mode deployments up to and including `RELEASE.2022-06-20T23-13-45Z <https://github.com/minio/minio/releases/tag/RELEASE.2022-06-20T23-13-45Z>`__ can be migrated by manually recreating users, policies, buckets, and other resources on the new deployment.
@@ -165,11 +165,15 @@ Procedure
 
             The data includes:
 
+            - bucket policies
             - bucket targets
+            - encryption (SSE) settings
             - lifecycle rules
             - notifications
             - quotas
             - locks
+            - replication rules
+            - tags
             - versioning
 
             The export includes the bucket metadata only.
@@ -198,6 +202,8 @@ Procedure
             - Replace ``ALIAS`` with the alias for the new deployment.
 
             The command creates buckets on the new deployment with the same configurations as provided by the metadata in the .zip file from the existing deployment.
+            Replication rules and bucket targets are not imported: set them up again on the new deployment.
+            The import accepts archives up to 64 MiB; for a larger one, export and import the buckets one at a time.
 
          f. Export **IAM settings** from the existing standalone deployment to new deployment with the existing MinIO Client.
 
@@ -207,8 +213,9 @@ Procedure
             This command exports:
 
             - Groups and group mappings
-            - STS users and STS user mappings
+            - Policy mappings of STS users
             - Policies
+            - Service accounts (access keys)
             - Users and user mappings
 
             .. code-block:: shell

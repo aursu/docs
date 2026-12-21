@@ -21,7 +21,7 @@
 
    .. code-block::
 
-      --limit-download 1G
+      --limit-download 1Gi
 
    If not specified, MinIO uses an unlimited download rate.
 
@@ -46,7 +46,7 @@
 
    .. code-block::
 
-      --limit-upload 1G
+      --limit-upload 1Gi
 
    If not specified, MinIO uses an unlimited upload rate.
 
