@@ -118,11 +118,6 @@ Starting with v5.0.6, the MinIO Operator supports custom :kube-docs:`init contai
 
 The tenant utilizes Persistent Volume Claims to talk to the Persistent Volumes that store the objects.
 
-.. image:: /images/k8s/OperatorsComponent-Diagram.png
-   :width: 600px
-   :alt: A diagram of the namespaces and pods used by or maintained by the MinIO Operator.
-   :align: center
-
 .. toctree::
    :titlesonly:
    :hidden:
