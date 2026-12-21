@@ -45,7 +45,7 @@ Syntax
       .. code-block:: shell
          :class: copyable
 
-         mc replicate backlog myminio/notes/teamorange/projects --arn arn:minio:replication::3bb8c736-4014-42c5-b3cb-d64e3ebaa75e:notes
+         mc replicate backlog --full myminio/notes/teamorange/projects --arn arn:minio:replication::3bb8c736-4014-42c5-b3cb-d64e3ebaa75e:notes
 
       If any new or deleted objects have not yet replicated, the command outputs something similar to the following:
 
@@ -65,8 +65,13 @@ Syntax
          :class: copyable
 
          mc [GLOBALFLAGS] replicate backlog   \
+                          [--full, -a]        \
                           [--arn "string"]    \
+                          [--nodes, -n]       \
+                          [--verbose, -v]     \
                           TARGET
+
+      Without ``--full``, the command shows the most recent replication failures of each node, and ignores ``--arn``, ``--verbose`` and a prefix in ``TARGET``.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -79,14 +84,6 @@ Parameters
    :required:
 
    The path to the alias, prefix, or object.
-
-.. mc-cmd:: arn
-   :optional:
-
-   The ARN of the remote bucket to check for new or deleted objects that have not yet replicated.
-
-   When specified, the command returns a list of any new or deleted objects that have not replicated to the remote target.
-   If not specified, the command returns a list of new or deleted objects on the source deployment that have not replicated to any remote target.
 
 .. mc-cmd:: --arn
    :optional:
@@ -128,7 +125,7 @@ Display unreplicated ``PUT`` and ``DELETE`` actions for a prefix:
 .. code-block:: shell
    :class: copyable
 
-   mc replicate backlog myminio/mybucket/path/to/prefix
+   mc replicate backlog --full myminio/mybucket/path/to/prefix
 
 - Replace ``myminio/mybucket`` with the :mc-cmd:`~mc replicate add ALIAS` and
   full bucket path for which to create the replication configuration.
@@ -150,7 +147,7 @@ The following :mc:`mc replicate backlog` command shows unreplicated objects at a
 .. code-block:: shell
    :class: copyable
 
-   mc replicate backlog myminio/mybucket/path/to/prefix --arn <remote-arn>
+   mc replicate backlog --full myminio/mybucket/path/to/prefix --arn <remote-arn>
 
 - Replace ``myminio/mybucket`` with the :mc-cmd:`~mc replicate add ALIAS` and
   full bucket path for which to show unreplicated objects.

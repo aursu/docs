@@ -74,7 +74,7 @@ Parameters
    The event(s) to watch for. Specify multiple events using a comma ``,``
    delimiter. See :ref:`mc-event-supported-events` for supported events.
 
-   Defaults to ``put,delete, get``.
+   Defaults to ``put,delete,get``.
       
 .. mc-cmd:: --prefix
    
@@ -86,7 +86,7 @@ Parameters
    :mc-cmd:`~mc watch --prefix` of ``photos``, only events in 
    ``myminio/mybucket/photos`` trigger bucket notifications.
 
-.. mc-cmd:: --recursive, r
+.. mc-cmd:: --recursive
    
 
    Recursively watch for events in the specified 
@@ -106,8 +106,8 @@ Global Flags
 ~~~~~~~~~~~~
 
 .. include:: /includes/common-minio-mc.rst
-   :start-after: start-minio-mc-json-globals
-   :end-before: end-minio-mc-json-globals
+   :start-after: start-minio-mc-globals
+   :end-before: end-minio-mc-globals
 
 Examples
 --------

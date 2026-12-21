@@ -24,7 +24,7 @@ The :mc:`mc support inspect` command collects the data and metadata associated t
 .. end-mc-support-inspect-desc
 
 MinIO assembles this data from each backend drive storing an :ref:`erasure shard <minio-erasure-coding>` for each specified object.
-The command produces an encrypted zip file that includes all matching files with their respective *host+drive+path*.
+The command produces an encrypted ``.enc`` stream file that includes all matching files with their respective *host+drive+path*.
 
 If this information is required to diagnose a |SUBNET| issue, MinIO Engineering will provide the appropriate command.
 The resulting report is intended for use by MinIO Engineering via SUBNET and may contain internal or private data points associated to the object.
@@ -32,12 +32,17 @@ Exercise caution before sending a report to a third party or posting the report 
 
 .. versionchanged:: RELEASE.2023-01-11T03-14-16Z
 
-   The file uploads to MinIO for use by the engineering team in support efforts.
-   The file saves the the current working directory in the event the file does not successfully upload (such as in an airgapped environment).
+   The file uploads to SUBNET for use by the engineering team in support efforts.
+   The file saves to the current working directory in the event the file does not successfully upload (such as in an airgapped environment).
+
+Without SUBNET credentials, :mc:`mc support inspect` never uploads.
+Unless ``support_public.pem`` exists in the :program:`mc` configuration directory, the server encrypts the data with a key it returns:
+:program:`mc` saves ``inspect-data.<id>.enc`` in the current directory and prints the decryption key once.
+With ``support_public.pem``, :program:`mc` saves ``inspect-<path>.enc``, encrypted with that public key.
 
 .. versionchanged:: RELEASE.2022-12-12T19-27-27Z
    
-   When writing the zip archive, MinIO also encrypts the zip index of file names included in the archive.
+   When writing the archive, MinIO also encrypts the index of file names included in the archive.
    
 .. versionchanged:: RELEASE.2024-10-29T15-34-59Z
 
@@ -73,7 +78,7 @@ Metadata stores in an ``xl.meta`` binary file.
 
 The following command downloads the ``xl.meta`` from ``mybucket/myobject`` on the ``minio1`` deployment.
 
-The file downloads from all drives as a zip archive file.
+The file downloads from all drives as an encrypted ``.enc`` file.
 
 .. code-block:: shell
    :class: copyable
@@ -117,7 +122,9 @@ Parameters
 .. mc-cmd:: --legacy
    :optional:
 
-   Use the older method of exporting inspection data, which does not encrypt data by default.
+   Do not encrypt with a public key.
+   The server still encrypts the data, with a key it returns:
+   :program:`mc` saves ``inspect-data.<id>.enc`` and prints the decryption key once.
    
 .. mc-cmd:: TARGET
    :required:

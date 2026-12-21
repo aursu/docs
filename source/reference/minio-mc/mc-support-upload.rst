@@ -27,16 +27,16 @@ Description
 Syntax
 ------
       
-The :mc:`mc support profile` command has the following syntax:
+The :mc:`mc support upload` command has the following syntax:
 
 .. code-block:: shell
 
-   mc [GLOBALFLAGS] support profile              \
+   mc [GLOBALFLAGS] support upload               \
                             ALIAS                \
                             FILE                 \
                             [--comment "string"] \
                             [--enc]              \
-                            [--issue integer]
+                            --issue integer
 
 Parameters
 ~~~~~~~~~~
@@ -63,10 +63,10 @@ Parameters
    The key used for the encryption is only accessible to MinIO.
 
 .. mc-cmd:: --issue
-   :optional:
+   :required:
 
-   Specify the issue number to which to add the file.
-   If not specified, the file uploads to the generic issue number ``0``.
+   Specify the SUBNET issue number to which to add the file.
+   The number must be greater than ``0``.
 
 Global Flags
 ~~~~~~~~~~~~

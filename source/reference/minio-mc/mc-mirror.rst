@@ -39,7 +39,7 @@ The :mc:`mc mirror` command synchronizes content to MinIO deployment, similar to
 
       The command "watches" for files added or removed on the local filesystem and synchronizes those operations to MinIO until explicitly terminated. 
 
-      :mc-cmd:`mc mirror --watch` updates files changed on the local filesystem to MinIO (see :mc-cmd:`~mc mirror --overwrite`).
+      :mc-cmd:`mc mirror --watch` copies files changed on the local filesystem to MinIO; with :mc-cmd:`~mc mirror --overwrite` it also replaces existing objects.
       ``--watch`` does not remove other files from MinIO not present on the local filesystem (see :mc-cmd:`~mc mirror --remove`).
 
    .. tab-item:: SYNTAX
@@ -63,6 +63,7 @@ The :mc:`mc mirror` command synchronizes content to MinIO deployment, similar to
                           [--exclude-storageclass "string"] \
                           [--limit-download string]         \
                           [--limit-upload string]           \
+                          [--max-workers int]               \
                           [--md5]                           \
                           [--monitoring-address "string"]   \
                           [--newer-than "string"]           \
@@ -160,9 +161,11 @@ Parameters
    Add a checksum to an uploaded object. 
    
    Valid values are: 
+
    - ``MD5``
    - ``CRC32``
    - ``CRC32C``
+   - ``CRC64NVME``
    - ``SHA1``
    - ``SHA256``
 
@@ -215,27 +218,28 @@ Parameters
    :optional:
 
    Forces all uploads to calculate MD5 checksums.
+   Hidden in :program:`mc` help: use ``--checksum MD5``.
 
 .. mc-cmd:: --monitoring-address
    :optional:
 
    Creates a `Prometheus <https://prometheus.io/>`__ endpoint for monitoring mirroring activity. 
    Specify the local network adapter and port address on which to create the scraping endpoint. 
-   Defaults to ``localhost:8081``).
+   No default: without this option there is no endpoint. For example, ``localhost:8081``.
 
 .. mc-cmd:: --newer-than
    :optional:
 
-   Mirror object(s) newer than the specified number of days.
-   Specify a string in ``#d#hh#mm#ss`` format
-   For example: ``--newer-than 1d2hh3mm4ss``.
+   Mirror object(s) newer than the specified time limit.
+   Specify a string in ``#d#h#m#s`` format
+   For example: ``--newer-than 1d2h3m4s``.
 
 .. mc-cmd:: --older-than
    :optional:
 
    Mirror object(s) older than the specified time limit.
-   Specify a string in ``#d#hh#mm#ss`` format.
-   For example: ``--older-than 1d2hh3mm4ss``.
+   Specify a string in ``#d#h#m#s`` format.
+   For example: ``--older-than 1d2h3m4s``.
 
    Defaults to ``0`` (all objects).
 
@@ -279,7 +283,7 @@ Parameters
    After the action, only objects A, B, and C exist on both the Source and the Target.
 
    ``mc mirror --remove`` does not verify that the contents of object C are the same on both Source and Target, only that an object called `C` exists on both.
-   To ensure objects on the Source and Target match both names `and` content, use  :mc-cmd:`~mc mirror --overwrite` or :mc-cmd:`~mc mirror --watch`.
+   To ensure objects on the Source and Target match both names `and` content, use :mc-cmd:`~mc mirror --overwrite`, alone or with :mc-cmd:`~mc mirror --watch`.
 
    .. versionchanged:: RELEASE.2023-05-04T18-10-16Z
 
@@ -318,9 +322,7 @@ Parameters
 
    - ``--watch`` continuously synchronizes files from Source to Target until explicitly terminated
    - The Target may have files that do not exist on Source
-   - ``--watch`` overwrites objects on the Target if a match exists on Source, like the :mc-cmd:`~mc mirror --overwrite` flag
-
-   Defaults to ``0`` (all objects).
+   - ``--watch`` does not overwrite an object that already exists on the Target; add :mc-cmd:`~mc mirror --overwrite` for that
 
    For example, object A and B exist on the watched Source.
    Objects A, B, and C exist on the watched Target.

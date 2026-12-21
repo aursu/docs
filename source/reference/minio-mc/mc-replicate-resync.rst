@@ -58,7 +58,7 @@ for more information on active-active replication:
          :class: copyable
 
          mc [GLOBALFLAGS] replicate resync start|status  \
-                          --remote-bucket "string"       \
+                          [--remote-bucket "string"]     \
                           [--older-than "string"]        \
                           ALIAS
 
@@ -101,7 +101,9 @@ Parameters
    filter the status output to only the specified remote target.
 
 .. mc-cmd:: --remote-bucket
-   :required:
+   :optional:
+
+   Required with :mc:`mc replicate resync start`; optional with ``status``.
 
    Specify the ARN for the destination deployment and bucket. 
    
@@ -111,8 +113,8 @@ Parameters
 .. mc-cmd:: --older-than
    :optional:
 
-   Specify a duration in days where MinIO only resynchronizes
-   objects older than the specified duration.
+   Specify a duration where MinIO only resynchronizes
+   objects older than the specified duration, with a ``d``, ``w`` or ``y`` unit, such as ``60d``.
 
    Only valid with :mc:`mc replicate resync start`.
 
@@ -138,10 +140,10 @@ replication status:
 
    mc replicate resync start --remote-bucket "arn:minio:replication::UUID:data" primary/data
 
-- Replace ``primary/data`` with the :mc-cmd:`~mc replicate add ALIAS` and
-  full bucket path for which to create the replication configuration.
+- Replace ``primary/data`` with the alias and full bucket path of the
+  replication configuration to resynchronize.
 
-- Replace the :mc-cmd:`~mc replicate add --remote-bucket` value with the 
+- Replace the :mc-cmd:`~mc replicate resync --remote-bucket` value with the 
   ARN of the remote target. Use :mc-cmd:`mc replicate ls` to list
   all configured remote replication targets.
 

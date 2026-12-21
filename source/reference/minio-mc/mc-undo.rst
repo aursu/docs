@@ -21,6 +21,8 @@ The :mc:`mc undo` command reverses changes due to either a ``PUT`` or ``DELETE``
 
 .. end-mc-undo-desc
 
+:mc:`mc undo` works only on buckets with :ref:`versioning <minio-bucket-versioning>` enabled.
+
 .. tab-set::
 
    .. tab-item:: EXAMPLE
@@ -82,7 +84,7 @@ Parameters
    .. code-block:: shell
       :class: copyable
 
-      mc undo myminio/data/archive --recursive --action "DELETE"
+      mc undo myminio/data/archive --recursive --force --action "DELETE"
 
    Mutually exclusive with :mc-cmd:`~mc undo --last`.
 
@@ -110,6 +112,7 @@ Parameters
 
    Performs the command in a recursive fashion.
    Use this flag to undo changes on a prefix, for example.
+   Requires :mc-cmd:`~mc undo --force`.
 
 
 Global Flags

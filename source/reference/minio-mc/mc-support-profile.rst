@@ -39,7 +39,7 @@ Fetch CPU Profiling
 ~~~~~~~~~~~~~~~~~~~
 
 This command retrieves the CPU profile on a MinIO deployment with the alias ``minio1``.
-The profile runs for the default of 10 seconds.
+The profile runs for the default of 15 seconds.
 
 .. code-block:: shell
    :class: copyable
@@ -51,7 +51,7 @@ Fetch CPU, Memory, and Block Profiling Concurrently
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This command fetches the profile of the CPU, memory, and block usage on the alias ``minio2``.
-The profile runs for the default of 10 seconds.
+The profile runs for the default of 15 seconds.
 
 .. code-block:: shell
    :class: copyable
@@ -77,7 +77,6 @@ The :mc:`mc support profile` command has the following syntax:
 .. code-block:: shell
 
    mc [GLOBALFLAGS] support profile       \
-                            COMMAND       \
                             [--type]      \
                             [--airgap]    \
                             [--duration]  \
@@ -91,9 +90,9 @@ Parameters
 
    Run profiling for the specified duration in seconds.
 
-   Use ``--type <value>`` where ``<value>`` is the number of seconds for the profile to run.
+   Use ``--duration <value>`` where ``<value>`` is the number of seconds for the profile to run.
 
-   If not specified, the command collects data for 10 seconds.
+   If not specified, the command collects data for 15 seconds.
 
 .. mc-cmd:: --type
    :optional:
@@ -112,8 +111,9 @@ Parameters
    - ``trace``
    - ``threads``
    - ``goroutines``
+   - ``runtime``
    
-   If not specified, the command collects data for CPU, memory, block, mutex, threads, and goroutines.
+   If not specified, the command collects ``cpu,mem,goroutines,runtime``.
 
    .. important::
 

@@ -72,8 +72,6 @@ You can optionally configure synchronization of existing objects, delete operati
                           [--disable-proxy]                 \
                           [--healthcheck-seconds integer]   \
                           [--id "string"]                   \
-                          [--limit-upload "string"]         \
-                          [--limit-download "string"]       \
                           [--path "string"]                 \
                           [--region "string"]               \
                           [--replicate "string"]            \
@@ -130,9 +128,11 @@ Parameters
    
    - ``B`` for bytes
    - ``K`` for kilobytes
+   - ``M`` for megabytes
    - ``G`` for gigabytes
    - ``T`` for terabytes
    - ``Ki`` for kibibytes
+   - ``Mi`` for mebibytes
    - ``Gi`` for gibibytes
    - ``Ti`` for tebibytes
 
@@ -140,7 +140,7 @@ Parameters
 
    .. code-block::
 
-      --limit-upload 1Gi
+      --bandwidth 1Gi
 
    If not specified, MinIO does not limit the bandwidth rate.
 
@@ -174,51 +174,6 @@ Parameters
 
    Specify a unique ID for the replication rule. 
    MinIO automatically generates an ID if one is not specified.
-
-.. mc-cmd:: --limit-download
-   :optional:
-
-   Limit download rates to no more than a specified rate in KiB/s, MiB/s, or GiB/s.
-   Valid units include: 
-   
-   - ``B`` for bytes
-   - ``K`` for kilobytes
-   - ``G`` for gigabytes
-   - ``T`` for terabytes
-   - ``Ki`` for kibibytes
-   - ``Gi`` for gibibytes
-   - ``Ti`` for tebibytes
-
-   For example, to limit download rates to no more than 1 GiB/s, use the following:
-
-   .. code-block::
-
-      --limit-download 1G
-
-   If not specified, MinIO uses an unlimited download rate.
-
-.. mc-cmd:: --limit-upload
-   :optional:
-
-   Limit upload rates to no more than the specified rate in KiB/s, MiB/s, or GiB/s.
-   Valid units include: 
-   
-   - ``B`` for bytes
-   - ``K`` for kilobytes
-   - ``G`` for gigabytes
-   - ``T`` for terabytes
-   - ``Ki`` for kibibytes
-   - ``Gi`` for gibibytes
-   - ``Ti`` for tebibytes
-
-   For example, to limit upload rates to no more than 1 GiB/s, use the following:
-
-   .. code-block::
-
-      --limit-upload 1G
-
-   If not specified, MinIO uses an unlimited upload rate.
-
 
 .. mc-cmd:: --path
    :optional:
@@ -420,7 +375,7 @@ MinIO existing object replication implements functionality similar to `AWS Repli
 
 - To enable replication of existing objects when creating a new replication rule, include ``"existing-objects"`` to the list of replication features specified to :mc-cmd:`mc replicate add --replicate`.
 
-- To enable replication of existing objects for an existing replication rule, add ``"existing-objects"`` to the list of existing replication features using :mc-cmd:`mc replicate add --replicate`. 
+- To enable replication of existing objects for an existing replication rule, add ``"existing-objects"`` to the rule's replication features using :mc-cmd:`mc replicate update --replicate`. 
   You must specify *all* desired replication features when editing the replication rule. 
 
 See :ref:`minio-replication-behavior-existing-objects` for more complete documentation on this behavior.

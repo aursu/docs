@@ -23,7 +23,8 @@ The :mc-cmd:`mc support callhome` command allows the enabling or disabling of di
 
 .. end-mc-support-callhome-desc
 
-All ``mc support`` commands require an active SUBNET subscription.
+:mc-cmd:`mc support callhome` requires a deployment registered with SUBNET.
+It is hidden from the :program:`mc` help.
 
 When enabled, MinIO sends diagnostic information to SUBNET.
 
@@ -40,49 +41,31 @@ Syntax
 .. mc-cmd:: enable
    :fullpath:
 
-   Begin sending a deployment's diagnostics, logs, or both to SUBNET.
+   Begin sending a deployment's diagnostics to SUBNET.
 
    .. code-block:: shell
                
-      mc support callhome enable    \
-                          ALIAS     \
-                          [--logs]  \
-                          [--diag]
-
-   .. note::
-
-      The ``--logs`` and ``--diag`` flags are no longer supported in SUBNET and will be removed in a future release.
+      mc support callhome enable ALIAS
 
 .. mc-cmd:: disable
    :fullpath:
 
-   Stop sending a deployment's diagnostics, logs, or both to SUBNET.
+   Stop sending a deployment's diagnostics to SUBNET.
 
    .. code-block:: shell
                
-      mc support callhome disable  \
-                          ALIAS    \
-                          [--logs] \
-                          [--diag]
-
-   .. note::
-
-      The ``--logs`` and ``--diag`` flags are no longer supported in SUBNET and will be removed in a future release.
+      mc support callhome disable ALIAS
 
 .. mc-cmd:: status
    :fullpath:
 
-   Output whether a deployment currently sends diagnostics, logs, or both to SUBNET.
+   Output whether a deployment currently sends diagnostics to SUBNET.
 
    .. code-block:: shell
                
-      mc support callhome status   \
-                          ALIAS    \
-                          [--diag]
+      mc support callhome status ALIAS
 
-   .. note::
-
-      The ``--diag`` flag is no longer supported in SUBNET and will be removed in a future release.
+   The ``--logs`` and ``--diag`` flags of older :program:`mc` releases are gone.
             
 Parameters
 ~~~~~~~~~~
@@ -91,15 +74,6 @@ Parameters
    :required:
 
    The :ref:`alias <alias>` of the MinIO deployment.
-
-.. mc-cmd:: --diag
-   :optional:
-
-   .. note::
-
-      This option is no longer supported in SUBNET and will be removed in a future release.
-
-   Send or stop sending deployment diagnostic information to SUBNET every 24 hours.
 
 Examples
 --------

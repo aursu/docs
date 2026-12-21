@@ -39,8 +39,8 @@ See :s3-docs:`Selecting content from objects <selecting-content-from-objects.htm
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] mc sql                          \
-                          --query "string"                \
+         mc [GLOBALFLAGS] sql                             \
+                          [--query "string"]              \
                           [--csv-input "string"]          \
                           [--compression "string"]        \
                           [--csv-output "string"]         \
@@ -70,7 +70,7 @@ Parameters
       mc sql [FLAGS] myminio/mybucket
 
 .. mc-cmd:: --query, e
-   :required:
+   :optional:
 
    The SQL statement to execute on the specified :mc-cmd:`~mc sql ALIAS` directory or object.
    Wrap the entire SQL query in double quotes ``"``.
@@ -182,7 +182,7 @@ Use :mc:`mc sql` with the :mc-cmd:`~mc sql --query` option to query an object on
 
 .. code-block:: shell
 
-   mc sql --query "select count(s.power) from S3Object" ALIAS/PATH
+   mc sql --query "select count(s.power) from S3Object s" ALIAS/PATH
 
 - Replace :mc-cmd:`ALIAS <mc sql ALIAS>` with the :ref:`alias <alias>` of the MinIO deployment.
 
@@ -231,7 +231,7 @@ CSV Formatting Fields
 ~~~~~~~~~~~~~~~~~~~~~
 
 The following table lists valid key-value pairs for use with :mc-cmd:`mc sql --csv-input` and :mc-cmd:`mc sql --csv-output`.
-Certain key pairs are only valid for :mc-cmd:`~mc sql --csv-input`.
+Certain key pairs are only valid for :mc-cmd:`~mc sql --csv-input`; ``qf`` is only valid for :mc-cmd:`~mc sql --csv-output`.
 See the documentation for S3 API :s3-api:`CSVInput <API_CSVInput.html>` for more information on S3 CSV formatting.
 
 .. list-table::
@@ -281,7 +281,7 @@ See the documentation for S3 API :s3-api:`CSVInput <API_CSVInput.html>` for more
 
        For ``USE``, you can specify header values to identify a column in the :mc-cmd:`~mc sql --query` statement.
 
-       Corresponds to ``FieldHeaderInfo`` in the S3 API ``CSVInput``.
+       Corresponds to ``FileHeaderInfo`` in the S3 API ``CSVInput``.
 
    * - ``cc``
      - Yes
@@ -297,6 +297,13 @@ See the documentation for S3 API :s3-api:`CSVInput <API_CSVInput.html>` for more
        Defaults to ``FALSE``.
 
        Corresponds to ``AllowQuotedRecordDelimiter`` in the S3 API ``CSVInput``.
+
+   * - ``qf``
+     -
+     - Valid for :mc-cmd:`~mc sql --csv-output` only.
+       Specify ``ALWAYS`` to quote every output field, or ``ASNEEDED`` to quote only the fields that need it (the default).
+
+       Corresponds to ``QuoteFields`` in the S3 API ``CSVOutput``.
 
 S3 Compatibility
 ~~~~~~~~~~~~~~~~

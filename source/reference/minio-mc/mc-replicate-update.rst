@@ -63,22 +63,25 @@ The :mc:`mc replicate update` command modifies an existing
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] replicate update              \
-                          --remote-bucket string          \
+         mc [GLOBALFLAGS] replicate update                \
+                          --id "string"                     \
+                          [--remote-bucket "string"]        \
                           [--bandwidth "string"]            \
                           [--healthcheck-seconds integer]   \
-                          [--id "string"]                   \
-                          [--limit-upload "string"]         \
-                          [--limit-download "string"]       \
                           [--path "string"]                 \
                           [--priority int]                  \
-                          [--proxy]
+                          [--proxy "string"]                \
                           [--replicate "string"]            \
-                          [--state string]
+                          [--state "string"]                \
                           [--storage-class "string"]        \
-                          [--sync string]                          \
+                          [--sync "string"]                 \
                           [--tags "string"]                 \
                           ALIAS
+
+      :mc-cmd:`~mc replicate update --sync`, :mc-cmd:`~mc replicate update --bandwidth`,
+      :mc-cmd:`~mc replicate update --proxy`, :mc-cmd:`~mc replicate update --healthcheck-seconds`
+      and :mc-cmd:`~mc replicate update --path` change the remote target of the rule.
+      :mc:`mc replicate update` refuses them unless :mc-cmd:`~mc replicate update --remote-bucket` is also given.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -95,7 +98,7 @@ Parameters
 
    .. code-block:: none
 
-      mc replicate update --id "c75nrap4b0talo3ipthg" [FLAGS]
+      mc replicate update myminio/mybucket --id "c75nrap4b0talo3ipthg" [FLAGS]
 
 .. mc-cmd:: --id
    :required:
@@ -111,9 +114,11 @@ Parameters
    
    - ``B`` for bytes
    - ``K`` for kilobytes
+   - ``M`` for megabytes
    - ``G`` for gigabytes
    - ``T`` for terabytes
    - ``Ki`` for kibibytes
+   - ``Mi`` for mebibytes
    - ``Gi`` for gibibytes
    - ``Ti`` for tebibytes
 
@@ -121,7 +126,7 @@ Parameters
 
    .. code-block::
 
-      --limit-upload 1Gi
+      --bandwidth 1Gi
 
    If not specified, MinIO does not limit the bandwidth rate.
 
@@ -131,50 +136,6 @@ Parameters
    The length of time in seconds between checks on the health of the remote bucket.
 
    If not specified, MinIO uses an interval of 60 seconds.
-
-.. mc-cmd:: --limit-download
-   :optional:
-
-   Limit download rates to no more than a specified rate in KiB/s, MiB/s, or GiB/s.
-   Valid units include: 
-   
-   - ``B`` for bytes
-   - ``K`` for kilobytes
-   - ``G`` for gigabytes
-   - ``T`` for terabytes
-   - ``Ki`` for kibibytes
-   - ``Gi`` for gibibytes
-   - ``Ti`` for tebibytes
-
-   For example, to limit download rates to no more than 1 GiB/s, use the following:
-
-   .. code-block::
-
-      --limit-download 1G
-
-   If not specified, MinIO uses an unlimited download rate.
-
-.. mc-cmd:: --limit-upload
-   :optional:
-
-   Limit upload rates to no more than the specified rate in KiB/s, MiB/s, or GiB/s.
-   Valid units include: 
-   
-   - ``B`` for bytes
-   - ``K`` for kilobytes
-   - ``G`` for gigabytes
-   - ``T`` for terabytes
-   - ``Ki`` for kibibytes
-   - ``Gi`` for gibibytes
-   - ``Ti`` for tebibytes
-
-   For example, to limit upload rates to no more than 1 GiB/s, use the following:
-
-   .. code-block::
-
-      --limit-upload 1G
-
-   If not specified, MinIO uses an unlimited upload rate.
 
 .. mc-cmd:: --path
    :optional:
@@ -199,7 +160,8 @@ Parameters
 .. mc-cmd:: --proxy
    :optional:
 
-   When defining active-active replication between buckets, do not proxy.
+   Enable or disable proxying in active-active replication.
+   Requires :mc-cmd:`~mc replicate update --remote-bucket`.
 
    Valid values include:
 
@@ -268,9 +230,15 @@ Parameters
 .. mc-cmd:: --sync
    :optional:
 
-   Enable synchronous replication for this remote target.
+   Enable or disable synchronous replication for this remote target.
+   Requires :mc-cmd:`~mc replicate update --remote-bucket`.
 
-   By default, MinIO uses asynchronous replication.
+   Valid values include:
+
+   - ``enable`` - Use synchronous replication.
+   - ``disable`` - Use asynchronous replication.
+
+   :mc:`mc replicate update` changes the setting only when you pass the flag.
 
 .. mc-cmd:: --tags
    :optional:
@@ -335,7 +303,9 @@ Use :mc:`mc replicate update` to modify an existing replication rule.
 
 - Replace :mc-cmd:`PATH <mc replicate update ALIAS>` with the path to the bucket or bucket prefix on which the rule exists.
 
-- Replace :mc-cmd:`ID <mc replicate update --remote-bucket>` with the updated credentials, path, and bucket.
+- Replace :mc-cmd:`ID <mc replicate update --id>` with the ID of the rule. Use :mc:`mc replicate ls` to find it.
+
+- Replace the :mc-cmd:`~mc replicate update --remote-bucket` URL with the updated credentials, endpoint and bucket of the remote location.
 
 
 Disable or Enable an Existing Replication Rule

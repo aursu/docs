@@ -19,7 +19,8 @@ Syntax
 
 .. start-mc-support-top-locks-desc
 
-The :mc:`mc support top locks` command lists the ten oldest :ref:`locks <minio-object-locking>` on a MinIO deployment.
+The :mc:`mc support top locks` command lists the ten oldest internal distributed locks on a MinIO deployment.
+These are the server's own read/write locks on objects and system paths, not :ref:`object locking <minio-object-locking>`.
 
 .. end-mc-support-top-locks-desc
 
@@ -37,7 +38,7 @@ The output resembles the following:
 
    .. tab-item:: EXAMPLE
 
-      The following command displays the current in-progress S3 API calls on the :term:`alias` ``myminio``.
+      The following command lists the oldest locks on the :term:`alias` ``myminio``.
 
       .. code-block:: shell
          :class: copyable
@@ -93,7 +94,7 @@ Display the 10 Oldest Locks on the ``myminio`` Deployment
 Display Stale Locks on the ``myminio`` Deployment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following command displays all in-progress ``s3.PutObject`` calls for the ``myminio`` deployment:
+The following command lists the stale locks on the ``myminio`` deployment:
 
 .. code-block:: shell
    :class: copyable

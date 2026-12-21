@@ -100,8 +100,8 @@ Parameters
 
       You can *only* enable object locking when creating the bucket. 
       Buckets created without object locking cannot use
-      :ref:`Bucket Lifecycle Management <minio-lifecycle-management>` or
       :ref:`Bucket Object Locking <minio-object-locking>` functionality.
+      :ref:`Bucket Lifecycle Management <minio-lifecycle-management>` works on any bucket.
 
 .. mc-cmd:: --with-versioning
    :optional:

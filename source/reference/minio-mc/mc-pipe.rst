@@ -41,11 +41,13 @@ The :mc:`mc pipe` command streams content from `STDIN <https://sourceware.org/gl
                           TARGET                            \
                           [--attr "string"]                 \
                           [--checksum "string"]             \
+                          [--concurrent integer]            \
                           [--enc-kms "string"]              \
                           [--enc-s3 "string"]               \
                           [--enc-c "string"]                \
                           [--storage-class, --sc "string"]  \
-                          [--tags "string"] 
+                          [--part-size "string"]            \
+                          [--tags "string"]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -79,9 +81,11 @@ Parameters
    Add a checksum to an uploaded object. 
    
    Valid values are: 
+
    - ``MD5``
    - ``CRC32``
    - ``CRC32C``
+   - ``CRC64NVME``
    - ``SHA1``
    - ``SHA256``
 

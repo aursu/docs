@@ -31,7 +31,7 @@ To remove only the contents of a bucket, use :mc:`mc rm` instead.
    :ref:`replication <minio-bucket-replication-serverside>`.
 
 You can also use :mc:`mc rb` against the local filesystem to produce
-similar results to the ``rm --rf`` commandline tool.
+similar results to the ``rm -rf`` commandline tool.
 
 .. tab-set::
 
@@ -53,7 +53,7 @@ similar results to the ``rm --rf`` commandline tool.
          :class: copyable
 
          mc [GLOBALFLAGS] rb             \
-                          --force        \
+                          [--force]      \
                           [--dangerous]  \
                           ALIAS [ALIAS...]
 
@@ -102,7 +102,8 @@ Parameters
 .. mc-cmd:: --force
    
 
-   *Required* Safety flag to confirm removal of the bucket contents.
+   *Optional* Safety flag to confirm removal of the bucket contents.
+   Required to remove a bucket that is not empty; an empty bucket needs no flag.
 
 .. mc-cmd:: --dangerous
    
@@ -112,7 +113,7 @@ Parameters
 
    If any ``ALIAS`` specifies a filesystem directory, this option
    results in the removal of all subdirectories and files at that directory
-   path similar to ``rm --rf``.
+   path similar to ``rm -rf``.
 
    .. warning::
 

@@ -63,10 +63,12 @@ results as the ``ls`` command.
          mc [GLOBALFLAGS] ls              \
                           [--incomplete]  \
                           [--recursive]   \
-                          [--rewind]      \
+                          [--rewind "string"] \
                           [--versions]    \
                           [--summarize]   \
-                          ALIAS [ALIAS ...]
+                          [--storage-class, --sc "string"] \
+                          [--zip]         \
+                          [ALIAS [ALIAS ...]]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -78,7 +80,7 @@ Parameters
 
 .. mc-cmd:: ALIAS
 
-   *Required* The object or objects to copy. 
+   *Optional* The buckets, prefixes or objects to list. Defaults to the current directory.
 
    For listing objects on MinIO,
    specify the :ref:`alias <alias>` and the full path to that 
@@ -102,12 +104,6 @@ Parameters
    argument, :mc:`~mc ls` only lists objects in the top level of the specified
    directory or bucket.
 
-
-.. mc-cmd:: incomplete, -I
-   
-
-   *Optional* Returns any incomplete uploads on the specified 
-   :mc-cmd:`~mc ls ALIAS` bucket.
 
 .. mc-cmd:: --recursive, r
    
@@ -209,7 +205,7 @@ Use :mc-cmd:`mc ls --versions` to list all versions of an object:
 List Bucket Contents at Point in Time
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc-cmd:`mc ls --versions` to list all versions of an object:
+Use :mc-cmd:`mc ls --rewind` to list the contents of a bucket as they were at a point in time:
 
 .. code-block:: shell
    :class: copyable

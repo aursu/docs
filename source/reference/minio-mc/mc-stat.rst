@@ -51,6 +51,7 @@ You can use :mc:`mc stat` against the local filesystem to produce similar result
                           [--no-list]               \
                           [--recursive]             \
                           [--rewind "string"]       \
+                          [--verbose]               \
                           [--versions]              \
                           [--version-id "string"]*  \
                           ALIAS [ALIAS ...]
@@ -80,7 +81,8 @@ Parameters
 
       mc stat myminio/mybucket/myobject.txt myminio/mybucket/myobject.txt
 
-   If specifying the path to a bucket or bucket prefix, you **must** include the :mc-cmd:`mc stat --recursive` flag:
+   If specifying the path to a bucket without :mc-cmd:`mc stat --recursive`, :mc:`mc stat` displays the bucket's properties.
+   To display the objects in a bucket or bucket prefix, include the :mc-cmd:`mc stat --recursive` flag:
 
    .. code-block:: shell
 
@@ -101,7 +103,9 @@ Parameters
 .. mc-cmd:: --no-list
    :optional:
 
-   Disable all ``LIST`` operations if the target does not exist.   
+   Disable all ``LIST`` operations if the target does not exist.
+
+   Cannot be combined with :mc-cmd:`~mc stat --versions` or :mc-cmd:`~mc stat --recursive`.
 
 .. mc-cmd:: --recursive, r
    :optional:
@@ -122,7 +126,7 @@ Parameters
       :start-after: start-versions-desc
       :end-before: end-versions-desc
 
-   Use :mc-cmd:`~mc stat --versions` and  :mc-cmd:`~mc stat --rewind` together to remove all object versions which existed at a specific point in time.
+   Use :mc-cmd:`~mc stat --versions` and  :mc-cmd:`~mc stat --rewind` together to display all object versions which existed at a specific point in time.
 
 .. mc-cmd:: --version-id, vid
    :optional:

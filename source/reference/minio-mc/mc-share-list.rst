@@ -23,8 +23,6 @@ by :mc:`mc share upload` or :mc:`mc share download`
 
 The :mc:`mc share list` command has equivalent functionality to :mc:`mc share ls`.
 
-Applications can perform a ``PUT`` to retrieve the object from the URL. 
-
 For more information on shareable object URLs, see the Amazon S3 
 documentation on :aws-docs:`Pre-Signed URLs 
 <AmazonS3/latest/userguide/ShareObjectPreSignedURL.html>`.
@@ -33,15 +31,14 @@ documentation on :aws-docs:`Pre-Signed URLs
 
    .. tab-item:: EXAMPLE
 
-      The following command lists all upload and download presigned URLs
-      respectively for the ``mydata`` bucket on the ``myminio`` MinIO
-      deployment:
+      The following commands list all unexpired upload and download presigned URLs
+      respectively:
 
       .. code-block:: shell
          :class: copyable
 
-         mc share ls upload myminio/mydata
-         mc share ls download myminio/mydata
+         mc share ls upload
+         mc share ls download
 
    .. tab-item:: SYNTAX
 
@@ -50,9 +47,11 @@ documentation on :aws-docs:`Pre-Signed URLs
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] share list           \
-                          [download | upload]  \
-                          ALIAS
+         mc [GLOBALFLAGS] share list download | upload
+
+      :mc:`mc share ls` reads the URLs that :mc:`mc share upload` and :mc:`mc share download`
+      recorded in the local :program:`mc` configuration directory.
+      It takes no alias or path and lists the URLs of every deployment.
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -69,15 +68,9 @@ Parameters
 
 .. mc-cmd:: upload
 
-   *Required* Lists all unexpired presigned upload (``PUT``) URLs.
+   *Required* Lists all unexpired presigned upload (``POST``) URLs.
 
    Mutually exclusive with :mc:`mc share ls download`
-
-.. mc-cmd:: ALIAS
-
-   *Required* The :ref:`alias <alias>` of a MinIO deplyment and the full path to
-   the object for which to list unexpired presigned URLs. 
-
 
 
 Global Flags
@@ -97,31 +90,23 @@ List Generated Download and Upload URLs
 
    .. tab-item:: List Active Download Presigned URLs
 
-      Use :mc:`mc share ls download` to generate a URL
-      that supports ``POST`` requests for uploading a file to a specific object
-      location on an S3-compatible host:
+      Use :mc:`mc share ls download` to list the unexpired download (``GET``)
+      URLs that :mc:`mc share download` generated:
 
       .. code-block:: shell
          :class: copyable
 
-         mc share ls download ALIAS
-
-      - Replace :mc-cmd:`ALIAS <mc share ls ALIAS>` with the 
-        :ref:`alias <alias>` of the MinIO deployment.
+         mc share ls download
 
    .. tab-item:: List Active Upload Presigned URLs
 
-      Use :mc:`mc share ls upload` to generate a URL that
-      supports ``POST`` requests for uploading a file to a specific object
-      location on an S3-compatible host:
+      Use :mc:`mc share ls upload` to list the unexpired upload (``POST``)
+      commands that :mc:`mc share upload` generated:
 
       .. code-block:: shell
          :class: copyable
 
-         mc share ls upload ALIAS
-
-      - Replace :mc-cmd:`ALIAS <mc share upload ALIAS>` with the 
-        :ref:`alias <alias>` of the MinIO deployment.
+         mc share ls upload
 
 Behavior
 --------

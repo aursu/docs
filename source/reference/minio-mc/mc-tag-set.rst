@@ -49,6 +49,8 @@ MinIO supports adding up to 10 custom tags to an object.
          :class: copyable
 
          mc [GLOBALFLAGS] tag set                   \
+                          [--exclude-folders]       \
+                          [--recursive]             \
                           [--rewind "string"]       \
                           [--versions]              \
                           [--version-id "string"]*  \
@@ -93,17 +95,15 @@ Parameters
 
    .. versionadded:: RELEASE.2024-01-11T05-49-32Z
 
-   When used with :mc-cmd:`~mc tag set --recursive`, causes :mc:`mc tag set` to **not** traverse child prefixes.
-   Tags are only applied to objects at the specified path.
-   Requires :mc-cmd:`~mc tag set --recursive`.
+   Use with :mc-cmd:`~mc tag set --recursive`.
+   Causes :mc:`mc tag set` to skip every object whose key contains a ``/``, that is, every object inside any prefix of the bucket.
+   Tags are only applied to objects at the root of the bucket, whatever path you specify.
 
-   The following example applies the tag ``destination=international`` to objects at ``vacation-photos/cancun/`` but not ``vacation-photos/cancun/ocean/`` or other prefixes.
-   
-   For example, the above would add the tags to the object at``vacation-photos/cancun/pretty-beach.jpg`` but not to the object at``vacation-photos/cancun/ocean/tropical-fish.jpg``.
+   The following example applies the tag ``destination=international`` to ``vacation-photos/readme.txt``, but not to ``vacation-photos/cancun/pretty-beach.jpg`` or any other object under a prefix.
 
    .. code-block:: shell
 
-      mc tag set myminio/vacation-photos/cancun "destination=international" --exclude-folders --recursive
+      mc tag set myminio/vacation-photos "destination=international" --exclude-folders --recursive
    
 .. mc-cmd:: --recursive, r
    :optional:

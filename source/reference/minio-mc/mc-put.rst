@@ -87,9 +87,11 @@ Parameters
    Add a checksum to an uploaded object. 
    
    Valid values are: 
+
    - ``MD5``
    - ``CRC32``
    - ``CRC32C``
+   - ``CRC64NVME``
    - ``SHA1``
    - ``SHA256``
 
@@ -109,7 +111,12 @@ Parameters
    :end-before: end-minio-mc-sse-options
 
 
-.. mc-cmd:: --parallel, --P
+.. mc-cmd:: --if-not-exists
+   :optional:
+
+   Upload only if the object does not exist yet.
+
+.. mc-cmd:: --parallel, P
    :optional:
 
    For multi-part uploads, specify the number of parts of the object to upload in parallel.

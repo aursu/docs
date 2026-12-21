@@ -40,9 +40,10 @@ The :mc:`mc version enable` command enables versioning on the specified bucket.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] version enable ALIAS                \
-	                                 --exclude-folders    \
-					 --excluded-prefixes
+         mc [GLOBALFLAGS] version enable                      \
+                          [--exclude-folders]                 \
+                          [--excluded-prefixes "string"]      \
+                          ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -70,15 +71,16 @@ Parameters
    :optional:
 
    Disable versioning on objects matching a list of prefixes, up to 10.
-   The list of prefixes match all objects containing the specified strings in their prefix or name, similar to a regular expression of the form ``prefix*``.
-   To match objects by prefix only, use ``prefix/*``.
+   MinIO appends ``*`` to each pattern and matches it as a wildcard against the object key from its start: ``_test`` matches every key that begins with ``_test``.
+   A pattern may itself contain ``*`` wildcards, such as ``app1/*/_temporary/``.
+   Separate the patterns with a comma and no spaces: :program:`mc` does not trim spaces, so a space becomes part of the pattern.
 
-   For example, the following command excludes any objects containing ``_test`` or ``_temp`` in their prefix or name from versioning:
+   For example, the following command excludes any objects whose key begins with ``_test`` or ``_temp`` from versioning:
 
    .. code-block:: shell
       :class: copyable
 
-      mc version enable --excluded-prefixes "_test, _temp" myminio/mybucket
+      mc version enable --excluded-prefixes "_test,_temp" myminio/mybucket
 
 
 Global Flags

@@ -51,6 +51,7 @@ produce similar results to the ``tree`` commandline tool.
                           [--depth int]        \
                           [--files]            \
                           [--rewind "string"]  \
+                          [ALIAS [ALIAS ...]]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -61,8 +62,9 @@ Parameters
 
 .. mc-cmd:: ALIAS
 
-   *Required* The :ref:`alias <alias>` of a MinIO deployment and the
-   full path to the bucket to list the tree hierarchy. For example:
+   *Optional* The :ref:`alias <alias>` of a MinIO deployment and the
+   full path to the bucket to list the tree hierarchy.
+   Defaults to the current directory. For example:
 
    .. code-block:: shell
 

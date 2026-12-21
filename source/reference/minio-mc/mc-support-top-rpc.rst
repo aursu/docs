@@ -34,7 +34,7 @@ The :mc:`mc support top rpc` command displays metrics for remote procedure calls
 
          mc support top rpc myminio/
 
-      The output returns information such as the server, number of connections, length of ping, time since last ping (``pong``), reconnections, string in, string out, messages in, and messages out.
+      The output returns information such as the server, number of connections, length of ping, time since last ping (``pong``), reconnections, incoming streams, outgoing streams, messages in, and messages out.
 
       The output resembles
 
@@ -61,12 +61,11 @@ The :mc:`mc support top rpc` command displays metrics for remote procedure calls
          :class: copyable
 
          mc [GLOBALFLAGS] support top rpc                 \
-                                      [--airgap]          \
                                       [--in value]        \
                                       [--interval value]  \
                                       [-n value]          \
                                       [--nodes value]     \
-                                      TARGET
+                                      [TARGET]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -79,11 +78,7 @@ Parameters
    :required:
 
    The full path to the :ref:`alias <minio-mc-alias>` or :term:`prefix` where the command should run.
-
-.. mc-cmd:: --airgap
-   :optional:
-
-   Use in environments without network access to SUBNET.
+   Not needed with :mc-cmd:`~mc support top rpc --in`.
 
 .. mc-cmd:: --in
    :optional:

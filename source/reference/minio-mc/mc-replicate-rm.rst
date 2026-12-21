@@ -129,7 +129,7 @@ Use :mc:`mc replicate rm` to remote a bucket replication rule:
 Remove All Replication Rules from a Bucket
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc:`mc replicate rm` to list bucket replication rules:
+Use :mc:`mc replicate rm` with ``--all --force`` to remove all replication rules of a bucket:
 
 .. code-block:: shell
    :class: copyable
@@ -151,7 +151,7 @@ Removing Replication Rules Does Not Affect Replicated Objects
 Removing one or all replication rule for a bucket does *not* 
 remove any objects already replicated under those rule(s).
 
-Use The command or :mc:`mc rb` commands to remove replicated
+Use the :mc:`mc rm` or :mc:`mc rb` commands to remove replicated
 objects on the remote target. You can identify replicated objects using
 the ``X-Amz-Replication-Status`` metadata field where the value is
 ``REPLICA``. Buckets which contain objects from multiple replication sources

@@ -43,8 +43,8 @@ The following command removes the URL configured as the proxy for the alias ``mi
  
    mc support proxy remove minio1
 
-Disable ``callhome`` Logs
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Show the Configured Proxy URL
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The following command shows the URL configured as the proxy for the alias ``minio1``.
 

@@ -142,8 +142,6 @@ Syntax
    .. code-block:: shell
                
       mc [GLOBAL FLAGS] support perf drive   \
-                      [--concurrent]         \
-                      [--verbose, -v]        \
                       [--filesize]           \
                       [--blocksize]          \
                       [--serial]             \
@@ -160,9 +158,10 @@ Syntax
       mc [GLOBAL FLAGS] support perf object  \
                       [--size]               \
                       [--concurrent]         \
+                      [--duration]           \
                       [--verbose, -v]        \
                       [--airgap]             \
-                      ALIAS  
+                      ALIAS
             
 .. mc-cmd:: net
    :fullpath:
@@ -172,9 +171,7 @@ Syntax
    .. code-block:: shell
 
       mc [GLOBAL FLAGS] support perf net  \
-                      [--concurrent]      \
-                      [--verbose, -v]     \
-                      [--serial]          \
+                      [--duration]        \
                       [--airgap]          \
                       ALIAS
 
@@ -186,8 +183,7 @@ Syntax
    .. code-block:: shell
 
       mc [GLOBAL FLAGS] support perf client  \
-                      --duration             \
-                      [--verbose, -v]        \
+                      [--duration]           \
                       [--airgap]             \
                       ALIAS
 
@@ -199,9 +195,16 @@ Syntax
    .. code-block:: shell
 
       mc [GLOBAL FLAGS] support perf site-replication \
-                        --duration                    \
-                        [--verbose, -v]               \
+                        [--duration]                  \
                         ALIAS
+
+Without a subcommand, :mc:`mc support perf` runs the ``net``, ``drive``, ``object`` and ``client`` tests in turn:
+
+.. code-block:: shell
+
+   mc [GLOBAL FLAGS] support perf ALIAS
+
+``--concurrent``, ``--duration``, ``--filesize``, ``--blocksize`` and ``--serial`` are hidden from the :program:`mc` help.
 
 
 Parameters
@@ -228,7 +231,7 @@ Parameters
 .. mc-cmd:: --concurrent
    :optional:
 
-   Applies to the :mc-cmd:`~mc support perf drive`, :mc-cmd:`~mc support perf object`, and :mc-cmd:`~mc support perf net` commands.
+   Applies to the :mc-cmd:`~mc support perf object` command.
 
    Specify the number of concurrent requests to test per server.
 
@@ -240,7 +243,7 @@ Parameters
    :optional:
    :alias: -v
 
-   Applies to the :mc-cmd:`~mc support perf drive`, :mc-cmd:`~mc support perf object`, and :mc-cmd:`~mc support perf net` commands.
+   Applies to the :mc-cmd:`~mc support perf object` command.
 
    Show per-server stats in the output.
 
@@ -264,29 +267,32 @@ Parameters
 
    If not specified, the default value is ``4MiB``.
 
-   Use ``--filesize <value>`` where ``<value>`` is a number and a storage unit, using standard storage unit abbreviations.
+   Use ``--blocksize <value>`` where ``<value>`` is a number and a storage unit, using standard storage unit abbreviations.
 
 .. mc-cmd:: --serial
    :optional:
 
-   Applies to the :mc-cmd:`~mc support perf drive` and :mc-cmd:`~mc support perf net` commands.
+   Applies to the :mc-cmd:`~mc support perf drive` command.
 
    Run performance tests on drive(s) one by one.
 
 .. mc-cmd:: ALIAS
    :required:
 
-   Applies to the :mc-cmd:`~mc support perf drive`, :mc-cmd:`~mc support perf object`, :mc-cmd:`~mc support perf net`, and :mc-cmd:`~mc support perf client` commands.
+   Applies to every :mc:`mc support perf` command, including :mc-cmd:`~mc support perf site-replication`.
 
    The :ref:`alias <alias>` of the MinIO deployment.
 
 .. mc-cmd:: --duration
-   :required:
+   :optional:
 
-   Applies to the :mc-cmd:`~mc support perf client` command.
+   Applies to the :mc-cmd:`~mc support perf object`, :mc-cmd:`~mc support perf net`, :mc-cmd:`~mc support perf client` and :mc-cmd:`~mc support perf site-replication` commands.
 
-   Length of time in seconds to perform the test.
+   Length of time to perform the test, as a duration with a unit, such as ``10s`` or ``1m``.
+   A bare number is refused.
    Time cannot be `0` or negative.
+
+   If not specified, the default value is ``10s``.
        
 
 Global Flags
