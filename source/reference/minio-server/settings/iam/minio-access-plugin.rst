@@ -48,7 +48,7 @@ The examples here represent the minimum required setting.
 
       .. code-block:: shell
 
-         mc admin config set policy_plugin                     \
+         mc admin config set myminio policy_plugin                     \
             url="https://authzservice.example.net:8080/authz"  \
             [ARGUMENT=VALUE] ...
 

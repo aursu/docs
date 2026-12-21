@@ -91,7 +91,6 @@ Enable
    
       - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_URL`
       - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_INDEX`
-      - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_FORMAT`
 
    .. tab-item:: Configuration Setting
       
@@ -104,7 +103,6 @@ Enable
          
          - :mc-conf:`~notify_elasticsearch.url`
          - :mc-conf:`~notify_elasticsearch.index`
-         - :mc-conf:`~notify_elasticsearch.format`
          
          Specify additional optional arguments as a whitespace (``" "``)-delimited list.
       
@@ -166,7 +164,9 @@ Elasticsearch automatically creates the index if it does not exist.
 Format
 ~~~~~~
 
-*Required*
+*Optional*
+
+Defaults to ``namespace``.
 
 .. tab-set::
 
@@ -198,6 +198,8 @@ Username
 
 *Optional*
 
+Set together with the password: MinIO refuses one without the other.
+
 .. tab-set::
 
    .. tab-item:: Environment Variable
@@ -217,6 +219,8 @@ Password
 ~~~~~~~~
 
 *Optional*
+
+Set together with the username: MinIO refuses one without the other.
 
 .. tab-set::
 

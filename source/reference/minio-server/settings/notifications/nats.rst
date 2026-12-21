@@ -50,9 +50,11 @@ For example, the following commands set two distinct NATS service endpoints as `
       
          export MINIO_NOTIFY_NATS_ENABLE_PRIMARY="on"
          export MINIO_NOTIFY_NATS_ADDRESS_PRIMARY="nats-endpoint.example.net:4222"
+         export MINIO_NOTIFY_NATS_SUBJECT_PRIMARY="minioevents"
 
          export MINIO_NOTIFY_NATS_ENABLE_SECONDARY="on"
          export MINIO_NOTIFY_NATS_ADDRESS_SECONDARY="nats-endpoint.example.net:4222"
+         export MINIO_NOTIFY_NATS_SUBJECT_SECONDARY="minioevents"
 
       With these settings, :envvar:`MINIO_NOTIFY_NATS_ENABLE_PRIMARY <MINIO_NOTIFY_NATS_ENABLE>` indicates the environment variable is associated to an NATS service endpoint with ID of ``PRIMARY``.
 
@@ -237,8 +239,9 @@ User Credentials File
    .. tab-item:: Configuration Setting
       :sync: config
 
-      .. mc-conf:: notify_nats user_credentials
-         :delimiter: " "
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
 
 Specify the to the `user credentials file <https://docs.nats.io/using-nats/developer/connecting/creds>` to use to connect to the NATS service endpoint.
 
@@ -348,7 +351,8 @@ Streaming
       .. mc-conf:: notify_nats streaming
          :delimiter: " "
 
-Specify ``on`` to enable asynchronous publishing of events to the NATS service endpoint.
+Specify ``on`` to publish to a NATS Streaming (STAN) server, which requires the streaming cluster ID.
+NATS Streaming is deprecated: use JetStream.
 
 Streaming Async
 ~~~~~~~~~~~~~~~
@@ -554,8 +558,9 @@ NKey Seed
    .. tab-item:: Configuration Setting
       :sync: config
 
-      .. mc-conf:: notify_nats nkey_seed
-         :delimiter: " "
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
 
 The path to the NKey seed file MinIO uses to authenticate to the NATS server.
 
@@ -574,8 +579,9 @@ TLS Handshake First
    .. tab-item:: Configuration Setting
       :sync: config
 
-      .. mc-conf:: notify_nats tls_handshake_first
-         :delimiter: " "
+      .. include:: /includes/common-mc-admin-config.rst
+         :start-after: start-minio-settings-no-config-option
+         :end-before: end-minio-settings-no-config-option
 
 Specify ``on`` to start the TLS handshake before the NATS protocol exchange, for NATS servers configured with ``handshake_first``.
 

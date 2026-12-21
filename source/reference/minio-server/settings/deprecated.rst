@@ -39,7 +39,8 @@ They are listed here for historical reference only.
 
    .. warning::
 
-      If :envvar:`MINIO_SECRET_KEY` is unset, :mc:`minio` defaults to ``minioadmin``.
+      :envvar:`MINIO_ACCESS_KEY` and :envvar:`MINIO_SECRET_KEY` must be set together: setting only one stops the server.
+      With neither set, the :mc:`minio` binary defaults to ``minioadmin``; the MinIO container image does not start.
 
       **NEVER** use the default credentials in production environments.
       MinIO strongly recommends specifying a unique, long, and random :envvar:`MINIO_ACCESS_KEY` value for all environments.
@@ -54,7 +55,8 @@ They are listed here for historical reference only.
 
    .. warning::
 
-      If :envvar:`MINIO_ACCESS_KEY` is unset, :mc:`minio` defaults to ``minioadmin``.
+      :envvar:`MINIO_ACCESS_KEY` and :envvar:`MINIO_SECRET_KEY` must be set together: setting only one stops the server.
+      With neither set, the :mc:`minio` binary defaults to ``minioadmin``; the MinIO container image does not start.
 
       **NEVER** use the default credentials in production environments.
       MinIO strongly recommends specifying a unique, long, and random :envvar:`MINIO_ACCESS_KEY` value for all environments.

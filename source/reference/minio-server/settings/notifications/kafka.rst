@@ -402,7 +402,8 @@ Batch Size
       .. mc-conf:: notify_kafka batch_size
          :delimiter: " "
 
-Specify the integer value to use as the `batch size <https://kafka.apache.org/documentation/#producerconfigs_batch.size>`__ for sending records to Kafka.
+Specify the number of events MinIO groups into one batch for sending to Kafka (not Kafka's byte-based ``batch.size``).
+A value greater than ``1`` requires :envvar:`MINIO_NOTIFY_KAFKA_QUEUE_DIR`.
 
 .. versionchanged:: RELEASE.2023-12-02T10-51-33Z
 
@@ -546,4 +547,6 @@ Batch Commit Timeout
 
 The longest time MinIO collects events into a batch before it sends the batch, when :envvar:`MINIO_NOTIFY_KAFKA_BATCH_SIZE` is greater than ``1``.
 
-Defaults to ``0s``.
+It requires :envvar:`MINIO_NOTIFY_KAFKA_QUEUE_DIR` and a batch size greater than ``1``.
+
+Defaults to ``0s``, which means 30 seconds.

@@ -461,12 +461,12 @@ For example, the following commands set two distinct audit log webhook endpoints
          export MINIO_AUDIT_WEBHOOK_ENABLE_PRIMARY="on"
          export MINIO_AUDIT_WEBHOOK_AUTH_TOKEN_PRIMARY="TOKEN"
          export MINIO_AUDIT_WEBHOOK_ENDPOINT_PRIMARY="http://webhook-1.example.net"
-         export MINIO_AUDIT_WEBHOOK_CLIENT_CERT_SECONDARY="/tmp/cert.pem"
-         export MINIO_AUDIT_WEBHOOK_CLIENT_KEY_SECONDARY="/tmp/key.pem"
+         export MINIO_AUDIT_WEBHOOK_CLIENT_CERT_PRIMARY="/tmp/cert.pem"
+         export MINIO_AUDIT_WEBHOOK_CLIENT_KEY_PRIMARY="/tmp/key.pem"
       
          export MINIO_AUDIT_WEBHOOK_ENABLE_SECONDARY="on"
          export MINIO_AUDIT_WEBHOOK_AUTH_TOKEN_SECONDARY="TOKEN"
-         export MINIO_AUDIT_WEBHOOK_ENDPOINT_SECONDARY="http://webhook-1.example.net"
+         export MINIO_AUDIT_WEBHOOK_ENDPOINT_SECONDARY="http://webhook-2.example.net"
          export MINIO_AUDIT_WEBHOOK_CLIENT_CERT_SECONDARY="/tmp/cert.pem"
          export MINIO_AUDIT_WEBHOOK_CLIENT_KEY_SECONDARY="/tmp/key.pem"
 
@@ -846,7 +846,7 @@ Enable
    .. tab-item:: Configuration Setting
       
       There is not a configuration setting for this value.
-      Use the environment variable to disable a configured audit webhook target.
+      Use the environment variable to disable a configured Kafka audit target.
 
 Brokers
 +++++++
