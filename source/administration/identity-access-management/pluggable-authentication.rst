@@ -39,7 +39,6 @@ You can configure the MinIO Identity Management Plugin using the following envir
          # All other envvars are optional
          MINIO_IDENTITY_PLUGIN_AUTH_TOKEN="Bearer TOKEN"         
          MINIO_IDENTITY_PLUGIN_ROLE_ID="external-auth-provider"
-         MINIO_IDENTITY_PLUGIN_COMMENT="External Identity Management using PROVIDER"
 
    .. tab-item:: Configuration Settings
 
@@ -65,7 +64,7 @@ The login flow for an application is as follows:
 
    The request includes a token used by the configured external identity manager for authenticating the client.
 
-2. MinIO makes a POST call to the configured identity plugin URL using the token specified to the STS API.
+2. MinIO makes a POST call to the configured identity plugin URL, passing the token specified to the STS API as the ``token`` query parameter (``?token=TOKEN``) with an empty body.
 
 3. On successful authentication, the identity manager returns a ``200 OK`` response with an ``application/json`` content-type and body with the following structure:
 
@@ -86,7 +85,8 @@ The login flow for an application is as follows:
         - The owner of the requested credentials
 
       * - ``maxValiditySeconds``
-        - The maximum allowed expiry duration for the returned credentials
+        - The maximum allowed expiry duration for the returned credentials, from ``900`` (15 minutes) to ``31536000`` (365 days).
+          MinIO refuses a response with a value outside that range.
 
       * - ``claims``
         - A JSON string of ``"key": "value"`` pair claims associated with the requested credentials.

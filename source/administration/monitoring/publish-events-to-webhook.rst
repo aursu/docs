@@ -67,6 +67,7 @@ variables *or* by setting runtime configuration settings.
                set MINIO_NOTIFY_WEBHOOK_QUEUE_LIMIT_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_WEBHOOK_CLIENT_CERT_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_WEBHOOK_CLIENT_KEY_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_WEBHOOK_COMMENT_<IDENTIFIER>="<string>"
 
       .. cond:: not windows
 
@@ -80,16 +81,18 @@ variables *or* by setting runtime configuration settings.
                export MINIO_NOTIFY_WEBHOOK_QUEUE_LIMIT_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_WEBHOOK_CLIENT_CERT_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_WEBHOOK_CLIENT_KEY_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_WEBHOOK_COMMENT_<IDENTIFIER>="<string>"
 
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
         Webhook service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing Webhook service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_webhook <mc admin config get>` to
+        ``mc admin config get ALIAS notify_webhook`` to
         review the currently configured Webhook endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the URL of the Webhook service endpoint.
@@ -122,16 +125,18 @@ variables *or* by setting runtime configuration settings.
             queue_dir="<string>" \
             queue_limit="<string>" \
             client_cert="<string>" \
-            client_key="<string>"
+            client_key="<string>" \
+            comment="<string>"
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         Webhook service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing Webhook service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_webhook <mc admin config get>` to
+        ``mc admin config get ALIAS notify_webhook`` to
         review the currently configured Webhook endpoints on the MinIO deployment.
 
       - Replace ``ENDPOINT`` with the URL of the Webhook service endpoint.

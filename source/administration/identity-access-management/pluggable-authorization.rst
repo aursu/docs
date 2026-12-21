@@ -81,11 +81,9 @@ The following JSON resembles the request body sent as part of the POST to the co
          "account": "minio",
          "groups": null,
          "action": "s3:ListBucket",
+         "originalAction": "s3:ListBucket",
          "bucket": "test",
          "conditions": {
-            "Authorization": [
-            "AWS4-HMAC-SHA256 Credential=minio/20220507/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=62012db6c47d697620cf6c68f0f45f6e34894589a53ab1faf6dc94338468c78a"
-            ],
             "CurrentTime": [ "2022-05-07T18:31:41Z" ],
             "Delimiter": [ "/" ],
             "EpochTime": [
@@ -95,7 +93,6 @@ The following JSON resembles the request body sent as part of the POST to the co
             "Referer": [ "" ],
             "SecureTransport": [ "false" ],
             "SourceIp": [ "127.0.0.1" ],
-            "User-Agent": [ "MinIO (linux; amd64) minio-go/v7.0.24 mc/DEVELOPMENT.2022-04-20T23-07-53Z" ],
             "UserAgent": [ "MinIO (linux; amd64) minio-go/v7.0.24 mc/DEVELOPMENT.2022-04-20T23-07-53Z" ],
             "X-Amz-Content-Sha256": [ "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" ],
             "X-Amz-Date": [ "20220507T183141Z" ],

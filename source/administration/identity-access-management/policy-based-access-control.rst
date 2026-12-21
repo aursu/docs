@@ -239,6 +239,12 @@ The remaining subsections document actions for more advanced S3 operations:
    
    Controls access to the :s3-api:`DeleteObject <API_DeleteObject.html>` S3 API operation.
 
+   Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
+
+   .. code-block:: shell
+
+      s3:versionid
+
 .. policy-action:: s3:ForceDeleteObject
 
    Controls access to the :s3-api:`DeleteObject <API_DeleteObject.html>` S3 API operation with the ``x-minio-force-delete`` header, which removes every version of the object and every object under ``<object>/`` (``mc rm --force --purge``).
@@ -266,14 +272,28 @@ The remaining subsections document actions for more advanced S3 operations:
       s3:x-amz-server-side-encryption-customer-algorithm   
       s3:ExistingObjectTag/<key>   
       s3:versionid   
+      s3:x-amz-server-side-encryption-aws-kms-key-id
 
 .. policy-action:: s3:GetObjectAttributes
 
    Controls access to the :s3-api:`GetObjectAttributes <API_GetObjectAttributes.html>` S3 API operation.
 
+   Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
+
+   .. code-block:: shell
+
+      s3:ExistingObjectTag/<key>
+
 .. policy-action:: s3:GetObjectVersionAttributes
 
    Controls access to the :s3-api:`GetObjectAttributes <API_GetObjectAttributes.html>` S3 API operations on versioned objects.
+
+   Supports the following additional :ref:`condition keys <minio-policy-conditions>`:
+
+   .. code-block:: shell
+
+      s3:versionid
+      s3:ExistingObjectTag/<key>
 
 .. policy-action:: s3:RestoreObject
 
@@ -315,6 +335,7 @@ The remaining subsections document actions for more advanced S3 operations:
       s3:object-lock-legal-hold   
       s3:RequestObjectTagKeys
       s3:RequestObjectTag/<key>
+      s3:x-amz-server-side-encryption-aws-kms-key-id
 
 .. policy-action:: s3:PutObjectFanOut
 
@@ -380,6 +401,18 @@ Bucket Configuration
    
    Controls access to the :s3-api:`DeleteBucketPolicy <API_DeleteBucketPolicy.html>` S3 API operation.
 
+.. policy-action:: s3:GetBucketCors
+
+   Controls access to the :s3-api:`GetBucketCors <API_GetBucketCors.html>` S3 API operation.
+
+.. policy-action:: s3:PutBucketCors
+
+   Controls access to the :s3-api:`PutBucketCors <API_PutBucketCors.html>` S3 API operation.
+
+.. policy-action:: s3:DeleteBucketCors
+
+   Controls access to the :s3-api:`DeleteBucketCors <API_DeleteBucketCors.html>` S3 API operation.
+
 .. policy-action:: s3:GetBucketTagging
    
    Controls access to the :s3-api:`GetBucketTagging <API_GetBucketTagging.html>` S3 API operation.
@@ -435,7 +468,6 @@ Versioning and Retention
    .. code-block:: shell
 
       s3:versionid   
-      s3:ExistingObjectTag/<key>   
 
 
 .. policy-action:: s3:ListBucketVersions
@@ -536,6 +568,7 @@ Versioning and Retention
       s3:object-lock-retain-until-date   
       s3:object-lock-mode   
       s3:versionid   
+      s3:x-amz-server-side-encryption-aws-kms-key-id
 
 .. policy-action:: s3:GetObjectRetention
    
@@ -550,6 +583,7 @@ Versioning and Retention
       s3:x-amz-server-side-encryption   
       s3:x-amz-server-side-encryption-customer-algorithm   
       s3:versionid
+      s3:x-amz-server-side-encryption-aws-kms-key-id
 
 .. policy-action:: s3:GetObjectLegalHold
    
@@ -571,6 +605,7 @@ Versioning and Retention
       s3:x-amz-server-side-encryption-customer-algorithm   
       s3:object-lock-legal-hold   
       s3:versionid   
+      s3:x-amz-server-side-encryption-aws-kms-key-id
 
 .. policy-action:: s3:GetBucketObjectLockConfiguration
    
@@ -690,7 +725,7 @@ Bucket Replication
 
 .. policy-action:: s3:ResetBucketReplicationState
 
-   MinIO extension for resetting the replication state of a bucket for a remote target, as :mc:`mc replicate reset` does.
+   MinIO extension for resetting the replication state of a bucket for a remote target, as :mc:`mc replicate resync` does.
 
 .. _minio-policy-conditions:
 .. _minio-selected-conditional-actions:
@@ -712,7 +747,7 @@ MinIO supports the following condition keys for all supported
 - ``aws:SecureTransport``
 - ``aws:CurrentTime``
 - ``aws:EpochTime``
-- ``aws:PrincipalType``
+- ``aws:principaltype``
 - ``aws:userid``
 - ``aws:username``
 - ``aws:groups``
@@ -724,7 +759,7 @@ MinIO supports the following condition keys for all supported
 
 .. warning:: 
 
-   The ``aws:Referer``, ``aws:SourceIp``, and ``aws.UserAgent`` keys may be easily spoofed and therefore pose a potential security risk.
+   The ``aws:Referer``, ``aws:SourceIp``, and ``aws:UserAgent`` keys may be easily spoofed and therefore pose a potential security risk.
    MinIO recommends only using these condition keys to *deny* access as a secondary security measure.
    
    **Never** use these three keys to grant access by themselves.
@@ -1002,6 +1037,7 @@ services:
 .. policy-action:: admin:ForceUnlock
 
    Allows forcibly releasing namespace locks.
+   MinIO does not accept this action in a policy (``unsupported action``): only ``admin:*`` and the root user grant it.
 
 .. policy-action:: admin:ServiceFreeze
 
@@ -1010,6 +1046,7 @@ services:
 .. policy-action:: admin:InspectData
 
    Allows downloading raw object files from the drives with ``mc support inspect``.
+   MinIO does not accept this action in a policy (``unsupported action``): only ``admin:*`` and the root user grant it.
 
 .. policy-action:: admin:ExportIAM
 
@@ -1137,7 +1174,7 @@ MinIO supports the following conditions for use with defining policies for
 - ``aws:SecureTransport``
 - ``aws:CurrentTime``
 - ``aws:EpochTime``
-- ``aws:PrincipalType``
+- ``aws:principaltype``
 - ``aws:userid``
 - ``aws:username``
 - ``aws:groups``
@@ -1175,7 +1212,7 @@ The following table contains a list of recommended policy variables for use in a
    * - Variable
      - Description
 
-   * - :iam-docs:`aws:referrer <reference_policies_condition-keys.html#condition-keys-referer>`
+   * - :iam-docs:`aws:Referer <reference_policies_condition-keys.html#condition-keys-referer>`
      - The referrer in the HTTP header for the authenticated API call.
 
    * - :iam-docs:`aws:SourceIp <reference_policies_condition-keys.html#condition-keys-sourceip>`

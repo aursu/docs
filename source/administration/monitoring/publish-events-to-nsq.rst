@@ -51,7 +51,7 @@ You can configure a new NSQ service endpoint using either environment variables
       
       The following example code sets *all*  environment variables
       related to configuring an NSQ service endpoint. The minimum
-      *required* variables are
+      *required* variables are ``MINIO_NOTIFY_NSQ_ENABLE``,
       :envvar:`MINIO_NOTIFY_NSQ_NSQD_ADDRESS` and 
       :envvar:`MINIO_NOTIFY_NSQ_TOPIC`:
 
@@ -84,14 +84,15 @@ You can configure a new NSQ service endpoint using either environment variables
                export MINIO_NOTIFY_NSQ_COMMENT_<IDENTIFIER>="<string>"
 
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
-        TARGET service endpoint. Use the same ``<IDENTIFIER>`` value for all 
+        NSQ service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing NSQ service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_nsq <mc admin config get>` to
+        ``mc admin config get ALIAS notify_nsq`` to
         review the currently configured NSQ endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the hostname and port of the NSQ daemon.
@@ -129,12 +130,13 @@ You can configure a new NSQ service endpoint using either environment variables
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         NSQ service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing NSQ service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_nsq <mc admin config get>` to
+        ``mc admin config get ALIAS notify_nsq`` to
         review the currently configured NSQ endpoints on the MinIO deployment.
 
       - Replace ``ENDPOINT`` with the ``host:port`` address of the NSQ daemon.
@@ -165,7 +167,7 @@ target similar to the following:
 
 .. code-block:: shell
 
-   SQS ARNs: |ARN|
+   SQS ARNs: arn:minio:sqs::primary:nsq
 
 You must specify the ARN resource when configuring bucket notifications with the associated NSQ deployment as a target.
 

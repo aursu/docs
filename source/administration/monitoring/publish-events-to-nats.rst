@@ -50,7 +50,7 @@ You can configure a new NATS service endpoint using either environment variables
       The :mc:`minio server` process applies the specified settings on its next startup.
       
       The following example code sets *all*  environment variables related to configuring an NATS service endpoint. 
-      The minimum *required* variables are :envvar:`MINIO_NOTIFY_NATS_ADDRESS` and :envvar:`MINIO_NOTIFY_NATS_SUBJECT`:
+      The minimum *required* variables are ``MINIO_NOTIFY_NATS_ENABLE``, :envvar:`MINIO_NOTIFY_NATS_ADDRESS` and :envvar:`MINIO_NOTIFY_NATS_SUBJECT`:
 
       .. cond:: windows
       
@@ -65,6 +65,9 @@ You can configure a new NATS service endpoint using either environment variables
                set MINIO_NOTIFY_NATS_TOKEN_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_NATS_TLS_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_NATS_TLS_SKIP_VERIFY_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_NATS_TLS_HANDSHAKE_FIRST_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_NATS_NKEY_SEED_<IDENTIFIER>="<string>"
+               set MINIO_NOTIFY_NATS_USER_CREDENTIALS_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_NATS_PING_INTERVAL_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_NATS_QUEUE_DIR_<IDENTIFIER>="<string>"
                set MINIO_NOTIFY_NATS_QUEUE_LIMIT_<IDENTIFIER>="<string>"
@@ -87,6 +90,9 @@ You can configure a new NATS service endpoint using either environment variables
                export MINIO_NOTIFY_NATS_TOKEN_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_NATS_TLS_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_NATS_TLS_SKIP_VERIFY_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_NATS_TLS_HANDSHAKE_FIRST_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_NATS_NKEY_SEED_<IDENTIFIER>="<string>"
+               export MINIO_NOTIFY_NATS_USER_CREDENTIALS_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_NATS_PING_INTERVAL_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_NATS_QUEUE_DIR_<IDENTIFIER>="<string>"
                export MINIO_NOTIFY_NATS_QUEUE_LIMIT_<IDENTIFIER>="<string>"
@@ -98,10 +104,11 @@ You can configure a new NATS service endpoint using either environment variables
 
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the NATS service endpoint. 
         Use the same ``<IDENTIFIER>`` value for all environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing NATS service endpoint on the MinIO deployment, the new settings *override* any existing settings for that endpoint. 
-        Use :mc-cmd:`mc admin config get notify_nats <mc admin config get>` to review the currently configured NATS endpoints on the MinIO deployment.
+        Use ``mc admin config get ALIAS notify_nats`` to review the currently configured NATS endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the hostname and port of the NATS service endpoint.
         For example: ``nats-endpoint.example.com:4222``
@@ -143,10 +150,11 @@ You can configure a new NATS service endpoint using either environment variables
 
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the NATS service endpoint. 
-        The following examples in this procedure assume an identifier of ``PRIMARY``.
+        The following examples in this procedure assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing NATS service endpoint on the MinIO deployment, the new settings *override* any existing settings for that endpoint. 
-        Use :mc-cmd:`mc admin config get notify_nats <mc admin config get>` to review the currently configured NATS endpoints on the MinIO deployment.
+        Use ``mc admin config get ALIAS notify_nats`` to review the currently configured NATS endpoints on the MinIO deployment.
 
       - Replace ``ENDPOINT`` with the hostname and port of the NATS service endpoint.
         For example: ``nats-endpoint.example.com:4222``.
@@ -254,12 +262,12 @@ Use the :mc-cmd:`mc admin config get` command to list the currently configured N
 
 Replace ``ALIAS`` with the :ref:`alias <alias>` of the MinIO deployment.
 
-The command output resembles the following:
+The command output resembles the following. MinIO does not print the values of secrets such as ``password`` and ``token``:
 
 .. code-block:: shell
 
-   notify_nats:primary password="yoursecret" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming="off" jetstream="on"
-   notify_nats:secondary password="yoursecret" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming="off" jetstream="on"
+   notify_nats:primary password="" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming="off" jetstream="on"
+   notify_nats:secondary password="" subject="" address="nats-endpoint.example.com:4222"  token="" username="yourusername" ping_interval="0" queue_limit="0" tls="off" tls_skip_verify="off" queue_dir="" streaming="off" jetstream="on"
 
 The :mc-conf:`notify_nats` key is the top-level configuration key for an :ref:`minio-server-config-bucket-notification-nats`. 
 The :mc-conf:`address <notify_nats.address>` key specifies the NATS service endpoint for the given ``notify_nats`` key. 

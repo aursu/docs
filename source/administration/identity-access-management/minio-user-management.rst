@@ -114,8 +114,8 @@ environment.
 
    - :envvar:`MINIO_ACCESS_KEY` to the new access key.
    - :envvar:`MINIO_SECRET_KEY` to the new secret key.
-   - :envvar:`MINIO_ACCESS_KEY_OLD` to the old access key.
-   - :envvar:`MINIO_SECRET_KEY_OLD` to the old secret key.
+
+   ``MINIO_ACCESS_KEY_OLD`` and ``MINIO_SECRET_KEY_OLD`` are no longer read.
 
 User Management
 ---------------

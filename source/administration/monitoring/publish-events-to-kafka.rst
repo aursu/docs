@@ -123,12 +123,13 @@ You can configure a new Kafka service endpoint using either environment variable
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
         Kafka service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing Kafka service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_kafka <mc admin config get>` to
+        ``mc admin config get ALIAS notify_kafka`` to
         review the currently configured Kafka endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with a comma-separated list of Kafka brokers.
@@ -178,12 +179,13 @@ You can configure a new Kafka service endpoint using either environment variable
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         Kafka service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing Kafka service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_kafka <mc admin config get>` to
+        ``mc admin config get ALIAS notify_kafka`` to
         review the currently configured Kafka endpoints on the MinIO deployment.
 
       - Replace ``ENDPOINT`` with a comma separated list of Kafka brokers.

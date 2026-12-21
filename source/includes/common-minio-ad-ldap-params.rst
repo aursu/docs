@@ -41,6 +41,8 @@
       :start-after: start-minio-ad-ldap-user-dn-attributes
       :end-before: end-minio-ad-ldap-user-dn-attributes
 
+   This parameter corresponds with the :envvar:`MINIO_IDENTITY_LDAP_USER_DN_ATTRIBUTES` environment variable.
+
 .. mc-cmd:: user_dn_search_base_dn
    :required:
 
@@ -133,6 +135,8 @@
       :end-before: end-minio-ad-ldap-tls-skip-verify
 
    This parameter corresponds with the :envvar:`MINIO_IDENTITY_LDAP_TLS_SKIP_VERIFY` environment variable.
+
+The AD/LDAP login limits (``login_failure_delay``, ``login_max_failures``, ``login_lockout`` and the other ``login_*`` keys) are set the same way; see :ref:`minio-server-envvar-login-limits`.
 
 .. end-minio-ad-ldap-params
 

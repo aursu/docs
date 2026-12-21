@@ -56,7 +56,8 @@ You can configure a new Redis service endpoint using either environment variable
       - :envvar:`MINIO_NOTIFY_REDIS_ENABLE` 
       - :envvar:`MINIO_NOTIFY_REDIS_ADDRESS`
       - :envvar:`MINIO_NOTIFY_REDIS_KEY` 
-      - :envvar:`MINIO_NOTIFY_REDIS_FORMAT`
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. cond:: windows
       
@@ -89,14 +90,15 @@ You can configure a new Redis service endpoint using either environment variable
                export MINIO_NOTIFY_REDIS_COMMENT_<IDENTIFIER>="<string>"
 
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
-        TARGET service endpoint. Use the same ``<IDENTIFIER>`` value for all 
+        Redis service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing Redis service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_redis <mc admin config get>` to
+        ``mc admin config get ALIAS notify_redis`` to
         review the currently configured Redis endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the hostname and port of the Redis service endpoint.
@@ -120,7 +122,8 @@ You can configure a new Redis service endpoint using either environment variable
 
       - :mc-conf:`notify_redis address <notify_redis.address>`
       - :mc-conf:`notify_redis key <notify_redis.key>`
-      - :mc-conf:`notify_redis format <notify_redis.format>`
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. code-block:: shell
          :class: copyable
@@ -137,12 +140,13 @@ You can configure a new Redis service endpoint using either environment variable
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         Redis service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing Redis service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_redis <mc admin config get>` to
+        ``mc admin config get ALIAS notify_redis`` to
         review the currently configured Redis endpoints on the MinIO deployment.
 
       - Replace ``ENDPOINT`` with the hostname and port of the Redis service endpoint.

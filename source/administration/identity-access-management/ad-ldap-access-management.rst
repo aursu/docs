@@ -63,8 +63,8 @@ Use either of the following methods to create a new access key:
 - Log into the :ref:`MinIO Console <minio-console>` using the AD/LDAP-managed user credentials.
   Select :guilabel:`Access Keys` followed by :guilabel:`Create access key`.
 
-- Use the :mc:`mc admin user svcacct add` command to create the access keys.
-  Specify the user Distinguished Name as the username to which to associate the access keys.
+- Use the :mc:`mc idp ldap accesskey create` command to create the access keys.
+  Name the AD/LDAP user by the login username, not the Distinguished Name: MinIO looks the user up with the user search filter and refuses a DN, except for the user's own keys.
 
 
 Mapping Policies to User DN
