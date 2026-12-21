@@ -45,7 +45,7 @@ MinIO supports the following upgrade paths for older versions of the MinIO Opera
 To upgrade the Operator from version 4.5.7 or earlier, you must first upgrade to version 4.5.8, then upgrade to 5.0.15.
 Depending on your current version, you may need to do one or more intermediate upgrades to reach v4.5.8.
 
-After upgrading to 5.0.15, see :ref:`minio-k8s-upgrade-minio-operator` to upgrade to the latest version.
+After upgrading to 5.0.15, upgrade to upstream Operator 7.1.1, then follow the fork's :ref:`minio-k8s-upgrade-minio-operator`: it replaces only upstream Operators v6.0.x, v7.0.x and v7.1.x.
 
 .. _minio-k8s-upgrade-minio-operator-to-5.0.15:
 
@@ -71,7 +71,7 @@ The following changes apply for Operator v5.0.0 or later:
 - The ``.spec.s3`` field is replaced by the ``.spec.features`` field.
 - The ``.spec.credsSecret`` field is replaced by the ``.spec.configuration`` field.
 
-  The ``.spec.credsSecret`` should hold all the environment variables for the MinIO deployment that contain sensitive information and should not show in ``.spec.env``.
+  The ``.spec.configuration`` secret should hold all the environment variables for the MinIO deployment that contain sensitive information and should not show in ``.spec.env``.
   This change impacts the Tenant :abbr:`CRD (CustomResourceDefinition)` and only impacts users editing a tenant YAML directly, such as through Helm or Kustomize.
 - Both the **Log Search API** (``.spec.log``) and **Prometheus** (``.spec.prometheus``) deployments have been removed.
   However, existing deployments are left running as standalone deployments / statefulsets with no connection to the Tenant CR.
@@ -137,7 +137,7 @@ The following steps back up the existing yaml files, perform some clean up, and 
       - name: MINIO_PROMETHEUS_JOB_ID
         value: minio-job
       - name: MINIO_PROMETHEUS_URL
-        value: http://<TENANT_NAME>-prometheus-hl-svc:9001
+        value: http://<TENANT_NAME>-prometheus-hl-svc:9090
 
    - Replace ``<TENANT_NAME>`` in the ``name`` or ``value`` lines with the name of your tenant.
 
@@ -274,7 +274,7 @@ Procedure
          .. code-block:: shell
             :class: copyable
 
-            kubectl get pod -l 'name=minio-operator' -n minio-operator -o json | jq '.items[0].spec.containers'
+            kubectl get pod -l 'app.kubernetes.io/name=operator' -n minio-operator -o json | jq '.items[0].spec.containers'
 
          The output resembles the following:
 
@@ -317,20 +317,22 @@ Procedure
 
             NAME                            CHART VERSION   APP VERSION     DESCRIPTION
             minio-operator/minio-operator   4.3.7           v4.3.7          A Helm chart for MinIO Operator
-            minio-operator/operator         7.1.1          v7.1.1         A Helm chart for MinIO Operator
-            minio-operator/tenant           7.1.1          v7.1.1         A Helm chart for MinIO Operator
+            minio-operator/operator         7.1.1           v7.1.1          A Helm chart for MinIO Operator
+            minio-operator/tenant           7.1.1           v7.1.1          A Helm chart for MinIO Operator
+
+         The repository's latest chart is newer than 5.0.15: pin the version in the next step.
 
          The ``minio-operator/minio-operator`` is a legacy chart and should **not** be installed under normal circumstances.
 
       #. Run ``helm upgrade``
 
-         Helm uses the latest chart to upgrade the MinIO Operator:
+         Upgrade the MinIO Operator to chart 5.0.15:
 
          .. code-block:: shell
             :class: copyable
 
             helm upgrade -n minio-operator \
-              operator minio-operator/operator
+              operator minio-operator/operator --version 5.0.15
 
          If you installed the MinIO Operator to a different namespace, specify that in the ``-n`` argument.
 
@@ -345,7 +347,7 @@ Procedure
          .. code-block:: shell
             :class: copyable
 
-            kubectl get pod -l 'name=minio-operator' -n minio-operator -o json | jq '.items[0].spec.containers'
+            kubectl get pod -l 'app.kubernetes.io/name=operator' -n minio-operator -o json | jq '.items[0].spec.containers'
 
 
 .. _minio-k8s-upgrade-minio-operator-to-4.5.8:
@@ -442,9 +444,9 @@ Procedure
 ~~~~~~~~~
 
 This procedure covers the necessary steps to upgrade a MinIO Operator deployment running any release from 4.0.0 through 4.2.2 to 4.2.3.
-You can then perform :ref:`minio-k8s-upgrade-minio-operator-procedure` to complete the upgrade to 7.1.1.
+You can then perform :ref:`minio-k8s-upgrade-minio-operator-to-4.5.8` and continue from there.
 
-There is no direct upgrade path for 4.0.0 - 4.2.2 installations to 7.1.1.
+There is no direct upgrade path for 4.0.0 - 4.2.2 installations to a later release.
 
 1. *(Optional)* Update each MinIO Tenant to the latest stable MinIO Version.
 
@@ -496,7 +498,7 @@ There is no direct upgrade path for 4.0.0 - 4.2.2 installations to 7.1.1.
    .. code-block:: shell
       :class: copyable
 
-      wget https://github.com/minio/operator/releases/download/v4.2.3/kubectl-minio_4.2.3_linux_amd64 -o kubectl-minio_4.2.3
+      wget https://github.com/minio/operator/releases/download/v4.2.3/kubectl-minio_4.2.3_linux_amd64 -O kubectl-minio_4.2.3
       chmod +x kubectl-minio_4.2.3
       ./kubectl-minio_4.2.3 init
 
@@ -512,9 +514,9 @@ There is no direct upgrade path for 4.0.0 - 4.2.2 installations to 7.1.1.
       kubectl get all -n minio-operator
       kubectl get pods -l "v1.min.io/tenant" --all-namespaces
 
-#. Upgrade to 7.1.1
+#. Upgrade to 4.5.8
 
-   Follow the :ref:`minio-k8s-upgrade-minio-operator-procedure` procedure to upgrade to the latest stable Operator version.
+   Follow the :ref:`minio-k8s-upgrade-minio-operator-to-4.5.8` procedure, then upgrade to 5.0.15.
 
 Upgrade MinIO Operator 3.0.0 through 3.0.29 to 4.2.2
 ----------------------------------------------------
@@ -532,9 +534,9 @@ Procedure
 ~~~~~~~~~
 
 This procedure covers the necessary steps to upgrade a MinIO Operator deployment running any release from 3.0.0 through 3.2.9 to 4.2.2.
-You can then perform :ref:`minio-k8s-upgrade-minio-operator-4.2.2-procedure`, followed by :ref:`minio-k8s-upgrade-minio-operator-procedure`.
+You can then perform :ref:`minio-k8s-upgrade-minio-operator-4.2.2-procedure`, followed by :ref:`minio-k8s-upgrade-minio-operator-to-4.5.8`.
 
-There is no direct upgrade path from a 3.X.X series installation to 7.1.1.
+There is no direct upgrade path from a 3.X.X series installation to a later release.
 
 1. (Optional) Update each MinIO Tenant to the latest stable MinIO Version.
 
@@ -569,36 +571,36 @@ There is no direct upgrade path from a 3.X.X series installation to 7.1.1.
         name: "zone-0"
         volumesPerServer: 4
         volumeClaimTemplate:
-           metadata:
-           name: data
-           spec:
-           accessModes:
+          metadata:
+            name: data
+          spec:
+            accessModes:
               - ReadWriteOnce
-           resources:
+            resources:
               requests:
-                 storage: 1Ti
+                storage: 1Ti
         securityContext:
-           runAsUser: 0
-           runAsGroup: 0
-           runAsNonRoot: false
-           fsGroup: 0
+          runAsUser: 0
+          runAsGroup: 0
+          runAsNonRoot: false
+          fsGroup: 0
       - servers: 4
         name: "zone-1"
         volumesPerServer: 4
         volumeClaimTemplate:
-           metadata:
-           name: data
-           spec:
-           accessModes:
+          metadata:
+            name: data
+          spec:
+            accessModes:
               - ReadWriteOnce
-           resources:
+            resources:
               requests:
-                 storage: 1Ti
+                storage: 1Ti
         securityContext:
-           runAsUser: 0
-           runAsGroup: 0
-           runAsNonRoot: false
-           fsGroup: 0
+          runAsUser: 0
+          runAsGroup: 0
+          runAsNonRoot: false
+          fsGroup: 0
 
    You can use the following command to edit the tenant and apply the changes:
 
@@ -615,7 +617,7 @@ There is no direct upgrade path from a 3.X.X series installation to 7.1.1.
    .. code-block:: shell
       :class: copyable
 
-      wget https://github.com/minio/operator/releases/download/v4.2.3/kubectl-minio_4.2.2_linux_amd64 -o kubectl-minio_4.2.2
+      wget https://github.com/minio/operator/releases/download/v4.2.2/kubectl-minio_4.2.2_linux_amd64 -O kubectl-minio_4.2.2
       chmod +x kubectl-minio_4.2.2
 
       ./kubectl-minio_4.2.2 init
@@ -636,4 +638,4 @@ There is no direct upgrade path from a 3.X.X series installation to 7.1.1.
 #. Upgrade to 4.2.3
 
    Follow the :ref:`minio-k8s-upgrade-minio-operator-4.2.2-procedure` procedure to upgrade to Operator 4.2.3.
-   You can then upgrade to 7.1.1.
+   You can then upgrade to 4.5.8.

@@ -34,13 +34,13 @@ You can install the MinIO plugin using either the Kubernetes Krew plugin manager
       You can download the MinIO ``kubectl`` plugin to your local system path.
       The ``kubectl`` CLI automatically discovers and runs compatible plugins.
 
-      The following code downloads the most recent version of the MinIO Kubernetes plugin and installs it to the system path:
+      The following code downloads the MinIO Kubernetes plugin 4.5.8 and installs it to the system path:
 
       .. code-block:: shell
          :substitutions:
          :class: copyable
 
-         curl https://github.com/minio/operator/releases/download/v4.5.8/kubectl-minio_4.5.8_linux_amd64 -o kubectl-minio
+         curl -fL https://github.com/minio/operator/releases/download/v4.5.8/kubectl-minio_4.5.8_linux_amd64 -o kubectl-minio
          chmod +x kubectl-minio
          mv kubectl-minio /usr/local/bin/
 
@@ -60,7 +60,7 @@ You can install the MinIO plugin using either the Kubernetes Krew plugin manager
       You can download the MinIO ``kubectl`` plugin to your local system path.
       The ``kubectl`` CLI automatically discovers and runs compatible plugins.
 
-      The following PowerShell command downloads the most recent version of the MinIO Kubernetes plugin and installs it to the system path:
+      The following PowerShell command downloads the MinIO Kubernetes plugin 4.5.8 and installs it to the system path:
 
       .. code-block:: powershell
          :substitutions:
