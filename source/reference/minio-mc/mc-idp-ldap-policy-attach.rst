@@ -43,11 +43,11 @@ The :mc:`mc idp ldap policy attach` command attaches one or more polices to an e
          :class: copyable
 
          mc [GLOBALFLAGS] idp ldap policy attach             \
-                                          POLICYNAME         \
-                                          [POLICY2] ...      \
                                           ALIAS              \
-                                          [--user=`USER`]    \
-                                          [--group=`GROUP`]
+                                          POLICYNAME         \
+                                          [POLICY2 ...]      \
+                                          [--user=USER]      \
+                                          [--group=GROUP]
 
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment to configure for AD/LDAP integration.

@@ -109,14 +109,14 @@ Each of the following tabs contains a provider-specific example:
       .. code-block:: shell
          :class: copyable
 
-         mc alias set myS3 https://s3.{your-region-code}.amazonaws.com/endpoint ACCESS_KEY SECRET_KEY
+         mc alias set myS3 https://s3.{your-region-code}.amazonaws.com ACCESS_KEY SECRET_KEY
 
    .. tab-item:: Google Cloud Storage
 
       .. code-block:: shell
          :class: copyable
 
-         mc alias set myGCS https://storage.googleapis.com/endpoint ACCESS_KEY SECRET_KEY
+         mc alias set myGCS https://storage.googleapis.com ACCESS_KEY SECRET_KEY
 
 3) Test the Connection
 ~~~~~~~~~~~~~~~~~~~~~~

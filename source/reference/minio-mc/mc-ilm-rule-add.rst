@@ -72,7 +72,7 @@ The command supports adding both :ref:`Transition (Tiering) <minio-lifecycle-man
                           [--noncurrent-expire-newer "integer"]      \
                           [--noncurrent-transition-days "integer"]   \
                           [--noncurrent-transition-tier "string"]    \
-                          [--site-gt "string"]                       \
+                          [--size-gt "string"]                       \
                           [--size-lt "string"]                       \
                           ALIAS
 

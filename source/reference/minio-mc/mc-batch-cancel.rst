@@ -67,7 +67,8 @@ Parameters
 .. mc-cmd:: --id
    :optional:
 
-   The ID of the job to cancel, in place of the ``JOBID`` argument.
+   Accepted but not used: the command requires the ``JOBID`` argument and ignores ``--id``.
+   Passing ``--id`` in place of ``JOBID`` stops with a usage error.
 
 
    

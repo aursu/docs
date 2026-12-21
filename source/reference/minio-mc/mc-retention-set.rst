@@ -207,15 +207,14 @@ Examples
 Set Default Bucket Retention Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc:`mc retention set` with the
-:mc-cmd:`~mc retention set --recursive` and
+Use :mc:`mc retention set` with
 :mc-cmd:`~mc retention set --default` to set the default bucket
-retention settings.
+retention settings. ``--default`` cannot be combined with ``--recursive``.
 
 .. code-block:: shell
    :class: copyable
 
-   mc retention set  --recursive --default MODE DURATION ALIAS/PATH
+   mc retention set --default MODE DURATION ALIAS/PATH
 
 - Replace :mc-cmd:`MODE <mc retention set MODE>` with the retention mode to
   enable. MinIO supports the AWS S3 retention modes ``governance`` and

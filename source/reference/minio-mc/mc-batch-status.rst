@@ -46,8 +46,7 @@ The :mc:`mc batch status` command outputs summaries of job events on a MinIO ser
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] batch list TARGET           \
-                                     ["JOBID"]
+         mc [GLOBALFLAGS] batch status TARGET JOBID
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
@@ -62,12 +61,10 @@ Parameters
    The :ref:`alias <alias>` for which to display batch job statuses. 
 
 .. mc-cmd:: JOBID
-   :optional:
+   :required:
 
    The unique identifier of a job to summarize.
    To find the ID of a job, use :mc:`mc batch list`.
-   
-   If not specified, the command returns a summary for the current active batch job.
 
 Global Flags
 ~~~~~~~~~~~~

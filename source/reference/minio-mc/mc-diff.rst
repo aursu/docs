@@ -28,14 +28,14 @@ objects.
 
    .. tab-item:: EXAMPLE
 
-      The following command computes the difference between an object on
-      a local filesystem and an object in the ``mydata`` bucket on the
-      ``myminio`` MinIO deployment:
+      The following command computes the difference between the local
+      ``~/mydata`` directory and the ``mydata`` bucket on the ``myminio``
+      MinIO deployment:
 
       .. code-block:: shell
          :class: copyable
 
-         mc diff ~/mydata/myobject.txt myminio/mydata/myobject.txt
+         mc diff ~/mydata myminio/mydata
 
    .. tab-item:: SYNTAX
 
@@ -55,43 +55,29 @@ Parameters
 
 .. mc-cmd:: SOURCE
 
-   *Required* The object to compare to the ``TARGET``.
+   *Required* The directory, bucket or bucket prefix to compare to the ``TARGET``.
+   :mc:`mc diff` compares folders only: an object or a file path stops with
+   ``is not a folder``.
 
-   For an object from MinIO,
-   specify the :mc:`alias <mc alias>` and the full path to that 
-   object (e.g. bucket and path to object). For example:
-
-   .. code-block:: none
-
-      mc diff myminio/mybucket/object.txt ~/mydata/object.txt
-
-
-   For an object from a local filesystem, specify the full
-   path to that object. For example:
+   For a MinIO bucket or prefix, specify the :mc:`alias <mc alias>` and the
+   path. For example:
 
    .. code-block:: none
 
-      mc diff ~/mydata/object.txt myminio/mybucket/object.txt
+      mc diff myminio/mybucket ~/mydata
+
+   For a local directory, specify its path. For example:
+
+   .. code-block:: none
+
+      mc diff ~/mydata myminio/mybucket
 
 .. mc-cmd:: TARGET
 
-   *Required* The object to compare to the ``SOURCE``.
+   *Required* The directory, bucket or bucket prefix to compare to the ``SOURCE``.
 
-   For an object from MinIO,
-   specify the :mc:`alias <mc alias>` and the full path to that 
-   object (e.g. bucket and path to object). For example:
-
-   .. code-block:: none
-
-      mc diff myminio/mybucket/object.txt ~/mydata/object.txt
-
-
-   For an object from a local filesystem, specify the full
-   path to that object. For example:
-
-   .. code-block:: none
-
-      mc diff ~/mydata/object.txt myminio/mybucket/object.txt
+   For a MinIO bucket or prefix, specify the :mc:`alias <mc alias>` and the
+   path. For a local directory, specify its path.
 
 Global Flags
 ~~~~~~~~~~~~

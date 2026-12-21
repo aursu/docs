@@ -36,7 +36,7 @@ The alias :mc:`mc event list` has equivalent functionality to :mc:`mc event ls`.
       .. code-block:: shell
          :class: copyable
 
-         mc event ls myminio myminio/mydata arn:aws:sqs::primary:target
+         mc event ls myminio/mydata arn:aws:sqs::primary:target
 
    .. tab-item:: SYNTAX
 
@@ -45,16 +45,11 @@ The alias :mc:`mc event list` has equivalent functionality to :mc:`mc event ls`.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS]
+         mc [GLOBALFLAGS] event ls ALIAS [ARN]
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax
          :end-before: end-minio-syntax
-
-
-.. code-block:: shell
-
-   mc [GLOBALFLAGS] event ls [FLAGS] ALIAS ARN
 
 Parameters
 ~~~~~~~~~~
@@ -70,7 +65,7 @@ Parameters
       mc event ls myminio/mybucket ARN...
 
 .. mc-cmd:: ARN
-   :required:
+   :optional:
 
    The :aws-docs:`Amazon Resource Name (ARN) <IAM/latest/UserGuide/reference-arns.html>` of the bucket resource.
 

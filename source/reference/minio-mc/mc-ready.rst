@@ -99,7 +99,7 @@ The following command checks that a deployment has sufficient drives available f
 .. code-block:: shell
    :class: copyable
 
-   mc read myminio --cluster-read
+   mc ready myminio --cluster-read
 
 Check if a cluster is down for maintenance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

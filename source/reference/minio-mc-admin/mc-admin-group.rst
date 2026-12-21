@@ -279,16 +279,20 @@ Syntax
 .. mc-cmd:: rm, remove
    :fullpath:
 
-   Removes a group on the target MinIO deployment. Removing a group does *not*
-   remove any users with membership in the group. Use 
-   :mc-cmd:`mc admin user rm` to remove users from a group. 
+   Removes a group, or removes users from a group, on the target MinIO deployment.
+   With ``MEMBERS``, the command removes those users from the group and keeps the group.
+   Without ``MEMBERS``, it removes the group. Removing a group does *not* remove
+   any users with membership in the group.
+
+   Do not use :mc-cmd:`mc admin user rm` to take a user out of a group:
+   it deletes the user account.
    
    The command has the following syntax:
 
    .. code-block:: shell
       :class: copyable
 
-      mc admin group rm TARGET GROUPNAME
+      mc admin group rm TARGET GROUPNAME [MEMBERS...]
 
    The command accepts the following arguments:
 
@@ -299,7 +303,13 @@ Syntax
 
    .. mc-cmd:: GROUPNAME
 
-      The name of the group to remove.
+      The name of the group to remove, or to remove users from.
+
+   .. mc-cmd:: MEMBERS
+      :optional:
+
+      One or more users to remove from the group.
+      Omit to remove the group.
 
 .. mc-cmd:: enable
    :fullpath:

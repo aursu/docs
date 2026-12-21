@@ -43,11 +43,11 @@ The :mc:`mc idp ldap policy detach` command detaches one or more polices from an
          :class: copyable
 
          mc [GLOBALFLAGS] idp ldap policy detach             \
-                                          POLICYNAME         \
-                                          [POLICY2] ...      \
                                           ALIAS              \
-                                          [--user=`USER`]    \
-                                          [--group=`GROUP`]
+                                          POLICYNAME         \
+                                          [POLICY2 ...]      \
+                                          [--user=USER]      \
+                                          [--group=GROUP]
 
 
       - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment to configure for AD/LDAP integration.

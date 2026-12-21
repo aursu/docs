@@ -45,7 +45,7 @@ and perform actions consistent with the specified policy without
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] policy links   \
+         mc [GLOBALFLAGS] anonymous links \
                           [--recursive]  \
                           ALIAS
 
