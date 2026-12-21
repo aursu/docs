@@ -75,13 +75,6 @@ Each Tenant pod runs three containers:
 
 The tenant utilizes Persistent Volume Claims to talk to the Persistent Volumes that store the objects.
 
-.. Image references Console pods, need to fix this up
-
-.. .. image:: /images/k8s/OperatorsComponent-Diagram.png
-..    :width: 600px
-..    :alt: A diagram of the namespaces and pods used by or maintained by the MinIO Operator.
-..    :align: center
-
 .. _minio-operator-prerequisites:
 
 Prerequisites

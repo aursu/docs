@@ -44,8 +44,6 @@ The following procedure uses ``kubectl -k`` to install the Operator from the ``r
    You can modify your Operator deployment by applying kubectl patches.
    You can find examples for common configurations in the `Operator GitHub repository <https://github.com/aursu/operator/tree/master/examples/kustomization>`__.
 
-   .. _minio-k8s-deploy-operator-access-console:
-
 #. Verify the Operator installation
 
    Check the contents of the specified namespace (``minio-operator``) to ensure all pods and services have started successfully.
