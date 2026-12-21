@@ -126,7 +126,7 @@ Syntax
 
          .. code-block:: shell
 
-            mc [GLOBALFLAGS] admin rebalance ALIAS
+            mc [GLOBALFLAGS] admin rebalance status ALIAS
       
          - Replace ALIAS with the :ref:`alias <alias>` of the MinIO deployment.
 

@@ -48,7 +48,7 @@ use the :mc-cmd:`mc anonymous get-json` command.
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] policy get ALIAS
+         mc [GLOBALFLAGS] anonymous get ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

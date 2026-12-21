@@ -101,7 +101,8 @@ Parameters
    ``12h34m56s`` for an expiry of 12 hours, 34 minutes, and 56 seconds
    after URL generation.
 
-   Defaults to ``168h`` or 168 hours (7 days).
+   Defaults to ``168h`` or 168 hours (7 days), which is also the maximum.
+   The minimum is ``1s``. The ``d`` unit is not accepted.
 
 .. mc-cmd:: --recursive, r
    :optional:
@@ -150,8 +151,8 @@ Generate a URL to Download Object(s)
         object on the MinIO deployment.
 
       - Replace :mc-cmd:`DURATION <mc share download --expire>` with the duration
-        after which the URL expires. For example, to set a 30 day expiry, 
-        specify ``30d``.
+        after which the URL expires, at most ``168h`` (7 days). For example,
+        specify ``120h`` for 5 days. The ``d`` unit is not accepted.
 
    .. tab-item:: Get Object(s) in a Bucket
 
@@ -172,8 +173,8 @@ Generate a URL to Download Object(s)
         bucket or bucket prefix on the MinIO deployment.
 
       - Replace :mc-cmd:`DURATION <mc share download --expire>` with the duration
-        after which the URL expires. For example, to set a 30 day expiry, 
-        specify ``30d``.
+        after which the URL expires, at most ``168h`` (7 days). For example,
+        specify ``120h`` for 5 days. The ``d`` unit is not accepted.
 
 Behavior
 --------

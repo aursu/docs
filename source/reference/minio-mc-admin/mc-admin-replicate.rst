@@ -302,12 +302,12 @@ Syntax
 
          .. code-block:: shell
             
-            mc [GLOBALFLAGS] admin rm          \
-                                   TARGET      \
-                                   ALIAS1      \
-                                   [ALIAS2...] \
-                                   --all       \
+            mc [GLOBALFLAGS] admin replicate rm                \
+                                   TARGET                  \
+                                   (ALIAS1 [ALIAS2...] | --all) \
                                    --force
+
+         Specify either one or more ``ALIAS`` or ``--all``, not both.
 
    .. mc-cmd:: TARGET
       :required:

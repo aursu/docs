@@ -52,7 +52,7 @@ The command has the following syntax:
       .. code-block:: shell
          :class: copyable
 
-         mc ilm tier ls TARGET TIER_NAME 
+         mc ilm tier ls TARGET
 
 Parameters
 ~~~~~~~~~~

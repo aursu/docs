@@ -45,7 +45,7 @@ and perform actions consistent with the specified policy without
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] ALIAS
+         mc [GLOBALFLAGS] anonymous list ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

@@ -87,7 +87,7 @@ Use :mc-cmd:`mc admin trace` to monitor long operations:
 .. code-block:: shell
    :class: copyable
 
-   mc admin trace --filter-duration --filter-size 5ms ALIAS
+   mc admin trace --response-duration 5ms ALIAS
 
 - Replace :mc-cmd:`ALIAS <mc admin trace TARGET>` with the :mc-cmd:`alias <mc alias>` of the MinIO deployment.
 

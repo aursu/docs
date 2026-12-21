@@ -47,7 +47,7 @@ For more information on how MinIO performs ``DELETE`` actions on objects, see :r
       .. code-block:: shell
          :class: copyable
 
-         mc rm --recursive myminio/mydata
+         mc rm --recursive --force myminio/mydata
 
    .. tab-item:: SYNTAX
 
@@ -329,7 +329,7 @@ effectively "rolls back" the object to its state at that time.
 .. code-block:: shell
    :class: moveable
 
-   mc rm ALIAS/PATH --versions --newer-than DURATION
+   mc rm --versions --force --newer-than DURATION ALIAS/PATH
 
 - Replace :mc-cmd:`ALIAS <mc rm ALIAS>` with the :mc:`alias <mc alias>` of
   a configured S3-compatible service.

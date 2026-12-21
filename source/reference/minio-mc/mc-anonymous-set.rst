@@ -57,7 +57,7 @@ To set anonymous bucket policies using an IAM
       .. code-block:: shell
          :class: copyable
 
-         mc [GLOBALFLAGS] policy set PERMISSION ALIAS
+         mc [GLOBALFLAGS] anonymous set PERMISSION ALIAS
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

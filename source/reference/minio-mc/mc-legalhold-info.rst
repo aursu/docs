@@ -119,7 +119,7 @@ status of the contents of a bucket:
 .. code-block:: shell
    :class: copyable
 
-   mc legalhold clear [--recursive] ALIAS/PATH
+   mc legalhold info [--recursive] ALIAS/PATH
 
 - Replace :mc-cmd:`ALIAS <mc legalhold info ALIAS>` with the 
   :ref:`alias <alias>` of the S3-compatible host.

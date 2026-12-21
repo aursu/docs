@@ -223,8 +223,8 @@ Parameters
 
    The duration of the :ref:`WORM retention mode <minio-object-locking-retention-modes>` to apply to the copied object(s).
 
-   Specify the duration as a string in ``#d#hh#mm#ss`` format. 
-   For example: ``--retention-duration "1d2hh3mm4ss"``.
+   Specify the duration as a whole number of days (``#d``) or years (``#y``).
+   For example: ``--retention-duration "30d"`` or ``--retention-duration "1y"``.
 
    Requires specifying :mc-cmd:`~mc cp --retention-mode`.
 

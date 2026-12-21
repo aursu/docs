@@ -45,7 +45,7 @@ The command has the following syntax:
       .. code-block:: shell
          :class: copyable
 
-         mc ilm tier add TARGET TIER_NAME 
+         mc ilm tier check TARGET TIER_NAME
 
       .. include:: /includes/common-minio-mc.rst
          :start-after: start-minio-syntax

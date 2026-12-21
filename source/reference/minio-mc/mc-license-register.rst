@@ -126,7 +126,7 @@ Register a new MinIO deployment at alias ``minio5`` on SUBNET, using the license
 .. code-block:: shell
    :class: copyable
 
-   mc license register minio5 /path/to/minio.license
+   mc license register minio5 --license /path/to/minio.license
 
 If not already downloaded, you can download the license file from SUBNET.
 

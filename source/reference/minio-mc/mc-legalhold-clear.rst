@@ -110,12 +110,12 @@ Global Flags
 Examples
 --------
 
-Retrieve the Legal Hold Status Objects
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Clear the Legal Hold of Objects
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc:`mc legalhold clear` to retrieve the legal hold status of an object.
-Include :mc-cmd:`~mc legalhold clear --recursive` to return the legal hold
-status of the contents of a bucket:
+Use :mc:`mc legalhold clear` to clear the legal hold of an object.
+Include :mc-cmd:`~mc legalhold clear --recursive` to clear the legal hold
+of the contents of a bucket or bucket prefix:
 
 .. code-block:: shell
    :class: copyable

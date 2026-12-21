@@ -141,6 +141,12 @@ Parameters
 
    Trace calls with response duration greater than the specified value.
 
+   .. note::
+
+      In ``mc`` RELEASE.2026-12-21T10-46-56Z.aursu.10 this flag is declared as a switch and takes no value:
+      ``mc admin scanner trace --response-duration 5ms ALIAS`` stops with a usage error.
+      Use ``mc admin trace --call scanner --response-duration 5ms ALIAS`` instead.
+
 .. mc-cmd:: --verbose, -v
    :optional:
 
@@ -211,9 +217,10 @@ Use :mc-cmd:`mc admin scanner trace` to monitor large response sizes:
 Show scanner operations that last longer than five milliseconds
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :mc-cmd:`mc admin scanner trace` to monitor long operations:
+Use :mc-cmd:`mc admin trace` with the ``scanner`` call type to monitor long scanner operations
+(:mc-cmd:`~mc admin scanner trace --response-duration` takes no value, see the note above):
 
 .. code-block:: shell
    :class: copyable
 
-    mc admin scanner trace --response-duration 5ms myminio
+    mc admin trace --call scanner --response-duration 5ms myminio

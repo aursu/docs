@@ -34,7 +34,7 @@ similar results to the ``mkdir -p`` commandline tool.
       .. code-block:: shell
          :class: copyable
 
-         mc mb --with-locks myminio/mydata
+         mc mb --with-lock myminio/mydata
 
    .. tab-item:: SYNTAX
 
@@ -147,7 +147,7 @@ The :mc-cmd:`~mc mb --region` option creates the bucket in a desired region.
 .. code-block:: shell
    :class: copyable
 
-   mc mb --region --region=us-west-2 myminio/mynewbucket
+   mc mb --region=us-west-2 myminio/mynewbucket
 
 The above command creates a new bucket, ``mynewbucket`` on the ``myminio`` bucket within the ``us-west-2`` region.
 

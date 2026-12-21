@@ -22,7 +22,7 @@ The :mc:`mc admin prometheus generate` command generates a metrics scraping conf
 For more complete documentation on using MinIO with Prometheus, see :ref:`How to monitor MinIO server with Prometheus <minio-metrics-collect-using-prometheus>`
 
 Starting with MinIO Server :minio-release:`RELEASE.2024-07-15T19-02-30Z` and MinIO Client :mc-release:`RELEASE.2024-07-11T18-01-28Z`, :ref:`metrics version 3 (v3) <minio-metrics-and-alerts>` provides additional endpoints and metrics.
-To generate a v3 scrape configuration use the ``--api_version v3`` option.
+To generate a v3 scrape configuration use the ``--api-version v3`` option.
 
 MinIO recommends new deployments use :ref:`version 3 (v3) <minio-metrics-and-alerts>`.
 Existing deployments can continue to use :ref:`metrics version 2 <minio-metrics-v2>`
@@ -55,7 +55,7 @@ Existing deployments can continue to use :ref:`metrics version 2 <minio-metrics-
          mc [GLOBALFLAGS] admin prometheus generate                                        \
                                            ALIAS                                           \
                                            [TYPE]                                          \
-                                           [--api_version v3]                              \
+                                           [--api-version v3]                              \
                                            [--bucket <bucket name>]
 
       .. include:: /includes/common-minio-mc.rst

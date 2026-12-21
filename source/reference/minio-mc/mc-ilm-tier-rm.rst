@@ -76,7 +76,7 @@ The command has the following syntax:
       .. code-block:: shell
          :class: copyable
 
-         mc ilm tier info TARGET TIER_NAME 
+         mc ilm tier rm TARGET TIER_NAME
 
 Parameters
 ~~~~~~~~~~
