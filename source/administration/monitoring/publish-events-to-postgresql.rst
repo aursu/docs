@@ -61,9 +61,11 @@ variables *or* by setting runtime configuration settings.
       related to configuring a PostgreSQL service endpoint. The minimum
       *required* variables are:
       
+      - ``MINIO_NOTIFY_POSTGRES_ENABLE``
       - :envvar:`MINIO_NOTIFY_POSTGRES_CONNECTION_STRING` 
       - :envvar:`MINIO_NOTIFY_POSTGRES_TABLE`
-      - :envvar:`MINIO_NOTIFY_POSTGRES_FORMAT`
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. cond:: windows
       
@@ -71,7 +73,7 @@ variables *or* by setting runtime configuration settings.
             :class: copyable
          
                set MINIO_NOTIFY_POSTGRES_ENABLE_<IDENTIFIER>="on"
-               set MINIO_NOTIFY_POSTGRES_CONNECTION_STRING_<IDENTIFIER>="host=postgresql-endpoint.example.net port=4222"
+               set MINIO_NOTIFY_POSTGRES_CONNECTION_STRING_<IDENTIFIER>="host=postgresql-endpoint.example.net port=5432 dbname=minio_events user=postgres password=password"
                set MINIO_NOTIFY_POSTGRES_TABLE_<IDENTIFIER>="minioevents"
                set MINIO_NOTIFY_POSTGRES_FORMAT_<IDENTIFIER>="namespace|access"
                set MINIO_NOTIFY_POSTGRES_MAX_OPEN_CONNECTIONS_<IDENTIFIER>="2"
@@ -85,7 +87,7 @@ variables *or* by setting runtime configuration settings.
             :class: copyable
 
                export MINIO_NOTIFY_POSTGRES_ENABLE_<IDENTIFIER>="on"
-               export MINIO_NOTIFY_POSTGRES_CONNECTION_STRING_<IDENTIFIER>="host=postgresql-endpoint.example.net port=4222"
+               export MINIO_NOTIFY_POSTGRES_CONNECTION_STRING_<IDENTIFIER>="host=postgresql-endpoint.example.net port=5432 dbname=minio_events user=postgres password=password"
                export MINIO_NOTIFY_POSTGRES_TABLE_<IDENTIFIER>="minioevents"
                export MINIO_NOTIFY_POSTGRES_FORMAT_<IDENTIFIER>="namespace|access"
                export MINIO_NOTIFY_POSTGRES_MAX_OPEN_CONNECTIONS_<IDENTIFIER>="2"
@@ -96,12 +98,13 @@ variables *or* by setting runtime configuration settings.
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
         PostgreSQL service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing PostgreSQL service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_postgres <mc admin config get>` to
+        ``mc admin config get ALIAS notify_postgres`` to
         review the currently configured PostgreSQL endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the |postgresql-uri-reference|
@@ -131,7 +134,8 @@ variables *or* by setting runtime configuration settings.
       - :mc-conf:`notify_postgres connection_string 
         <notify_postgres.connection_string>`
       - :mc-conf:`notify_postgres table <notify_postgres.table>`
-      - :mc-conf:`notify_postgres format <notify_postgres.format>`
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. code-block:: shell
          :class: copyable
@@ -147,12 +151,13 @@ variables *or* by setting runtime configuration settings.
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         PostgreSQL service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing PostgreSQL service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_postgres <mc admin config get>` to
+        ``mc admin config get ALIAS notify_postgres`` to
         review the currently configured PostgreSQL endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the `PostgreSQL URI connection string 
@@ -316,7 +321,8 @@ PostgreSQL service endpoint:
 - :mc-conf:`notify_postgres connection_string 
   <notify_postgres.connection_string>`
 - :mc-conf:`notify_postgres table <notify_postgres.table>`
-- :mc-conf:`notify_postgres format <notify_postgres.format>`
+
+``format`` is optional and defaults to ``namespace``.
 
 All other configuration settings are *optional*. See
 :ref:`minio-server-config-bucket-notification-postgresql` for a complete list of

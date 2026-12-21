@@ -66,7 +66,8 @@ You can configure a new Elasticsearch service endpoint using either environment 
       - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_ENABLE`
       - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_URL`
       - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_INDEX`
-      - :envvar:`MINIO_NOTIFY_ELASTICSEARCH_FORMAT`
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. cond:: windows
       
@@ -99,19 +100,22 @@ You can configure a new Elasticsearch service endpoint using either environment 
                export MINIO_NOTIFY_ELASTICSEARCH_COMMENT_<IDENTIFIER>="<string>"
 
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
-        TARGET service endpoint. Use the same ``<IDENTIFIER>`` value for all 
+        Elasticsearch service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing Elasticsearch
         service endpoint on the MinIO deployment, the new settings *override*
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_elasticsearch <mc admin config get>`
+        ``mc admin config get ALIAS notify_elasticsearch``
         to review the currently configured Elasticsearch endpoints on the MinIO
         deployment.
 
       - Replace ``<ENDPOINT>`` with the URL of the Elasticsearch service endpoint.
         For example:
+
+        ``https://user:password@elasticsearch.example.net:9200``
 
       See :ref:`Elasticsearch Service for Bucket Notifications
       <minio-server-envvar-bucket-notification-elasticsearch>` for complete
@@ -130,7 +134,8 @@ You can configure a new Elasticsearch service endpoint using either environment 
       
       - :mc-conf:`url <notify_elasticsearch.url>`
       - :mc-conf:`index <notify_elasticsearch.index>`
-      - :mc-conf:`format <notify_elasticsearch.format>` 
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. code-block:: shell
          :class: copyable
@@ -148,12 +153,13 @@ You can configure a new Elasticsearch service endpoint using either environment 
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         Elasticsearch service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing Elasticsearch service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_elasticsearch <mc admin config get>`
+        ``mc admin config get ALIAS notify_elasticsearch``
         to review the currently configured Elasticsearch endpoints on the MinIO
         deployment.
 

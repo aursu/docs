@@ -61,7 +61,8 @@ You can configure a new MySQL service endpoint using either environment variable
       - :envvar:`MINIO_NOTIFY_MYSQL_ENABLE`
       - :envvar:`MINIO_NOTIFY_MYSQL_DSN_STRING` 
       - :envvar:`MINIO_NOTIFY_MYSQL_TABLE`
-      - :envvar:`MINIO_NOTIFY_MYSQL_FORMAT`
+
+      ``format`` is optional and defaults to ``namespace``.
 
       .. cond:: windows
       
@@ -70,7 +71,7 @@ You can configure a new MySQL service endpoint using either environment variable
          
                set MINIO_NOTIFY_MYSQL_ENABLE_<IDENTIFIER>="on"
                set MINIO_NOTIFY_MYSQL_DSN_STRING_<IDENTIFIER>="user:password@tcp(hostname:port)/database"
-               set MINIO_NOTIFY_MYSQL_TABLE_<IDENTIFIER>="minio-events"
+               set MINIO_NOTIFY_MYSQL_TABLE_<IDENTIFIER>="minio_events"
                set MINIO_NOTIFY_MYSQL_FORMAT_<IDENTIFIER>="namespace|access"
                set MINIO_NOTIFY_MYSQL_MAX_OPEN_CONNECTIONS_<IDENTIFIER>="2"
                set MINIO_NOTIFY_MYSQL_QUEUE_DIR_<IDENTIFIER>="/opt/minio/events"
@@ -84,7 +85,7 @@ You can configure a new MySQL service endpoint using either environment variable
 
                export MINIO_NOTIFY_MYSQL_ENABLE_<IDENTIFIER>="on"
                export MINIO_NOTIFY_MYSQL_DSN_STRING_<IDENTIFIER>="user:password@tcp(hostname:port)/database"
-               export MINIO_NOTIFY_MYSQL_TABLE_<IDENTIFIER>="minio-events"
+               export MINIO_NOTIFY_MYSQL_TABLE_<IDENTIFIER>="minio_events"
                export MINIO_NOTIFY_MYSQL_FORMAT_<IDENTIFIER>="namespace|access"
                export MINIO_NOTIFY_MYSQL_MAX_OPEN_CONNECTIONS_<IDENTIFIER>="2"
                export MINIO_NOTIFY_MYSQL_QUEUE_DIR_<IDENTIFIER>="/opt/minio/events"
@@ -94,12 +95,13 @@ You can configure a new MySQL service endpoint using either environment variable
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
         MySQL service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new target service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing MySQL service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_mysql <mc admin config get>` to
+        ``mc admin config get ALIAS notify_mysql`` to
         review the currently configured MySQL endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the DSN of the MySQL service endpoint.
@@ -129,7 +131,8 @@ You can configure a new MySQL service endpoint using either environment variable
    
       - :mc-conf:`notify_mysql dsn_string <notify_mysql.dsn_string>`
       - :mc-conf:`notify_mysql table <notify_mysql.table>`
-      - :mc-conf:`notify_mysql format <notify_mysql.format>`
+
+      ``format`` is optional and defaults to ``namespace``.
       
 
       .. code-block:: shell
@@ -146,12 +149,13 @@ You can configure a new MySQL service endpoint using either environment variable
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         MySQL service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing MySQL service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_mysql <mc admin config get>` to
+        ``mc admin config get ALIAS notify_mysql`` to
         review the currently configured MySQL endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the DSN of the MySQL service endpoint.
@@ -313,7 +317,8 @@ service endpoint:
 
 - :mc-conf:`notify_mysql dsn_string <notify_mysql.dsn_string>`
 - :mc-conf:`notify_mysql table <notify_mysql.table>`
-- :mc-conf:`notify_mysql format <notify_mysql.format>`
+
+``format`` is optional and defaults to ``namespace``.
 
 All other configuration settings are *optional*. See
 :ref:`minio-server-config-bucket-notification-mysql` for a complete list of

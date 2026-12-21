@@ -96,7 +96,7 @@ To enable synchronous bucket notifications for *all configured remote targets*, 
 
 - Set the :envvar:`MINIO_API_SYNC_EVENTS` environment variable to ``on`` and restart the MinIO deployment.
 
-- Set the :mc-conf:`api.sync_events` configuration setting to ``on`` and restart the MinIO deployment.
+- Set the :mc-conf:`api.sync_events` configuration setting to ``on``. The setting applies without a restart; the environment variable ``MINIO_API_SYNC_EVENTS`` needs one.
 
 .. note::
 
@@ -220,9 +220,8 @@ MinIO supports triggering notifications on the following S3 :ref:`scanner <minio
    :ref:`Scanner <minio-concepts-scanner>` finds prefixes with more than 50,000 sub-folders.
    Set ``MINIO_SCANNER_ALERT_EXCESS_FOLDERS`` to change the threshold.
 
-Specify the wildcard ``*`` character to select all ``s3:Scanner`` events:
-
-.. data:: s3:Scanner:*
+MinIO does not accept a wildcard for ``s3:Scanner`` events: name each event.
+:mc:`mc event add` with ``--event scanner`` subscribes to ``s3:Scanner:ManyVersions`` and ``s3:Scanner:BigPrefix``.
 
 Global events
 ~~~~~~~~~~~~~

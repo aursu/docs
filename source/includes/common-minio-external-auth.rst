@@ -35,14 +35,6 @@ To use this OIDC configuration, you must specify the corresponding :ref:`RoleArn
 .. end-minio-openid-role-policy
 
 
-.. start-minio-openid-jwks-url
-
-Specify the URL for the JSON Web Key Set (JWKS) for MinIO to use when verifying
-any JSON Web Tokens (JWT) issued by the :abbr:`OIDC (OpenID Connect)` compatible
-provider.
-
-.. end-minio-openid-jwks-url
-
 .. start-minio-openid-config-url
 
 Specify the URL for the :abbr:`OIDC (OpenID Connect)` compatible provider
@@ -76,7 +68,8 @@ Include it in the list if tokens carry both.
 
 MinIO ignores a trailing slash, replaces ``{tenantid}`` with the ``tid`` claim of the token, and matches ``accounts.google.com`` with ``https://accounts.google.com``.
 
-If the issuer of a token does not match, MinIO responds to the STS request with ``400`` and an error that names both issuers.
+If the issuer of a token does not match, MinIO responds to the STS request with ``400``.
+With ``issuer`` unset, the error names both the token's issuer and the provider's; with ``issuer`` set, it says only that the token's issuer is not one of the configured ones.
 
 .. important::
 
@@ -95,9 +88,10 @@ Specify the name of the
 MinIO uses to identify the :ref:`policies <minio-policy>` to attach to the
 authenticated user.
 
-The claim can contain one or more comma-separated policy names to attach to 
-the user. The claim must contain *at least* one policy for the user to have
-any permissions on the MinIO server.
+The claim can contain a policy name, comma-separated policy names, or a JSON
+array of policy names to attach to the user. Unless an access management plugin
+is configured, MinIO refuses the login with ``400`` if the claim is missing or
+names no policy that exists on the MinIO server.
 
 Defaults to ``policy``.
 
@@ -115,6 +109,8 @@ Specify the
 `JWT Claim <https://datatracker.ietf.org/doc/html/rfc7519#section-4>`__ 
 namespace prefix to apply to the specified claim name.
 
+Deprecated: include the prefix in the claim name instead.
+
 .. end-minio-openid-claim-prefix
 
 .. start-minio-openid-scopes
@@ -129,8 +125,9 @@ Defaults to those scopes advertised in the discovery document.
 
 .. important::
 
-   This parameter was removed in :minio-release:`RELEASE.2023-02-27T18-10-45Z`.
+   This parameter is deprecated since :minio-release:`RELEASE.2023-02-27T18-10-45Z`.
    Use the :envvar:`MINIO_BROWSER_REDIRECT_URL` :ref:`environment variable <minio-server-environment-variables>` instead.
+   If it is still set, it overrides the Console's login callback URL.
 
 The MinIO Console defaults to using the hostname of the node making the authentication request. 
 For MinIO deployments behind a load balancer or reverse proxy, specify this field to ensure the OIDC provider returns the authentication response to the correct MinIO Console URL.
@@ -231,8 +228,8 @@ Specify the hostname for the Active Directory / LDAP server. For example:
 .. start-minio-ad-ldap-lookup-bind-dn
 
 Specify the Distinguished Name (DN) for an AD/LDAP account MinIO uses when
-querying the AD/LDAP server. Enables :ref:`Lookup-Bind
-<minio-external-identity-management-ad-ldap-lookup-bind>` authentication to the AD/LDAP server.
+querying the AD/LDAP server. Required: :ref:`Lookup-Bind
+<minio-external-identity-management-ad-ldap-lookup-bind>` is the only AD/LDAP authentication mode MinIO supports.
 
 The DN account should be a read-only access keys with sufficient
 privileges to support querying performing user and group lookups.
@@ -282,7 +279,6 @@ For example:
 
    cn=miniousers,dc=myldapserver,dc=net;ou=swengg,dc=min,dc=io
 
-Supports :ref:`Lookup-Bind  <minio-external-identity-management-ad-ldap-lookup-bind>` mode.
 
 .. end-minio-ad-ldap-user-dn-search-base-dn
 
@@ -408,7 +404,7 @@ For more about DNS SRV records, see `DNS SRV Records for LDAP <https://ldap.com/
    :class: important
 
    The specified server name **must not** include a port number.
-   This is different from a standard AD/LDAP configuration, where the port number is required.
+   In a standard AD/LDAP configuration the port number is optional and defaults to ``636``.
 
    See :mc-conf:`~identity_ldap.server_addr` or :envvar:`MINIO_IDENTITY_LDAP_SERVER_ADDR` for more about configuring an AD/LDAP server address.
 

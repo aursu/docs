@@ -108,12 +108,13 @@ You can configure a new MQTT service endpoint using either environment variables
       - Replace ``<IDENTIFIER>`` with a unique descriptive string for the
         MQTT service endpoint. Use the same ``<IDENTIFIER>`` value for all 
         environment variables related to the new MQTT service endpoint.
-        The following examples assume an identifier of ``PRIMARY``.
+        The following examples assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``<IDENTIFIER>`` matches an existing MQTT service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_mqtt <mc admin config get>` to
+        ``mc admin config get ALIAS notify_mqtt`` to
         review the currently configured MQTT endpoints on the MinIO deployment.
 
       - Replace ``<ENDPOINT>`` with the URL of the MQTT service endpoint.
@@ -162,12 +163,13 @@ You can configure a new MQTT service endpoint using either environment variables
 
       - Replace ``IDENTIFIER`` with a unique descriptive string for the
         MQTT service endpoint. The following examples in this procedure
-        assume an identifier of ``PRIMARY``.
+        assume an identifier of ``primary``.
+        The identifier is case-sensitive: the target's ARN carries it as written.
 
         If the specified ``IDENTIFIER`` matches an existing MQTT service
         endpoint on the MinIO deployment, the new settings *override* 
         any existing settings for that endpoint. Use 
-        :mc-cmd:`mc admin config get notify_mqtt <mc admin config get>` to
+        ``mc admin config get ALIAS notify_mqtt`` to
         review the currently configured MQTT endpoints on the MinIO deployment.
 
       - Replace ``ENDPOINT`` with the URL of the MQTT service endpoint.
