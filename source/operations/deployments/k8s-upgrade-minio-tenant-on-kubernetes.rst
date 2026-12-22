@@ -50,6 +50,15 @@ See :ref:`minio-k8s-operator-tenant-changes` for what each change costs, and :re
    - Upgrade every MinIO server before you decommission or rebalance a pool.
    - After a decommission completes, restart without the drained pool before you switch its servers off.
 
+.. important::
+
+   For Tenants upgrading from a MinIO Image older than :aursu-git:`RELEASE.2026-12-18T14-49-06Z.aursu.18 <minio/releases/tag/RELEASE.2026-12-18T14-49-06Z.aursu.18>` or :aursu-git:`RELEASE.2026-12-20T17-23-16Z.aursu.19 <minio/releases/tag/RELEASE.2026-12-20T17-23-16Z.aursu.19>`, read the upgrade notes of those releases before starting. In short:
+
+   - aursu.18: Console users sign in again once every server runs it; rotating the root credentials also ends every Console session.
+   - aursu.18: an aursu.17 server cannot ``mc admin update`` to aursu.18; replace the binary or the image instead.
+   - aursu.19: live OpenID sessions are authorized by the policy they were issued with.
+   - aursu.19: upgrade replication targets as well; their clocks must be within 15 minutes of the sources'.
+
 .. _minio-upgrade-tenant-plugin:
 .. _minio-upgrade-tenant-kustomize:
 

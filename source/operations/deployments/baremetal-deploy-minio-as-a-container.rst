@@ -169,7 +169,7 @@ For all other container runtimes, follow the documentation for that runtime and 
 
    .. tab-item:: Console
 
-      Open your browser to http://localhost:9000 to open the :ref:`MinIO Console <minio-console>` login page. 
+      Open your browser to http://localhost:9001 to open the :ref:`MinIO Console <minio-console>` login page. 
 
       Log in with the :guilabel:`MINIO_ROOT_USER` and :guilabel:`MINIO_ROOT_PASSWORD`
       from the previous step.

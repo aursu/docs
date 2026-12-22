@@ -243,7 +243,7 @@ User Credentials File
          :start-after: start-minio-settings-no-config-option
          :end-before: end-minio-settings-no-config-option
 
-Specify the to the `user credentials file <https://docs.nats.io/using-nats/developer/connecting/creds>` to use to connect to the NATS service endpoint.
+Specify the path to the `user credentials file <https://docs.nats.io/using-nats/developer/connecting/creds>`__ to use to connect to the NATS service endpoint.
 
 TLS
 ~~~
@@ -261,7 +261,7 @@ TLS
       :sync: config
 
       .. mc-conf:: notify_nats tls
-         :delimiter: "
+         :delimiter: " "
 
 Specify ``on`` to enable TLS connectivity to the NATS service endpoint.
 

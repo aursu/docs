@@ -75,7 +75,7 @@ Create this CA certificate using cert-manager.
 
    .. important::
 
-      The ``spec.issueRef.name`` must match the name of the ``ClusterIssuer`` created when :ref:`setting up cert-manager <minio-cert-manager-create-cluster-issuer>`.
+      The ``spec.issuerRef.name`` must match the name of the ``ClusterIssuer`` created when :ref:`setting up cert-manager <minio-cert-manager-create-cluster-issuer>`.
       If you specified a different ``ClusterIssuer`` name or are using a different ``Issuer`` from the guide, modify the ``issuerRef`` to match your environment.
 
 3. Apply the resource:
@@ -126,7 +126,7 @@ Now that the ``Issuer`` exists in the ``minio-operator`` namespace, cert-manager
 The certificate from cert-manager must be valid for the following DNS domains:
 
 - ``sts``
-- ``sts.minio-operator.svc.``
+- ``sts.minio-operator.svc``
 - ``sts.minio-operator.svc.<cluster domain>``
 
   .. important::

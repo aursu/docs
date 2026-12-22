@@ -277,7 +277,8 @@ supports the following units of time measurement:
 - ``s`` - seconds, "60s"
 - ``m`` - minutes, "60m"
 - ``h`` - hours, "24h"
-- ``d`` - days, "7d"
+
+The ``d`` unit is not accepted.
 
 Queue Directory
 ~~~~~~~~~~~~~~~

@@ -461,9 +461,7 @@ Record the results for later reference.
       * - ``of=/dev/null``
         - Write to ``/dev/null``, a virtual file that does not persist after the operation completes
       * - ``bs=128k``
-        - Write up to 128,000 bytes at a time
-      * - ``count=80000``
-        - Write up to 80000 blocks of data
+        - Read up to 128,000 bytes at a time
       * - ``iflag=direct``
         - Use direct I/O to read and avoid data from caching
       * - ``> dd-read-drive1.txt``

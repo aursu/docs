@@ -177,7 +177,7 @@ There are two models for proxying requests to the MinIO Server API and the MinIO
                proxy_set_header Connection "";
                chunked_transfer_encoding off;
 
-               proxy_pass http://minio_s3; # This uses the upstream directive definition to load balance
+               proxy_pass https://minio_s3; # This uses the upstream directive definition to load balance
             }
          }
 
@@ -215,7 +215,7 @@ There are two models for proxying requests to the MinIO Server API and the MinIO
                
                chunked_transfer_encoding off;
 
-               proxy_pass http://minio_console/; # This uses the upstream directive definition to load balance
+               proxy_pass https://minio_console/; # This uses the upstream directive definition to load balance
             }
          }
 

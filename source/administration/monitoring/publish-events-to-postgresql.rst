@@ -215,7 +215,7 @@ event with the configured PostgreSQL service as a target:
      --event EVENTS
 
 - Replace ``ALIAS`` with the :ref:`alias <alias>` of a MinIO deployment.
-- Replace ``BUCKET`` with the name of the bucket in which to configure the ßevent.
+- Replace ``BUCKET`` with the name of the bucket in which to configure the event.
 - Replace ``EVENTS`` with a comma-separated list of :ref:`events 
   <mc-event-supported-events>` for which MinIO triggers notifications.
 

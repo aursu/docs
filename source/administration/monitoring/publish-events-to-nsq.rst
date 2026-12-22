@@ -289,7 +289,7 @@ The :mc:`minio server` process prints a line on startup for each configured NSQ 
 
 .. code-block:: shell
 
-   SQS ARNs: arn:minio:sqs::primary:NSQ
+   SQS ARNs: arn:minio:sqs::primary:nsq
 
 4) Validate the Changes
 ~~~~~~~~~~~~~~~~~~~~~~~

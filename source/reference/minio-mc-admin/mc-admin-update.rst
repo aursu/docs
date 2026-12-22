@@ -23,10 +23,11 @@ The command also supports using a private mirror server for environments where t
 .. versionchanged:: RELEASE.2026-12-03T07-45-06Z.aursu.8
 
    The servers update from the releases of this fork, not from
-   ``dl.min.io``. Without a mirror URL each server reads
+   ``dl.min.io``. Without a mirror URL the server that receives the command reads
    ``https://aursu.github.io/server/minio/release/linux-<arch>/minio.sha256sum``
-   (``<sha256> minio.<release tag>``), downloads ``minio-linux-<arch>`` from
-   that tag's GitHub Release of ``aursu/minio``, and checks its SHA-256 and
+   (``<sha256> minio.<release tag>``), downloads ``minio-linux-<arch>`` once from
+   that tag's GitHub Release of ``aursu/minio`` and sends a compressed copy to the
+   other servers. Each server checks the binary's SHA-256 and fetches and checks
    its minisign signature (the binary's URL with ``.minisig`` appended)
    with the release key
    ``RWTvgOld+/06Lrk1N2l2Xl/dlFuXqfNFB94zvnrREww9vLNQix3OIt16``.
@@ -151,6 +152,6 @@ Binary Compression
 
 .. versionchanged:: RELEASE.2024-01-28T22-35-53Z
 
-   :mc-cmd:`mc admin update` compresses the binary before sending to all nodes in the deployment.
+   The server that downloads the binary compresses it (zstd) before it sends it to the other servers in the deployment.
 
 This feature does not apply to :ref:`systemctl managed deployments <minio-baremetal>`.
