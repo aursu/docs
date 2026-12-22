@@ -212,7 +212,7 @@ the associated MQTT deployment as a target.
    :start-after: start-bucket-notification-find-arn
    :end-before: end-bucket-notification-find-arn
 
-1) Configure Bucket Notifications using the MQTT Endpoint as a Target
+3) Configure Bucket Notifications using the MQTT Endpoint as a Target
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use the :mc:`mc event add` command to add a new bucket notification 
@@ -236,7 +236,7 @@ a given notification target:
 .. code-block:: shell
    :class: copyable
 
-   mc event ls ALIAS/BUCKET arn:minio:sqs::primary:MQTT
+   mc event ls ALIAS/BUCKET arn:minio:sqs::primary:mqtt
 
 4) Validate the Configured Events
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -368,7 +368,7 @@ target similar to the following:
 
    SQS ARNs: arn:minio:sqs::primary:mqtt
 
-3) Validate the Changes
+4) Validate the Changes
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 Perform an action on a bucket which has an event configuration using the updated

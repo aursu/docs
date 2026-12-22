@@ -490,4 +490,4 @@ Comment
 
 .. include:: /includes/common-minio-external-auth.rst
    :start-after: start-minio-openid-comment
-   :end-before: end-minio-openid-comm
+   :end-before: end-minio-openid-comment

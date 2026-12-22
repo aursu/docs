@@ -425,7 +425,7 @@ The command returns output similar to the following:
    │ 4th │ https://minio-{13...16}.example.com:9000/mnt/disk{1...4}/minio │ 0.0% (total: 500 TiB)  │ Active │
    └─────┴────────────────────────────────────────────────────────────────┴────────────────────────┴────────┘
 
-The example deployment above has three pools. 
+The example deployment above has four pools. 
 Each pool has four servers with four drives each.
 
 Identify the target pool for decommissioning and review the current capacity.
@@ -441,7 +441,7 @@ The third and fourth pools can absorb all objects stored on the first pool witho
 
 .. important:: 
 
-   Complete any server expansion to add new storage resources _before_ beginning a decommission process.
+   Complete any server expansion to add new storage resources *before* beginning a decommission process.
 
 2) Start the Decommissioning Process
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -468,7 +468,7 @@ During the decommissioning process, MinIO continues routing read operations (``G
 MinIO routes all new write operations (``PUT``) to the remaining pools in the deployment not scheduled for decommissioning.
 
 Draining of decommissioned pools happens one pool at a time, completing the decommission of each pool in sequence.
-Draining does _not_ happen concurrently for all decommissioning pools.
+Draining does *not* happen concurrently for all decommissioning pools.
 
 Load balancers, reverse proxy, or other network control components which manage connections to the deployment do not need to modify their configurations at this time.
 

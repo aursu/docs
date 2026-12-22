@@ -542,7 +542,8 @@ Compression Extensions
 
 Comma-separated list of the file extensions to compress.
 Setting a new list of file extensions replaces the previously configured list.
-Defaults to ``".txt, .log, .csv, .json, .tar, .xml, .bin"``.
+Defaults to ``".txt,.log,.csv,.json,.tar,.xml,.bin"``.
+Separate the entries with commas and no spaces: MinIO keeps a space as part of the next entry.
 
 .. versionchanged:: RELEASE.2024-03-15T01-07-19Z
 
@@ -570,7 +571,8 @@ Compression MIME Types
 
 Comma-separated list of the MIME types to compress.
 Setting	a new list of types replaces the previously configured list.
-Defaults to ``"text/*, application/json, application/xml, binary/octet-stream"``.
+Defaults to ``"text/*,application/json,application/xml,binary/octet-stream"``.
+Separate the entries with commas and no spaces: MinIO keeps a space as part of the next entry.
 
 .. admonition:: Default excluded files
    :class: note
@@ -657,7 +659,7 @@ By default, MinIO allows up to the maximum value of an Int64 versions per object
 
 .. note::
 
-   MinIO versions from ``RELEASE.2023-08-04T17-40-21Z``to ``RELEASE.2024-03-26T22-10-45Z`` had a default limit of 10,000 object versions.
+   MinIO versions from ``RELEASE.2023-08-04T17-40-21Z`` to ``RELEASE.2024-03-26T22-10-45Z`` had a default limit of 10,000 object versions.
    This setting can be used to override that limit to another value.
 
 Arbitrarily high versions per objects may cause performance degradation on some operations, such as ``LIST``.

@@ -131,7 +131,11 @@ Supports adding multiple environment variables by alias.
 
       .. code-block:: shell
 
-         export MC_WEB_IDENTITY_TOKEN_FILE_myalias=/var/run/secrets/kubernetes.io/serviceaccount/token
+         export MC_WEB_IDENTITY_TOKEN_FILE_myalias=/var/run/secrets/sts.min.io/serviceaccount/token
+
+      With the Operator's STS endpoint, the token must be a projected service account token with the audience ``sts.min.io``.
+      The Operator refuses the pod's default token at ``/var/run/secrets/kubernetes.io/serviceaccount/token``.
+      See :ref:`minio-sts-operator` for the projected volume.
 
    .. tab-item:: Configuration Setting
 

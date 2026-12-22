@@ -206,7 +206,7 @@ The MinIO Server verifies that the certificate is signed by the certificate auth
 Once the MinIO Server verifies the client's certificate, the user can connect to the MinIO server over SFTP:
 
 .. code-block:: bash
-   :class: copyable:
+   :class: copyable
    
    sftp -P <SFTP port> <server IP>
 
@@ -233,14 +233,14 @@ Valid suffixes are either ``=ldap`` or ``=svc``.
 
 .. code-block:: console
 
-   > sftp -P 8022 my-ldap-user=ldap@[minio@localhost]:/bucket
+   > sftp -P 8022 my-ldap-user=ldap@minio.example.net:/bucket
 
 
 .. code-block:: console
 
-   > sftp -P 8022 my-ldap-user=svc@[minio@localhost]:/bucket
+   > sftp -P 8022 my-ldap-user=svc@minio.example.net:/bucket
 
 
 - Replace ``my-ldap-user`` with the username to use.
-- Replace ``[minio@localhost]`` with the address of the MinIO server.
+- Replace ``minio.example.net`` with the address of the MinIO server.
 

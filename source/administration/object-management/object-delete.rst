@@ -74,7 +74,7 @@ Delete operations on a prior version
 
 To delete prior versions of an object, specify the version's UUID.
 You can retrieve the version UUID with :mc-cmd:`mc ls --versions`. 
-When the ``DELETE`` request specifies a ``version-id`` and the user has the correct permissions to delete the object version`, MinIO permanently removes the specified version from the drive.
+When the ``DELETE`` request specifies a ``version-id`` and the user has the correct permissions to delete the object version, MinIO permanently removes the specified version from the drive.
 
 .. warning::
 
