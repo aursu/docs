@@ -277,15 +277,11 @@ This way a rotation of a credential never restarts every server of a Tenant at a
 
 .. _minio-k8s-operator-tenant-changes-statefulset:
 
-Keep the StatefulSet Rolling Update
------------------------------------
+The ``v1.min.io/restarts`` Annotation
+-------------------------------------
 
-The Tenant annotation ``v1.min.io/restarts: statefulset`` turns the restarts by the Operator off for that Tenant.
-The pool StatefulSets then use ``updateStrategy: RollingUpdate``, and the StatefulSet replaces the pods one at a time for every change of the pod template.
-This includes a change of the MinIO image or of the configuration, with the loss of write quorum that :ref:`MinIO Servers Start Together <minio-k8s-operator-tenant-changes-startup>` describes.
-Unlike the upstream Operator, the fork's Operator does not update the MinIO binary inside the running servers first.
+Up to Operator ``v7.1.1-aursu.17``, the Tenant annotation ``v1.min.io/restarts: statefulset`` turned the restarts by the Operator off for that Tenant: the pool StatefulSets used ``updateStrategy: RollingUpdate`` and replaced the pods one at a time for every change of the pod template, with the loss of write quorum that :ref:`MinIO Servers Start Together <minio-k8s-operator-tenant-changes-startup>` describes.
 
-A change of a Secret still waits for the ``v1.min.io/apply-configuration`` annotation.
-
-Remove the annotation to return the Tenant to the restarts by the Operator.
-Neither change of the annotation restarts a pod.
+From ``v7.1.1-aursu.18``, the annotation has no effect, and the Operator restarts the pods of every Tenant itself.
+On a Tenant that still has the annotation, the Operator sets the pool StatefulSets to ``updateStrategy: OnDelete`` without restarting a pod, and emits the Warning event ``RestartsAnnotationIgnored`` once after each start of the Operator.
+Remove the annotation.
