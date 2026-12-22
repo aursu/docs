@@ -21,6 +21,11 @@
             features:
                enableSFTP: true
 
+      SFTP needs TLS on the Tenant: ``requestAutoCert`` left at its default of ``true``, or an ``externalCertSecret``.
+      The SFTP server uses the TLS private key as its host key.
+      From Operator ``v7.1.1-aursu.18``, the Operator refuses a Tenant that turns on SFTP without TLS: it writes ``features.enableSFTP needs TLS: …`` into ``status.currentState`` and changes none of the Tenant's StatefulSets.
+      Up to ``v7.1.1-aursu.17``, such a Tenant's MinIO servers exited at start.
+
       The MinIO Operator checks the new configuration and restarts the Tenant's MinIO pods to apply the change.
 
       You may also set ``enableSFTP`` in your `Helm chart <https://github.com/aursu/operator/blob/master/helm/tenant/values.yaml>`__ or `Kustomize configuration <https://github.com/aursu/operator/blob/master/examples/kustomization/base/tenant.yaml>`__ to enable SFTP for newly created Tenants.

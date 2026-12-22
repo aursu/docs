@@ -32,8 +32,8 @@ The Operator reads the following annotations on a Tenant object.
 
    * - ``v1.min.io/restarts``
      - ``statefulset``
-     - The StatefulSets replace the pods one at a time for every change of the pod template, with ``updateStrategy: RollingUpdate``.
-       Without the annotation, the Operator restarts the pods itself.
+     - No effect from Operator ``v7.1.1-aursu.18``: the Operator restarts the pods itself and emits ``RestartsAnnotationIgnored``.
+       Up to ``v7.1.1-aursu.17``, the StatefulSets replaced the pods one at a time with ``updateStrategy: RollingUpdate``.
        See :ref:`minio-k8s-operator-tenant-changes-statefulset`.
 
    * - ``v1.min.io/apply-configuration``
@@ -311,6 +311,11 @@ Restart Events
    * - ``RestartDone``
      - Normal
      - Every pod runs the target.
+
+   * - ``RestartsAnnotationIgnored``
+     - Warning
+     - The Tenant has the annotation ``v1.min.io/restarts: statefulset``, which has no effect from Operator ``v7.1.1-aursu.18``.
+       Emitted once after each start of the Operator.
 
 Configuration Events
 ~~~~~~~~~~~~~~~~~~~~
