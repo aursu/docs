@@ -12,7 +12,7 @@
    .. code-block:: yaml
 
       kes:
-         image: "" # ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.1
+         image: "" # ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.2
          env: [ ]
          replicas: 2
          kesSecret:

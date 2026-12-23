@@ -29,8 +29,11 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
    A Tenant that moves to it from a MinIO release older than :aursu-git:`RELEASE.2026-12-11T23-52-10Z.aursu.14 <minio/releases/tag/RELEASE.2026-12-11T23-52-10Z.aursu.14>` needs the steps in :ref:`minio-k8s-upgrade-minio-tenant`.
    Set ``spec.image`` before the upgrade if the Tenant should keep its image.
 
-   From ``v7.1.1-aursu.15``, a Tenant with KES that does not set ``spec.kes.image`` moves to the KES fork's image, ``ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.1``.
+   A Tenant with KES that does not set ``spec.kes.image`` moves to the release's default KES image: from ``v7.1.1-aursu.15`` the KES fork's ``ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.1``, from ``v7.1.1-aursu.19`` ``ghcr.io/aursu/kes:2025-03-12T09-35-18Z.aursu.2``.
    The Operator replaces the KES pods one at a time and restarts no MinIO server for it.
+   KES aursu.2 does not start with a configuration that lists an identity under ``tls.proxy.identities``, sets ``keystore.kes``, or has a policy rule with a ``*`` before its end.
+   With one of them the first replaced KES pod restarts with a back-off and the update waits for it, while the other KES pods keep serving.
+   Check the Secret that ``spec.kes.kesSecret`` names before the upgrade: "From ``.18`` to ``.19``" and "KES aursu.2" in the |operator-upgrade-guide| describe what changes.
 
    From ``v7.1.1-aursu.18``, the Operator refuses a Tenant that turns on SFTP without TLS, and the Tenant annotation ``v1.min.io/restarts: statefulset`` has no effect.
    "From ``.17`` to ``.18``" in the |operator-upgrade-guide| lists the commands that find both kinds of Tenant before the upgrade.
