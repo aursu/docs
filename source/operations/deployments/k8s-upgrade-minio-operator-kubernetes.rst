@@ -24,7 +24,7 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
 
    A Tenant that does not set ``spec.image`` runs the Operator's default MinIO image and moves to the new release's default image in the same upgrade.
    From ``v7.1.1-aursu.8``, the Operator patches that image into every pod at once, and only the MinIO and sidecar containers restart; the pods are not deleted.
-   For ``v7.1.1-aursu.20`` that is :aursu-git:`RELEASE.2026-12-24T09-32-06Z.aursu.20 <minio/releases/tag/RELEASE.2026-12-24T09-32-06Z.aursu.20>`, a security release: request bodies over a handler's limit, anonymous GET and HEAD with ``response-*`` parameters, keys holding ``__XLDIR__`` and access key changes by restricted credentials are refused, and with notification targets each restarted server answers ``503`` to object requests until it has loaded its bucket rules.
+   For ``v7.1.1-aursu.20`` and ``v7.1.1-aursu.21`` that is :aursu-git:`RELEASE.2026-12-24T09-32-06Z.aursu.20 <minio/releases/tag/RELEASE.2026-12-24T09-32-06Z.aursu.20>`, a security release: request bodies over a handler's limit, anonymous GET and HEAD with ``response-*`` parameters, keys holding ``__XLDIR__`` and access key changes by restricted credentials are refused, and with notification targets each restarted server answers ``503`` to object requests until it has loaded its bucket rules.
    For ``v7.1.1-aursu.17`` to ``v7.1.1-aursu.19`` it is :aursu-git:`RELEASE.2026-12-20T17-23-16Z.aursu.19 <minio/releases/tag/RELEASE.2026-12-20T17-23-16Z.aursu.19>`, a security release: live OpenID sessions keep the policy they were issued with, and replication targets need the same release, with clocks within 15 minutes of the sources'.
    Read "MinIO aursu.20" in the |operator-upgrade-guide| before the upgrade, "MinIO aursu.19" as well if the Tenant runs aursu.18 or earlier, and "MinIO aursu.18" if it runs aursu.17 or earlier: with aursu.18, Console users sign in again, and requests a proxy changes after signing may be refused.
    A Tenant that moves to it from a MinIO release older than :aursu-git:`RELEASE.2026-12-11T23-52-10Z.aursu.14 <minio/releases/tag/RELEASE.2026-12-11T23-52-10Z.aursu.14>` needs the steps in :ref:`minio-k8s-upgrade-minio-tenant`.
@@ -44,6 +44,10 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
    ``helm upgrade`` with ``operator.installCRDs: true`` and the Kustomize ``resources/`` apply the new CRD with the Operator; if you manage the CRDs apart from them, apply ``resources/base/crds/minio.min.io_tenants.yaml`` of the release.
    A Tenant whose manifest sets one of these fields keeps it once it is applied again, and its pods are then replaced one at a time.
    "From ``.19`` to ``.20``" in the |operator-upgrade-guide| describes the release.
+
+   ``v7.1.1-aursu.21`` keeps the CRDs and the default images of ``v7.1.1-aursu.20``.
+   Its sidecar exits on ``SIGTERM`` with status 0, so a deleted MinIO pod no longer ends in phase ``Failed``, and the Operator's ``--hosts-template`` flag, which no release could run with, is removed.
+   "From ``.20`` to ``.21``" in the |operator-upgrade-guide| describes the release.
 
    To replace an upstream MinIO Operator (v6.0.x, v7.0.x, v7.1.x), or to upgrade from an earlier release of the fork, follow the fork's |operator-upgrade-guide|: the audit before the upgrade, the order of the steps that replaces each pod only once, the checks after it, and what to do when it goes wrong.
    The steps below are the upgrade commands for each installation method.
