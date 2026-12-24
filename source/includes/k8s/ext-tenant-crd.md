@@ -4,12 +4,14 @@
 Package v2 - This page provides a quick automatically generated
 reference for the MinIO Operator `minio.min.io/v2` CRD. For more
 complete documentation on the MinIO Operator CRD, see [MinIO Kubernetes
-Documentation](https://aursu.github.io/minio/index.html).  
+Documentation](https://aursu.github.io/minio/operations/deployments/kubernetes.html).  
 
 The `minio.min.io/v2` API was released with the v4.0.0 MinIO Operator.
 The Tenant CRD serves only `v2`.  
 
 -   [Tenant](#tenant)
+
+-   TenantList
 
 ## Bucket
 
@@ -402,8 +404,10 @@ style="text-align: left;"><p><strong><code>enableSFTP</code></strong>
 </p>
 <p>Needs TLS (<code>requestAutoCert</code> or
 <code>externalCertSecret</code>): the SFTP server uses the TLS private
-key as its host key. The Operator refuses a tenant with SFTP and without
-TLS.</p></td>
+key as its host key. Without TLS, mount the host key at
+<code>/tmp/certs/private.key</code> through
+<code>additionalVolumes</code> and <code>additionalVolumeMounts</code>;
+the Operator refuses a tenant with SFTP and neither.</p></td>
 </tr>
 </tbody>
 </table>
@@ -418,9 +422,9 @@ service or offline
 ## KESConfig
 
 KESConfig (`kes`) defines the configuration of the [MinIO Key Encryption
-Service](https://github.com/aursu/minio-kes) (KES) StatefulSet deployed as
-part of the MinIO Tenant. KES supports Server-Side Encryption of objects
-using an external Key Management Service (KMS).  
+Service](https://github.com/aursu/minio-kes) (KES) StatefulSet deployed
+as part of the MinIO Tenant. KES supports Server-Side Encryption of
+objects using an external Key Management Service (KMS).  
 
 -   [TenantSpec](#tenantspec)
 
@@ -497,9 +501,9 @@ href="https://kubernetes.io/docs/concepts/configuration/secret/">Kubernetes
 opaque secret</a> which contains environment variables to use for
 setting up the MinIO KES service.<br />
 </p>
-<p>See the <a
-href="https://github.com/aursu/operator/blob/master/examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml">MinIO
-Operator <code>console-secret.yaml</code></a> for an example.</p></td>
+<p>See <a
+href="https://github.com/aursu/operator/blob/master/examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml">examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml</a>
+for an example.</p></td>
 </tr>
 <tr class="even">
 <td
@@ -530,10 +534,10 @@ containing the TLS certificate.<br />
 <code>kubernetes.io/tls</code><br />
 </p></li>
 </ul>
-<p>See the <a
-href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
-Operator CRD</a> reference for examples and more complete documentation
-on configuring TLS for MinIO Tenants.</p></td>
+<p>See <a
+href="https://aursu.github.io/minio/operations/network-encryption.html#minio-tls-kubernetes">Network
+Encryption (TLS)</a> for examples and more complete documentation on
+configuring TLS for MinIO Tenants.</p></td>
 </tr>
 <tr class="odd">
 <td
@@ -799,10 +803,9 @@ resources for supporting object storage and retrieval requests. Each
 server pool is independent of all others and supports horizontal scaling
 of available storage resources in the MinIO Tenant.  
 
-See the [MinIO Operator
-CRD](https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html)
-reference for the `pools` object for examples and more complete
-documentation.  
+See [Deploy a MinIO
+Tenant](https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html)
+for examples of the `pools` object and more complete documentation.  
 
 -   [TenantSpec](#tenantspec)
 
@@ -930,12 +933,12 @@ href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podse
 <p>Specify the <a
 href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Security
 Context</a> of pods in the pool. The Operator uses it as given, in place
-of its default (‘runAsNonRoot: true<code>, `runAsUser</code>,
+of its default (<code>runAsNonRoot: true</code>, <code>runAsUser</code>,
 <code>runAsGroup</code> and <code>fsGroup</code> <code>1000</code>), and
 sets <code>fsGroupChangePolicy: OnRootMismatch</code> when it has none.
 Its <code>runAsNonRoot</code>, <code>runAsUser</code> and
-<code>runAsGroup</code> are also the defaults of the containers’
-security context.<br />
+<code>runAsGroup</code> are also the defaults of the security context of
+the containers.<br />
 </p></td>
 </tr>
 <tr class="odd">
@@ -1411,6 +1414,50 @@ href="https://console.domain.com:8123/subpath/">https://console.domain.com:8123/
 </tbody>
 </table>
 
+## TenantList
+
+TenantList is a list of Tenant resources
+
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: left;"><p><strong><code>apiVersion</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><code>minio.min.io/v2</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>kind</code></strong>
+<em>string</em></p></td>
+<td style="text-align: left;"><p><code>TenantList</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><strong><code>metadata</code></strong>
+<em><a
+href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#listmeta-v1-meta">ListMeta</a></em></p></td>
+<td style="text-align: left;"><p>Refer to Kubernetes API documentation
+for fields of <code>metadata</code>.</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><strong><code>items</code></strong>
+<em><a
+href="#tenant">Tenant</a>
+array</em></p></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+
 ## TenantScheduler
 
 TenantScheduler (`scheduler`) - Object describing Kubernetes Scheduler
@@ -1486,10 +1533,10 @@ Tenant.<br />
 least <strong>one</strong> element in the <code>pools</code>
 array.<br />
 </p>
-<p>See the <a
-href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
-Operator CRD</a> reference for the <code>pools</code> object for
-examples and more complete documentation.</p></td>
+<p>See <a
+href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">Deploy
+a MinIO Tenant</a> for examples of the <code>pools</code> object and
+more complete documentation.</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>image</code></strong>
@@ -1498,7 +1545,7 @@ examples and more complete documentation.</p></td>
 </p>
 <p>The Docker image to use when deploying <code>minio</code> server
 pods. Defaults to
-ghcr.io/aursu/minio:RELEASE.2026-12-20T17-23-16Z.aursu.19.<br />
+ghcr.io/aursu/minio:RELEASE.2026-12-24T09-32-06Z.aursu.20.<br />
 </p></td>
 </tr>
 <tr class="odd">
@@ -1562,10 +1609,10 @@ containing the TLS certificate.<br />
 <code>kubernetes.io/tls</code><br />
 </p></li>
 </ul>
-<p>See the <a
-href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
-Operator CRD</a> reference for examples and more complete documentation
-on configuring TLS for MinIO Tenants.</p></td>
+<p>See <a
+href="https://aursu.github.io/minio/operations/network-encryption.html#minio-tls-kubernetes">Network
+Encryption (TLS)</a> for examples and more complete documentation on
+configuring TLS for MinIO Tenants.</p></td>
 </tr>
 <tr class="odd">
 <td
@@ -1594,10 +1641,10 @@ containing the Certificate Authority.<br />
 <code>kubernetes.io/tls</code>.<br />
 </p></li>
 </ul>
-<p>See the <a
-href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
-Operator CRD</a> reference for examples and more complete documentation
-on configuring TLS for MinIO Tenants.</p></td>
+<p>See <a
+href="https://aursu.github.io/minio/operations/network-encryption.html#minio-tls-kubernetes">Network
+Encryption (TLS)</a> for examples and more complete documentation on
+configuring TLS for MinIO Tenants.</p></td>
 </tr>
 <tr class="even">
 <td
@@ -1627,17 +1674,17 @@ the TLS certificate.<br />
 <p>The specified certificate <strong>must</strong> correspond to an
 identity on the KES server. See the <a
 href="https://aursu.github.io/minio/kes/tutorials/configuration/#policy-configuration">KES
-Wiki</a> for more information on KES identities.<br />
+configuration</a> for more information on KES identities.<br />
 </p>
 <p>If deploying KES with the MinIO Operator, include the hash of the
 certificate as part of the <a
 href="#kesconfig"><code>kes</code></a>
 object specification.<br />
 </p>
-<p>See the <a
-href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
-Operator CRD</a> reference for examples and more complete documentation
-on configuring TLS for MinIO Tenants.</p></td>
+<p>See <a
+href="https://aursu.github.io/minio/operations/network-encryption.html#minio-tls-kubernetes">Network
+Encryption (TLS)</a> for examples and more complete documentation on
+configuring TLS for MinIO Tenants.</p></td>
 </tr>
 <tr class="odd">
 <td
@@ -1726,10 +1773,10 @@ generation.<br />
 <p>If <code>requestAutoCert</code> is set to <code>false</code>
 <strong>and</strong> <code>externalCertSecret</code> is omitted, the
 MinIO Tenant deploys <strong>without</strong> TLS enabled.</p>
-<p>See the <a
-href="https://aursu.github.io/minio/operations/deployments/k8s-deploy-minio-tenant-on-kubernetes.html">MinIO
-Operator CRD</a> reference for examples and more complete documentation
-on configuring TLS for MinIO Tenants.</p></td>
+<p>See <a
+href="https://aursu.github.io/minio/operations/network-encryption.html#minio-tls-kubernetes">Network
+Encryption (TLS)</a> for examples and more complete documentation on
+configuring TLS for MinIO Tenants.</p></td>
 </tr>
 <tr class="odd">
 <td
@@ -1796,9 +1843,10 @@ href="#kesconfig">KESConfig</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
 <p>Directs the MinIO Operator to deploy the <a
-href="https://github.com/aursu/minio-kes">MinIO Key Encryption Service</a>
-(KES) using the specified configuration. The MinIO KES supports
-performing server-side encryption of objects on the MiNIO Tenant.<br />
+href="https://github.com/aursu/minio-kes">MinIO Key Encryption
+Service</a> (KES) using the specified configuration. The MinIO KES
+supports performing server-side encryption of objects on the MiNIO
+Tenant.<br />
 </p></td>
 </tr>
 <tr class="odd">
@@ -2142,7 +2190,8 @@ style="text-align: left;"><p><strong><code>waitingOnReady</code></strong>
 href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></p></td>
 <td style="text-align: left;"><p><strong>Optional</strong><br />
 </p>
-<p>If set, we will wait until cleared for up a given time</p></td>
+<p>Set by an Operator up to v7.1.1-aursu.17 while MinIO restarted. The
+Operator no longer sets it and clears a value it finds.</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><p><strong><code>usage</code></strong>
