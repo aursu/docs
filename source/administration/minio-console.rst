@@ -131,8 +131,13 @@ The Console defaults to providing a username and password prompt for a :ref:`Min
 
 For deployments with an :ref:`AD/LDAP <minio-external-identity-management-ad-ldap>` identity provider, AD/LDAP users log in with their AD/LDAP username and password in the same prompt.
 For deployments with :ref:`OpenID Connect <minio-external-identity-management-openid>` providers, the login screen shows a single sign-on button with the provider's display name, or :guilabel:`Login with SSO` for several providers.
-A single sign-on session lasts up to 12 hours or as long as the provider's access token, whichever is shorter, and at least 15 minutes, unless :envvar:`MINIO_BROWSER_SESSION_DURATION` sets a duration.
+A single sign-on session is renewed with the provider's refresh token while the provider accepts it, at most :envvar:`MINIO_BROWSER_SESSION_DURATION` from sign-in, 12 hours when it is not set.
+:guilabel:`Logout` revokes the session's credentials on the server and, for a single sign-on session, also ends the session with the provider.
 To log in with credentials generated using a :ref:`Security Token Service (STS) <minio-security-token-service>` API, select :guilabel:`Use STS` from the :guilabel:`Other Authentication Methods` list and enter the access key, secret key, and session token.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   Earlier releases ended a single sign-on session with the provider's access token, at least 15 minutes and at most 12 hours, unless :envvar:`MINIO_BROWSER_SESSION_DURATION` set a duration, and the logout left the session's credentials valid on the server until they expired.
 
 .. admonition:: Try out the Console with a local sandbox
    :class: note

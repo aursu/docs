@@ -110,6 +110,20 @@ To enable synchronous bucket notifications for *all configured remote targets*, 
 
    For asynchronous events, MinIO allows a maximum of ``50000`` concurrent ``send`` calls.
 
+Server startup
+--------------
+
+A server with notification targets loads every bucket's notification rules when it starts.
+Until it has, it answers ``503 XMinioServerNotInitialized`` to the requests that emit events or manage notification rules: object reads and writes, bucket creation and deletion, and the bucket notification calls.
+Listings and ``HeadBucket`` are served, and S3 SDKs retry the ``503``.
+During a rolling restart, each restarted server answers ``503`` for the length of its bucket scan.
+A server without targets is not held.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   Earlier releases served S3 requests before the targets were registered and the bucket rules loaded, so a request in that window emitted no event.
+   A ``GetBucketNotification`` in that window also dropped the rules whose target was not yet registered, so :mc:`mc admin cluster bucket export` exported the bucket without them.
+
 .. _minio-bucket-notifications-event-types:
 
 Supported S3 event types

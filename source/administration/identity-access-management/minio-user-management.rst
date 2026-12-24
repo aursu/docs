@@ -60,6 +60,15 @@ Since the generated access keys have the same or fewer permissions as the parent
 You can create access keys using either the :ref:`MinIO Console <minio-console-user-access-keys>` *or* by using the :mc:`mc admin user svcacct add` command.
 Identities created by these methods do not expire until you remove the access key or the parent account.
 
+A restricted credential cannot manage access keys: an access key with its own inline policy, or an STS session with a session policy, gets ``403`` for creating an access key, for changing another access key, and for changing its own policy, status or expiry.
+It may still change its own secret key, name and description.
+Access keys that inherit their parent's policies, and STS sessions without a session policy, are not affected: that is how AD/LDAP and OpenID users, and the Console, manage their access keys.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   In earlier releases, a restricted credential that was also allowed :policy-action:`admin:CreateServiceAccount` or :policy-action:`admin:UpdateServiceAccount` could replace its own policy, take over another access key of the same parent, or create an access key without a policy, and so act with its parent's privileges.
+   Access keys created, and policies replaced, that way stay as they are: review them with :mc:`mc admin user svcacct ls` and :mc:`mc admin user svcacct info`.
+
 You can also create :ref:`security token service <minio-security-token-service>` accounts programmatically with the ``AssumeRole`` STS API endpoint.
 STS tokens default to expire in 1 hour, but you set expiration for up to 365 days from creation.
 

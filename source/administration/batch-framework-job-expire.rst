@@ -40,6 +40,20 @@ Expiry Rules Check Latest Object Only
 
 The batch expiration job only checks the latest or "current" version of each object against each batch expiration rule.
 
+Object Lock
+~~~~~~~~~~~
+
+In a bucket with :ref:`Object Lock <minio-object-locking>`, the job deletes each version as an S3 ``DELETE`` does, checked under the object's lock: a version under retention or a legal hold is kept.
+With ``retainVersions: 0``, a key with any locked version is kept whole.
+A kept version shows in ``mc admin trace --call batch-expiration`` as "Object is WORM protected"; it is neither expired nor failed.
+In such a bucket the job deletes one version per call, as lifecycle does, so it is slower on large buckets.
+Buckets without Object Lock are unchanged.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   Earlier releases delete locked versions, under COMPLIANCE and GOVERNANCE retention and legal hold alike, and report the job as successful.
+   Versions deleted that way are not restored.
+
 
 .. _minio-batch-framework-expire-job-ref:
 

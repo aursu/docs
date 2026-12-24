@@ -66,6 +66,16 @@ A form that names SSE-C together with SSE-S3 or SSE-KMS is refused with ``400``.
    :mc:`mc` with ``--api S3v2`` cannot run :mc:`mc retention` or :mc:`mc legalhold`, which first read the bucket's ``?object-lock`` configuration, and boto3 or the AWS CLI on Signature V2 cannot call ``GetBucketPolicyStatus`` or ``GetObjectAttributes``: use Signature V4.
    Earlier releases let a captured Signature V2 request be replayed within its 15-minute ``Date`` window with parts its signature does not cover, for example ``?object-lock`` to set a bucket's default retention.
 
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   - Every request that carries an XML or JSON body is read whole, within its limit, before MinIO acts on it, so a body that does not match its signed payload hash or ``Content-MD5`` gets the signature or digest error first.
+     A body over the limit gets ``400 EntityTooLarge``: the parser's own limit or 4 MiB, about 20 MiB for ``CompleteMultipartUpload``, 6.4 MB for ``DeleteObjects``.
+     Signature V2 checks a signed ``Content-MD5`` as V4 does.
+     Earlier releases stopped reading at the end of the document, and ``DeleteObjects`` and ``PutObjectTagging`` read the body before they checked the signature, so a captured request could be replayed with another body of the same length.
+   - A ``POST`` form with ``x-amz-object-lock-mode``, ``x-amz-object-lock-retain-until-date`` or ``x-amz-object-lock-legal-hold`` is refused with ``400 InvalidRequest``: set retention and legal hold with ``PutObjectRetention`` and ``PutObjectLegalHold``.
+     Earlier releases accepted these fields and did not apply them.
+   - Signature V2 can be switched off with :mc-conf:`api signature_v2` (:envvar:`MINIO_API_SIGNATURE_V2`); a later release makes ``off`` the default.
+
 Object APIs
 -----------
 
@@ -84,6 +94,13 @@ Object APIs
 - :s3-api:`PutObjectTagging <API_PutObjectTagging.html>`
 - :s3-api:`RestoreObject <API_RestoreObject.html>`
 - :s3-api:`SelectObjectContent <API_SelectObjectContent.html>`
+
+An anonymous ``GetObject`` or ``HeadObject`` with a ``response-*`` parameter, such as ``response-content-type``, is refused with ``400 InvalidRequest``, as on AWS.
+Signed and presigned Signature V4 requests keep these overrides, and only the exact parameter names set a header.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   Earlier releases let an anonymous request choose the response headers, so a public text object could be served as HTML from the S3 endpoint's origin.
 
 Object Locking
 ~~~~~~~~~~~~~~
@@ -207,6 +224,16 @@ Unsupported API Bucket Operations
    ListBucketAnalyticsConfigurations
    DeleteBucketAnalyticsConfiguration
    CreateSession
+
+A ``PUT`` or ``DELETE`` of a bucket that names a sub-resource MinIO does not implement, such as ``?publicAccessBlock``, ``?ownershipControls`` or ``?metrics``, or one it implements without a ``DELETE``, such as ``DELETE ?versioning``, gets ``501 NotImplemented``.
+Such a request never creates or deletes the bucket.
+Other unknown query parameters are ignored, as on S3.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   Earlier releases passed such requests to ``CreateBucket`` and ``DeleteBucket``: ``aws s3api delete-public-access-block``, for example, deleted an empty bucket with its policy and configuration and reported success, and ``PUT ?metrics`` on a free name created a bucket.
+   A bucket with objects was not deleted, and :policy-action:`s3:DeleteBucket` was still checked.
+   Buckets deleted that way are not restored.
 
 MinIO alternatives for unsupported Bucket resources
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
