@@ -53,7 +53,6 @@ This page describes how to upgrade the MinIO Operator to the release of the ``au
    The steps below are the upgrade commands for each installation method.
 
 The fork's guide does not cover upstream Operators older than v6.0.x.
-:ref:`minio-k8s-upgrade-minio-operator-to-5.0.15` and the pages it links describe upstream's own upgrade path to Operator 5.0.15.
 
 .. important::
 
