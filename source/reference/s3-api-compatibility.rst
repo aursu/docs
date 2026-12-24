@@ -64,6 +64,7 @@ A form that names SSE-C together with SSE-S3 or SSE-KMS is refused with ``400``.
 
    The Signature V2 limits apply to Signature V2 in the ``Authorization`` header as well as to presigned URLs.
    :mc:`mc` with ``--api S3v2`` cannot run :mc:`mc retention` or :mc:`mc legalhold`, which first read the bucket's ``?object-lock`` configuration, and boto3 or the AWS CLI on Signature V2 cannot call ``GetBucketPolicyStatus`` or ``GetObjectAttributes``: use Signature V4.
+   From :program:`mc` RELEASE.2026-12-21T10-46-56Z.aursu.10, which the MinIO image bundles from RELEASE.2026-12-24T09-32-06Z.aursu.20, :mc:`mc retention` and :mc:`mc legalhold` go on to the object when that read is refused, so they work on objects with ``--api S3v2``; with ``--default``, which works on the bucket's configuration, they still need Signature V4.
    Earlier releases let a captured Signature V2 request be replayed within its 15-minute ``Date`` window with parts its signature does not cover, for example ``?object-lock`` to set a bucket's default retention.
 
 .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
