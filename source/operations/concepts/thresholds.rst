@@ -110,6 +110,17 @@ Consult your operating system vendor or filesystem documentation for a comprehen
 
 MinIO recommends using a Linux operating system with an XFS based filesystem for production workloads.
 
+Reserved Names
+~~~~~~~~~~~~~~
+
+MinIO stores a directory object such as ``photos/`` under the name ``photos__XLDIR__``.
+A key that holds ``__XLDIR__`` is refused with ``400 XMinioInvalidObjectName`` wherever the S3 API takes a key.
+
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   Earlier releases accepted such keys, so a client that named the stored form acted on the directory object while policies were matched against the name it sent: a ``Deny`` on ``photos/*`` did not stop a request for ``photos__XLDIR__``.
+   An object stored earlier with ``__XLDIR__`` inside its name is still listed, but can no longer be read, overwritten or deleted through S3.
+
 Conflicting Objects
 ~~~~~~~~~~~~~~~~~~~
 

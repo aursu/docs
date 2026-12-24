@@ -777,6 +777,12 @@ MinIO supports the following condition keys for all supported
    An OpenID token's claims no longer replace these values, and its ``username`` claim no longer replaces ``aws:username``: use ``jwt:preferred_username`` or another ``jwt:*`` key.
    Earlier releases compared the request's spelling, so another spelling of the same value passed a ``Deny``, for example ``compliance`` past a ``Deny`` on ``COMPLIANCE``.
 
+.. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+   - ``aws:groups`` of a :ref:`MinIO-managed user <minio-internal-idp>` holds the user's IAM groups, so a policy that names groups in conditions starts to apply to such users. In earlier releases it did not hold them, so a ``Deny`` on ``aws:groups`` did not stop a member of the group.
+   - ``s3:versionid`` in a policy is compared in canonical form, so a version ID written in upper case or with braces matches.
+   - ``s3:signatureversion`` of a ``POST`` upload is the version its form was signed with. In earlier releases a ``Deny`` on ``AWS`` did not stop a Signature V2 form.
+
 For additional keys supported by a specific S3 action, see the reference documentation for that action.
 
 MinIO Extended Condition Keys
@@ -790,7 +796,12 @@ MinIO extends the S3 standard condition keys with the following extended key:
 
    Compare the ``DurationSeconds`` a client requests from :ref:`minio-sts-assumerolewithwebidentity` with a time in seconds.
    MinIO evaluates only ``Deny`` statements for this check and refuses the request when one matches.
-   ``Allow`` statements with this key do not restrict the duration, and a request without ``DurationSeconds`` receives the default duration.
+   ``Allow`` statements with this key do not restrict the duration.
+   The value compared is the lifetime the session gets: the requested duration as MinIO applies it, or, for a request without ``DurationSeconds``, the remaining lifetime of the identity provider's token.
+
+   .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+      Earlier releases compared only a requested ``DurationSeconds``, so a request that named none passed the ``Deny`` and received the token's lifetime, up to 12 hours.
 
    For example, the following policy refuses requests for credentials that last longer than 300 seconds:
 
@@ -921,7 +932,11 @@ services:
 
 .. policy-action:: admin:RemoveUserFromGroup
 
-   Allows removing user to group permission
+   Allows removing users from a group, and deleting an empty group.
+
+   .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+      Earlier releases checked :policy-action:`admin:AddUserToGroup` for removing members as well, and did not check this action.
 
 .. policy-action:: admin:GetGroup
 
@@ -1037,7 +1052,10 @@ services:
 .. policy-action:: admin:ForceUnlock
 
    Allows forcibly releasing namespace locks.
-   MinIO does not accept this action in a policy (``unsupported action``): only ``admin:*`` and the root user grant it.
+
+   .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+      A policy can name this action. Earlier releases refuse it in a policy (``unsupported action``): only ``admin:*`` and the root user grant it there.
 
 .. policy-action:: admin:ServiceFreeze
 
@@ -1046,7 +1064,10 @@ services:
 .. policy-action:: admin:InspectData
 
    Allows downloading raw object files from the drives with ``mc support inspect``.
-   MinIO does not accept this action in a policy (``unsupported action``): only ``admin:*`` and the root user grant it.
+
+   .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+      A policy can name this action. Earlier releases refuse it in a policy (``unsupported action``): only ``admin:*`` and the root user grant it there.
 
 .. policy-action:: admin:ExportIAM
 

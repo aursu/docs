@@ -151,17 +151,22 @@ Session Duration
 
          Specify the duration of a browser session for working with the MinIO Console.
 
-         Use the units ``s``, ``m`` and ``h``, for example ``90m`` or ``8h``.
-         The Console ignores a value it cannot parse, such as ``7d``, and behaves as without this setting.
+         Use the units ``s``, ``m``, ``h`` and ``d``, for example ``90m``, ``8h``, ``7d`` or ``1d12h``.
+         The Console logs a value it cannot parse once and uses ``12h``.
 
-         Without this setting:
+         - A session that signs in with a user name and password lasts this duration, ``12h`` without this setting.
+         - A session that signs in through an :ref:`OpenID Connect <minio-external-identity-management-openid>` provider (SSO) that issues a refresh token is renewed by the Console with that token, on the session's next request, for as long as the provider accepts it, and at most this duration from sign-in (``12h`` without this setting).
+           The provider ends the session by refusing the refresh token: with Keycloak's defaults (SSO Session Idle 30 minutes), a user idle for more than 30 minutes signs in again, also where this variable is ``8h``.
+           A logout from the provider reaches the Console at the next renewal.
+         - An SSO session without a refresh token, from a provider that sends none or a Keycloak client with refresh tokens off, lasts this duration if set, else as long as the provider's access token, at least 15 minutes and at most ``12h``.
 
-         - a session that signs in with a user name and password lasts ``12h``;
-         - a session that signs in through an :ref:`OpenID Connect <minio-external-identity-management-openid>` provider (SSO) lasts as long as the provider's access token, at least 15 minutes and at most ``12h``.
-           With Keycloak's default access token lifetime of 5 minutes, users sign in again every 15 minutes.
-
-         Set this variable to give SSO sessions a fixed duration, for example ``8h``.
          On Kubernetes, set it in the Tenant's ``spec.env``.
+
+         .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+            The Console renews SSO sessions with the provider's refresh token, and accepts days.
+            Earlier releases ended an SSO session with the provider's access token, after 15 minutes with Keycloak's defaults, ignored a value with days, such as ``7d``, and with a value such as ``8h`` kept a session working for that long after the user logged out of the provider or was disabled there.
+            An SSO sign-in begun before the upgrade starts again.
 
          If ``MINIO_STS_DURATION`` is set, the Console uses that value instead.
          ``MINIO_STS_DURATION`` also replaces the requested duration of every ``AssumeRoleWithWebIdentity`` call, for all OpenID clients, not only the Console.

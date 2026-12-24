@@ -96,6 +96,33 @@ A comma-separated list of origins allowed for cross-origin (CORS) requests.
 
 Defaults to ``*``.
 
+Signature V2
+------------
+
+*Optional*
+
+.. tab-set::
+
+   .. tab-item:: Environment Variable
+      :sync: envvar
+
+      .. envvar:: MINIO_API_SIGNATURE_V2
+
+   .. tab-item:: Configuration Setting
+      :sync: config
+
+      .. mc-conf:: api signature_v2
+         :delimiter: " "
+
+.. versionadded:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+Set to ``off`` to refuse requests signed with AWS Signature Version 2: in the ``Authorization`` header, as presigned URLs and as ``POST`` forms.
+MinIO then answers them with ``400 InvalidRequest``, as AWS does.
+
+Defaults to ``on``.
+A later release makes ``off`` the default: if your clients do not use Signature V2, set it to ``off`` now.
+See :ref:`minio-s3-request-signing` for what MinIO refuses in Signature V2 requests while it accepts them.
+
 Remote Transport Deadline
 -------------------------
 

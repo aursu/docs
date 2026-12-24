@@ -191,7 +191,7 @@ The example above uses the following arguments:
      - The MinIO region of the specified ``BUCKET``.
 
        MinIO deployments typically do not require setting a region as part of setup.
-       MinIO RELEASE.2026-12-20T17-23-16Z.aursu.19 stores this value but does not use it for a MinIO tier: it finds the region of the remote bucket itself.
+       MinIO RELEASE.2026-12-24T09-32-06Z.aursu.20 stores this value but does not use it for a MinIO tier: it finds the region of the remote bucket itself.
 
 :mc:`mc ilm tier add` does not pass a storage class for a MinIO tier.
 The remote deployment writes transitioned objects with its default storage class (``STANDARD``).

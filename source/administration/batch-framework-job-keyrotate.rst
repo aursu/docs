@@ -46,6 +46,10 @@ Required Fields
        - Optional, only for use with the ``sse-kms`` type.
          The KMS context for the new key, as base64-encoded JSON.
 
+         .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+            Earlier releases drop the context, so the rotated objects are sealed without it.
+
   ``type:``, ``key:`` and ``context:`` go under ``keyrotate.encryption``.
   The job also needs ``apiVersion: v1`` and ``bucket:`` (with an optional ``prefix:``) under ``keyrotate``; the filters go under ``keyrotate.flags.filter``.
    
@@ -76,11 +80,11 @@ For **flag based filters**
   
        Keys rotate only for objects created after the date.
 
-       .. warning::
+       .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
 
-          In MinIO RELEASE.2026-12-20T17-23-16Z.aursu.19, ``createdAfter`` and ``createdBefore`` work the other way round in ``keyrotate`` jobs:
+          ``createdAfter`` and ``createdBefore`` select as their names say, as in batch replication.
+          Earlier releases, up to RELEASE.2026-12-20T17-23-16Z.aursu.19, work the other way round in ``keyrotate`` jobs:
           ``createdAfter`` selects objects created *before* the date, and ``createdBefore`` objects created *after* it.
-          Check the objects a job rotates before relying on these filters.
    * - ``createdBefore:`` 
      - A date in ``YYYY-MM-DDTHH:MM:SSZ`` :rfc:`RFC3339 <3339>`  date and time format.
        
@@ -97,6 +101,11 @@ For **flag based filters**
        .. versionchanged:: RELEASE.2026-12-14T23-54-00Z.aursu.16
 
           Earlier releases ignore ``kmskey:``, so a filter under that name rotates the keys of all objects.
+
+       .. versionchanged:: RELEASE.2026-12-24T09-32-06Z.aursu.20
+
+          The filter selects only the objects sealed under the named key; with the server's default KMS key it also selects SSE-S3 objects.
+          Earlier releases compare a value the stored objects never carry and let every object through, so a job with this filter rotates the keys of all objects.
 
 For **notifications**
 

@@ -78,8 +78,8 @@
    Log in there with a configured Keycloak user.
    Upon successful authentication, Keycloak should redirect you back to the MinIO Console using either the originating Console URL *or* the :guilabel:`Redirect URI` if configured.
 
-   The Console session lasts as long as the Keycloak access token, at least 15 minutes: with Keycloak's default of 5 minutes, users sign in again every 15 minutes.
-   To give the sessions a fixed duration, set :envvar:`MINIO_BROWSER_SESSION_DURATION` in the Tenant's ``spec.env``:
+   The Console renews the session with the Keycloak refresh token while Keycloak accepts it: with Keycloak's defaults (SSO Session Idle 30 minutes, SSO Session Max 10 hours), a user idle for more than 30 minutes signs in again.
+   A session lasts at most 12 hours from sign-in; to change that limit, set :envvar:`MINIO_BROWSER_SESSION_DURATION` in the Tenant's ``spec.env``:
 
    .. code-block:: yaml
 
