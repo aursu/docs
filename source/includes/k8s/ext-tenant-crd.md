@@ -1545,7 +1545,7 @@ more complete documentation.</p></td>
 </p>
 <p>The Docker image to use when deploying <code>minio</code> server
 pods. Defaults to
-ghcr.io/aursu/minio:RELEASE.2026-12-24T09-32-06Z.aursu.20.<br />
+ghcr.io/aursu/minio:RELEASE.2026-12-27T10-15-53Z.aursu.21.<br />
 </p></td>
 </tr>
 <tr class="odd">
