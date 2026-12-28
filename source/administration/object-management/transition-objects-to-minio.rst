@@ -191,7 +191,14 @@ The example above uses the following arguments:
      - The MinIO region of the specified ``BUCKET``.
 
        MinIO deployments typically do not require setting a region as part of setup.
-       MinIO RELEASE.2026-12-24T09-32-06Z.aursu.20 stores this value but does not use it for a MinIO tier: it finds the region of the remote bucket itself.
+       MinIO RELEASE.2026-12-27T10-15-53Z.aursu.21 stores this value but does not use it for a MinIO tier: it finds the region of the remote bucket itself.
+
+MinIO refuses a tier that is the deployment itself with ``400 XMinioAdminTierBackendIsSelf``.
+To check it, adding a MinIO or S3 tier writes one more probe object through the tier, looks for it on the deployment and removes it, so a load balancer, another host name or another port does not hide the deployment.
+
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Earlier releases probe the remote while they hold the lock every upload reads, so a slow remote holds uploads for the length of its probe, and a tier on the deployment itself stops every upload until the server restarts.
 
 :mc:`mc ilm tier add` does not pass a storage class for a MinIO tier.
 The remote deployment writes transitioned objects with its default storage class (``STANDARD``).

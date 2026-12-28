@@ -77,6 +77,12 @@ A form that names SSE-C together with SSE-S3 or SSE-KMS is refused with ``400``.
      Earlier releases accepted these fields and did not apply them.
    - Signature V2 can be switched off with :mc-conf:`api signature_v2` (:envvar:`MINIO_API_SIGNATURE_V2`); a later release makes ``off`` the default.
 
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   - A ``DeleteObjects`` request whose authentication fails, or an anonymous one on a bucket whose policy allows no anonymous ``s3:DeleteObject``, gets one ``403`` before its body is read.
+     Earlier releases read the whole body first and answered ``200`` with every entry ``AccessDenied``.
+   - The next release, aursu.22, makes ``api signature_v2=off`` the default: if your clients need Signature V2, set it to ``on`` before that upgrade.
+
 Object APIs
 -----------
 

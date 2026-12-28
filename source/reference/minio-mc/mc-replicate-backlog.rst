@@ -28,6 +28,11 @@ The :mc:`mc replicate backlog` shows a list of unreplicated new or deleted objec
 
 .. end-mc-replicate-backlog-desc
 
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Reading the backlog leaves the node's list of failed replications to its retries.
+   Earlier MinIO releases delete that list when the backlog is read, so objects whose replication failed can stay ``FAILED`` after the target returns.
+
 You can list the replication status of objects for a particular remote target.
 To do so, you must have the ARN of the remote target.
 You can use :ref:`retrieve the remote targets configured for a bucket <minio-retrieve-remote-bucket-targets>` to find the ARN.

@@ -48,6 +48,12 @@ An explicit ``Deny`` for :policy-action:`s3:DeleteObjectVersion` blocks deleting
 
 A force-delete (``mc rm --force --purge``, header ``x-minio-force-delete``) also needs :policy-action:`s3:ForceDeleteObject` on the object and ``<object>/*``.
 MinIO refuses a force-delete that names a version, and in a bucket with object locking enabled.
+A force-delete that misses the write quorum of an erasure set answers ``503 SlowDownWrite``, as a plain ``DELETE`` does.
+The sets that had quorum have deleted their part: repeat the delete when the drives are back.
+
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Earlier releases answer such a force-delete with ``204``; the objects stay on the drives that could not write, and heal writes them back.
 
 Delete operations on the current version
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

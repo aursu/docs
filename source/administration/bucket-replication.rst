@@ -61,6 +61,12 @@ MinIO server-side bucket replication is functionally similar to Amazon S3 replic
 
 - Multi-Site replication of objects between three or more MinIO deployments
 
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Multipart uploads with a ``FULL_OBJECT`` CRC32 or CRC32C checksum, which include every upload through FTP and SFTP, replicate with the source's checksum, part layout and ETag.
+   Multipart objects written with a checksum by releases before RELEASE.2023-04-20T17-56-55Z replicate as a multipart upload without a checksum.
+   Earlier releases leave both kinds ``FAILED``: the scanner sends them again within one cycle after the upgrade, and :mc-cmd:`mc replicate resync start` sends a bucket at once.
+
 .. _minio-replication-behavior-resync:
 
 Resynchronization (Disaster Recovery)

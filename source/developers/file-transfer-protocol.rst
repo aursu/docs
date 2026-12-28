@@ -116,6 +116,12 @@ MinIO supports the following authentication providers:
 
 When the deployment uses Active Directory/LDAP, FTP and FTPS accept only LDAP users and service accounts.
 MinIO IDP users cannot log in over FTP or FTPS on such a deployment, but can still log in over SFTP.
+An FTP session of an LDAP user keeps its temporary credentials until half their lifetime has passed, or until the user's groups or attributes in the directory change; the identity is checked on every command.
+Each command therefore starts with at least half of the credentials' lifetime left, 30 minutes by default, and a single transfer longer than that can outlive them.
+
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Earlier releases make new temporary credentials for every FTP command, each one written to the IAM store.
 
 Authenticated users can access buckets and objects based on the :ref:`policies <minio-policy>` assigned to the user or parent user account.
 

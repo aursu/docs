@@ -139,6 +139,11 @@ To log in with credentials generated using a :ref:`Security Token Service (STS) 
 
    Earlier releases ended a single sign-on session with the provider's access token, at least 15 minutes and at most 12 hours, unless :envvar:`MINIO_BROWSER_SESSION_DURATION` set a duration, and the logout left the session's credentials valid on the server until they expired.
 
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   A single sign-on session is renewable only when the provider sends an ``id_token`` on refresh; otherwise it is not renewed and lasts as long as its credentials.
+   A session signed in before the upgrade to this release is not renewed and ends when its credentials expire; signing in again gives a renewable session.
+
 .. admonition:: Try out the Console with a local sandbox
    :class: note
 

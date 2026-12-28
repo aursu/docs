@@ -308,8 +308,12 @@ Ping Interval
 
 The interval for client pings to the NATS server.
 
-In MinIO RELEASE.2026-12-24T09-32-06Z.aursu.20 the value must be a plain integer: a unit such as ``"60s"`` is refused.
-The value is read but not applied to the NATS connection, so it has no effect.
+Takes a duration of at least one second, such as ``60s`` or ``2m``, or a number of seconds.
+``0`` or no value keeps the NATS client's default of 2 minutes.
+
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Earlier releases take only a plain integer, refuse a unit such as ``"60s"``, and do not apply the value to the NATS connection: the client pings every 2 minutes whatever is set.
 
 Jetstream
 ~~~~~~~~~
