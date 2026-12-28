@@ -43,7 +43,7 @@ Upgrade a MinIO Deployment
 
 .. important::
 
-   For deployments upgrading from a MinIO release older than :aursu-git:`RELEASE.2026-12-18T14-49-06Z.aursu.18 <minio/releases/tag/RELEASE.2026-12-18T14-49-06Z.aursu.18>`, :aursu-git:`RELEASE.2026-12-20T17-23-16Z.aursu.19 <minio/releases/tag/RELEASE.2026-12-20T17-23-16Z.aursu.19>` or :aursu-git:`RELEASE.2026-12-24T09-32-06Z.aursu.20 <minio/releases/tag/RELEASE.2026-12-24T09-32-06Z.aursu.20>`, read the upgrade notes of those releases before starting. In short:
+   For deployments upgrading from a MinIO release older than :aursu-git:`RELEASE.2026-12-18T14-49-06Z.aursu.18 <minio/releases/tag/RELEASE.2026-12-18T14-49-06Z.aursu.18>`, :aursu-git:`RELEASE.2026-12-20T17-23-16Z.aursu.19 <minio/releases/tag/RELEASE.2026-12-20T17-23-16Z.aursu.19>`, :aursu-git:`RELEASE.2026-12-24T09-32-06Z.aursu.20 <minio/releases/tag/RELEASE.2026-12-24T09-32-06Z.aursu.20>` or :aursu-git:`RELEASE.2026-12-27T10-15-53Z.aursu.21 <minio/releases/tag/RELEASE.2026-12-27T10-15-53Z.aursu.21>`, read the upgrade notes of those releases before starting. In short:
 
    - aursu.18: Console users sign in again once every server runs it; rotating the root credentials also ends every Console session.
    - aursu.18: an aursu.17 server cannot ``mc admin update`` to aursu.18; replace the binary or the image instead.
@@ -52,5 +52,9 @@ Upgrade a MinIO Deployment
    - aursu.20: request bodies over a handler's limit, anonymous GET and HEAD with ``response-*`` parameters, keys holding ``__XLDIR__``, and access key changes by an access key with its own policy or an STS session with a session policy are refused.
    - aursu.20: with notification targets, each restarted server answers ``503`` to object requests until its bucket rules are loaded.
    - aursu.20: if your clients do not use Signature V2, set ``api signature_v2=off``; a later release makes it the default.
+   - aursu.21: ``api odirect=off`` (or ``MINIO_API_ODIRECT=off``) now turns O_DIRECT off; check deployments that set it.
+   - aursu.21: a force delete, or a bucket delete, without write quorum answers ``503`` instead of ``204``; repeat it when the drives are back.
+   - aursu.21: Console sessions signed in before the upgrade are not renewed and end when their credentials expire.
+   - aursu.21: aursu.22 makes ``api signature_v2=off`` the default; clients that need Signature V2 must set it to ``on`` before that upgrade.
 
 .. include:: /includes/linux/steps-upgrade-minio-deployment.rst
