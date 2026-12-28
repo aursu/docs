@@ -183,6 +183,12 @@ An object in a pool that is being decommissioned or rebalanced is placed by free
 
    Earlier releases placed a new version of an existing object by free space too, so the versions of one object could spread over several pools.
 
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   A bucket's quorum is counted within each pool, so a bucket made before the expansion is listed and found, and the heal at startup creates it on the new pool.
+   Earlier releases count it over all drives of every pool: on a node whose new pool has more drives than its older pools together, every bucket made before the expansion is neither listed nor found, though its data is intact.
+   Such buckets come back at the first start of this release.
+
 Expansion is Non-Disruptive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

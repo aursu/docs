@@ -93,6 +93,11 @@ MinIO requires a minimum of ``K`` shards of any type to **read** an object.
 MinIO requires a minimum of ``K`` erasure set drives to **write** an object.
    The value ``K`` here constitutes the **write quorum** for the deployment.
    The erasure set must therefore have at least ``K`` available drives online to support write operations.
+   A drive without room for its share of an object, or without free inodes, counts as an offline drive: the write succeeds while the write quorum holds, each such drive raises the parity of the new object by one, and heal writes its part once it has room.
+
+   .. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+      Earlier releases refuse every write to a set with one full drive with ``507 XMinioStorageFull``, although the other drives meet the write quorum.
 
    .. figure:: /images/erasure/erasure-coding-shard-write-quorum.svg
       :figwidth: 100%

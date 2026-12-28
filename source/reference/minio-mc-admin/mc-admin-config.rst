@@ -41,6 +41,11 @@ Syntax
    Sets a :ref:`configuration key <minio-server-configuration-settings>` on the MinIO deployment.
    Configurations defined by environment variables override configurations defined by this command.
 
+   .. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+      A key counts only at the start of the argument or after white space, so ``scanner idle_speed=off``, ``api disable_odirect=on`` and a value holding ``key=`` (such as a webhook endpoint ending in ``?auth_token=x``) are set as written.
+      Earlier releases also found keys inside other keys and inside values, and refused or split such settings.
+
    .. mc-cmd:: --env
       :optional:
 

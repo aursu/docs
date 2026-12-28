@@ -322,8 +322,12 @@ O_DIRECT
 Whether MinIO uses ``O_DIRECT`` for writes where it otherwise would.
 Do not turn it off without testing first.
 
-The released MinIO stops using ``O_DIRECT`` only when this setting is ``off`` **and** ``MINIO_API_DISABLE_ODIRECT`` is ``on``; either one alone has no effect.
-Set both as environment variables: ``mc admin config set`` cannot set the ``api disable_odirect`` key.
+MinIO stops using ``O_DIRECT`` when this setting is ``off`` (also ``false``, ``0`` or ``disabled``), or when ``MINIO_API_DISABLE_ODIRECT`` (``api disable_odirect``) is ``on``.
+Any other value keeps it on.
+
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Earlier releases stop using ``O_DIRECT`` only when this setting is ``off`` **and** ``MINIO_API_DISABLE_ODIRECT`` is ``on``; either one alone has no effect, and ``mc admin config set`` cannot set the ``api disable_odirect`` key.
 
 Defaults to ``on``.
 

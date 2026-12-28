@@ -83,6 +83,12 @@ Config URL
    A set with a key that does not decode, without a ``keys`` array, or answered with a status other than ``200`` is refused, and the last good set stays in use; an empty ``keys`` array removes every key.
    Earlier releases only added keys, so a removed key worked until the server restarted.
 
+.. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+   Keys of types MinIO cannot use, such as ML-DSA (``"kty": "AKP"``), EC keys on other curves or X25519 keys, are left out of the set.
+   A set with no supported key, or with a malformed RSA or EC key, is still refused.
+   Earlier releases refuse the whole set for one such key, so OpenID sign-in stays off.
+
 Issuer
 ~~~~~~
 

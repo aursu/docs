@@ -109,6 +109,7 @@ Use the replacement instead; where both are set, the entry says which one wins.
 
    Replaced by :envvar:`MINIO_COMPRESSION_EXTENSIONS`.
    The released MinIO does not apply the value of the old variable: it only applies the new one again.
+   It names the old variable in a warning at start.
 
 .. envvar:: MINIO_COMPRESS_MIMETYPES
 
@@ -124,12 +125,17 @@ Use the replacement instead; where both are set, the entry says which one wins.
 
    Replaced by :envvar:`MINIO_SCANNER_SPEED`.
    The released MinIO always applies the speed setting, so this variable, ``MINIO_SCANNER_MAX_WAIT``, ``MINIO_SCANNER_CYCLE``, ``MINIO_CRAWLER_DELAY``, ``MINIO_CRAWLER_MAX_WAIT`` and the ``scanner delay``, ``max_wait`` and ``cycle`` keys have no effect.
+   MinIO names each of them that is set in a warning at start, ``... no longer has any effect, use ...``.
+
+   .. versionchanged:: RELEASE.2026-12-27T10-15-53Z.aursu.21
+
+      Earlier releases give no warning, and an invalid value of one of these settings fails the configuration.
 
 .. envvar:: MINIO_REGION
 
    Replaced by :envvar:`MINIO_SITE_REGION`.
    If set, the old variable takes precedence over the new one.
-   The released MinIO ignores ``MINIO_REGION_NAME``.
+   The released MinIO ignores ``MINIO_REGION_NAME`` and names it in a warning at start.
 
 .. envvar:: MINIO_ENDPOINTS
 
